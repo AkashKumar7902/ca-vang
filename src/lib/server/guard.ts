@@ -24,10 +24,10 @@ export const CALLER_LIMITS = {
   lookup: { capacity: 90, refillMs: 10 * 60_000 },
 };
 
-/** For the whole app, per day in Vietnam. The model calls come to about US$1.50, US$2.75 and US$1.20 when used up. */
+/** For the whole app, per day in Vietnam. The model calls come to about US$1.50, US$3.75 and US$1.20 when used up. */
 export const DAILY_CAPS: Record<CappedKind, number> = {
   live: 3000, // about US$0.0005 each
-  audit: 250, // the re-read before the quiz, about US$0.011 each
+  audit: 250, // the re-read before the quiz, about US$0.015 each
   lesson: 40, // about US$0.03 each
   report: 150, // one write to the store each; docs/DEPLOY.md has the monthly quota
 };

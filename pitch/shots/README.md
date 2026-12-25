@@ -8,7 +8,7 @@ Captured 2026-12-26, 02:00 to 02:02 IST (whole set in one run, at 1366 by 768), 
 | `02-teach.png` | Teaching screen after Minh's four sentences: chalk lines, goldfish's question, four notebook lines. |
 | `03-paper.png` | Marked paper, top, score 3/6. |
 | `04-paper-rows.png` | Questions 2 to 6: one wrong with "The lesson says:", two "Never taught". |
-| `05-teach-phone.png` | The same teaching at phone size; the notebook box shows the first lines only. |
+| `05-teach-phone.png` | The same teaching at phone size; the notebook box shows the latest lines only. |
 | `06-paper-phone.png` | Marked paper at phone size, top. |
 | `07-board.png` | Class board for the made-up sample class, label in frame. |
 | `08-board-grid.png` | Pupils-by-ideas grid. |

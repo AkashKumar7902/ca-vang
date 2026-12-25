@@ -21,7 +21,7 @@ export default function FishSheet() {
             }))}
           />
           <figcaption>
-            {mood} · knows {i % 7} of 6
+            {mood} · has been taught {i % 7} of 6 things
           </figcaption>
         </figure>
       ))}

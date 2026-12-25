@@ -30,6 +30,9 @@ import type { Lang, Lesson, RoomMember, Utterance } from "@/lib/types";
 /** The guest hook sends a sentence four times, two seconds apart, then stops. */
 const GAVE_UP_MS = 9_000;
 
+/** How long a new arrival waits for the first state before the teacher is said to be away. */
+const CONNECTING_MS = 2_000;
+
 /** The hook keeps the last state when the teacher's tab closes, so listen for the goodbye here. */
 function useTeacherGone(transport: RoomTransport, teacherId: string | undefined): boolean {
   const [goneId, setGoneId] = useState<string | null>(null);
@@ -70,6 +73,11 @@ export function RoomGuestScreen({ lesson, link, me }: { lesson: Lesson; link: Ro
   const [refused, setRefused] = useState(false);
   const { state } = room;
   const revealed = useRevealed(state?.quiz);
+  const [waited, setWaited] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setWaited(true), CONNECTING_MS);
+    return () => clearTimeout(timer);
+  }, []);
   const gone = useTeacherGone(link.transport, state?.members.find((m) => m.role === "teacher")?.id);
 
   function say(text: string, via: Utterance["via"]): boolean {
@@ -107,7 +115,7 @@ export function RoomGuestScreen({ lesson, link, me }: { lesson: Lesson; link: Ro
         {net}
         <main className="cv-room__lobby">
           <Bowl mood="idle" known={0} total={lesson.keyPoints.length} label={t(lang, "teach.knows.0")} />
-          <h1>{state ? t(lang, "room.waiting") : rt(lang, room.joinError ? "net.unchecked" : "lobby.noTeacher")}</h1>
+          <h1>{state ? t(lang, "room.waiting") : rt(lang, room.joinError ? "net.unchecked" : waited ? "lobby.noTeacher" : "net.connecting")}</h1>
           {state && (
             <section className="cv-room__joined" aria-live="polite">
               <h2>{rt(lang, "lobby.count", { n: pupils.length })}</h2>
@@ -182,7 +190,7 @@ export function RoomGuestScreen({ lesson, link, me }: { lesson: Lesson; link: Ro
         </RoomBoard>
         <aside className="cv-side">
           <RoomFish view={view} problem={state.mood === "deaf" && !view.marking ? rt(lang, "fish.deaf") : undefined} />
-          <Notebook title={t(lang, "teach.notebook")} lines={view.notebook} emptyText={t(lang, "teach.notebook.empty")} />
+          <Notebook title={t(lang, "teach.notebook")} lines={view.notebook} emptyText={t(lang, "teach.notebook.empty")} newestFirst />
         </aside>
       </main>
     </div>

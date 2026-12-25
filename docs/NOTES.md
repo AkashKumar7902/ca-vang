@@ -13,7 +13,7 @@ Dated notes for whoever picks this build up next. Times are IST (GMT+5:30).
 
 ## The idea, and why this one
 
-Cá Vàng ("goldfish"; "não cá vàng" is the Vietnamese idiom for a forgetful head). A child teaches today's lesson out loud to an AI goldfish that knows only what the child says. The goldfish then sits the quiz with exactly that knowledge. The paper is marked with each answer traced to the child's quoted words; "I don't know, nobody taught me this" is a correct answer. Teachers see, for the whole class, which ideas were taught wrong and in which words. In a live room a class teaches one goldfish together and the paper names whose words taught what.
+Cá Vàng ("goldfish"; "não cá vàng" is the Vietnamese idiom for a forgetful head). A child teaches today's lesson out loud to an AI goldfish that knows only what the child says. The goldfish then sits the quiz with exactly that knowledge. The paper is marked with each answer traced to the child's quoted words; "I don't know, nobody taught me this" is a valid answer that scores no mark. Teachers see, for the whole class, which ideas were taught wrong and in which words. In a live room a class teaches one goldfish together and the paper names whose words taught what.
 
 - Eight rival entries found on GitHub on 25 Dec (READMEs read): AI as the pupil, 0 of 8. Agora SDK used, 1 of 8. Live multi-user room, 3 of 8. Teacher view, about 5 of 8.
 - Saturated ground avoided: AI tutors, quiz generators, mock interviews, study planners.

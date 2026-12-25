@@ -73,6 +73,16 @@
   overflow-wrap: anywhere;
   user-select: all;
 }
+.cv-room__try {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.cv-room__try p {
+  flex-basis: 100%;
+}
 .cv-room__joined ul {
   display: flex;
   flex-wrap: wrap;

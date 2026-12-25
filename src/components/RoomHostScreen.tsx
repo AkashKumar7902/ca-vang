@@ -54,6 +54,20 @@ function PupilLink({ lang, lessonId }: { lang: Lang; lessonId: string }) {
   );
 }
 
+/** One-computer trial only: each link is a pupil of its own (…?as=, see RoomScreen.tsx). */
+function TrialPupils({ lang, lessonId }: { lang: Lang; lessonId: string }) {
+  return (
+    <div className="cv-room__try">
+      <p>{rt(lang, "trial.line")}</p>
+      {(["a", "b"] as const).map((as, i) => (
+        <a key={as} className="cv-btn" href={`/room/${encodeURIComponent(lessonId)}?as=${as}`} target="_blank" rel="noopener">
+          {rt(lang, "trial.pupil", { n: i + 1 })}
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: RoomLink; me: RoomMember }) {
   const [lang] = useLang();
   const room = useRoomHost(lesson, link.transport, me);
@@ -102,7 +116,7 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
           ? "teach.limit"
           : "teach.failed"
     : null;
-  const net = <NetStrip lang={lang} link={link} voices={voices} joinError={room.joinError} isTeacher />;
+  const net = <NetStrip lang={lang} link={link} voices={voices} joinError={room.joinError} />;
   const pupils = state.members.filter((m) => m.role === "student");
 
   if (phase === "lobby") {
@@ -113,6 +127,7 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
         <main className="cv-room__lobby">
           <h1>{t(lang, "room.lead")}</h1>
           <PupilLink lang={lang} lessonId={lesson.id} />
+          {link.kind === "tabs" && <TrialPupils lang={lang} lessonId={lesson.id} />}
           <section className="cv-room__joined" aria-live="polite">
             <h2>{pupils.length > 0 ? rt(lang, "lobby.count", { n: pupils.length }) : rt(lang, "lobby.none")}</h2>
             <ul>
@@ -226,7 +241,7 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
               ) : undefined
             }
           />
-          <Notebook title={t(lang, "teach.notebook")} lines={view.notebook} emptyText={t(lang, "teach.notebook.empty")} />
+          <Notebook title={t(lang, "teach.notebook")} lines={view.notebook} emptyText={t(lang, "teach.notebook.empty")} newestFirst />
           <section className="cv-room__who" aria-label={t(lang, "room.who")}>
             <h2>{t(lang, "room.who")}</h2>
             <p>

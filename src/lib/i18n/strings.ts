@@ -142,7 +142,7 @@ const vi = {
   "home.bowl.bright": "còn nhớ",
   "home.bowl.fading": "sắp quên",
   "home.bowl.forgotten": "đã quên",
-  "home.foot": "Giọng nói được nhận dạng ngay trong trình duyệt. Cá Vàng chỉ nhận chữ, không lưu âm thanh.",
+  "home.foot": "Lời nói được bộ nhận dạng giọng nói của trình duyệt chuyển thành chữ; trên Chrome, âm thanh được gửi đến Google. Máy chủ của chúng tôi chỉ nhận chữ.",
 
   "teach.book": "Mở sách xem lại bài",
   "teach.book.note": "Xem lại thì được, nhưng đọc nguyên văn thì thầy cô sẽ biết.",
@@ -298,7 +298,7 @@ const en: Record<StringKey, string> = {
   "home.bowl.bright": "remembered",
   "home.bowl.fading": "fading",
   "home.bowl.forgotten": "forgotten",
-  "home.foot": "Speech is recognised in the browser. Cá Vàng receives text only; no audio is stored.",
+  "home.foot": "Speech is turned into text by the browser's own speech recognition, which in Chrome sends the audio to Google. Our server receives only text.",
 
   "teach.book": "Peek at the lesson",
   "teach.book.note": "Peeking is fine. Reading it out word for word shows up on the teacher's board.",

@@ -30,14 +30,12 @@ export function NetStrip({
   link,
   voices,
   joinError,
-  isTeacher,
   children,
 }: {
   lang: Lang;
   link: RoomLink;
   voices: AgoraStatus | null;
   joinError: string | null;
-  isTeacher?: boolean;
   children?: ReactNode;
 }) {
   return (
@@ -47,7 +45,7 @@ export function NetStrip({
         <AgoraLine lang={lang} transport={link.transport} status={voices} />
       ) : (
         <p>
-          {t(lang, "room.tabs")} {isTeacher && rt(lang, "net.as")}
+          {t(lang, "room.tabs")}
         </p>
       )}
       {link.kind === "tabs" && joinError && <p>{rt(lang, "net.joinFailed", { why: joinError })}</p>}

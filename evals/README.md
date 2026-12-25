@@ -1,6 +1,6 @@
 # Listening evals
 
-Do the listening prompts mark what a child said the way a person would? Each case is one lesson, one transcript, and a person's verdict for every key point.
+Do the listening prompts mark what a child said the way a person would? Each case is one lesson, one transcript, and an expected verdict for every key point. The labels in these sets are not a person's: they were written by a second model that did not see the first model's output.
 
     scripts/with-key.sh npx tsx scripts/eval-listen.mts --route listen-live
     scripts/with-key.sh npx tsx scripts/eval-listen.mts --route listen-audit

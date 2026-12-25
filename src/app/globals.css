@@ -641,22 +641,39 @@ p {
 .cv-nb {
   position: relative;
   flex: 1;
-  min-height: 120px;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 132px;
+  overflow: hidden;
   padding: 12px 16px 16px 52px;
   border-radius: 4px 12px 12px 4px;
   background-color: var(--paper);
   background-image: linear-gradient(90deg, transparent 39px, #7fc8c0 39px, #7fc8c0 41px, transparent 41px),
-    linear-gradient(#8fd0c8 1px, transparent 1px), linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 32px, 8px 8px, 8px 8px;
-  background-position: 0 0, 0 7px, 0 7px, 0 0;
-  background-attachment: local;
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100% 100%, 8px 8px, 8px 8px;
+  background-position: 0 0, 0 7px, 0 0;
   color: var(--ink);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
 }
+/* The room left under the title. Its child is cut to a whole number of lines. */
+.cv-nb__page {
+  flex: 1 1 0;
+  min-height: 32px;
+  container-type: size;
+}
+/* Lines are 32px and so is every step of this box: a line is whole or out of sight. */
+.cv-nb__scroll {
+  height: round(down, 100cqh, 32px);
+  overflow-y: auto;
+  margin: 0 -16px 0 -52px;
+  padding: 0 16px 0 52px;
+  background-image: linear-gradient(#8fd0c8 1px, transparent 1px);
+  background-size: 100% 32px;
+  background-position: 0 27px;
+  background-attachment: local;
+}
 .cv-nb__label {
-  display: inline-block;
+  align-self: flex-start;
   margin: 0 0 10px;
   padding: 2px 12px;
   border: 2px solid var(--ink);
@@ -677,12 +694,19 @@ p {
 .cv-nb__lines li::before {
   content: "– ";
 }
+.cv-nb__keep {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
 .cv-nb__by {
+  line-height: 0; /* the smaller face must not make its row taller than 32px */
   font-family: var(--ui);
   font-size: 13px;
   color: var(--muted);
 }
 .cv-nb__empty {
+  margin: 0;
   font-size: 15px;
   line-height: 32px;
   color: var(--muted);
@@ -915,7 +939,7 @@ p {
 /* ---------- motion two and three: writing in, and the red pen ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .cv-nb {
+  .cv-nb__scroll {
     scroll-behavior: smooth;
   }
   .cv-chalk__line:last-of-type,
@@ -1038,15 +1062,24 @@ p {
   }
   .cv-side .cv-nb {
     flex: none;
-    min-height: 76px;
-    max-height: 21dvh;
+    min-height: 0;
     padding: 8px 12px 10px 34px;
     background-image: linear-gradient(90deg, transparent 23px, #7fc8c0 23px, #7fc8c0 25px, transparent 25px),
-      linear-gradient(#8fd0c8 1px, transparent 1px), linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   }
   .cv-side .cv-nb__label {
-    margin-bottom: 2px;
+    margin-bottom: 6px;
+  }
+  .cv-side .cv-nb__page {
+    flex: none;
+    container-type: normal;
+  }
+  .cv-side .cv-nb__scroll {
+    height: auto;
+    min-height: 32px;
+    max-height: round(down, max(32px, 21dvh - 54px), 32px);
+    margin: 0 -12px 0 -34px;
+    padding: 0 12px 0 34px;
   }
   .cv-nb__lines {
     font-size: 20px;

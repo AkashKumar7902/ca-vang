@@ -197,6 +197,13 @@
 .cv-shift input {
   min-height: 32px;
   accent-color: var(--gold);
+  outline: none;
+  border-radius: 999px; /* so the focus ring is round like theirs */
+}
+/* The same ring as the buttons. */
+.cv-shift input:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 .cv-foot {
   margin-top: 56px;
