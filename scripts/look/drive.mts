@@ -37,9 +37,9 @@ const context = await browser.newContext({
 });
 const page = await context.newPage();
 page.on("console", (m) => {
-  if (m.type() === "error") console.log("[console.error]", m.text().slice(0, 300));
+  if (m.type() === "error") console.log("[console.error]", m.text().slice(0, Number(process.env.ERRLEN ?? 300)));
 });
-page.on("pageerror", (e) => console.log("[pageerror]", e.message.slice(0, 300)));
+page.on("pageerror", (e) => console.log("[pageerror]", e.message.slice(0, Number(process.env.ERRLEN ?? 300))));
 
 let n = 0;
 const shot = async (label: string, target: Page = page) => {

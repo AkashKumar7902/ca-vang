@@ -61,8 +61,12 @@
 .cv-bd__counts {
   margin: 4px 0 6px;
 }
-.cv-bd__counts span + span::before {
-  content: " · ";
+.cv-bd__counts span {
+  display: inline-block;
+}
+.cv-bd__counts span:not(:last-child)::after {
+  content: "·";
+  margin: 0 6px;
   color: var(--text);
   font-weight: 400;
 }
@@ -121,7 +125,6 @@
 .cv-bd__said li span {
   font-size: 14px;
   color: var(--chalk-dim);
-  white-space: nowrap;
 }
 
 /* pupil by pupil */
@@ -131,6 +134,7 @@
 .cv-bd__legend {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 2px 20px;
   margin: 4px 0 10px;
   font-size: 14px;

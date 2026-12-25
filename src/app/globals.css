@@ -972,7 +972,7 @@ p {
 @media (max-width: 860px) {
   .cv-top {
     padding: 6px 12px;
-    min-height: 52px;
+    min-height: 60px;
   }
   .cv-top__title {
     display: none;
@@ -985,27 +985,56 @@ p {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(0, 1fr);
     gap: 12px;
-    padding: 0 12px 12px;
-    height: calc(100dvh - 52px);
+    padding: 0 12px 10px;
+    height: calc(100dvh - 60px);
   }
   .cv-side {
     order: -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 8px;
+  }
+  /* The goldfish on the left, what it says and knows on the right. */
+  .cv-side .cv-fishbox {
+    grid-template-columns: min(124px, 30vw) 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    justify-items: start;
+    align-items: center;
   }
   .cv-side .cv-fishbox .cv-bowl {
-    width: min(150px, 20dvh);
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 100%;
+  }
+  .cv-side .cv-fishbox .cv-bubble {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+  .cv-side .cv-fishbox .cv-knows {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
+  .cv-side .cv-bubble::after {
+    left: -9px;
+    top: 50%;
+    bottom: auto;
+    margin: -11px 0 0;
   }
   .cv-side .cv-nb {
-    max-height: 30dvh;
-    padding-left: 34px;
+    flex: none;
+    min-height: 76px;
+    max-height: 21dvh;
+    padding: 8px 12px 10px 34px;
     background-image: linear-gradient(90deg, transparent 23px, #7fc8c0 23px, #7fc8c0 25px, transparent 25px),
       linear-gradient(#8fd0c8 1px, transparent 1px), linear-gradient(var(--grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   }
+  .cv-side .cv-nb__label {
+    margin-bottom: 2px;
+  }
   .cv-nb__lines {
-    font-size: 19px;
+    font-size: 20px;
   }
   .cv-btn--quiz {
     grid-column: 1 / -1;

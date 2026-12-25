@@ -74,7 +74,6 @@ const vi = {
   "own.no_source": "",
 
   "make.title": "Tạo bài học",
-  "make.lead": "Dán nội dung bài, hoặc chụp trang sách. Máy rút ra các ý chính, thầy cô sửa rồi gửi cho lớp.",
   "make.text": "Nội dung bài học",
   "make.text.ph": "Dán đoạn bài học vào đây…",
   "make.photo": "Chụp hoặc chọn ảnh trang sách",
@@ -82,7 +81,6 @@ const vi = {
   "make.lang": "Học sinh sẽ giảng bằng",
   "make.go": "Rút ý chính",
   "make.working": "Đang đọc bài…",
-  "make.review": "Các ý chính. Thầy cô sửa được mọi chữ.",
   "make.idea": "Ý {i}",
   "make.question": "Câu hỏi kiểm tra",
   "make.source": "Trích từ bài:",
@@ -92,7 +90,6 @@ const vi = {
   "make.board": "Bảng lớp (chỉ thầy cô giữ)",
   "make.copy": "Chép",
   "make.copied": "Đã chép",
-  "make.failed": "Chưa rút được ý chính. Chưa có gì được lưu.",
 
   "board.title": "Bảng lớp",
   "board.first": "Nên dạy lại trước",
@@ -229,7 +226,6 @@ const en: Record<StringKey, string> = {
   "own.no_source": "",
 
   "make.title": "Make a lesson",
-  "make.lead": "Paste the lesson text or photograph the page. The key ideas are pulled out; you edit them and send the link to your class.",
   "make.text": "Lesson text",
   "make.text.ph": "Paste the lesson here…",
   "make.photo": "Take or choose a photo of the page",
@@ -237,7 +233,6 @@ const en: Record<StringKey, string> = {
   "make.lang": "Pupils will teach in",
   "make.go": "Find the key ideas",
   "make.working": "Reading the lesson…",
-  "make.review": "The key ideas. You can edit every word.",
   "make.idea": "Idea {i}",
   "make.question": "Quiz question",
   "make.source": "From your text:",
@@ -247,7 +242,6 @@ const en: Record<StringKey, string> = {
   "make.board": "Class board (keep this one to yourself)",
   "make.copy": "Copy",
   "make.copied": "Copied",
-  "make.failed": "The key ideas could not be read. Nothing was saved.",
 
   "board.title": "Class board",
   "board.first": "Re-teach first",

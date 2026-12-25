@@ -255,6 +255,9 @@
   font-weight: 600;
   line-height: 1.3;
 }
+.cv-mk__url--big span {
+  white-space: nowrap;
+}
 .cv-mk__private {
   display: grid;
   gap: 10px;

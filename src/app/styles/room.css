@@ -1,1 +1,232 @@
-/* room screen */
+/* The live room. Same surfaces and colours as the solo screen (globals.css);
+   only the layout differs: more people, and a line that says how they are linked. */
+
+.cv-room .cv-btn--small {
+  min-height: var(--tap);
+}
+
+/* ---------- how the room is connected: stays in view on every screen ---------- */
+
+.cv-room__net {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 6px 24px;
+  background: var(--board-deep);
+  color: var(--chalk-dim);
+  font-size: 14px;
+}
+.cv-room__alert {
+  flex-basis: 100%;
+  color: var(--chalk);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ---------- messages and lobby ---------- */
+
+.cv-room__notice {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+}
+.cv-room__lobby {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 26px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+}
+.cv-room__lobby h1 {
+  font-size: 28px;
+  line-height: 1.25;
+}
+.cv-room__lobby h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.cv-room__lobby > .cv-bowl {
+  width: 200px;
+}
+.cv-room__invite {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.cv-room__url {
+  font-size: clamp(20px, 3.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.cv-room__joined ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 20px;
+}
+
+/* ---------- teaching ---------- */
+
+.cv-room--teach {
+  height: 100dvh;
+}
+.cv-room--teach .cv-teach {
+  height: auto;
+  padding-top: 12px;
+}
+.cv-room__hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 18px;
+  padding: 6px 26px 8px;
+}
+.cv-room__hints .cv-board__key {
+  padding: 0;
+}
+.cv-room__talking {
+  font-size: 15px;
+  font-weight: 600;
+}
+.cv-room__unsent {
+  margin-bottom: 14px;
+}
+.cv-room__unsent .cv-chalk__line,
+.cv-room__unsent .cv-chalk__who {
+  margin-bottom: 0;
+  color: var(--chalk-dim);
+}
+.cv-room__unsent > span {
+  font-family: var(--ui);
+  font-size: 13px;
+  color: var(--chalk-dim);
+}
+
+/* The teacher's one gold action is the quiz, so their microphone is plain. */
+.cv-room--host .cv-mic {
+  background: var(--chalk);
+}
+.cv-room__who {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px;
+  border: 2px solid var(--board-line);
+  border-radius: var(--r);
+}
+.cv-room__who h2 {
+  font-size: 15px;
+}
+.cv-room__who > p {
+  color: var(--chalk-dim);
+  font-size: 13px;
+}
+.cv-room__who ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-room__who li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--board-line);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.cv-room__silent {
+  font-weight: 700;
+}
+
+@media (min-width: 861px) {
+  .cv-room--host .cv-teach {
+    max-width: 1400px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .cv-room--host .cv-side {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .cv-room--host .cv-fishbox,
+  .cv-room--host .cv-btn--quiz {
+    grid-column: 1 / -1;
+  }
+  .cv-room--host .cv-bubble {
+    max-width: 460px;
+  }
+  .cv-room--host .cv-fishbox .cv-bowl {
+    width: min(210px, 22dvh);
+  }
+  .cv-room .cv-quiz__side {
+    top: 48px; /* clear of the line above */
+  }
+}
+
+@media (max-width: 860px) {
+  .cv-room__net {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  .cv-room__hints {
+    padding: 4px 14px 6px;
+  }
+  /* The teacher's phone: too much for one screen, so the page scrolls and the board keeps a fixed share. */
+  .cv-room--host {
+    height: auto;
+  }
+  .cv-room--host .cv-teach {
+    grid-template-rows: auto auto;
+  }
+  .cv-room--host .cv-board {
+    height: 75dvh;
+  }
+  .cv-room--host .cv-room__who {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The newest belief is on top here, so that is the line being written. */
+@media (prefers-reduced-motion: no-preference) {
+  .cv-room .cv-nb__lines li:last-child {
+    animation: none;
+  }
+  .cv-room .cv-nb__lines li:first-child {
+    animation: cv-write 0.7s ease-out both;
+  }
+}
+
+.cv-room .cv-quiz {
+  padding-top: 16px;
+}
+.cv-room .cv-quiz__side > p,
+.cv-room .cv-actions > p {
+  text-align: center;
+}
+
+/* On a board that many write on, chalk handwriting is only what people said. */
+.cv-room .cv-chalk__empty {
+  font-family: var(--ui);
+  font-size: 18px;
+  line-height: 1.5;
+}

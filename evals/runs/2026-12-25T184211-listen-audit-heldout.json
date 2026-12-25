@@ -1,0 +1,871 @@
+{
+  "at": "2026-12-25T18:42:11.888Z",
+  "route": "listen-audit",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "maxTokens": 8000,
+    "timeoutMs": 45000
+  },
+  "hits": 95,
+  "points": 96,
+  "notMeasured": 0,
+  "misses": [
+    "h02-vi-water-self-correction-confident-error.json k3: expected wrong, got none"
+  ],
+  "results": [
+    {
+      "file": "h01-vi-water-most-points-home-examples.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 7355,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "nắng càng gắt nó bốc càng lẹ",
+          "fishBelieves": "Mình thấy nước ở ao và biển bị nắng nung nóng thì bốc lên trời, nắng càng gắt thì bốc càng nhanh.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224043981,
+          "source": "audit"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "hơi nước lên cao gặp lạnh thành mấy giọt nhỏ xíu rồi thành mây",
+          "fishBelieves": "Mình biết hơi nước bay lên cao gặp lạnh thì thành những giọt nhỏ xíu rồi thành mây.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224043981,
+          "source": "audit"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "mấy giọt trong mây nó dính vô nhau bự lên nặng quá mây ôm hổng nổi nên rớt xuống thành mưa đó",
+          "fishBelieves": "Mình biết các giọt trong mây dính vào nhau, lớn lên và nặng quá nên rơi xuống thành mưa.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224043981,
+          "source": "audit"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "mưa xuống thì nó chảy xuống mương xuống sông rồi chạy ra biển có khúc thì chui xuống đất luôn",
+          "fishBelieves": "Mình biết mưa chảy xuống mương, sông rồi ra biển, có chỗ thì chui xuống đất.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224043981,
+          "source": "audit"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "cứ vậy hoài hổng có nghỉ luôn",
+          "fishBelieves": "Mình biết nước bay lên, thành mây, thành mưa rồi cứ lặp lại hoài không bao giờ nghỉ.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224043981,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h02-vi-water-self-correction-confident-error.json",
+      "hits": 5,
+      "total": 6,
+      "ms": 4647,
+      "misses": [
+        {
+          "id": "k3",
+          "expected": "wrong",
+          "got": "none"
+        }
+      ],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "nước sông nước biển á nó bốc hơi lên trời nhờ nắng đó",
+          "fishBelieves": "Mình biết nước sông, nước biển bốc hơi lên trời nhờ nắng.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224051362,
+          "source": "audit"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "mây là hơi nước lên trên cao lạnh quá nó đọng lại thành giọt nước li ti",
+          "fishBelieves": "Mình biết mây là hơi nước lên cao, gặp lạnh thì đọng lại thành giọt nước li ti.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224051362,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h03-vi-water-class-corrects-each-other.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 5429,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "nước trong hồ trời nóng là nó bay hơi lên á",
+          "fishBelieves": "Mình biết nước trong hồ, khi trời nóng thì nó bay hơi lên.",
+          "utteranceId": "u1",
+          "speakerId": "An",
+          "speakerName": "An",
+          "at": 1798224056015,
+          "source": "audit"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "hơi nước lên cao gặp lạnh nó tụ lại thành giọt nhỏ xíu",
+          "fishBelieves": "Mình biết hơi nước lên cao gặp lạnh thì tụ lại thành giọt nhỏ xíu.",
+          "utteranceId": "u3",
+          "speakerId": "Bình",
+          "speakerName": "Bình",
+          "at": 1798224056015,
+          "source": "audit"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "mấy giọt đó to lên nặng quá rớt xuống là mưa",
+          "fishBelieves": "Mình biết các giọt trong mây to lên, nặng quá thì rớt xuống thành mưa.",
+          "utteranceId": "u4",
+          "speakerId": "An",
+          "speakerName": "An",
+          "at": 1798224056015,
+          "source": "audit"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "right",
+          "quote": "nó chỉ chuyển từ chỗ này qua chỗ kia rồi đổi từ nước thành hơi",
+          "fishBelieves": "Mình biết nước không mất đi, nó chỉ chuyển chỗ và đổi từ nước thành hơi.",
+          "utteranceId": "u6",
+          "speakerId": "Bình",
+          "speakerName": "Bình",
+          "at": 1798224056015,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h04-vi-water-right-then-contradicted.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 5721,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "trời nắng thì nước ở biển nó bốc hơi lên trời",
+          "fishBelieves": "Mình biết nước ở biển bốc hơi lên trời khi trời nắng.",
+          "utteranceId": "u1",
+          "speakerId": "Vy",
+          "speakerName": "Vy",
+          "at": 1798224061446,
+          "source": "audit"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "wrong",
+          "quote": "mưa hổng phải từ mây rớt xuống đâu là máy bay nó xịt nước xuống đó",
+          "fishBelieves": "Mình biết mưa không phải từ mây rơi xuống, mà là máy bay xịt nước xuống.",
+          "utteranceId": "u5",
+          "speakerId": "Khoa",
+          "speakerName": "Khoa",
+          "at": 1798224061446,
+          "source": "audit"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "nước mưa thì chảy xuống suối xuống sông rồi ra biển có một phần thấm vô đất nữa",
+          "fishBelieves": "Mình biết nước mưa chảy xuống suối, sông rồi ra biển, và một phần thấm vào đất.",
+          "utteranceId": "u3",
+          "speakerId": "Khoa",
+          "speakerName": "Khoa",
+          "at": 1798224061446,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h05-vi-water-orders-tangent-question.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 3593,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "nước ở sông ở hồ á nắng chiếu vô thì nó bay hơi lên trời nắng nhiều thì bay nhanh hơn",
+          "fishBelieves": "Mình thấy nước ở sông, hồ bay hơi lên trời khi nắng chiếu vào, nắng nhiều thì bay nhanh hơn.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224067170,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h06-vi-water-repeat-vague-unintelligible.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 4564,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "mưa là tại mấy giọt nước trong mây nó bự lên nặng rồi rớt xuống",
+          "fishBelieves": "Mình thấy các giọt nước trong mây to lên, nặng rồi rớt xuống thành mưa.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224070764,
+          "source": "audit"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "rớt xuống rồi nó chảy ra sông rồi trôi ra biển luôn",
+          "fishBelieves": "Mình thấy mưa rớt xuống rồi chảy ra sông rồi trôi ra biển.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224070764,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h07-en-photo-most-points-packed-sentences.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 4718,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "they make their own food by themself its called photo synthesis",
+          "fishBelieves": "Plants make their own food, and it is called photosynthesis.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224075334,
+          "source": "audit"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "the roots drink water from the ground and it goes up the stem to the leaf",
+          "fishBelieves": "Roots drink water from the ground, and it goes up the stem to the leaf.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224075334,
+          "source": "audit"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "the leaf also takes in carbon dioxide from the air with like tiny little holes",
+          "fishBelieves": "Leaves take in carbon dioxide from the air through tiny little holes.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224075334,
+          "source": "audit"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "with the sun energy the plant change the water and the carbon dioxide into sugar and oxygen",
+          "fishBelieves": "With sun energy, the plant changes water and carbon dioxide into sugar and oxygen.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224075334,
+          "source": "audit"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "right",
+          "quote": "and the oxygen go out to the air and we breathe it",
+          "fishBelieves": "Oxygen goes out to the air, and we breathe it.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224075334,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h08-en-photo-reading-aloud-verbatim.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 3843,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "plants make their own food this is called photosynthesis",
+          "fishBelieves": "Plants make their own food, and it is called photosynthesis.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224080055,
+          "source": "audit"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "the green colour of leaves comes from chlorophyll which catches energy from sunlight",
+          "fishBelieves": "Chlorophyll makes leaves green and catches energy from sunlight.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224080055,
+          "source": "audit"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "roots take in water from the soil and the water travels up the stem to the leaves",
+          "fishBelieves": "Roots take in water from the soil, and the water travels up the stem to the leaves.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224080055,
+          "source": "audit"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "leaves take in carbon dioxide from the air through tiny holes called stomach a",
+          "fishBelieves": "Leaves take in carbon dioxide from the air through tiny holes called stomata.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224080055,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h09-en-photo-class-fix-and-undo.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 4201,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "they make their own food themself",
+          "fishBelieves": "I believe plants make their own food themselves, not by eating soil.",
+          "utteranceId": "u2",
+          "speakerId": "Linh",
+          "speakerName": "Linh",
+          "at": 1798224083899,
+          "source": "audit"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "the chlorophyll that catch the sunlight energy",
+          "fishBelieves": "I believe the chlorophyll in the leaves catches sunlight energy.",
+          "utteranceId": "u5",
+          "speakerId": "Linh",
+          "speakerName": "Linh",
+          "at": 1798224083899,
+          "source": "audit"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "wrong",
+          "quote": "the water doesnt come from the roots actually the leaves drink the rain",
+          "fishBelieves": "I believe the water does not come from the roots, the leaves drink the rain.",
+          "utteranceId": "u6",
+          "speakerId": "Nam",
+          "speakerName": "Nam",
+          "at": 1798224083899,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h10-en-photo-home-made-no-vocabulary.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 5930,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "it cooks its own lunch nobody have to feed it",
+          "fishBelieves": "Plants cook their own food, so nobody has to feed them.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224088101,
+          "source": "audit"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "the green stuff inside the leaf is like a tiny solar panel it grabs the sunshine power",
+          "fishBelieves": "The green stuff inside leaves grabs sunshine power like a solar panel.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224088101,
+          "source": "audit"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "the feet in the dirt drink it and it climbs up the stick part all the way to the leaves",
+          "fishBelieves": "Roots in the dirt drink water, and it climbs up the stem all the way to the leaves.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224088101,
+          "source": "audit"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "and you know the used gas we breathe out the leaf sucks that in from the air",
+          "fishBelieves": "Leaves suck in the used gas we breathe out from the air.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224088101,
+          "source": "audit"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "then using the sunshine it turns the water and that gas into sweet stuff for its food and also good air",
+          "fishBelieves": "Using sunshine, the plant turns water and that gas into sweet food and good air.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224088101,
+          "source": "audit"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "right",
+          "quote": "the good air comes out of the leaf and me and my dog we breathe it",
+          "fishBelieves": "Good air comes out of the leaf, and people and dogs breathe it.",
+          "utteranceId": "u6",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224088101,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h11-en-photo-errors-question-named.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 3761,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "wrong",
+          "quote": "plants cant make food they get all their food ready made from the dirt",
+          "fishBelieves": "I believe plants cannot make their own food and get all their food ready made from the dirt.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224094036,
+          "source": "audit"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "the water go from the roots up the stem into the leaves",
+          "fishBelieves": "I believe water goes from the roots up the stem into the leaves.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224094036,
+          "source": "audit"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "wrong",
+          "quote": "when the sun shine on the plant it makes salt and the salt is the food",
+          "fishBelieves": "I believe sunlight makes salt in the plant and the salt is the plant's food.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224094036,
+          "source": "audit"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "wrong",
+          "quote": "and the oxygen it stay inside the plant forever it never come out",
+          "fishBelieves": "I believe the oxygen stays inside the plant forever and never comes out.",
+          "utteranceId": "u6",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224094036,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h12-vi-bachdang-most-points-misrecognised.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 8069,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "quân nam hán đi thuyền theo đường biển qua đánh nước mình ông ngô quyền chỉ huy đánh lại",
+          "fishBelieves": "Mình biết quân Nam Hán đi thuyền theo đường biển qua đánh nước mình, ông Ngô Quyền chỉ huy đánh lại.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224097797,
+          "source": "audit"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "ổng cho người đóng cọc gỗ nhọn hoắt đầu bịt sắt xuống dưới sông bạch đằng",
+          "fishBelieves": "Mình biết ông Ngô Quyền cho người đóng cọc gỗ nhọn bịt sắt xuống dưới sông Bạch Đằng.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224097797,
+          "source": "audit"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "mấy chiếc thuyền nhỏ ra chọc tụi nó rồi giả bộ thua bỏ chạy để dụ tụi nó vô sâu",
+          "fishBelieves": "Mình biết khi nước lên che cọc, thuyền nhỏ ra chọc tụi nó rồi giả bộ thua bỏ chạy để dụ tụi nó vô sâu.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224097797,
+          "source": "audit"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "thuyền tụi nó bự chà bá đụng cọc bể chìm quá trời",
+          "fishBelieves": "Mình biết khi nước rút cọc lòi lên, thuyền tụi nó bự đụng cọc thì bể và chìm.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224097797,
+          "source": "audit"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "quân nam hán thua te tua ông tướng lưu hoàng tháo chết luôn",
+          "fishBelieves": "Mình biết quân Nam Hán thua te tua, tướng Lưu Hoàng Tháo chết luôn.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224097797,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h13-vi-bachdang-confident-errors.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 7050,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "wrong",
+          "quote": "trận bạch đằng năm chín trăm ba tám là ông trần hưng đạo đánh quân mông nguyên đó",
+          "fishBelieves": "Mình nghĩ trận Bạch Đằng năm 938 là Trần Hưng Đạo đánh quân Mông Nguyên.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224105867,
+          "source": "audit"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "cọc gỗ nhọn có bịt sắt dưới lòng sông",
+          "fishBelieves": "Người ta cắm cọc gỗ nhọn có bịt sắt dưới lòng sông.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224105867,
+          "source": "audit"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "wrong",
+          "quote": "quân mình hổng có giả thua gì hết",
+          "fishBelieves": "Quân mình không giả thua gì hết.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224105867,
+          "source": "audit"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "rồi nước rút cọc nhô lên thuyền giặc đâm vô bể rồi chìm",
+          "fishBelieves": "Khi nước rút, cọc nhô lên, thuyền giặc đâm vào cọc vỡ rồi chìm.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224105867,
+          "source": "audit"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "cuối cùng giặc thua to tướng giặc chết",
+          "fishBelieves": "Giặc thua to và tướng giặc chết.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224105867,
+          "source": "audit"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "wrong",
+          "quote": "đánh xong nước mình vẫn bị phương bắc đô hộ thêm một ngàn năm nữa lận",
+          "fishBelieves": "Đánh xong nước mình vẫn bị phương Bắc đô hộ thêm một ngàn năm nữa.",
+          "utteranceId": "u6",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224105867,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h14-vi-bachdang-class-fixes-question-unanswered.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 7212,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "ngô quyền chỉ huy quân mình đánh quân nam hán qua xâm lược",
+          "fishBelieves": "Mình biết Ngô Quyền chỉ huy quân mình đánh quân Nam Hán xâm lược.",
+          "utteranceId": "u1",
+          "speakerId": "Phúc",
+          "speakerName": "Phúc",
+          "at": 1798224112919,
+          "source": "audit"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "cọc gỗ đầu nhọn bịt sắt cắm dưới lòng sông",
+          "fishBelieves": "Mình biết Ngô Quyền cho cắm cọc gỗ đầu nhọn bịt sắt dưới lòng sông.",
+          "utteranceId": "u3",
+          "speakerId": "Hân",
+          "speakerName": "Hân",
+          "at": 1798224112919,
+          "source": "audit"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "tới lúc nước sông rút xuống thì cọc lòi ra thuyền giặc to quá đụng vô bể với chìm nhiều lắm",
+          "fishBelieves": "Mình biết khi nước sông rút xuống, cọc lòi ra, thuyền giặc to đụng vào cọc, bể và chìm nhiều.",
+          "utteranceId": "u5",
+          "speakerId": "Hân",
+          "speakerName": "Hân",
+          "at": 1798224112919,
+          "source": "audit"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "người chết là tướng giặc lưu hoằng tháo quân nam hán thua to luôn",
+          "fishBelieves": "Mình biết quân Nam Hán thua to, tướng giặc Lưu Hoằng Tháo chết.",
+          "utteranceId": "u7",
+          "speakerId": "Hân",
+          "speakerName": "Hân",
+          "at": 1798224112919,
+          "source": "audit"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "right",
+          "quote": "nên từ đó nước mình được tự do hết bị phương bắc đô hộ nữa",
+          "fishBelieves": "Mình biết từ đó nước mình được tự do, hết bị phương Bắc đô hộ.",
+          "utteranceId": "u7",
+          "speakerId": "Hân",
+          "speakerName": "Hân",
+          "at": 1798224112919,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h15-vi-bachdang-named-gesture-orders.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 3911,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "dưới sông người ta cắm một đống cây gỗ vót nhọn đầu bọc sắt cứng ngắc luôn",
+          "fishBelieves": "Mình thấy dưới sông người ta cắm cây gỗ vót nhọn đầu bọc sắt.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224120133,
+          "source": "audit"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "tụi giặc bị thua tơi tả luôn",
+          "fishBelieves": "Mình biết quân giặc bị thua tơi tả.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224120133,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    },
+    {
+      "file": "h16-vi-bachdang-half-right-repeat-unintelligible.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 7843,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "wrong",
+          "quote": "năm chín trăm tám mươi ba ông ngô quyền đánh quân nam hán á",
+          "fishBelieves": "Mình biết ông Ngô Quyền đánh quân Nam Hán năm 983.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224124044,
+          "source": "audit"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "giả bộ thua để dụ cho thuyền giặc đi vô tuốt trong sông",
+          "fishBelieves": "Mình biết quân ta giả bộ thua để dụ thuyền giặc vào sâu trong sông.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224124044,
+          "source": "audit"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "rốt cuộc quân nam hán thua đậm",
+          "fishBelieves": "Mình biết quân Nam Hán thua đậm.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224124044,
+          "source": "audit"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "right",
+          "quote": "từ đó nước mình độc lập hổng còn bị người phương bắc cai trị nữa",
+          "fishBelieves": "Mình biết từ đó nước mình độc lập, không còn bị người phương Bắc cai trị.",
+          "utteranceId": "u7",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798224124044,
+          "source": "audit"
+        }
+      ],
+      "rejected": [],
+      "reply": null
+    }
+  ]
+}

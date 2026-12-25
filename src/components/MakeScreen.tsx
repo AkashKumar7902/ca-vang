@@ -83,13 +83,17 @@ function CopyButton({ text, label, className = "" }: { text: string; label: stri
 /** The link the class gets. The one gold button of the screen it stands on. */
 export function ClassLink({ lessonId }: { lessonId: string }) {
   const [lang] = useLang();
-  const url = useOrigin() + classPath(lessonId);
+  const url = useOrigin() + classPath(lessonId); // codes are plain ASCII, so the link ends in the code itself
   return (
     <div className="cv-mk__share">
       <p className="cv-mk__code">
         {tt(lang, "mk.code")} <strong>{lessonId}</strong>
       </p>
-      <p className="cv-mk__url cv-mk__url--big">{url}</p>
+      <p className="cv-mk__url cv-mk__url--big">
+        {url.slice(0, -lessonId.length)}
+        <wbr />
+        <span>{lessonId}</span>
+      </p>
       <div className="cv-mk__buttons">
         <CopyButton text={url} label={tt(lang, "mk.copy.class")} className="cv-btn--go" />
         <Link href={classPath(lessonId)} target="_blank" className="cv-btn cv-btn--paper">
@@ -346,11 +350,16 @@ export function MakeScreen() {
     setMade({ lesson: answer.lesson, teacherKey: answer.teacherKey, source });
   }
 
+  function again() {
+    window.scrollTo(0, 0); // the list with the new lesson is at the top
+    setMade(null);
+  }
+
   if (busy || made) {
     return (
       <div className="cv-page">
         <TopBar title={t(lang, "make.title")} />
-        {made ? <MadeView made={made} onAgain={() => setMade(null)} /> : <Working />}
+        {made ? <MadeView made={made} onAgain={again} /> : <Working />}
       </div>
     );
   }

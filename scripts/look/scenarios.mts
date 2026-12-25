@@ -64,3 +64,14 @@ export const scenarios: Record<string, (stage: Stage) => Promise<void>> = {
     await shot("paper-end");
   },
 };
+
+/** Opens the teaching screen only (no model call). */
+scenarios.open = async ({ page, base, shot }) => {
+  await page.goto(`${base}/teach/NUOC-1001`);
+  await page.waitForSelector("#cv-name");
+  await page.fill("#cv-name", "Minh");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("#cv-typed");
+  await page.waitForTimeout(700);
+  await shot("empty");
+};

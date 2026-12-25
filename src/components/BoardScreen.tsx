@@ -6,6 +6,7 @@ import { ClassLink } from "@/components/MakeScreen";
 import { TopBar } from "@/components/TopBar";
 import { getBoard, isRouteError } from "@/lib/client/api";
 import { boardToCsv } from "@/lib/engine/board";
+import { normalize } from "@/lib/engine/text";
 import { markWord, ownWordsLabel, t } from "@/lib/i18n/strings";
 import { tt } from "@/lib/i18n/teacher-strings";
 import { useLang } from "@/lib/i18n/useLang";
@@ -20,15 +21,30 @@ const GLYPH: Record<Lang, Record<Mark, string>> = {
   en: { right: "✓", wrong: "✗", unknown: "–" },
 };
 
-type WrongQuote = ClassBoard["perPoint"][number]["wrongQuotes"][number];
+interface Heard {
+  quote: string;
+  names: string[];
+}
 
-/** A pupil's own words, in chalk on a piece of board. */
-function Said({ quotes }: { quotes: WrongQuote[] }) {
+/** Pupils who said the same thing stand behind one quote, so three quotes are three different ideas. */
+function sameWords(quotes: ClassBoard["perPoint"][number]["wrongQuotes"]): Heard[] {
+  const groups = new Map<string, Heard>();
+  for (const { quote, studentName } of quotes) {
+    const key = normalize(quote);
+    const group = groups.get(key);
+    if (group) group.names.push(studentName);
+    else groups.set(key, { quote, names: [studentName] });
+  }
+  return [...groups.values()];
+}
+
+/** Pupils' own words, in chalk on a piece of board. */
+function Said({ heard }: { heard: Heard[] }) {
   return (
     <ul>
-      {quotes.map((q, i) => (
-        <li key={i}>
-          <q className="cv-hand">{q.quote}</q> <span>{q.studentName}</span>
+      {heard.map((h) => (
+        <li key={h.quote}>
+          <q className="cv-hand">{h.quote}</q> <span>{h.names.join(", ")}</span>
         </li>
       ))}
     </ul>
@@ -40,7 +56,8 @@ function ReteachRow({ board, pointId, place }: { board: ClassBoard; pointId: str
   const point = board.lesson.keyPoints.find((k) => k.id === pointId);
   const count = board.perPoint.find((p) => p.pointId === pointId);
   if (!point || !count) return null;
-  const more = count.wrongQuotes.slice(SHOWN_QUOTES);
+  const heard = sameWords(count.wrongQuotes);
+  const more = heard.slice(SHOWN_QUOTES);
   const missed = board.students.filter((s) => s.marks[pointId] === "unknown").map((s) => s.name);
   return (
     <li className="cv-bd__point">
@@ -69,14 +86,14 @@ function ReteachRow({ board, pointId, place }: { board: ClassBoard; pointId: str
           </details>
         )}
       </div>
-      {count.wrongQuotes.length > 0 && (
+      {heard.length > 0 && (
         <div className="cv-bd__said">
           <p>{t(lang, "board.said")}</p>
-          <Said quotes={count.wrongQuotes.slice(0, SHOWN_QUOTES)} />
+          <Said heard={heard.slice(0, SHOWN_QUOTES)} />
           {more.length > 0 && (
             <details>
-              <summary>{tt(lang, "bd.more", { n: more.length })}</summary>
-              <Said quotes={more} />
+              <summary>{tt(lang, "bd.more", { n: more.flatMap((h) => h.names).length })}</summary>
+              <Said heard={more} />
             </details>
           )}
         </div>

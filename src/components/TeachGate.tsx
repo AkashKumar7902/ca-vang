@@ -32,7 +32,7 @@ export function useLesson(id: string): Lesson | "loading" | "missing" {
 }
 
 /** Asks who is teaching before the session starts: another name is another session. */
-export function NameStep({ lesson, onDone }: { lesson: Lesson; onDone(name: string): void }) {
+export function NameStep({ lesson, onDone, goLabel }: { lesson: Lesson; onDone(name: string): void; goLabel?: string }) {
   const [lang] = useLang();
   const stored = useStored(NAME_KEY);
   const [draft, setDraft] = useState<string | null>(null);
@@ -67,7 +67,7 @@ export function NameStep({ lesson, onDone }: { lesson: Lesson; onDone(name: stri
             required={!lesson.sample}
           />
           <button type="submit" className="cv-btn cv-btn--go">
-            {t(lang, "teach.name.go")}
+            {goLabel ?? t(lang, "teach.name.go")}
           </button>
         </form>
       </main>

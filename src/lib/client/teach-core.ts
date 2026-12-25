@@ -207,6 +207,7 @@ export class TeachCore extends Store<TeachSnapshot> {
     this.quiz = null;
     this.auditFailed = false;
     this.error = null;
+    this.lastReply = null; // its old question is stale: the screen now asks for a missing idea
     this.session = { ...this.session, attempt: this.session.attempt + 1 };
     this.schedule(DEBOUNCE_MS); // words the audit missed, if any
     this.emit();

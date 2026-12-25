@@ -115,7 +115,6 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
   );
 
   // What the goldfish says: its last model reply, or one of four fixed lines chosen by code.
-  const missing = quiz ? quiz.rows.find((r) => r.mark !== "right") : undefined;
   let line: string;
   let mood: Mood = teach.mood;
   if (teach.quizRunning) {
