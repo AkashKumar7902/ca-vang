@@ -240,3 +240,365 @@
   font-size: 18px;
   line-height: 1.5;
 }
+
+/* ---------- the teacher chooses how to run the class ---------- */
+
+.cv-room__modes {
+  gap: 18px;
+}
+.cv-room__mode {
+  display: grid;
+  gap: 4px;
+  width: min(560px, 100%);
+  padding: 20px 28px;
+  border: 2px solid var(--board-line);
+  border-radius: var(--r);
+  text-decoration: none;
+}
+.cv-room__mode strong {
+  font-size: 22px;
+}
+.cv-room__mode--first {
+  padding: 30px 28px;
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #2a1500;
+}
+.cv-room__mode--first strong {
+  font-size: 32px;
+  line-height: 1.2;
+}
+.cv-room__mode:focus-visible,
+.cv-chip:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- one screen: the class list ---------- */
+
+.cv-list {
+  display: grid;
+  gap: 12px;
+  width: min(560px, 100%);
+  text-align: left;
+}
+.cv-list h1 {
+  text-align: center;
+}
+.cv-list__kinds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cv-list__kinds [aria-pressed="true"] {
+  background: var(--chalk);
+  color: var(--board-deep);
+}
+.cv-list label {
+  font-weight: 600;
+}
+.cv-list textarea {
+  resize: vertical;
+}
+.cv-list .cv-link {
+  justify-self: start;
+  min-height: 32px;
+}
+.cv-list__check,
+.cv-list__private {
+  color: var(--chalk-dim);
+  font-size: 14px;
+}
+.cv-list__check b {
+  color: var(--chalk);
+}
+.cv-list > a {
+  justify-self: center;
+  padding: 8px;
+}
+
+/* ---------- one screen: teaching. Sizes follow the screen, because this one is a
+   television read from the last row; everything fits without scrolling the page. ---------- */
+
+.cv-one__main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px 24px;
+  padding: 0 24px 14px;
+}
+.cv-one__now {
+  padding: 8px 26px 6px;
+  font-size: clamp(26px, 2.7vw, 54px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.cv-one__now[data-asking] {
+  background: var(--chalk);
+  color: var(--board-deep);
+}
+.cv-one .cv-chalk {
+  padding: 8px 26px;
+  font-size: clamp(24px, 2.1vw, 42px);
+  line-height: 1.25;
+  mask-image: linear-gradient(transparent, #000 16px); /* older lines fade out under the speaker's name */
+}
+.cv-one .cv-board__key {
+  font-size: clamp(13px, 1vw, 20px);
+}
+.cv-one .cv-chalk__empty {
+  font-size: clamp(20px, 1.8vw, 34px);
+}
+.cv-one__said + .cv-one__said {
+  margin-top: 6px;
+}
+.cv-one__said .cv-chalk__line {
+  margin: 0;
+  padding-bottom: 0.18em; /* the writing-in animation cuts at the box, and would cut the tails of g and y */
+}
+.cv-one__said .cv-chalk__who {
+  font-family: var(--ui);
+  font-size: 0.68em;
+  font-weight: 600;
+}
+.cv-one__missed {
+  margin-top: 10px;
+  font-family: var(--ui);
+  font-size: 0.75em;
+  color: var(--chalk-dim);
+}
+.cv-one .cv-mic {
+  min-height: 52px;
+  background: var(--chalk);
+}
+.cv-one .cv-tray {
+  padding: 10px 16px;
+}
+.cv-one .cv-side {
+  justify-content: space-between;
+}
+.cv-one__main .cv-fishbox {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.cv-one .cv-bubble {
+  max-width: 100%;
+  font-size: clamp(22px, 1.95vw, 40px);
+}
+.cv-one .cv-bubble--problem {
+  font-size: clamp(16px, 1.3vw, 26px);
+}
+.cv-one__main .cv-fishbox .cv-bowl {
+  width: auto;
+  height: 100%;
+  min-height: 0;
+  max-width: 100%;
+}
+.cv-one .cv-knows {
+  font-size: clamp(15px, 1.2vw, 24px);
+}
+.cv-one__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.cv-one__count {
+  font-size: clamp(17px, 1.5vw, 30px);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.cv-one__foot .cv-btn {
+  font-size: clamp(15px, 1.2vw, 24px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.cv-one__class {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-chip {
+  position: relative;
+  width: 100%;
+  height: clamp(44px, 6.2dvh, 72px);
+  padding: 2px 6px;
+  border: 2px solid var(--board-line);
+  border-radius: 10px;
+  background: var(--board-deep);
+  color: var(--chalk);
+  font-size: clamp(14px, 1.1vw, 22px);
+  font-weight: 600;
+  line-height: 1.12;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.cv-chip > [data-long] {
+  font-size: 0.86em;
+}
+.cv-one__class[data-kind="numbers"] .cv-chip {
+  font-size: clamp(18px, 1.6vw, 32px);
+}
+.cv-one__class[data-asking] .cv-chip {
+  border-color: var(--chalk);
+}
+.cv-chip[aria-pressed="true"] {
+  border-color: var(--chalk);
+  background: var(--chalk);
+  color: var(--board-deep);
+}
+.cv-chip[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+.cv-chip__tick {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: clamp(13px, 1.1vw, 20px);
+  height: auto;
+  color: var(--chalk);
+}
+.cv-chip[aria-pressed="true"] .cv-chip__tick {
+  color: inherit;
+}
+
+/* ---------- one screen: the paper and what to teach again ---------- */
+
+.cv-one .cv-quiz {
+  max-width: min(1720px, 100%);
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 26vw, 460px);
+}
+.cv-one__paper {
+  display: grid;
+  gap: 18px;
+}
+.cv-one .cv-quiz__side {
+  top: 12px;
+}
+.cv-one .cv-q__question {
+  font-size: clamp(17px, 1.35vw, 26px);
+}
+.cv-one .cv-q__answer {
+  font-size: clamp(25px, 2vw, 38px);
+}
+.cv-one .cv-q__why,
+.cv-one .cv-q__truth {
+  font-size: clamp(16px, 1.25vw, 24px);
+}
+.cv-one .cv-remark {
+  font-size: clamp(23px, 1.8vw, 34px);
+}
+
+.cv-only {
+  padding: 4px 20px;
+  border: 2px dashed var(--board-line);
+  border-radius: var(--r);
+}
+.cv-only[open] {
+  padding-bottom: 14px;
+}
+.cv-only summary {
+  padding: 12px 0;
+  cursor: pointer;
+}
+.cv-only summary b {
+  margin-right: 10px;
+}
+.cv-only summary span {
+  color: var(--chalk-dim);
+}
+.cv-only h3 {
+  margin-top: 10px;
+  font-size: 16px;
+}
+.cv-only ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+
+.cv-again {
+  display: grid;
+  gap: 18px;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 8px 24px 32px;
+}
+.cv-again__sheet {
+  padding: 26px 34px;
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--text);
+  font-size: clamp(16px, 1.3vw, 24px);
+}
+.cv-again__sheet h1 {
+  font-size: 1.8em;
+  line-height: 1.2;
+}
+.cv-again__sheet h2 {
+  margin-top: 18px;
+  font-size: 1.15em;
+}
+.cv-again__sheet ol {
+  margin: 6px 0 0;
+  padding-left: 1.6em;
+}
+.cv-again__sheet li + li {
+  margin-top: 10px;
+}
+.cv-again__idea {
+  font-weight: 600;
+}
+.cv-again__sheet q {
+  font-style: italic;
+}
+.cv-again__sheet footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px dashed #c9d3d0;
+}
+.cv-again__go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* A tablet or phone in the teacher's hand: one column, and the page scrolls. */
+@media (max-width: 860px) {
+  .cv-one.cv-room--teach {
+    height: auto;
+  }
+  .cv-one__main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    padding: 0 12px 12px;
+  }
+  .cv-one .cv-board {
+    height: 62dvh;
+  }
+  .cv-one__main .cv-fishbox .cv-bowl {
+    height: auto;
+  }
+  .cv-one__class {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  }
+  .cv-one .cv-quiz {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

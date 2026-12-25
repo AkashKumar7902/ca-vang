@@ -234,6 +234,9 @@
   }
   .cv-hero__go .cv-btn {
     width: 100%;
+    padding: 8px 16px;
+    line-height: 1.25;
+    text-align: center;
   }
   .cv-steps,
   .cv-labels {

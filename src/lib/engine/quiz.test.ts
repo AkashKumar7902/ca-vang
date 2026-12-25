@@ -14,7 +14,7 @@ describe("runQuiz", () => {
     const quiz = runQuiz(lesson, addClaims(session(said), accepted));
     expect(quiz.rows.map((r) => [r.pointId, r.mark])).toEqual([["k1", "unknown"], ["k2", "wrong"], ["k3", "right"]]);
     expect(quiz.rows[0]).toMatchObject({ answer: null, quote: null, speakerName: null, truth: lesson.keyPoints[0].text });
-    expect(quiz.rows[2]).toMatchObject({ answer: "Mình tin: mây thành mưa", quote: "mây thành mưa", speakerName: "Lan" });
+    expect(quiz.rows[2]).toMatchObject({ answer: "Mây thành mưa", quote: "mây thành mưa", speakerName: "Lan" });
     expect(quiz).toMatchObject({ right: 1, wrong: 1, unknown: 1, total: 3 });
   });
 });

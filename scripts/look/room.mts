@@ -66,7 +66,7 @@ async function open(who: string, url: string, phone = false): Promise<Page> {
   return page;
 }
 
-const teacher = await open("teacher", `${lesson}?key=sample&as=t1`);
+const teacher = await open("teacher", `${lesson}?key=sample&mode=devices&as=t1`);
 const minh = await open("minh", `${lesson}?as=p1`, true);
 const lan = await open("lan", `${lesson}?as=p2`);
 const all = { teacher, minh, lan };
@@ -182,7 +182,7 @@ try {
   await shoot("teacher-gone-and-wrong-key");
   await lan.waitForTimeout(9_500);
   await lan.screenshot({ path: `${out}/92-lost-lan.png` });
-  await teacher.goto(`${lesson}?key=sample&as=t1`);
+  await teacher.goto(`${lesson}?key=sample&mode=devices&as=t1`);
   await lan.waitForFunction(() => !document.querySelector(".cv-room__alert"), null, { timeout: 10_000 });
   await teacher.waitForFunction(() => document.querySelectorAll(".cv-room__who li").length === 2, null, { timeout: 10_000 });
   console.log("teacher came back: both pupils are in the room again");

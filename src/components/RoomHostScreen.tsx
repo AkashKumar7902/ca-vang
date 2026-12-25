@@ -7,6 +7,7 @@ import { Paper } from "@/components/Paper";
 import { useRevealed } from "@/components/reveal";
 import {
   fishView,
+  hearingProblem,
   NetStrip,
   RoomBoard,
   RoomFish,
@@ -22,7 +23,7 @@ import { playBlips, useSound } from "@/lib/client/blips";
 import { useRoomHost } from "@/lib/client/room/host";
 import { useSpeech } from "@/lib/client/speech";
 import { rt } from "@/lib/i18n/room-strings";
-import { t, type StringKey } from "@/lib/i18n/strings";
+import { t } from "@/lib/i18n/strings";
 import { useLang } from "@/lib/i18n/useLang";
 import type { Lang, Lesson, RoomMember } from "@/lib/types";
 
@@ -107,15 +108,7 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
     setClosing(false);
   }
 
-  const problem: StringKey | null = room.error
-    ? room.error.code === "no_key"
-      ? "teach.deaf"
-      : room.error.code === "daily_cap"
-        ? "teach.cap"
-        : room.error.code === "rate_limited"
-          ? "teach.limit"
-          : "teach.failed"
-    : null;
+  const problem = hearingProblem(room.error);
   const net = <NetStrip lang={lang} link={link} voices={voices} joinError={room.joinError} />;
   const pupils = state.members.filter((m) => m.role === "student");
 

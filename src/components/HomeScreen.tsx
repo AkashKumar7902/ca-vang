@@ -5,7 +5,10 @@ import { useState, type FormEvent } from "react";
 import { Bowl } from "@/components/Bowl";
 import { Bubble } from "@/components/TeachScreen";
 import { TopBar } from "@/components/TopBar";
+import { NAME_KEY } from "@/components/TeachGate";
 import { useBowl } from "@/lib/client/bowl";
+import { clearIfMarked } from "@/lib/client/session";
+import { readStored } from "@/lib/client/storage";
 import { BRAND } from "@/lib/brand";
 import { t, type StringKey } from "@/lib/i18n/strings";
 import { useLang } from "@/lib/i18n/useLang";
@@ -77,11 +80,34 @@ function Remembered() {
   );
 }
 
+/** The goldfish on the first screen: new to everything, or back with a lesson it has lost. */
+function HeroFish() {
+  const [lang] = useLang();
+  const bowl = useBowl();
+  const forgotten = bowl.due.filter((m) => bowl.stateOf(m) === "forgotten");
+  const lessonId = forgotten[0]?.lessonId;
+  const line = lessonId
+    ? t(lang, "fish.forgot", {
+        title: sampleLesson(lessonId)?.title ?? lessonId,
+        n: forgotten.filter((m) => m.lessonId === lessonId).length,
+      })
+    : t(lang, "fish.greet");
+  return (
+    <div className="cv-fishbox cv-hero__fish">
+      <Bubble>{line}</Bubble>
+      <Bowl mood={lessonId ? "sleepy" : "curious"} known={0} total={6} label={lessonId ? line : t(lang, "teach.knows.0")} />
+    </div>
+  );
+}
+
 export function HomeScreen() {
   const [lang] = useLang();
   const router = useRouter();
   const [code, setCode] = useState("");
   const first = lang === "vi" ? "NUOC-1001" : "PLANT-1002";
+
+  // A visitor asks for a fresh try, not for the paper marked last time.
+  const startTry = () => clearIfMarked(first, readStored(NAME_KEY) ?? t(sampleLesson(first)!.lang, "teach.defaultName"));
 
   function open(event: FormEvent) {
     event.preventDefault();
@@ -99,15 +125,12 @@ export function HomeScreen() {
             <h1 className="cv-hand">{t(lang, "home.title")}</h1>
             <p className="cv-hero__lead">{t(lang, "home.lead")}</p>
             <div className="cv-hero__go">
-              <Link href={`/teach/${first}`} className="cv-btn cv-btn--go cv-btn--big">
+              <Link href={`/teach/${first}?try=1`} className="cv-btn cv-btn--go cv-btn--big" onClick={startTry}>
                 {t(lang, "home.try")}
               </Link>
             </div>
           </div>
-          <div className="cv-fishbox cv-hero__fish">
-            <Bubble>{t(lang, "fish.greet")}</Bubble>
-            <Bowl mood="curious" known={0} total={6} label={t(lang, "teach.knows.0")} />
-          </div>
+          <HeroFish />
         </section>
 
         <ol className="cv-steps cv-hand">

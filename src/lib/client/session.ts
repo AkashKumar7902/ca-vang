@@ -23,9 +23,10 @@ import { beliefs as beliefsOf } from "@/lib/engine/claims";
 import { buildReport } from "@/lib/engine/report";
 import type { Claim, Lesson, QuizResult, RouteError, Utterance } from "@/lib/types";
 import { isRouteError, postReport } from "./api";
+import { readingPause, replayListen, type Recording } from "./replay";
 import { readJson, writeStored } from "./storage";
 import { browserTeachDeps, isSavedTeach } from "./teach-browser";
-import { TeachCore, type TeachSnapshot } from "./teach-core";
+import { TeachCore, type TeachDeps, type TeachSnapshot } from "./teach-core";
 
 export interface TeachSession extends TeachSnapshot {
   beliefs: Map<string, Claim>;
@@ -42,17 +43,35 @@ export interface TeachSession extends TeachSnapshot {
   reset(): void;
 }
 
-export function useTeachSession(lesson: Lesson, studentName: string): TeachSession {
+const storageKey = (lessonId: string, studentName: string) => `cavang.session.${lessonId}.${studentName}`;
+
+/** Clears a session whose paper is already marked, so the lesson opens on an empty board. One in progress stays. */
+export function clearIfMarked(lessonId: string, studentName: string): void {
+  const key = storageKey(lessonId, studentName);
+  if (readJson(key, isSavedTeach)?.quiz) writeStored(key, null);
+}
+
+function replayDeps(recording: Recording): TeachDeps {
+  const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+  return { ...browserTeachDeps, listen: replayListen(recording, wait) };
+}
+
+/** With a `recording` (keep it the same object between renders) nothing is sent and nothing is saved. */
+export function useTeachSession(lesson: Lesson, studentName: string, recording?: Recording): TeachSession {
   const core = useMemo(
-    () => new TeachCore(lesson, studentName, browserTeachDeps),
+    () => new TeachCore(lesson, studentName, recording ? replayDeps(recording) : browserTeachDeps),
     // By id: a parent that rebuilds the lesson object must not restart the session.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [lesson.id, studentName],
+    [lesson.id, studentName, recording],
   );
   const sent = useRef<{ id: string; result: Promise<{ ok: true } | RouteError> } | null>(null);
 
   useEffect(() => {
-    const key = `cavang.session.${lesson.id}.${studentName}`;
+    if (recording) {
+      core.hydrate(null);
+      return () => core.dispose();
+    }
+    const key = storageKey(lesson.id, studentName);
     core.hydrate(readJson(key, isSavedTeach));
     const stopSaving = core.subscribe(() => {
       const saved = core.save();
@@ -62,7 +81,7 @@ export function useTeachSession(lesson: Lesson, studentName: string): TeachSessi
       stopSaving();
       core.dispose();
     };
-  }, [core, lesson.id, studentName]);
+  }, [core, lesson.id, studentName, recording]);
 
   const snapshot = useSyncExternalStore(core.subscribe, core.getSnapshot, core.getSnapshot);
   const beliefs = useMemo(() => beliefsOf(snapshot.session), [snapshot.session]);
@@ -98,4 +117,19 @@ export function useTeachSession(lesson: Lesson, studentName: string): TeachSessi
   );
 
   return { ...snapshot, beliefs, ...actions, ...report };
+}
+
+/** Says the recorded sentences one after another, each when the last has been answered. True once all are said. */
+export function useRecordedTeaching(teach: TeachSession, recording: Recording | undefined): boolean {
+  const { ready, quiz, waiting, say } = teach;
+  const said = teach.session.utterances.length;
+  const lastLine = teach.lastReply?.text;
+  const next = recording?.turns[said]?.text;
+  const answered = ready && !quiz && waiting === 0;
+  useEffect(() => {
+    if (!answered || next === undefined) return;
+    const timer = setTimeout(() => say(next, "typed"), readingPause(lastLine));
+    return () => clearTimeout(timer);
+  }, [answered, next, lastLine, say]);
+  return recording !== undefined && answered && next === undefined;
 }

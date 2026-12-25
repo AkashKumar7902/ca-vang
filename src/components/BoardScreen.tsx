@@ -196,7 +196,7 @@ export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: st
             href={`/room/${encodeURIComponent(lesson.id)}?key=${encodeURIComponent(boardKey)}`}
             className={`cv-btn ${empty ? "" : "cv-btn--go"}`}
           >
-            {t(lang, "board.open")}
+            {tt(lang, "bd.room")}
           </Link>
           {!empty && (
             <button type="button" className="cv-btn" onClick={() => downloadCsv(board)}>

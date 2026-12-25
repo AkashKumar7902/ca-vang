@@ -420,7 +420,7 @@ async function sectionC(browser: Browser, shoot: Shoot) {
     await page.goto(`${base}/room/NUOC-1001?${query}`);
     return page;
   };
-  const teacher = await open("key=sample&as=t1", false);
+  const teacher = await open("key=sample&mode=devices&as=t1", false);
   const minh = await open("as=p1", true);
   const lan = await open("as=p2", true);
   await teacher.waitForSelector(".cv-room__lobby");

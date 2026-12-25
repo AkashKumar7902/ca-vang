@@ -80,6 +80,8 @@ export interface FishReply {
   text: string;
   /** Key point the question leads toward, or null. */
   asksAbout: string | null;
+  /** True when code refused the model's line and wrote this one (engine/mouth.ts). */
+  replaced?: boolean;
 }
 
 /** Everything about one teaching session. Lives in the browser. */
@@ -206,6 +208,8 @@ export interface ListenRequest {
   newUtteranceIds: string[];
   believed: { pointId: string; verdict: "right" | "wrong" }[]; // what the goldfish believes now
   mode: "live" | "audit";
+  /** Sentences said in the whole session; a live call may carry fewer. Only picks the goldfish's stand-in line. */
+  sentenceCount?: number;
 }
 
 export interface ListenResponse {
@@ -215,6 +219,7 @@ export interface ListenResponse {
   reply: FishReply | null; // null in audit mode
   model: string;
   ms: number;
+  counts?: ListenCounts;
 }
 
 /** Every route answers failures in this one shape. Nothing that looks like a result is ever returned with ok:false. */
@@ -239,4 +244,26 @@ export interface Health {
   store: "file" | "memory" | "blob";
   agora: "set" | "not_set";
   dailyCapLeft: number;
+}
+
+// ---- How a reading was checked by code (for a "how this paper was marked" panel) ----
+
+/** Why code refused the goldfish's own line. */
+export type LineRefusal =
+  | "unsaid_word" // a word of the lesson that nobody has said yet
+  | "many_questions"
+  | "too_long";
+
+export interface ListenCounts {
+  model: string;
+  ms: number;
+  /** Claims the model sent; equals kept plus everything in thrownOut. */
+  proposed: number;
+  kept: number;
+  /** Only reasons that occurred. "repeated": a later good claim for the same idea took its place. */
+  thrownOut: Partial<Record<RejectReason | "repeated", number>>;
+  /** False in audit mode, where the goldfish says nothing. */
+  lineReplaced: boolean;
+  /** The first reason, when the line was replaced. */
+  lineRefusedFor?: LineRefusal;
 }

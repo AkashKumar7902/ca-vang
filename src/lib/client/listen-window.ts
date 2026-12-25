@@ -3,7 +3,7 @@
 // heard are needed only as context for the new ones.
 import type { Utterance } from "@/lib/types";
 
-/** Kept under the route's own live limits (60 utterances, 8,000 characters). */
+/** The route takes this and the next as its limits on a live call. */
 export const WINDOW_UTTERANCES = 40;
 export const WINDOW_CHARS = 6_000;
 /** Heard utterances sent along so the new ones make sense. */

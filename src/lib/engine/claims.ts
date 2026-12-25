@@ -1,5 +1,6 @@
 // The gate between what the model says it heard and what the goldfish believes.
 import type { Claim, Lesson, ProposedClaim, RejectedClaim, Session, Utterance } from "../types";
+import { plainBelief } from "./mouth";
 import { findQuote, words } from "./text";
 
 export function checkClaims(
@@ -39,7 +40,7 @@ export function checkClaims(
       pointId: claim.pointId,
       verdict: claim.verdict,
       quote: claim.quote,
-      fishBelieves: claim.fishBelieves,
+      fishBelieves: plainBelief(claim.fishBelieves),
       utteranceId: said.id,
       speakerId: said.speakerId,
       speakerName: said.speakerName,

@@ -8,11 +8,16 @@ import { useRevealed } from "@/components/reveal";
 import { TopBar } from "@/components/TopBar";
 import { playBlips, useSound } from "@/lib/client/blips";
 import { useBowl } from "@/lib/client/bowl";
-import { useTeachSession } from "@/lib/client/session";
+import { useModelOut } from "@/lib/client/model-out";
+import { reaction } from "@/lib/client/reaction";
+import { recordedDay, type Recording } from "@/lib/client/replay";
+import { useRecordedTeaching, useTeachSession } from "@/lib/client/session";
 import { useSpeech } from "@/lib/client/speech";
 import { ownWords } from "@/lib/engine/ownWords";
 import { t, type StringKey } from "@/lib/i18n/strings";
 import { useLang } from "@/lib/i18n/useLang";
+import { recordedLessonFor } from "@/lib/samples/recorded";
+import { tryOuts } from "@/lib/samples/tryout";
 import type { Claim, Lesson, Mood, Utterance } from "@/lib/types";
 
 /** The child's words in chalk, with the part the goldfish wrote down underlined. */
@@ -73,9 +78,49 @@ export function Bubble({ children, tone, held }: { children: ReactNode; tone?: "
   );
 }
 
-export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentName: string }) {
+/** Sentences to tap instead of typing. A tap says the sentence exactly as if it had been typed. */
+function TryTray({ sentences, used, onSay }: { sentences: string[]; used: Set<string>; onSay(text: string): void }) {
   const [lang] = useLang();
-  const teach = useTeachSession(lesson, studentName);
+  const row = useRef<HTMLUListElement>(null);
+  const next = sentences.findIndex((text) => !used.has(text));
+  useEffect(() => {
+    // On a phone the slips are one sliding row: bring the next one in.
+    const slip = row.current?.children[next];
+    if (next > 0 && slip instanceof HTMLElement) row.current?.scrollTo({ left: slip.offsetLeft - 10, behavior: "smooth" });
+  }, [next]);
+  return (
+    <div className="cv-try" role="group" aria-labelledby="cv-try-label">
+      <p className="cv-try__label">
+        <b id="cv-try-label">{t(lang, "try.label")}</b> · {t(lang, "try.hint")}
+      </p>
+      <ul className="cv-try__row" ref={row}>
+        {sentences.map((text) => (
+          <li key={text}>
+            <button type="button" className="cv-try__chip" disabled={used.has(text)} onClick={() => onSay(text)}>
+              {text}
+              {used.has(text) && <span className="cv-sr"> ({t(lang, "try.used")})</span>}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** With a `recording`, the screen plays that session back and nothing is sent. */
+export function TeachScreen({
+  lesson,
+  studentName,
+  recording,
+}: {
+  lesson: Lesson;
+  studentName: string;
+  recording?: Recording;
+}) {
+  const [lang] = useLang();
+  const teach = useTeachSession(lesson, studentName, recording);
+  const allSaid = useRecordedTeaching(teach, recording);
+  const modelOut = useModelOut(lesson.sample && !recording);
   const [heard, setHeard] = useState("");
   const [typed, setTyped] = useState("");
   const sound = useSound();
@@ -99,9 +144,12 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
 
   const chalkEnd = useRef<HTMLDivElement>(null);
   const turns = teach.session.utterances.length;
+  // Both change the board's height: a longer notebook above it on a phone, and coming back from the paper.
+  const wrote = teach.session.claims;
+  const onPaper = teach.quiz !== null;
   useEffect(() => {
     chalkEnd.current?.scrollIntoView({ block: "nearest" });
-  }, [turns, heard]);
+  }, [turns, heard, wrote, onPaper]);
 
   const known = teach.beliefs.size;
   const total = lesson.keyPoints.length;
@@ -125,33 +173,41 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
     [teach.beliefs],
   );
 
-  // What the goldfish says: its last model reply, or one of four fixed lines chosen by code.
+  // What the goldfish says: its last model reply, or a fixed line chosen by code.
   let line: string;
   let mood: Mood = teach.mood;
   if (teach.quizRunning) {
     line = t(lang, "quiz.marking");
     mood = "thinking";
   } else if (quiz) {
-    line = t(lesson.lang, quiz.right === quiz.total ? "fish.allright" : "fish.someWrong");
-    mood = quiz.right === quiz.total ? "delighted" : "confused";
+    const felt = reaction(quiz);
+    line = t(lesson.lang, felt.key, { n: quiz.wrong });
+    mood = felt.mood;
   } else if (teach.lastReply) {
     line = teach.lastReply.text;
-  } else if (teach.session.attempt > 1 && known < total) {
-    const next = lesson.keyPoints.find((k) => !teach.beliefs.has(k.id));
-    line = next ? t(lesson.lang, "fish.missing", { q: next.question }) : t(lesson.lang, "fish.greet");
+  } else if (teach.session.attempt > 1) {
+    // Never taught comes first, then what was marked wrong.
+    const untaught = lesson.keyPoints.find((k) => !teach.beliefs.has(k.id));
+    const next = untaught ?? lesson.keyPoints.find((k) => teach.beliefs.get(k.id)?.verdict === "wrong");
+    line = next
+      ? t(lesson.lang, untaught ? "fish.missing" : "fish.fix", { q: next.question })
+      : t(lesson.lang, "fish.greet");
   } else {
     line = t(lesson.lang, "fish.greet");
   }
 
-  const problem: StringKey | null = teach.error
-    ? teach.error.code === "no_key"
+  // On a marked paper the note under it says what failed. Before the first sentence, health already tells.
+  const failure = quiz ? null : (teach.error?.code ?? (turns === 0 ? modelOut : null));
+  const problem: StringKey | null = failure
+    ? failure === "no_key"
       ? "teach.deaf"
-      : teach.error.code === "daily_cap"
+      : failure === "daily_cap"
         ? "teach.cap"
-        : teach.error.code === "rate_limited"
+        : failure === "rate_limited"
           ? "teach.limit"
           : "teach.failed"
     : null;
+  const unreachable = failure === "no_key" || failure === "daily_cap";
   const micProblem: StringKey | null = !speech.supported
     ? "teach.mic.unsupported"
     : speech.error === "denied" || speech.error === "no_mic"
@@ -172,6 +228,7 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
     await speech.stop(); // the last words arrive while stopping
     setHeard("");
     const result = await teach.startQuiz();
+    if (recording) return; // nobody taught this visitor's own goldfish
     bowl.remember(lesson, result);
     if (!lesson.sample) void teach.sendReport();
   }
@@ -186,9 +243,16 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
         {problem ? (
           <>
             {t(lang, problem)}{" "}
-            <button type="button" className="cv-link" onClick={teach.retry}>
-              {t(lang, "teach.retry")}
-            </button>
+            {teach.waiting > 0 && (
+              <button type="button" className="cv-link" onClick={teach.retry}>
+                {t(lang, "teach.retry")}
+              </button>
+            )}
+            {unreachable && (
+              <Link href={`/teach/${recordedLessonFor(lesson)}?recorded=1`} className="cv-btn cv-btn--go cv-btn--small cv-bubble__go">
+                {t(lang, "recorded.watch")}
+              </Link>
+            )}
           </>
         ) : (
           line
@@ -199,12 +263,19 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
     </div>
   );
 
+  const banner = recording && (
+    <p className="cv-recorded" role="note">
+      {t(lang, "recorded.banner", { date: recordedDay(recording, lang) })}
+    </p>
+  );
+
   if (quiz) {
     const own = ownWords(lesson.sourceText, teach.session.utterances);
     const left = quiz.total - quiz.right;
     return (
       <div className="cv-page">
         <TopBar title={lesson.title} />
+        {banner}
         <main className="cv-quiz">
           <Paper
             lang={lang}
@@ -212,6 +283,7 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
             quiz={quiz}
             taughtBy={studentName}
             ownWords={own.label}
+            showWho={Boolean(recording)}
             note={teach.auditFailed ? t(lang, "quiz.audit.failed") : undefined}
             revealed={revealed}
           />
@@ -220,7 +292,12 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
             {revealed && (
               <>
                 <div className="cv-actions">
-                  {left > 0 && (
+                  {recording && (
+                    <button type="button" className="cv-btn cv-btn--go" onClick={teach.reset}>
+                      {t(lang, "recorded.again")}
+                    </button>
+                  )}
+                  {!recording && left > 0 && (
                     <button type="button" className="cv-btn cv-btn--go" onClick={teach.teachAgain}>
                       {t(lang, "quiz.again", { n: left })}
                     </button>
@@ -238,6 +315,11 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
     );
   }
 
+  const sentences = tryOuts(lesson).map((s) => s.text);
+  const used = new Set(teach.session.utterances.map((u) => u.text));
+  const allTried = sentences.length > 0 && sentences.every((text) => used.has(text)); // the quiz is the one thing left
+  const stillPlaying = recording !== undefined && !allSaid && !teach.quizRunning;
+
   return (
     <div className="cv-page cv-page--fit">
       <TopBar title={lesson.title}>
@@ -245,6 +327,7 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
           {t(lang, sound.muted ? "teach.sound.on" : "teach.sound.off")}
         </button>
       </TopBar>
+      {banner}
       <main className="cv-teach">
         <section className="cv-board" aria-label={t(lang, "teach.you")}>
           <div className="cv-chalk cv-hand">
@@ -263,8 +346,11 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
               <p className="cv-book__note">{t(lang, "teach.book.note")}</p>
             </details>
           )}
+          {!recording && !(allTried && teach.session.attempt > 1) && sentences.length > 0 && (
+            <TryTray sentences={sentences} used={used} onSay={(text) => teach.say(text, "typed")} />
+          )}
           <div className="cv-tray">
-            {speech.supported && (
+            {speech.supported && !recording && (
               <MicButton
                 listening={speech.listening}
                 onClick={() => (speech.listening ? void speech.stop() : speech.start())}
@@ -280,22 +366,34 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
                 className="cv-input"
                 value={typed}
                 onChange={(e) => setTyped(e.target.value)}
-                placeholder={t(lang, "teach.type")}
+                placeholder={recording ? "" : t(lang, "teach.type")}
                 autoComplete="off"
                 lang={lesson.lang}
+                disabled={Boolean(recording)}
+                aria-describedby={recording ? "cv-typing-off" : undefined}
               />
               <button type="submit" className="cv-btn cv-btn--small" disabled={!typed.trim()}>
                 {t(lang, "teach.send")}
               </button>
             </form>
-            {micProblem && <p className="cv-tray__note">{t(lang, micProblem)}</p>}
+            {recording && (
+              <p className="cv-tray__note" id="cv-typing-off">
+                {t(lang, "recorded.typing")}
+              </p>
+            )}
+            {micProblem && !recording && <p className="cv-tray__note">{t(lang, micProblem)}</p>}
           </div>
         </section>
         <aside className="cv-side">
           {fish}
           <Notebook title={t(lang, "teach.notebook")} lines={notebook} emptyText={t(lang, "teach.notebook.empty")} />
-          <button type="button" className="cv-btn cv-btn--quiz" disabled={known === 0 || teach.quizRunning} onClick={startQuiz}>
-            {t(lang, known === 0 ? "teach.quiz.wait" : "teach.quiz")}
+          <button
+            type="button"
+            className={`cv-btn cv-btn--quiz ${allTried || allSaid ? "cv-btn--go" : ""}`}
+            disabled={known === 0 || teach.quizRunning || stillPlaying}
+            onClick={startQuiz}
+          >
+            {t(lang, stillPlaying ? "recorded.wait" : known === 0 ? "teach.quiz.wait" : "teach.quiz")}
           </button>
         </aside>
       </main>

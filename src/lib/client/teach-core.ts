@@ -282,6 +282,7 @@ export class TeachCore extends Store<TeachSnapshot> {
         verdict,
       })),
       mode,
+      sentenceCount: this.session.utterances.length,
     };
   }
 

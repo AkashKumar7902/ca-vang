@@ -2,13 +2,16 @@
 // Decides who this tab is in the live room (teacher or pupil) and how it is
 // connected, then hands over to RoomHostScreen or RoomGuestScreen.
 //   /room/<lesson id>             a pupil
-//   /room/<lesson id>?key=<key>   the teacher, if the server accepts the key
+//   /room/<lesson id>?key=<key>   the teacher, if the server accepts the key: chooses how to run the class
+//   …&mode=one                    one computer for the whole class (RoomOneScreen.tsx), no transport
+//   …&mode=devices                one device per pupil (RoomHostScreen.tsx)
 //   …?as=<short id>               a fixed member id, to try several pupils in one browser
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { RoomGuestScreen } from "@/components/RoomGuestScreen";
 import { RoomHostScreen } from "@/components/RoomHostScreen";
+import { RoomOneScreen } from "@/components/RoomOneScreen";
 import type { RoomLink } from "@/components/RoomParts";
 import { NameStep, useLesson } from "@/components/TeachGate";
 import { TopBar } from "@/components/TopBar";
@@ -91,6 +94,28 @@ function Notice({ title, children }: { title?: string; children: ReactNode }) {
   );
 }
 
+/** Two ways to run the class; the choice goes into the address, so a reload and the back button keep it. */
+function ModeChoice({ lesson, pathTo }: { lesson: Lesson; pathTo(mode: string): string }) {
+  const [lang] = useLang();
+  return (
+    <div className="cv-page cv-room">
+      <TopBar title={lesson.title} />
+      <main className="cv-room__lobby cv-room__modes">
+        <h1>{t(lang, "room.lead")}</h1>
+        <p>{rt(lang, "mode.ask")}</p>
+        <Link className="cv-room__mode cv-room__mode--first" href={pathTo("one")}>
+          <strong>{rt(lang, "mode.one")}</strong>
+          <span>{rt(lang, "mode.one.line")}</span>
+        </Link>
+        <Link className="cv-room__mode" href={pathTo("devices")}>
+          <strong>{rt(lang, "mode.many")}</strong>
+          <span>{rt(lang, "mode.many.line")}</span>
+        </Link>
+      </main>
+    </div>
+  );
+}
+
 export function RoomGate() {
   const { id: rawId } = useParams<{ id: string }>();
   const id = decodeURIComponent(rawId);
@@ -121,6 +146,17 @@ export function RoomGate() {
     );
   }
   const role = key === null ? "student" : "teacher";
+  if (role === "teacher") {
+    const pathTo = (mode: string | null) => {
+      const next = new URLSearchParams(query);
+      if (mode) next.set("mode", mode);
+      else next.delete("mode");
+      return `/room/${encodeURIComponent(id)}?${next}`;
+    };
+    const mode = query.get("mode");
+    if (mode === "one") return <RoomOneScreen key={id} lesson={lesson} choosePath={pathTo(null)} />;
+    if (mode !== "devices") return <ModeChoice lesson={lesson} pathTo={pathTo} />;
+  }
   return <RoomEntry key={`${id}:${role}`} lesson={lesson} role={role} as={query.get("as")} />;
 }
 

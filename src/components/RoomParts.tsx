@@ -5,12 +5,14 @@ import { Bowl, type PebbleTone } from "@/components/Bowl";
 import type { NotebookLine } from "@/components/Notebook";
 import { Bubble, ChalkLine, MicButton } from "@/components/TeachScreen";
 import type { AgoraStatus, AgoraTransport } from "@/lib/client/room/agora";
+import type { Pupil } from "@/lib/client/room/class-list";
 import type { RoomTransport } from "@/lib/client/room/transport";
+import { reaction } from "@/lib/client/reaction";
 import type { Speech } from "@/lib/client/speech";
 import { beliefs as beliefsOf } from "@/lib/engine/claims";
 import { rt, type RoomStringKey } from "@/lib/i18n/room-strings";
 import { t, type StringKey } from "@/lib/i18n/strings";
-import type { Claim, Lang, Lesson, Mood, RoomMember, RoomState } from "@/lib/types";
+import type { Claim, Lang, Lesson, Mood, RoomMember, RoomState, RouteError } from "@/lib/types";
 
 /** How this tab reaches the others: tabs of one browser, or Agora. */
 export type RoomLink = { kind: "tabs"; transport: RoomTransport } | { kind: "agora"; transport: AgoraTransport };
@@ -113,9 +115,9 @@ export function fishView(lang: Lang, lesson: Lesson, state: RoomState, revealed:
     line = t(lang, "quiz.marking");
     mood = "thinking";
   } else if (quiz) {
-    const allRight = quiz.right === quiz.total;
-    line = t(lesson.lang, allRight ? "fish.allright" : "fish.someWrong");
-    mood = allRight ? "delighted" : "confused";
+    const felt = reaction(quiz);
+    line = t(lesson.lang, felt.key, { n: quiz.wrong });
+    mood = felt.mood;
   } else if (state.lastReply) {
     line = state.lastReply.text;
   } else {
@@ -215,6 +217,7 @@ export function RoomTray({
   onSend,
   note,
   disabled,
+  placeholder,
 }: {
   lang: Lang;
   lessonLang: Lang;
@@ -222,6 +225,8 @@ export function RoomTray({
   onSend(text: string): boolean;
   note?: string;
   disabled?: boolean;
+  /** Instead of "Or type your teaching here". */
+  placeholder?: string;
 }) {
   const [typed, setTyped] = useState("");
   const micProblem: StringKey | null = !speech.supported
@@ -249,14 +254,14 @@ export function RoomTray({
       )}
       <form className="cv-tray__type" onSubmit={send}>
         <label className="cv-sr" htmlFor="cv-typed">
-          {t(lang, "teach.type")}
+          {placeholder ?? t(lang, "teach.type")}
         </label>
         <input
           id="cv-typed"
           className="cv-input"
           value={typed}
           onChange={(e) => setTyped(e.target.value)}
-          placeholder={t(lang, "teach.type")}
+          placeholder={placeholder ?? t(lang, "teach.type")}
           autoComplete="off"
           lang={lessonLang}
         />
@@ -278,6 +283,17 @@ export function RoomTray({
 export function talkingNames(members: RoomMember[], ...idLists: (string[] | undefined)[]): string[] {
   const ids = new Set(idLists.flatMap((list) => list ?? []));
   return members.filter((m) => ids.has(m.id)).map((m) => m.name);
+}
+
+/** One screen: the name on the class list, or "Number 12" when the class goes by roll numbers. */
+export const pupilName = (lang: Lang, pupil: Pupil) => pupil.name ?? rt(lang, "one.number", { n: pupil.seat });
+
+/** Why the goldfish did not hear the last words, or null. */
+export function hearingProblem(error: RouteError | null): StringKey | null {
+  if (!error) return null;
+  if (error.code === "no_key") return "teach.deaf";
+  if (error.code === "daily_cap") return "teach.cap";
+  return error.code === "rate_limited" ? "teach.limit" : "teach.failed";
 }
 
 const NAMES_ON_PAPER = 6;

@@ -166,7 +166,7 @@ const scenarios: Record<string, () => Promise<void>> = {
       await page.goto(`${base}/room/NUOC-1001?${query}`);
       return page;
     };
-    const teacher = await open("key=sample&as=t1");
+    const teacher = await open("key=sample&mode=devices&as=t1");
     const minh = await open("as=p1");
     const lan = await open("as=p2", true);
     await teacher.waitForSelector(".cv-room__lobby");

@@ -1,5 +1,5 @@
 "use client";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { Bowl } from "@/components/Bowl";
 import { Bubble, TeachScreen } from "@/components/TeachScreen";
@@ -9,9 +9,10 @@ import { useStored, writeStored } from "@/lib/client/storage";
 import { t } from "@/lib/i18n/strings";
 import { useLang } from "@/lib/i18n/useLang";
 import { sampleLesson } from "@/lib/samples/lessons";
+import { recordingOf } from "@/lib/samples/recorded";
 import type { Lesson } from "@/lib/types";
 
-const NAME_KEY = "cavang.name";
+export const NAME_KEY = "cavang.name";
 
 /** Finds a lesson by its code: built in, or made by a teacher and fetched. */
 export function useLesson(id: string): Lesson | "loading" | "missing" {
@@ -75,9 +76,15 @@ export function NameStep({ lesson, onDone, goLabel }: { lesson: Lesson; onDone(n
   );
 }
 
+/**
+ * /teach/CODE asks for a name first. Two forms for a visitor, built-in lessons only:
+ *   ?try=1       straight to the board, under the stored name or the default one
+ *   ?recorded=1  plays the recorded session of this lesson, if it has one
+ */
 export function TeachGate() {
   const { id } = useParams<{ id: string }>();
   const [lang] = useLang();
+  const search = useSearchParams();
   const lesson = useLesson(decodeURIComponent(id));
   const stored = useStored(NAME_KEY);
   const [confirmed, setConfirmed] = useState<string | null>(null);
@@ -90,8 +97,14 @@ export function TeachGate() {
       </div>
     );
   }
+  const recording = lesson.sample && search.has("recorded") ? recordingOf(lesson.id) : undefined;
+  if (recording) {
+    return <TeachScreen key={`${lesson.id}:recorded`} lesson={lesson} studentName={recording.speakerName} recording={recording} />;
+  }
   // A class shares devices, so a teacher's lesson always asks; a built-in lesson asks once.
-  const name = confirmed ?? (lesson.sample ? stored : null);
+  // The default name is the lesson's, not the screen's: another name would be another session.
+  const unasked = search.has("try") ? t(lesson.lang, "teach.defaultName") : null;
+  const name = confirmed ?? (lesson.sample ? (stored ?? unasked) : null);
   if (!name) return <NameStep lesson={lesson} onDone={setConfirmed} />;
   return <TeachScreen key={`${lesson.id}:${name}`} lesson={lesson} studentName={name} />;
 }

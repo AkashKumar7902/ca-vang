@@ -1,50 +1,39 @@
 // What the routes accept. The sizes are here because a client can send anything,
 // and everything in a listen request is paid for by the token.
 import { z } from "zod";
+import { MAX_UTTERANCE_CHARS } from "../client/listen-window";
 
 const short = z.string().max(200);
 const sentence = z.string().max(1000);
 const id = z.string().min(1).max(64);
 
-const KeyPointSchema = z.object({
-  id,
-  text: sentence.min(1),
-  question: sentence,
-  askTonight: sentence,
-  sourceQuote: z.string().max(5000),
-  label: short,
-});
-
-const LessonSchema = z.object({
-  id,
-  title: short,
-  lang: z.enum(["vi", "en"]),
-  grade: short,
-  sourceText: z.string().max(30_000),
-  keyPoints: z.array(KeyPointSchema).min(1).max(12),
-  createdAt: z.number(),
-  sample: z.boolean(),
-});
-
-// Session length is checked in the route, because it has its own error code (too_long).
-export const ListenSchema = z.object({
-  lesson: LessonSchema,
-  utterances: z
-    .array(
-      z.object({
-        id,
-        speakerId: id,
-        speakerName: short,
-        text: z.string(),
-        at: z.number(),
-        via: z.enum(["voice", "typed"]),
-      }),
-    )
-    .min(1),
-  newUtteranceIds: z.array(id),
-  believed: z.array(z.object({ pointId: id, verdict: z.enum(["right", "wrong"]) })).max(50),
-  mode: z.enum(["live", "audit"]),
-});
+// Sizes follow what the screens can really send: lib/client/teach-core.ts cuts text at
+// MAX_UTTERANCE_CHARS, and a name is at most 60 letters. How much of a session one call
+// may hold is checked in the route, because that has its own error code (too_long).
+export const ListenSchema = z
+  .object({
+    // Only the id counts. Browsers send the whole lesson; the rest is dropped here and the
+    // route uses the stored lesson, or anyone could have their own text read at our cost.
+    lesson: z.object({ id }),
+    utterances: z
+      .array(
+        z.object({
+          id,
+          speakerId: id,
+          speakerName: z.string().max(60),
+          text: z.string().max(MAX_UTTERANCE_CHARS),
+          at: z.number(),
+          via: z.enum(["voice", "typed"]),
+        }),
+      )
+      .min(1),
+    newUtteranceIds: z.array(id),
+    // One per idea, and a lesson has at most 12.
+    believed: z.array(z.object({ pointId: id, verdict: z.enum(["right", "wrong"]) })).max(12),
+    mode: z.enum(["live", "audit"]),
+    sentenceCount: z.number().int().min(1).max(100_000).optional(),
+  })
+  .refine((b) => b.newUtteranceIds.length <= b.utterances.length, "newUtteranceIds: more ids than utterances");
 
 export const MakeLessonSchema = z.object({
   lang: z.enum(["vi", "en"]),

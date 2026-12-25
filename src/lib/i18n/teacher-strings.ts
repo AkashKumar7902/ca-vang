@@ -57,6 +57,7 @@ const vi = {
   "mk.copy.failed": "Không chép được. Thầy cô bôi đen đường dẫn để chép.",
 
   "bd.count.one": "1 học sinh đã dạy",
+  "bd.room": "Cho cả lớp cùng dạy",
   "bd.badlink": "Đường dẫn bảng lớp phải còn nguyên phần “?key=…” ở cuối.",
   "bd.mine": "Xem các bài đã tạo trên máy này",
   "bd.failed": "Chưa mở được bảng lớp. Thầy cô kiểm tra mạng rồi thử lại.",
@@ -127,6 +128,7 @@ const en: Record<TeacherKey, string> = {
   "mk.copy.failed": "Could not copy. Select the link and copy it by hand.",
 
   "bd.count.one": "1 pupil has taught",
+  "bd.room": "Teach it with the whole class",
   "bd.badlink": "A class board link must keep its ending, the part that starts with “?key=”.",
   "bd.mine": "See the lessons made on this device",
   "bd.failed": "The class board could not be opened. Check your connection and try again.",

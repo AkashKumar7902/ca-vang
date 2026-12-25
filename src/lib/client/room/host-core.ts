@@ -121,6 +121,19 @@ export class HostCore extends Store<HostSnapshot> {
     });
   }
 
+  /** One screen for the whole class: pupils who have a seat in the room but no device. Replaces the earlier ones. */
+  seat(pupils: RoomMember[]): void {
+    this.members = [this.teacher, ...pupils];
+    this.publish(true);
+  }
+
+  /** Words of a seated pupil, caught by this computer. They go the same way as words from a pupil's own device. */
+  sayFor(pupilId: string, text: string, via: Utterance["via"]): void {
+    this.interim("");
+    const now = this.deps.clock.now();
+    this.takeWords({ id: this.deps.newId(), speakerId: pupilId, speakerName: "", text, at: now, via });
+  }
+
   interim(text: string): void {
     const on = text.trim() !== "" && this.phase === "teaching";
     if (on) this.teach.heardInterim();

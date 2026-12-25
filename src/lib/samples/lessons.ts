@@ -43,7 +43,7 @@ const NUOC: Lesson = {
       label: "về sông, biển",
       text: "Nước mưa chảy vào sông, suối, ao, hồ rồi ra biển, một phần ngấm xuống đất.",
       question: "Mưa rơi xuống rồi thì nước mưa đi đâu?",
-      askTonight: "Mưa xong, nước ngoài sân nhà mình chảy đi đâu con nhỉ?",
+      askTonight: "Mưa xong, nước ngoài sân nhà mình chảy đi đâu hả con?",
       sourceQuote: "Nước mưa chảy vào sông, suối, ao, hồ rồi ra biển, một phần ngấm xuống đất",
     },
     {

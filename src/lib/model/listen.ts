@@ -3,7 +3,8 @@
 import { z } from "zod";
 import { BRAND } from "../brand";
 import { checkClaims } from "../engine/claims";
-import type { FishReply, ListenRequest, ListenResponse, ProposedClaim, RouteError } from "../types";
+import { codeLine, refusals } from "../engine/mouth";
+import type { Claim, FishReply, LineRefusal, ListenCounts, ListenRequest, ListenResponse, ProposedClaim, RejectedClaim, RouteError } from "../types";
 import { callModel } from "./call";
 import { MODEL_CONFIG, type ModelConfig } from "./config";
 import { auditPrompt, livePrompt } from "./prompts";
@@ -34,6 +35,29 @@ const fromModel = (list: z.infer<typeof claims>): ProposedClaim[] =>
     fishBelieves: c.fish_believes,
   }));
 
+function count(
+  config: ModelConfig,
+  ms: number,
+  proposed: number,
+  accepted: Claim[],
+  rejected: RejectedClaim[],
+  refusedFor?: LineRefusal,
+): ListenCounts {
+  const thrownOut: ListenCounts["thrownOut"] = {};
+  for (const { reason } of rejected) thrownOut[reason] = (thrownOut[reason] ?? 0) + 1;
+  const repeated = proposed - accepted.length - rejected.length;
+  if (repeated > 0) thrownOut.repeated = repeated;
+  return {
+    model: config.model,
+    ms,
+    proposed,
+    kept: accepted.length,
+    thrownOut,
+    lineReplaced: refusedFor !== undefined,
+    ...(refusedFor ? { lineRefusedFor: refusedFor } : {}),
+  };
+}
+
 export async function listen(
   req: ListenRequest,
   now: number,
@@ -52,7 +76,8 @@ export async function listen(
     const res = await callModel("listen-audit", config, AuditOutput, auditPrompt(BRAND.name, lesson.lang), JSON.stringify(input));
     if (!res.ok) return res;
     const { accepted, rejected } = checkClaims(lesson, utterances, fromModel(res.output.claims), "audit", now);
-    return { ok: true, claims: accepted, rejected, reply: null, model: config.model, ms: res.ms };
+    const counts = count(config, res.ms, res.output.claims.length, accepted, rejected);
+    return { ok: true, claims: accepted, rejected, reply: null, model: config.model, ms: res.ms, counts };
   }
 
   const unheard = new Set(req.newUtteranceIds);
@@ -71,9 +96,27 @@ export async function listen(
   for (const c of accepted) verdicts.set(c.pointId, c.verdict);
   const allRight = lesson.keyPoints.every((k) => verdicts.get(k.id) === "right");
   const known = lesson.keyPoints.some((k) => k.id === asks_about);
-  const reply: FishReply | null = text.trim()
-    ? { mood: allRight ? "delighted" : mood, text: text.trim(), asksAbout: allRight || !known ? null : asks_about }
-    : null;
 
-  return { ok: true, claims: accepted, rejected, reply, model: config.model, ms: res.ms };
+  let reply: FishReply | null = null;
+  let refusedFor: LineRefusal | undefined;
+  const line = text.trim();
+  if (line) {
+    refusedFor = refusals(line, lesson, utterances)[0];
+    if (refusedFor) {
+      const allHeld = lesson.keyPoints.every((k) => verdicts.has(k.id));
+      const sentences = req.sentenceCount ?? utterances.length;
+      reply = {
+        // The model's mood went with the model's line.
+        mood: allHeld ? "delighted" : "curious",
+        text: codeLine(lesson.lang, { sentences, newest: utterances.at(-1)?.text ?? "", allHeld }),
+        asksAbout: null,
+        replaced: true,
+      };
+    } else {
+      reply = { mood: allRight ? "delighted" : mood, text: line, asksAbout: allRight || !known ? null : asks_about };
+    }
+  }
+
+  const counts = count(config, res.ms, res.output.claims.length, accepted, rejected, refusedFor);
+  return { ok: true, claims: accepted, rejected, reply, model: config.model, ms: res.ms, counts };
 }

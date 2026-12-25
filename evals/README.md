@@ -40,6 +40,6 @@ Write the cases **without reading `src/lib/model/prompts.ts`**, or they only tes
 
 ## What is measured
 
-The whole transcript goes in one call, all of it new, and claims pass the same quote check as in the app. A point counts when the checked verdict equals the expected one; a claim thrown out by the quote check therefore counts as `none`. The live route in the app hears a session in several calls, which this does not reproduce. The goldfish's reply is saved in the run but not marked.
+The whole transcript goes in one call, all of it new, and claims pass the same quote check as in the app. A point counts when the checked verdict equals the expected one; a claim thrown out by the quote check therefore counts as `none`. The live route in the app hears a session in several calls, which this does not reproduce. The goldfish's reply is saved in the run but not marked; the run says how many lines code replaced (`src/lib/engine/mouth.ts`). `npx tsx scripts/check-mouth.mts` puts the lines saved before that check existed through it, with no model call.
 
 Each run is written to `evals/runs/<date and time>-<route>.json` with the model, misses, claims and rejected claims. Cases whose call failed are listed as "not measured" and left out of the total, and the script then exits with 1.

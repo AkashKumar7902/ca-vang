@@ -1,3 +1,4 @@
+import { plainBelief } from "../engine/mouth";
 import type { Mark, OwnWords, QuizRow, SessionReport } from "@/lib/types";
 import { SAMPLE_LESSONS } from "./lessons";
 
@@ -163,7 +164,7 @@ function classFor(lessonId: string): SessionReport[] {
       return {
         pointId: point.id,
         question: point.question,
-        answer: cell.belief,
+        answer: cell.belief && plainBelief(cell.belief),
         mark: cell.mark,
         quote: cell.quote,
         speakerId: cell.quote ? "me" : null,
