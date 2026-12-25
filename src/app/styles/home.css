@@ -1,1 +1,242 @@
-/* home screen */
+/* Landing page. The page is the classroom board; the lessons are notebook labels stuck on it. */
+
+.cv-home {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 24px 40px;
+}
+.cv-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  gap: 32px;
+  align-items: center;
+  min-height: min(520px, calc(100dvh - 190px));
+}
+.cv-hero__kicker {
+  color: var(--chalk-dim);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cv-hero h1 {
+  margin: 6px 0 14px;
+  font-size: clamp(40px, 6.4vw, 76px);
+  font-weight: 400;
+  line-height: 1.02;
+  text-shadow: 0 0 1px rgba(243, 240, 230, 0.55);
+}
+.cv-hero__lead {
+  max-width: 30em;
+  font-size: 19px;
+}
+.cv-hero__go {
+  margin-top: 22px;
+}
+.cv-btn--big {
+  min-height: 60px;
+  padding: 0 34px;
+  font-size: 19px;
+}
+.cv-hero__fish .cv-bowl {
+  width: min(300px, 34dvh);
+}
+.cv-steps {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  font-size: 23px;
+  line-height: 1.25;
+}
+.cv-steps li {
+  counter-increment: step;
+  padding-top: 10px;
+  border-top: 2px dashed var(--board-line);
+}
+.cv-steps li::before {
+  content: counter(step) ". ";
+  color: var(--gold);
+}
+.cv-home__section {
+  margin-top: 44px;
+}
+.cv-home__h2 {
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--chalk-dim);
+}
+.cv-home__quiet {
+  max-width: 44em;
+  color: var(--chalk-dim);
+}
+.cv-home__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.cv-labels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+/* A "nhãn vở": the label Vietnamese pupils stick on the cover of each notebook. */
+.cv-label {
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  min-height: 132px;
+  padding: 14px 16px 12px;
+  border: 3px double var(--ink);
+  border-radius: 14px;
+  outline: 6px solid var(--paper);
+  background: var(--paper);
+  color: var(--text);
+  text-decoration: none;
+}
+.cv-label:focus-visible {
+  outline: 6px solid var(--gold);
+}
+.cv-label__grade {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cv-label__title {
+  color: var(--ink);
+  font-size: 27px;
+  line-height: 1.1;
+}
+.cv-label__code {
+  align-self: end;
+  font-size: 13px;
+  color: var(--muted);
+}
+.cv-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+.cv-code .cv-input {
+  width: 190px;
+  text-transform: uppercase;
+}
+.cv-mem {
+  margin-bottom: 16px;
+}
+.cv-mem__title {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.cv-mem__list {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cv-mem__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 2px solid var(--chalk);
+  border-radius: 999px;
+  font-size: 15px;
+}
+.cv-mem__item small {
+  color: var(--chalk-dim);
+}
+.cv-mem__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--gold);
+}
+.cv-mem__item--fading {
+  border-style: dashed;
+}
+.cv-mem__item--fading .cv-mem__dot {
+  background: linear-gradient(90deg, var(--gold) 50%, transparent 50%);
+}
+.cv-mem__item--forgotten {
+  border-style: dotted;
+  border-color: var(--chalk-dim);
+  color: var(--chalk-dim);
+}
+.cv-mem__item--forgotten .cv-mem__dot {
+  background: transparent;
+  border-color: var(--chalk-dim);
+}
+.cv-shift {
+  display: grid;
+  gap: 4px;
+  max-width: 360px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--chalk-dim);
+}
+.cv-shift input {
+  min-height: 32px;
+  accent-color: var(--gold);
+}
+.cv-foot {
+  margin-top: 56px;
+  padding-top: 16px;
+  border-top: 1px solid var(--board-line);
+  font-size: 13px;
+  color: var(--chalk-dim);
+}
+
+@media (max-width: 860px) {
+  .cv-home {
+    padding: 0 16px 32px;
+  }
+  .cv-hero {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    min-height: 0;
+  }
+  .cv-hero__fish {
+    order: -1;
+    grid-template-columns: 1fr;
+  }
+  .cv-hero__fish .cv-bowl {
+    width: min(170px, 22dvh);
+  }
+  .cv-hero__lead {
+    font-size: 17px;
+  }
+  .cv-hero__go .cv-btn {
+    width: 100%;
+  }
+  .cv-steps,
+  .cv-labels {
+    grid-template-columns: 1fr;
+  }
+  .cv-steps {
+    margin-top: 28px;
+    font-size: 21px;
+  }
+  .cv-label {
+    min-height: 0;
+  }
+}

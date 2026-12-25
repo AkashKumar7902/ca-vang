@@ -1,0 +1,266 @@
+"use client";
+import Link from "next/link";
+import { useParams, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { ClassLink } from "@/components/MakeScreen";
+import { TopBar } from "@/components/TopBar";
+import { getBoard, isRouteError } from "@/lib/client/api";
+import { boardToCsv } from "@/lib/engine/board";
+import { markWord, ownWordsLabel, t } from "@/lib/i18n/strings";
+import { tt } from "@/lib/i18n/teacher-strings";
+import { useLang } from "@/lib/i18n/useLang";
+import type { ClassBoard, Lang, Mark } from "@/lib/types";
+
+const SHOWN_QUOTES = 3;
+const MARKS: Mark[] = ["right", "wrong", "unknown"];
+
+// The marks of the quiz paper, except "never taught": a dash, because most cells may be that.
+const GLYPH: Record<Lang, Record<Mark, string>> = {
+  vi: { right: "Đ", wrong: "S", unknown: "–" },
+  en: { right: "✓", wrong: "✗", unknown: "–" },
+};
+
+type WrongQuote = ClassBoard["perPoint"][number]["wrongQuotes"][number];
+
+/** A pupil's own words, in chalk on a piece of board. */
+function Said({ quotes }: { quotes: WrongQuote[] }) {
+  return (
+    <ul>
+      {quotes.map((q, i) => (
+        <li key={i}>
+          <q className="cv-hand">{q.quote}</q> <span>{q.studentName}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ReteachRow({ board, pointId, place }: { board: ClassBoard; pointId: string; place: number }) {
+  const [lang] = useLang();
+  const point = board.lesson.keyPoints.find((k) => k.id === pointId);
+  const count = board.perPoint.find((p) => p.pointId === pointId);
+  if (!point || !count) return null;
+  const more = count.wrongQuotes.slice(SHOWN_QUOTES);
+  const missed = board.students.filter((s) => s.marks[pointId] === "unknown").map((s) => s.name);
+  return (
+    <li className="cv-bd__point">
+      <div className="cv-bd__what">
+        <h3 lang={board.lesson.lang}>
+          {place}. {point.text}
+        </h3>
+        <p className="cv-bd__counts">
+          {(["wrong", "unknown", "right"] as const)
+            .filter((mark) => count[mark] > 0)
+            .map((mark) => (
+              <span key={mark} className={`cv-bd__n--${mark}`}>
+                {t(lang, `board.${mark}`, { n: count[mark] })}
+              </span>
+            ))}
+        </p>
+        <div className="cv-bd__bar" aria-hidden="true">
+          {(["wrong", "unknown", "right"] as const).map((mark) => (
+            <i key={mark} className={`cv-bd__part--${mark}`} style={{ flexGrow: count[mark] }} hidden={count[mark] === 0} />
+          ))}
+        </div>
+        {missed.length > 0 && (
+          <details>
+            <summary>{tt(lang, "bd.missed")}</summary>
+            <p>{missed.join(", ")}</p>
+          </details>
+        )}
+      </div>
+      {count.wrongQuotes.length > 0 && (
+        <div className="cv-bd__said">
+          <p>{t(lang, "board.said")}</p>
+          <Said quotes={count.wrongQuotes.slice(0, SHOWN_QUOTES)} />
+          {more.length > 0 && (
+            <details>
+              <summary>{tt(lang, "bd.more", { n: more.length })}</summary>
+              <Said quotes={more} />
+            </details>
+          )}
+        </div>
+      )}
+    </li>
+  );
+}
+
+function Grid({ board }: { board: ClassBoard }) {
+  const [lang] = useLang();
+  const points = board.lesson.keyPoints;
+  // Whichever of right / never taught fills most cells is printed quietly, so the exceptions stand out.
+  const cells = board.students.flatMap((s) => points.map((p) => s.marks[p.id]));
+  const many = (mark: Mark) => cells.filter((m) => m === mark).length;
+  const quiet: Mark = many("right") >= many("unknown") ? "right" : "unknown";
+  const cell = (mark: Mark) => `cv-bd__mark cv-bd__mark--${mark} ${mark === quiet ? "cv-bd__mark--quiet" : ""}`;
+
+  return (
+    <section className="cv-paper cv-bd__grid" aria-labelledby="cv-grid">
+      <h2 id="cv-grid">{tt(lang, "bd.grid")}</h2>
+      <p className="cv-bd__legend">
+        {MARKS.map((mark) => (
+          <span key={mark}>
+            <b className={cell(mark)}>{GLYPH[lang][mark]}</b> {tt(lang, `bd.key.${mark}`)}
+          </span>
+        ))}
+      </p>
+      <div className="cv-bd__scroll" tabIndex={0} role="region" aria-labelledby="cv-grid">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{t(lang, "board.pupil")}</th>
+              {points.map((p) => (
+                <th key={p.id} scope="col" lang={board.lesson.lang}>
+                  {p.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {board.students.map((s) => (
+              <tr key={s.reportId}>
+                <th scope="row">
+                  <span className="cv-bd__name">
+                    {s.name}{" "}
+                    <b>
+                      {s.right}/{s.total}
+                    </b>
+                  </span>
+                  {(s.ownWords === "read_aloud" || s.ownWords === "partly_read") && (
+                    <span className={`cv-bd__own cv-bd__own--${s.ownWords}`}>{ownWordsLabel(lang, s.ownWords)}</span>
+                  )}
+                </th>
+                {points.map((p) => (
+                  <td key={p.id}>
+                    <span className={cell(s.marks[p.id])} aria-hidden="true">
+                      {GLYPH[lang][s.marks[p.id]]}
+                    </span>
+                    <span className="cv-sr">{markWord(lang, s.marks[p.id])}</span>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function downloadCsv(board: ClassBoard) {
+  const url = URL.createObjectURL(new Blob([boardToCsv(board)], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${board.lesson.id}.csv`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000); // some browsers read the file after the click returns
+}
+
+/** The board itself, without the fetching (the development page shows it with made-up data). */
+export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: string }) {
+  const [lang] = useLang();
+  const { lesson, students } = board;
+  const empty = students.length === 0;
+  const allRight = !empty && students.every((s) => s.right === s.total);
+
+  return (
+    <main className="cv-bd">
+      <header className="cv-bd__head">
+        <div>
+          <h1 lang={lesson.lang}>{lesson.title}</h1>
+          <p>
+            {t(lang, "board.title")} ·{" "}
+            <b>{students.length === 1 ? tt(lang, "bd.count.one") : t(lang, "board.count", { n: students.length })}</b>
+          </p>
+          {lesson.sample && <p className="cv-bd__sample">{t(lang, "board.sample")}</p>}
+        </div>
+        <div className="cv-mk__buttons">
+          <Link
+            href={`/room/${encodeURIComponent(lesson.id)}?key=${encodeURIComponent(boardKey)}`}
+            className={`cv-btn ${empty ? "" : "cv-btn--go"}`}
+          >
+            {t(lang, "board.open")}
+          </Link>
+          {!empty && (
+            <button type="button" className="cv-btn" onClick={() => downloadCsv(board)}>
+              {t(lang, "board.csv")}
+            </button>
+          )}
+        </div>
+      </header>
+
+      {empty ? (
+        <section className="cv-paper cv-bd__empty">
+          <h2>{t(lang, "board.none")}</h2>
+          <p>{tt(lang, "bd.empty.share")}</p>
+          <ClassLink lessonId={lesson.id} />
+        </section>
+      ) : (
+        <>
+          <section className="cv-paper cv-bd__first" aria-labelledby="cv-first">
+            <h2 id="cv-first">{allRight ? tt(lang, "bd.allright") : t(lang, "board.first")}</h2>
+            <ol>
+              {board.reteachOrder.map((id, i) => (
+                <ReteachRow key={id} board={board} pointId={id} place={i + 1} />
+              ))}
+            </ol>
+          </section>
+          <Grid board={board} />
+        </>
+      )}
+    </main>
+  );
+}
+
+type Answer = ClassBoard | "missing" | "failed";
+
+export function BoardScreen() {
+  const { id: rawId } = useParams<{ id: string }>();
+  const id = decodeURIComponent(rawId);
+  const key = useSearchParams().get("key") ?? "";
+  const [lang] = useLang();
+  const [tries, setTries] = useState(0);
+  const [fetched, setFetched] = useState<{ asked: string; answer: Answer } | null>(null);
+  const asked = `${id}?${key}#${tries}`;
+
+  useEffect(() => {
+    let live = true;
+    void getBoard(id, key).then((r) => {
+      if (!live) return;
+      // Only the server's own "not found" may say so; a dropped connection is a different sentence.
+      const answer = !isRouteError(r) ? r.board : r.code === "not_found" ? "missing" : "failed";
+      setFetched({ asked, answer });
+    });
+    return () => {
+      live = false;
+    };
+  }, [id, key, asked]);
+
+  const answer = fetched?.asked === asked ? fetched.answer : "loading";
+  return (
+    <div className="cv-page">
+      <TopBar title={typeof answer === "string" ? undefined : answer.lesson.title} />
+      {typeof answer !== "string" ? (
+        <BoardView board={answer} boardKey={key} />
+      ) : answer === "loading" ? (
+        <p className="cv-loading">{t(lang, "common.loading")}</p>
+      ) : (
+        <main className="cv-loading cv-bd__problem">
+          <h1>{answer === "missing" ? t(lang, "common.notfound") : tt(lang, "bd.failed")}</h1>
+          {answer === "missing" ? (
+            <>
+              <p>{tt(lang, "bd.badlink")}</p>
+              <Link href="/make" className="cv-btn">
+                {tt(lang, "bd.mine")}
+              </Link>
+            </>
+          ) : (
+            <button type="button" className="cv-btn cv-btn--go" onClick={() => setTries(tries + 1)}>
+              {tt(lang, "bd.retry")}
+            </button>
+          )}
+        </main>
+      )}
+    </div>
+  );
+}

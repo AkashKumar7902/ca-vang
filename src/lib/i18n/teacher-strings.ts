@@ -1,0 +1,155 @@
+import type { Lang, RouteError } from "@/lib/types";
+
+// Words only the two teacher screens use (/make and /board). Same rules as
+// strings.ts; Vietnamese addresses the teacher as "thầy cô".
+
+const vi = {
+  "mk.lead": "Đưa nội dung bài vào đây. Máy rút ra các ý chính và câu hỏi kiểm tra. Thầy cô đọc lại rồi gửi đường dẫn cho lớp.",
+  "mk.mine": "Bài của thầy cô",
+  "mk.mine.note": "Chỉ trình duyệt này nhớ danh sách.",
+  "mk.mine.more": "Xem thêm {n} bài",
+  "mk.mine.open": "Mở bảng lớp",
+  "mk.mine.copy": "Chép đường dẫn cho lớp",
+
+  "mk.source": "Tạo bài từ",
+  "mk.source.text": "Nội dung bài",
+  "mk.source.photo": "Ảnh trang sách",
+  "mk.source.topic": "Chỉ tên bài",
+  "mk.count": "{n}/{max} ký tự",
+  "mk.photo.label": "Chụp hoặc chọn một ảnh",
+  "mk.photo.hint": "Mỗi lần một trang, chụp thẳng và đủ sáng. Ảnh được thu nhỏ trên máy này trước khi gửi.",
+  "mk.photo.opening": "Đang mở ảnh…",
+  "mk.photo.ready": "Ảnh sẽ gửi: {w} × {h} điểm ảnh, {kb} KB",
+  "mk.photo.bad": "Không mở được ảnh này. Thầy cô thử ảnh JPEG hoặc PNG.",
+  "mk.topic.label": "Tên bài và lớp",
+  "mk.topic.ph": "Ví dụ: Vòng tuần hoàn của nước, lớp 4",
+  "mk.topic.hint": "Không có bài để đối chiếu, nên thầy cô cần đọc kĩ từng ý trước khi gửi.",
+  "mk.lang.vi": "Tiếng Việt",
+  "mk.lang.en": "Tiếng Anh",
+
+  "mk.fish": "Mình không được xem bài đâu. Các bạn dạy mình nhé!",
+  "mk.wait": "Thường mất 5 đến 15 giây. Thầy cô đừng đóng trang.",
+  "mk.wait.long": "Lần này lâu hơn thường lệ. Máy vẫn đang đọc.",
+
+  "mk.err.no_key": "Dịch vụ đọc bài chưa được kết nối, nên chưa tạo được bài học.",
+  "mk.err.rate_limited": "Có quá nhiều bài vừa được tạo từ mạng này. Thầy cô chờ khoảng 10 phút rồi bấm lại.",
+  "mk.err.daily_cap": "Hôm nay trang này đã tạo hết số bài cho phép. Thầy cô quay lại vào ngày mai.",
+  "mk.err.too_long": "Nội dung quá dài. Mỗi bài tối đa 12.000 ký tự, hoặc một ảnh dưới 4 MB.",
+  "mk.err.model_refused": "Máy từ chối đọc nội dung này. Thầy cô thử một đoạn khác.",
+  "mk.err.model_failed": "Chưa rút được ý chính. Thầy cô kiểm tra mạng rồi bấm lại, hoặc dùng đoạn dài hơn, ảnh rõ hơn.",
+  "mk.err.bad_request": "Chưa có nội dung đọc được. Thầy cô dán bài, chọn ảnh hoặc ghi tên bài.",
+  "mk.err.kept": "Chưa có bài học nào để gửi. Nội dung thầy cô nhập vẫn còn bên trên.",
+
+  "mk.done": "Bài học đã tạo xong",
+  "mk.done.lead": "Lớp sẽ nhận đúng {n} ý dưới đây. Thầy cô đối chiếu từng ý với bài của mình.",
+  "mk.done.jump": "Tới đường dẫn cho lớp",
+  "mk.noedit": "Bài đã tạo thì không sửa được. Nếu có ý sai, thầy cô chỉnh nội dung rồi tạo lại.",
+  "mk.unbacked": "Ý này không dựa trên câu nào trong bài của thầy cô.",
+  "mk.unbacked.topic": "Ý này do máy viết từ tên bài, không dựa trên bài của thầy cô.",
+  "mk.photo.read": "Chữ máy đọc được từ ảnh",
+  "mk.code": "Mã bài học",
+  "mk.class.open": "Mở thử như học sinh",
+  "mk.board.note": "Ai có đường dẫn này đều xem được tên và lời của học sinh. Thầy cô giữ lại, đừng gửi cho lớp.",
+  "mk.board.open": "Mở bảng lớp",
+  "mk.again": "Tạo bài khác",
+  "mk.copy.class": "Chép đường dẫn cho lớp",
+  "mk.copy.board": "Chép đường dẫn bảng lớp",
+  "mk.copy.failed": "Không chép được. Thầy cô bôi đen đường dẫn để chép.",
+
+  "bd.count.one": "1 học sinh đã dạy",
+  "bd.badlink": "Đường dẫn bảng lớp phải còn nguyên phần “?key=…” ở cuối.",
+  "bd.mine": "Xem các bài đã tạo trên máy này",
+  "bd.failed": "Chưa mở được bảng lớp. Thầy cô kiểm tra mạng rồi thử lại.",
+  "bd.retry": "Thử lại",
+  "bd.allright": "Cả lớp đã dạy đúng mọi ý.",
+  "bd.more": "Xem thêm {n} em dạy sai",
+  "bd.missed": "Em nào chưa nhắc tới?",
+  "bd.grid": "Từng học sinh",
+  "bd.key.right": "dạy đúng",
+  "bd.key.wrong": "dạy sai",
+  "bd.key.unknown": "chưa nhắc tới",
+  "bd.empty.share": "Gửi đường dẫn này cho lớp. Em nào dạy xong sẽ hiện ở đây.",
+};
+
+export type TeacherKey = keyof typeof vi;
+
+const en: Record<TeacherKey, string> = {
+  "mk.lead": "Put the lesson in here. The key ideas and quiz questions are pulled out. You check them, then send the link to your class.",
+  "mk.mine": "Your lessons",
+  "mk.mine.note": "Only this browser remembers the list.",
+  "mk.mine.more": "Show {n} more",
+  "mk.mine.open": "Open class board",
+  "mk.mine.copy": "Copy class link",
+
+  "mk.source": "Make it from",
+  "mk.source.text": "The lesson text",
+  "mk.source.photo": "A photo of the page",
+  "mk.source.topic": "Just a topic",
+  "mk.count": "{n}/{max} characters",
+  "mk.photo.label": "Take or choose one photo",
+  "mk.photo.hint": "One page at a time, straight and well lit. The photo is made smaller on this device before it is sent.",
+  "mk.photo.opening": "Opening the photo…",
+  "mk.photo.ready": "Photo to send: {w} × {h} pixels, {kb} KB",
+  "mk.photo.bad": "This photo could not be opened. Try a JPEG or PNG.",
+  "mk.topic.label": "Topic and grade",
+  "mk.topic.ph": "For example: The water cycle, grade 4",
+  "mk.topic.hint": "There is no text to check against, so read every idea carefully before you send it.",
+  "mk.lang.vi": "Vietnamese",
+  "mk.lang.en": "English",
+
+  "mk.fish": "I'm not allowed to see the lesson. The class has to teach me!",
+  "mk.wait": "This usually takes 5 to 15 seconds. Keep this page open.",
+  "mk.wait.long": "This one is slower than usual. Still reading.",
+
+  "mk.err.no_key": "The reading service is not connected, so no lesson could be made.",
+  "mk.err.rate_limited": "Too many lessons were just made from this network. Wait about 10 minutes, then press again.",
+  "mk.err.daily_cap": "This site has made all the lessons it may make today. Come back tomorrow.",
+  "mk.err.too_long": "That is too long. A lesson can have up to 12,000 characters, or one photo under 4 MB.",
+  "mk.err.model_refused": "The reading service refused this content. Try a different passage.",
+  "mk.err.model_failed": "The key ideas could not be read. Check your connection and press again, or use a longer text or a clearer photo.",
+  "mk.err.bad_request": "There is nothing to read yet. Paste a text, choose a photo or name a topic.",
+  "mk.err.kept": "There is no lesson to send yet. What you entered is still here.",
+
+  "mk.done": "Your lesson is made",
+  "mk.done.lead": "The class gets exactly these {n} ideas. Check each one against your text.",
+  "mk.done.jump": "Go to the class link",
+  "mk.noedit": "A made lesson cannot be edited. If an idea is wrong, change your text and make it again.",
+  "mk.unbacked": "This idea is not backed by any sentence in your text.",
+  "mk.unbacked.topic": "This idea was written from the topic alone. It is not backed by a text of yours.",
+  "mk.photo.read": "The words read from your photo",
+  "mk.code": "Lesson code",
+  "mk.class.open": "Try it as a pupil",
+  "mk.board.note": "Anyone with this link can see pupils' names and words. Keep it; do not send it to the class.",
+  "mk.board.open": "Open class board",
+  "mk.again": "Make another lesson",
+  "mk.copy.class": "Copy class link",
+  "mk.copy.board": "Copy board link",
+  "mk.copy.failed": "Could not copy. Select the link and copy it by hand.",
+
+  "bd.count.one": "1 pupil has taught",
+  "bd.badlink": "A class board link must keep its ending, the part that starts with “?key=”.",
+  "bd.mine": "See the lessons made on this device",
+  "bd.failed": "The class board could not be opened. Check your connection and try again.",
+  "bd.retry": "Try again",
+  "bd.allright": "The whole class taught every idea right.",
+  "bd.more": "Show {n} more who taught it wrong",
+  "bd.missed": "Who never mentioned it?",
+  "bd.grid": "Pupil by pupil",
+  "bd.key.right": "taught it right",
+  "bd.key.wrong": "taught it wrong",
+  "bd.key.unknown": "never mentioned it",
+  "bd.empty.share": "Send this link to the class. Each pupil appears here after teaching.",
+};
+
+const TABLE: Record<Lang, Record<TeacherKey, string>> = { vi, en };
+
+export function tt(lang: Lang, key: TeacherKey, vars?: Record<string, string | number>): string {
+  let s: string = TABLE[lang][key];
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
+  return s;
+}
+
+/** Making a lesson never answers "not_found"; if it ever does, it is a plain failure. */
+export function makeProblem(lang: Lang, code: RouteError["code"]): string {
+  return tt(lang, code === "not_found" ? "mk.err.model_failed" : `mk.err.${code}`);
+}

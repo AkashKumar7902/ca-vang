@@ -1,1 +1,289 @@
 /* make screen */
+
+.cv-mk {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 24px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+  gap: 20px;
+}
+.cv-mk :is(a, summary, input):focus-visible,
+.cv-bd :is(a, summary):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.cv-mk__head h1 {
+  font-size: 30px;
+  line-height: 1.2;
+}
+.cv-mk__head h1:focus {
+  outline: none; /* focused only so a screen reader starts reading here */
+}
+.cv-mk__head p {
+  margin-top: 6px;
+  max-width: 62ch;
+}
+.cv-mk__hint {
+  font-size: 14px;
+  color: var(--chalk-dim);
+}
+.cv-paper .cv-mk__hint {
+  color: var(--muted);
+}
+.cv-mk__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* lessons already made here */
+.cv-mk__mine {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--board-line);
+}
+.cv-mk__mine h2 {
+  font-size: 18px;
+}
+.cv-mk__mine ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-mk__mine li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 0;
+}
+.cv-mk__mine li > p {
+  flex: 1 1 240px;
+}
+.cv-mk__when {
+  display: block;
+  font-size: 14px;
+  color: var(--chalk-dim);
+}
+.cv-mk__mine summary,
+.cv-mk__read summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* the form */
+.cv-mk__form {
+  display: grid;
+  gap: 20px;
+}
+.cv-mk__form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.cv-mk__form legend,
+.cv-mk__field > label {
+  padding: 0;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.cv-mk__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cv-mk__choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 0 16px 0 12px;
+  border: 2px solid var(--grid);
+  border-radius: var(--r);
+  cursor: pointer;
+}
+.cv-mk__choices label:has(:checked) {
+  border-color: var(--text);
+  font-weight: 600;
+}
+.cv-mk__choices input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--text);
+}
+.cv-mk__field {
+  display: grid;
+  gap: 6px;
+}
+.cv-mk__field > label {
+  margin: 0;
+}
+.cv-mk__field textarea {
+  resize: vertical;
+}
+.cv-mk__form .cv-input:focus-visible,
+.cv-paper .cv-btn:focus-visible {
+  outline-color: var(--text);
+}
+.cv-mk__photo {
+  margin: 6px 0 0;
+}
+.cv-mk__photo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 260px;
+  border: 1px solid var(--muted);
+}
+.cv-mk__photo figcaption {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.cv-mk__error {
+  padding: 12px 16px;
+  border: 2px solid var(--text);
+  border-radius: var(--r);
+}
+
+/* while the lesson is being read */
+.cv-mk--working {
+  flex: 1;
+  align-content: center;
+  text-align: center;
+}
+.cv-mk--working .cv-fishbox {
+  gap: 18px;
+}
+.cv-mk__working {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* the made lesson: check on the left, links on the right */
+.cv-mk--made {
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 20px 32px;
+  align-items: start;
+}
+.cv-mk--made .cv-mk__head {
+  grid-column: 1 / -1;
+}
+.cv-mk__jump {
+  display: none;
+}
+.cv-mk__lesson h2 {
+  margin-bottom: 14px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.cv-mk__points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+.cv-mk__points li {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--grid);
+  border-radius: 10px;
+}
+.cv-mk__points h3 {
+  font-size: 18px;
+  line-height: 1.35;
+}
+.cv-mk__label {
+  font-size: 14px;
+  color: var(--muted);
+}
+.cv-mk__quote {
+  padding-left: 12px;
+  border-left: 3px solid var(--board-line);
+}
+.cv-mk__quote--none {
+  border-left-style: dashed;
+  font-weight: 600;
+}
+.cv-mk__read {
+  margin-top: 14px;
+}
+.cv-mk__read p {
+  white-space: pre-line;
+}
+.cv-mk__links {
+  display: grid;
+  gap: 18px;
+  position: sticky;
+  top: 12px;
+  scroll-margin-top: 12px;
+}
+.cv-mk__links h2 {
+  font-size: 18px;
+}
+.cv-mk__links .cv-paper {
+  padding: 20px 22px 22px;
+}
+.cv-mk__share {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+.cv-mk__code strong {
+  display: block;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+}
+.cv-mk__url {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.cv-mk__url--big {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.cv-mk__private {
+  display: grid;
+  gap: 10px;
+  padding: 18px 20px 20px;
+  border: 2px solid var(--board-line);
+  border-radius: var(--r);
+}
+.cv-mk__copyfail {
+  flex-basis: 100%;
+  font-size: 14px;
+}
+
+@media (max-width: 860px) {
+  .cv-mk {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 4px 12px 32px;
+  }
+  .cv-mk__head h1 {
+    font-size: 26px;
+  }
+  .cv-mk__jump {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+  .cv-mk__links {
+    position: static;
+  }
+  .cv-mk__form > .cv-btn {
+    width: 100%;
+  }
+}

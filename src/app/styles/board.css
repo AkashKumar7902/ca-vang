@@ -1,1 +1,246 @@
 /* board screen */
+
+.cv-bd {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.cv-bd__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.cv-bd__head > div:first-child {
+  flex: 1 1 340px;
+}
+.cv-bd__head h1 {
+  font-size: 26px;
+  line-height: 1.2;
+}
+.cv-bd__sample {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 12px;
+  border: 2px dashed var(--chalk);
+  border-radius: 8px;
+  font-weight: 600;
+}
+.cv-bd h2 {
+  font-size: 20px;
+}
+
+/* what to re-teach */
+.cv-bd__first {
+  padding: 18px 26px 8px;
+}
+.cv-bd__first ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-bd__point {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px 24px;
+  align-items: start;
+  padding: 12px 0;
+}
+.cv-bd__point + .cv-bd__point {
+  border-top: 1px solid var(--grid);
+}
+.cv-bd__what h3 {
+  font-size: 17px;
+  line-height: 1.35;
+}
+.cv-bd__counts {
+  margin: 4px 0 6px;
+}
+.cv-bd__counts span + span::before {
+  content: " · ";
+  color: var(--text);
+  font-weight: 400;
+}
+.cv-bd__n--wrong {
+  color: var(--pen);
+  font-weight: 700;
+}
+.cv-bd__bar {
+  display: flex;
+  height: 10px;
+  max-width: 420px;
+  border: 1px solid var(--text);
+}
+.cv-bd__bar i {
+  flex-basis: 0;
+}
+.cv-bd__bar i + i:not([hidden]) {
+  border-left: 1px solid var(--text);
+}
+.cv-bd__part--wrong {
+  background: var(--pen);
+}
+.cv-bd__part--right {
+  background: var(--chalk-dim);
+}
+.cv-bd summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.cv-bd__said {
+  padding: 8px 16px 10px;
+  border-radius: 8px;
+  background: var(--board);
+  color: var(--chalk);
+}
+.cv-bd__said p {
+  font-size: 13px;
+  color: var(--chalk-dim);
+}
+.cv-bd__said ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-bd__said li {
+  overflow-wrap: anywhere;
+}
+.cv-bd__said q {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.cv-bd__said li span {
+  font-size: 14px;
+  color: var(--chalk-dim);
+  white-space: nowrap;
+}
+
+/* pupil by pupil */
+.cv-bd__grid {
+  padding: 18px 26px 24px;
+}
+.cv-bd__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  margin: 4px 0 10px;
+  font-size: 14px;
+}
+.cv-bd__scroll {
+  position: relative; /* keeps the words for screen readers inside this box */
+  overflow-x: auto;
+}
+.cv-bd__scroll:focus-visible {
+  outline: 3px solid var(--text);
+}
+.cv-bd table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.cv-bd th,
+.cv-bd td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--grid);
+  text-align: center;
+}
+.cv-bd thead th {
+  min-width: 92px;
+  vertical-align: bottom;
+  border-bottom: 2px solid var(--text);
+  font-size: 14px;
+  line-height: 1.25;
+}
+.cv-bd th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 190px;
+  padding-left: 0;
+  background: var(--paper);
+  text-align: left;
+}
+.cv-bd tbody th {
+  font-weight: 500;
+}
+.cv-bd__name {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cv-bd__own {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.cv-bd__own--read_aloud {
+  color: var(--text);
+  font-weight: 600;
+}
+.cv-bd__mark {
+  font-size: 18px;
+  font-weight: 700;
+}
+.cv-bd__mark--quiet {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.cv-bd__mark--wrong {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--pen);
+  border-radius: 50%;
+  color: var(--pen);
+}
+
+.cv-bd__empty {
+  display: grid;
+  gap: 8px;
+  justify-self: center;
+  width: min(560px, 100%);
+}
+.cv-bd__problem {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.cv-bd__problem h1 {
+  font-size: 22px;
+  color: var(--chalk);
+}
+
+@media (max-width: 860px) {
+  .cv-bd {
+    padding: 0 12px 32px;
+    gap: 14px;
+  }
+  .cv-bd__head h1 {
+    font-size: 22px;
+  }
+  .cv-bd__first,
+  .cv-bd__grid {
+    padding: 14px 14px 12px;
+  }
+  .cv-bd__point {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cv-bd th:first-child {
+    min-width: 132px;
+    max-width: 132px;
+    padding-right: 10px;
+    border-right: 1px solid var(--grid);
+  }
+}
