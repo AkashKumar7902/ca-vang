@@ -947,3 +947,36 @@ table.m td.n {
 .three + .bottom-line {
   margin-top: 26px;
 }
+
+/* A picture that does not exist yet: its frame and caption are left out, and the text takes the width. */
+figure.no-picture {
+  display: none;
+}
+.two:has(> figure.no-picture) {
+  grid-template-columns: 1fr;
+}
+.two:has(> figure.no-picture) .points {
+  max-width: 1060px;
+  gap: 26px;
+  font-size: 25px;
+}
+.two:has(> figure.no-picture) .points small {
+  font-size: 17px;
+}
+.fishbox:has(> figure.no-picture) {
+  align-self: center;
+}
+
+/* Business slide, second row: one school, one free class, and what the pilot measures first. */
+.row3 + .plans {
+  margin-top: 36px;
+}
+.row3 + .plans .plan {
+  padding: 18px 22px 20px;
+}
+.row3 + .plans .price {
+  font-size: 34px;
+}
+.row3 + .plans .plan p {
+  font-size: 15.5px;
+}

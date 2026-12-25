@@ -1,6 +1,6 @@
 # Putting the app on Vercel
 
-Run everything from the repository's top folder, in this order. Written 26 Dec 2026 from the help of the installed CLI (69.10.0) and the Vercel docs of that day. **None of these commands has been run**: nobody was logged in to Vercel on this machine. Steps marked **(unverified)** rest on something the docs leave open.
+Run everything from the repository's top folder, in this order. Written 26 Dec 2026 from the help of the installed CLI (69.10.0) and the Vercel docs of that day. **As of that day none of these commands has been run**; the status table in the [README](../README.md) says where the public address stands now. Steps marked **(unverified)** rest on something the docs leave open.
 
 ## 1. Log in and link the project
 
@@ -49,7 +49,7 @@ Time limits: a new instance waits at most 2.5 seconds for the other instances' c
 
 ## 3. The model key
 
-This passes the key from its file to Vercel without showing it. Do not use `--value`: it would leave the key in the shell history.
+These lines pass the key from its file, kept outside the repository, to Vercel without showing it. Do not use `--value`: it would leave the key in the shell history.
 
 ```bash
 scripts/with-key.sh sh -c 'test -n "$ANTHROPIC_API_KEY" && echo "key found"'
@@ -65,9 +65,9 @@ Each command asks for the value. A changed setting takes effect with the next de
 
 | Variable | Without it |
 | --- | --- |
-| `AGORA_APP_ID`, `AGORA_APP_CERTIFICATE` | The live room works only between tabs of one browser. Where to get them: `docs/AGORA.md` |
+| `AGORA_APP_ID`, `AGORA_APP_CERTIFICATE` | The room for online classes links only tabs of one browser. Where to get them: [AGORA.md](AGORA.md) |
 | `CAVANG_CAP_LIVE` | 3000 live readings a day, about US$1.50 |
-| `CAVANG_CAP_AUDIT` | 250 re-reads before the quiz a day, about US$2.75 |
+| `CAVANG_CAP_AUDIT` | 250 re-reads before the quiz a day, about US$3.75 |
 | `CAVANG_CAP_LESSON` | 40 lessons made a day, about US$1.20 |
 | `CAVANG_CAP_REPORT` | 150 pupils' reports stored a day. No model cost; it protects the Blob quota |
 | `CAVANG_STORE` | `blob` when a store is connected, otherwise `memory` |
@@ -83,11 +83,12 @@ A cap of `0` switches that kind of call off. The day starts at midnight in Vietn
 ## 5. Deploy
 
 ```bash
+mkdir -p public && cp pitch/ca-vang-deck.pdf public/deck.pdf
 vercel deploy --dry
 vercel deploy --prod
 ```
 
-The first uploads nothing and shows which files would go: `.data/` and any `.env` file must not be among them. The second prints the deployment's address. Give people the project's production domain (`vercel project inspect` or the dashboard), not that long generated address: under Vercel's Standard Protection the generated one asks for a Vercel login.
+The first line puts the pitch deck where the site serves it, at `/deck.pdf`; do it again whenever the deck is rebuilt. The second uploads nothing and shows which files would go: `public/deck.pdf` must be among them, `.data/` and any `.env` file must not. The third prints the deployment's address. Give people the project's production domain (`vercel project inspect` or the dashboard), not that long generated address: under Vercel's Standard Protection the generated one asks for a Vercel login.
 
 ## 6. Check the live address
 
@@ -98,6 +99,8 @@ curl -s https://YOUR-DOMAIN/api/health
 - [ ] It says `"model":"connected"` and `"store":"blob"`, and `dailyCapLeft` is 3000 or a little less. This does **not** prove the store works: `"blob"` only means the variables are set, and counter errors are not shown. The script below is the proof.
   - `"memory"`: the store is not connected to Production. Connect it, then deploy again.
   - `"file"`: the project hides Vercel's own variables. Tick "Enable access to System Environment Variables" under Environment Variables in the dashboard, then deploy again.
+- [ ] `https://YOUR-DOMAIN/deck.pdf` opens the deck. That address goes into the contest text ([SUBMISSION.md](SUBMISSION.md)).
+- [ ] The try-out button on the first screen reaches a marked paper.
 - [ ] Make a lesson from a text, and one from a phone photo.
 - [ ] Open the class link in a private window. The lesson is there.
 - [ ] In that window, teach a few sentences and finish the quiz.

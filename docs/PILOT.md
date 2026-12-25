@@ -8,7 +8,7 @@ The goldfish's paper shows what a child could explain, traced to the child's own
 
 ## Who, where, how long
 
-Three classes of pupils aged 9 to 12 in Ho Chi Minh City, in a private school or an English centre, for two weeks, each with its own teacher and its own lessons. Before the first session: written consent from the school and from a parent of each pupil. Our server receives text only and stores no audio, and the trial adds no recording.
+Three classes of pupils aged 9 to 12 in Ho Chi Minh City, in a private school or an English centre, for two weeks, each with its own teacher and its own lessons. Before the first session: written consent from the school and from a parent of each pupil. They are told where the words go: as text to our server and on to the Anthropic API to be read, and, when a child speaks in Chrome, as audio to Google's speech recognition. Our server stores no audio, and the trial adds no recording.
 
 Our one ask is an introduction to the first of those classes. Cá Vàng is looking for its first classroom.
 
@@ -16,7 +16,7 @@ Our one ask is an introduction to the first of those classes. Cá Vàng is looki
 
 1. **Do the goldfish's marks match the teacher's?** The teacher reads the same words the goldfish was given and marks each key idea, taught right, taught wrong or never taught, without seeing the goldfish's paper. We count the key ideas on which the two agree and list every one on which they differ.
 2. **How many spoken sentences are misheard?** This comes first, because no person has yet taught the goldfish by voice. An adult sits beside the pupil and ticks each sentence: heard as said, heard with its meaning changed, or lost.
-3. **How many children only read the page aloud?** The teacher counts them, and we compare that count with the product's own label, "mostly read aloud".
+3. **How many children only read the page aloud?** The teacher counts them, and we compare that count with the product's own label, "Mostly read aloud from the page".
 4. **Would the school pay, and what for?** At the end we ask the owner or principal whether they would pay 25,000 ₫ a pupil a month, and why or why not. We write the answer down as it is given.
 
 ## What would prove it wrong
