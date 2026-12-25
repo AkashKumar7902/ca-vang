@@ -1,6 +1,6 @@
 {
   "lessonId": "PLANT-1002",
-  "recordedAt": "2026-12-25T21:12:26.535Z",
+  "recordedAt": "2026-12-25T21:39:06.175Z",
   "speakerName": "Sample pupil",
   "turns": [
     {
@@ -16,7 +16,7 @@
             "utteranceId": "u1",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798233146543,
+            "at": 1798234746186,
             "source": "live"
           }
         ],
@@ -28,15 +28,15 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1333,
+        "ms": 1278,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1333,
+          "ms": 1278,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
           "lineReplaced": true,
-          "lineRefusedFor": "many_questions"
+          "lineRefusedFor": "unsaid_word"
         }
       }
     },
@@ -49,11 +49,11 @@
             "pointId": "k1",
             "verdict": "wrong",
             "quote": "Plants eat the soil, that's their food",
-            "fishBelieves": "Plants eat the soil, and that soil is their food.",
+            "fishBelieves": "Plants eat soil, and soil is their food.",
             "utteranceId": "u2",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798233147893,
+            "at": 1798234747476,
             "source": "live"
           }
         ],
@@ -65,15 +65,15 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1127,
+        "ms": 1074,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1127,
+          "ms": 1074,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
           "lineReplaced": true,
-          "lineRefusedFor": "unsaid_word"
+          "lineRefusedFor": "challenge"
         }
       }
     },
@@ -86,11 +86,11 @@
             "pointId": "k2",
             "verdict": "right",
             "quote": "The green stuff in a leaf catches the sunshine, that's how it gets energy",
-            "fishBelieves": "The green stuff in a leaf catches sunshine to get energy.",
+            "fishBelieves": "The green stuff in leaves catches sunshine to get energy.",
             "utteranceId": "u3",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798233149030,
+            "at": 1798234748564,
             "source": "live"
           }
         ],
@@ -102,15 +102,15 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1135,
+        "ms": 1201,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1135,
+          "ms": 1201,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
           "lineReplaced": true,
-          "lineRefusedFor": "unsaid_word"
+          "lineRefusedFor": "challenge"
         }
       }
     },
@@ -127,15 +127,15 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1002,
+        "ms": 902,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1002,
+          "ms": 902,
           "proposed": 0,
           "kept": 0,
           "thrownOut": {},
           "lineReplaced": true,
-          "lineRefusedFor": "many_questions"
+          "lineRefusedFor": "unsaid_word"
         }
       }
     },
@@ -148,31 +148,29 @@
             "pointId": "k4",
             "verdict": "wrong",
             "quote": "there's carbon dioxide too",
-            "fishBelieves": "Carbon dioxide is just there too, but I don't know where it comes in.",
+            "fishBelieves": "There's carbon dioxide too.",
             "utteranceId": "u5",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798233151190,
+            "at": 1798234750693,
             "source": "live"
           }
         ],
         "rejected": [],
         "reply": {
-          "mood": "curious",
-          "text": "And then what?",
-          "asksAbout": null,
-          "replaced": true
+          "mood": "confused",
+          "text": "You said the leaves catch sunshine. Where does the plant get the carbon dioxide from?",
+          "asksAbout": "k4"
         },
         "model": "claude-haiku-5-5",
-        "ms": 1161,
+        "ms": 1150,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1161,
+          "ms": 1150,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
-          "lineReplaced": true,
-          "lineRefusedFor": "unsaid_word"
+          "lineReplaced": false
         }
       }
     }
@@ -188,7 +186,7 @@
         "utteranceId": "u2",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798233152359,
+        "at": 1798234751854,
         "source": "audit"
       },
       {
@@ -199,28 +197,28 @@
         "utteranceId": "u3",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798233152359,
+        "at": 1798234751854,
         "source": "audit"
       },
       {
         "pointId": "k3",
         "verdict": "right",
         "quote": "The roots drink water from the ground, and it climbs up the stem to the leaves",
-        "fishBelieves": "Roots drink water from the ground, and it climbs up the stem to the leaves.",
+        "fishBelieves": "Roots drink water from the ground and it climbs up the stem to the leaves.",
         "utteranceId": "u1",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798233152359,
+        "at": 1798234751854,
         "source": "audit"
       }
     ],
     "rejected": [],
     "reply": null,
     "model": "claude-opus-5-6",
-    "ms": 2349,
+    "ms": 2186,
     "counts": {
       "model": "claude-opus-5-6",
-      "ms": 2349,
+      "ms": 2186,
       "proposed": 3,
       "kept": 3,
       "thrownOut": {},

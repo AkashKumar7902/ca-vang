@@ -1,6 +1,6 @@
 // The gate between what the model says it heard and what the goldfish believes.
 import type { Claim, Lesson, ProposedClaim, RejectedClaim, Session, Utterance } from "../types";
-import { plainBelief } from "./mouth";
+import { notebookLine } from "./mouth";
 import { findQuote, words } from "./text";
 
 export function checkClaims(
@@ -34,13 +34,18 @@ export function checkClaims(
       rejected.push({ claim, reason: "empty_belief" });
       continue;
     }
+    const fishBelieves = notebookLine(claim, lesson, utterances, said.text);
+    if (fishBelieves === null) {
+      rejected.push({ claim, reason: "unsure_belief" });
+      continue;
+    }
     byPoint.delete(claim.pointId); // so the order follows the later claim
     byPoint.set(claim.pointId, {
       // Fields are listed one by one so that nothing extra the model sent is carried along.
       pointId: claim.pointId,
       verdict: claim.verdict,
       quote: claim.quote,
-      fishBelieves: plainBelief(claim.fishBelieves),
+      fishBelieves,
       utteranceId: said.id,
       speakerId: said.speakerId,
       speakerName: said.speakerName,

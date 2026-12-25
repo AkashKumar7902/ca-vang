@@ -65,7 +65,8 @@ export type RejectReason =
   | "unknown_point" // pointId is not in the lesson
   | "quote_not_found" // quote is not a span of any utterance
   | "quote_too_short" // fewer than 2 words
-  | "empty_belief";
+  | "empty_belief"
+  | "unsure_belief"; // the belief says the goldfish does not know, or asks: nothing was taught
 
 export interface RejectedClaim {
   claim: ProposedClaim;

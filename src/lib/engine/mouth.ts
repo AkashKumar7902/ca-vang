@@ -1,7 +1,8 @@
-// The fence on the goldfish's own mouth. The model writes a line; this code
-// lets it out only if it uses no lesson word that nobody has said yet and does not
-// hold the child's words up against them. A line that fails is replaced by one
-// written here, which carries no lesson content.
+// The fence on the goldfish's own mouth and notebook. The model writes a line; this
+// code lets it out only if it uses no lesson word that nobody has said yet and does
+// not hold the child's words up against them. A spoken line that fails is replaced by
+// one written here, which carries no lesson content; a notebook line that fails is
+// replaced by the child's own words (see notebookLine).
 // It works on words: a hint built only from the child's own words, or from a
 // synonym the lesson does not use, still passes.
 import type { Lang, Lesson, LineRefusal } from "../types";
@@ -56,13 +57,26 @@ function contentWords(text: string, lang: Lang): string[] {
   return words(phrases ? spaced.replace(phrases, " ") : spaced).filter((w) => !EMPTY_WORDS[lang].has(w));
 }
 
+/** Northern or bookish words and the southern ones a child says for them: a lesson word in either form gives nothing away once the other was said. */
+const SAME_WORD: Record<string, string> = {
+  vào: "vô", rơi: "rớt", nghìn: "ngàn", sang: "qua", vỡ: "bể", lớn: "bự", to: "bự", nhanh: "lẹ",
+};
+
+/** One form for words that differ only by dialect (vi) or by a final s (en). */
+function sameForm(word: string, lang: Lang): string {
+  if (lang === "vi") return SAME_WORD[word] ?? word;
+  if (word.length < 4 || word.endsWith("ss")) return word;
+  return word.replace(/(?<=ch|sh|ss|x)es$|s$/, "");
+}
+
 type Said = readonly { text: string }[];
 
 /** Lesson words in the line that nobody has said. The lesson's words are those of its title, ideas and quiz questions. */
 export function unsaidWords(line: string, lesson: Lesson, said: Said): string[] {
-  const secret = new Set([lesson.title, ...lesson.keyPoints.flatMap((k) => [k.text, k.question])].flatMap((t) => contentWords(t, lesson.lang)));
-  const heard = new Set(said.flatMap((u) => words(u.text)));
-  return [...new Set(contentWords(line, lesson.lang))].filter((w) => secret.has(w) && !heard.has(w));
+  const form = (w: string) => sameForm(w, lesson.lang);
+  const secret = new Set([lesson.title, ...lesson.keyPoints.flatMap((k) => [k.text, k.question])].flatMap((t) => contentWords(t, lesson.lang)).map(form));
+  const heard = new Set(said.flatMap((u) => words(u.text)).map(form));
+  return [...new Set(contentWords(line, lesson.lang))].filter((w) => secret.has(form(w)) && !heard.has(form(w)));
 }
 
 /** Matched against the line in lower case, words one space apart, any punctuation as " , ". */
@@ -154,4 +168,56 @@ export function plainBelief(line: string): string {
   if (rest === text || !/[\p{L}\p{N}]/u.test(rest)) return line;
   const [first] = rest;
   return first.toLocaleUpperCase("vi") + rest.slice(first.length);
+}
+
+/**
+ * Northern particles in the model's Vietnamese, in their southern form. "thế" is
+ * changed only where it stands for "vậy": not in "thế giới", "như thế", "thay thế".
+ */
+export function southern(line: string): string {
+  return line
+    .normalize("NFC")
+    .replace(/(?<![\p{L}\p{M}])(n)hé(?![\p{L}\p{M}])/giu, "$1ha")
+    .replace(/(?<![\p{L}\p{M}])nhỉ(?=\s*[?？])/giu, "ta") // wondering: "đi đâu ta?"
+    .replace(/(?<![\p{L}\p{M}])nhỉ(?![\p{L}\p{M}])/giu, "ha")
+    .replace(/(?<=(?:^|[.,!?…:;])\s*)(t)hế(?= (?!(?:giới|gian|kỷ|kỉ|hệ|nào|lực|trận|năng|mạnh|chiến|vận|cờ|đứng)(?![\p{L}\p{M}])))/giu, (_, t) => (t === "T" ? "Vậy" : "vậy"))
+    .replace(/(?<=(?<![\p{L}\p{M}])(?:sao|gì|đâu|nào|ai) )thế(?=\s*(?:$|\p{P}|hả|bạn))/giu, "vậy");
+}
+
+/** Both are matched against normalize()d text with a space at each end, so "don't" reads "don t". */
+const UNSURE: Record<Lang, RegExp> = {
+  vi: / (không|hông|hong|hổng|chưa|chẳng|chả|đâu)( (có|ai|được|hề|nghe|bạn))* (biết|rõ|hiểu|chắc|nhớ|nói|kể|dạy|nhắc) | (mình|tôi) (chỉ|mới)( (chỉ|mới))* biết /,
+  en: / ((do|does|did|have|has|is|am|are|was)( not|n ?t| n ?t)|cannot|can ?t|never|nobody|no one|not)( (has|have|yet|really|quite|even|been))* (know|understand|remember|sure|certain|clear|say|said|tell|told|teach|taught|mention|mentioned) | (unsure|unclear|no idea|(all|only) (that )?(i|we) (really )?know) /,
+};
+const ADDED: Record<Lang, RegExp> = {
+  vi: / (không|hông|hong|hổng|chẳng|chả|chưa|chứ|thay vì|giờ|có lẽ|hình như|chắc là|bạn (ấy )?(nói|kể|dạy|giảng|bảo)) /,
+  en: / (not|n t|dont|doesnt|isnt|arent|cant|wont|didnt|cannot|no|never|nobody|nothing|without|instead|rather|now|anymore|maybe|perhaps|probably|might|the child|you (said|told|taught)) /,
+};
+
+/**
+ * What goes in the notebook for a claim, or null when the claim must be refused.
+ * The notebook is open while the child teaches, so its wording may not give the marks away.
+ * - "..., but I do not know how" is the model's own sign that nothing was taught. Refused,
+ *   unless the quoted words are themselves about not knowing ("giặc không biết có cọc").
+ * - A lesson word nobody has said, or a "not from eating dirt" the child did not say in
+ *   that sentence, is the model's addition. The child did teach something, so the mark
+ *   stands and the notebook holds the child's words as they were said.
+ */
+export function notebookLine(claim: { quote: string; fishBelieves: string }, lesson: Lesson, said: Said, sentence: string): string | null {
+  const { lang } = lesson;
+  const flat = (t: string) => ` ${normalize(t)} `;
+  const belief = flat(claim.fishBelieves);
+  if (/[?？]/.test(claim.fishBelieves) || (UNSURE[lang].test(belief) && !UNSURE[lang].test(flat(claim.quote)))) return null;
+
+  const line = plainBelief(claim.fishBelieves);
+  const added = ADDED[lang].test(belief) && !ADDED[lang].test(flat(sentence)) && !UNSURE[lang].test(flat(sentence));
+  if (added || unsaidWords(line, lesson, said).length > 0) return ownWordsLine(claim.quote);
+  return lang === "vi" ? southern(line) : line;
+}
+
+/** The child's words as a sentence: a capital, a full stop, nothing else changed. */
+function ownWordsLine(quote: string): string {
+  const text = quote.normalize("NFC").replace(/^[\s\p{P}]+|[\s\p{P}]+$/gu, "");
+  const [first = ""] = text;
+  return `${first.toLocaleUpperCase("vi")}${text.slice(first.length)}.`;
 }

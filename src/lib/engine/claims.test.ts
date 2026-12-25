@@ -22,6 +22,7 @@ describe("checkClaims", () => {
     ["one word", propose("k1", "mây."), "quote_too_short"],
     ["unknown point", propose("k9", "bốc hơi lên"), "unknown_point"],
     ["empty belief", { ...propose("k1", "bốc hơi lên"), fishBelieves: "  " }, "empty_belief"],
+    ["unsure", { ...propose("k1", "bốc hơi lên"), fishBelieves: "Nước bốc hơi, còn đi đâu thì mình chưa biết." }, "unsure_belief"],
   ])("rejects a claim that is %s", (_, claim, reason) => {
     expect(check(claim)).toEqual({ accepted: [], rejected: [{ claim, reason }] });
   });

@@ -1,6 +1,6 @@
 {
   "lessonId": "NUOC-1001",
-  "recordedAt": "2026-12-25T21:12:16.480Z",
+  "recordedAt": "2026-12-25T21:38:55.936Z",
   "speakerName": "Bạn mẫu",
   "turns": [
     {
@@ -12,11 +12,11 @@
             "pointId": "k1",
             "verdict": "right",
             "quote": "nước ở sông ở biển nó bay hơi lên trời, càng nóng càng bay lẹ",
-            "fishBelieves": "Nước ở sông, ở biển bay hơi lên trời, trời càng nóng thì bay càng nhanh.",
+            "fishBelieves": "Nước ở sông, biển bay hơi lên trời, trời càng nóng thì bay hơi càng nhanh.",
             "utteranceId": "u1",
             "speakerId": "me",
             "speakerName": "Bạn mẫu",
-            "at": 1798233136521,
+            "at": 1798234736010,
             "source": "live"
           }
         ],
@@ -28,10 +28,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1569,
+        "ms": 1338,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1569,
+          "ms": 1338,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
@@ -53,7 +53,7 @@
             "utteranceId": "u2",
             "speakerId": "me",
             "speakerName": "Bạn mẫu",
-            "at": 1798233138116,
+            "at": 1798234737368,
             "source": "live"
           }
         ],
@@ -65,10 +65,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1339,
+        "ms": 1311,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1339,
+          "ms": 1311,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
@@ -86,22 +86,22 @@
             "pointId": "k3",
             "verdict": "wrong",
             "quote": "Mưa xong thì nước chảy ra sông ra biển nè",
-            "fishBelieves": "Mưa rồi nước chảy ra sông ra biển, còn một ít thấm xuống đất.",
+            "fishBelieves": "Mưa xong thì nước chảy ra sông và biển.",
             "utteranceId": "u3",
             "speakerId": "me",
             "speakerName": "Bạn mẫu",
-            "at": 1798233139507,
+            "at": 1798234738695,
             "source": "live"
           },
           {
             "pointId": "k4",
             "verdict": "right",
             "quote": "Mưa xong thì nước chảy ra sông ra biển nè, còn một ít thấm xuống đất",
-            "fishBelieves": "Mưa xong nước chảy ra sông ra biển, còn một ít thấm xuống đất.",
+            "fishBelieves": "Nước mưa chảy ra sông và biển, còn một ít thấm xuống đất.",
             "utteranceId": "u3",
             "speakerId": "me",
             "speakerName": "Bạn mẫu",
-            "at": 1798233139507,
+            "at": 1798234738695,
             "source": "live"
           }
         ],
@@ -113,15 +113,15 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1568,
+        "ms": 1813,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1568,
+          "ms": 1813,
           "proposed": 2,
           "kept": 2,
           "thrownOut": {},
           "lineReplaced": true,
-          "lineRefusedFor": "unsaid_word"
+          "lineRefusedFor": "many_questions"
         }
       }
     },
@@ -138,25 +138,38 @@
             "utteranceId": "u2",
             "speakerId": "me",
             "speakerName": "Bạn mẫu",
-            "at": 1798233141091,
+            "at": 1798234740523,
+            "source": "live"
+          },
+          {
+            "pointId": "k4",
+            "verdict": "right",
+            "quote": "Mưa xong thì nước chảy ra sông ra biển nè, còn một ít thấm xuống đất",
+            "fishBelieves": "Nước mưa chảy ra sông, ra biển, và một ít thấm xuống đất.",
+            "utteranceId": "u3",
+            "speakerId": "me",
+            "speakerName": "Bạn mẫu",
+            "at": 1798234740523,
             "source": "live"
           }
         ],
         "rejected": [],
         "reply": {
           "mood": "curious",
-          "text": "Vậy khói lên cao rồi tụ lại thì giống hơi nước ở chỗ nào hả bạn?",
-          "asksAbout": "k2"
+          "text": "Mình chưa hiểu chỗ này. Bạn nói lại cách khác được không?",
+          "asksAbout": null,
+          "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1446,
+        "ms": 1721,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1446,
-          "proposed": 1,
-          "kept": 1,
+          "ms": 1721,
+          "proposed": 2,
+          "kept": 2,
           "thrownOut": {},
-          "lineReplaced": false
+          "lineReplaced": true,
+          "lineRefusedFor": "many_questions"
         }
       }
     },
@@ -164,20 +177,18 @@
       "text": "À, còn có vòng tuần hoàn của nước nữa đó",
       "answer": {
         "ok": true,
-        "claims": [
+        "claims": [],
+        "rejected": [
           {
-            "pointId": "k5",
-            "verdict": "wrong",
-            "quote": "còn có vòng tuần hoàn của nước nữa đó",
-            "fishBelieves": "Có vòng tuần hoàn của nước nhưng chưa biết nó là gì.",
-            "utteranceId": "u5",
-            "speakerId": "me",
-            "speakerName": "Bạn mẫu",
-            "at": 1798233142549,
-            "source": "live"
+            "claim": {
+              "pointId": "k5",
+              "verdict": "right",
+              "quote": "còn có vòng tuần hoàn của nước nữa đó",
+              "fishBelieves": "Mình biết có một vòng tuần hoàn của nước, nhưng chưa biết nó là gì."
+            },
+            "reason": "unsure_belief"
           }
         ],
-        "rejected": [],
         "reply": {
           "mood": "curious",
           "text": "Rồi sao nữa bạn?",
@@ -185,13 +196,15 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1377,
+        "ms": 1303,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1377,
+          "ms": 1303,
           "proposed": 1,
-          "kept": 1,
-          "thrownOut": {},
+          "kept": 0,
+          "thrownOut": {
+            "unsure_belief": 1
+          },
           "lineReplaced": true,
           "lineRefusedFor": "unsaid_word"
         }
@@ -209,7 +222,7 @@
         "utteranceId": "u1",
         "speakerId": "me",
         "speakerName": "Bạn mẫu",
-        "at": 1798233143936,
+        "at": 1798234743577,
         "source": "audit"
       },
       {
@@ -220,7 +233,7 @@
         "utteranceId": "u2",
         "speakerId": "me",
         "speakerName": "Bạn mẫu",
-        "at": 1798233143936,
+        "at": 1798234743577,
         "source": "audit"
       },
       {
@@ -231,17 +244,17 @@
         "utteranceId": "u3",
         "speakerId": "me",
         "speakerName": "Bạn mẫu",
-        "at": 1798233143936,
+        "at": 1798234743577,
         "source": "audit"
       }
     ],
     "rejected": [],
     "reply": null,
     "model": "claude-opus-5-6",
-    "ms": 2595,
+    "ms": 2591,
     "counts": {
       "model": "claude-opus-5-6",
-      "ms": 2595,
+      "ms": 2591,
       "proposed": 3,
       "kept": 3,
       "thrownOut": {},

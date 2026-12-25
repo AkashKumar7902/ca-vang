@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { BRAND } from "../brand";
 import { checkClaims } from "../engine/claims";
-import { codeLine, refusals } from "../engine/mouth";
+import { codeLine, refusals, southern } from "../engine/mouth";
 import type { Claim, FishReply, LineRefusal, ListenCounts, ListenRequest, ListenResponse, ProposedClaim, RejectedClaim, RouteError } from "../types";
 import { callModel } from "./call";
 import { MODEL_CONFIG, type ModelConfig } from "./config";
@@ -99,7 +99,7 @@ export async function listen(
 
   let reply: FishReply | null = null;
   let refusedFor: LineRefusal | undefined;
-  const line = text.trim();
+  const line = lesson.lang === "vi" ? southern(text.trim()) : text.trim();
   if (line) {
     refusedFor = refusals(line, lesson, utterances)[0];
     if (refusedFor) {
