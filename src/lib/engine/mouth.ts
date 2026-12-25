@@ -78,16 +78,41 @@ export function unsaidWords(line: string, lang: Lang, said: Said): string[] {
   return [...new Set(contentWords(line, lang))].filter((w) => !heard.has(sameForm(w, lang)));
 }
 
+/** "không khí" (air) holds no "not". A "not" at the very end ("ăn đất đâu", "là khói không") is about its whole clause. */
+const NOT: Record<Lang, RegExp> = {
+  vi: / (?:không(?! khí )|hông|hong|hổng|hỏng|chẳng|chả|chưa|đâu)(?= )/,
+  en: / (?:not|\p{L}*n t|dont|doesnt|isnt|arent|cant|wont|didnt|cannot|no|never|nobody|nothing|without)(?= )/u,
+};
+const CLAUSE_END: Record<Lang, RegExp> = {
+  vi: /[,;:.!?…\n]+|\s(?:mà|nhưng|chứ)(?=\s)/iu,
+  en: /[,;:.!?…\n]+|\s(?:but|because)(?=\s)/iu,
+};
+
+/** The words that a "not" is about: those after it in its clause. */
+function deniedWords(text: string, lang: Lang): Set<string> {
+  return new Set(
+    text.split(CLAUSE_END[lang]).flatMap((clause) => {
+      const said = ` ${normalize(clause)} `;
+      const not = NOT[lang].exec(said);
+      if (!not) return [];
+      const after = contentForms(said.slice(not.index + not[0].length), lang);
+      return after.length > 0 ? after : contentForms(said, lang);
+    }),
+  );
+}
+
 /**
  * True when the text says nothing the earlier words did not: every word that carries
- * something is among them, and it does not add a "not". One word alone is no repeat.
+ * something is among them, and what one of the two denies the other does not state.
+ * One word alone is no repeat.
  */
 export function repeats(text: string, earlier: string, lang: Lang): boolean {
   const flat = (t: string) => ` ${normalize(t)} `;
   if (ADDED[lang].test(flat(text)) && !ADDED[lang].test(flat(earlier))) return false;
   const known = new Set(words(earlier).map((w) => sameForm(w, lang)));
   const said = new Set(contentForms(text, lang));
-  return said.size > 1 && [...said].every((w) => known.has(w));
+  const [deniedNow, deniedBefore] = [deniedWords(text, lang), deniedWords(earlier, lang)];
+  return said.size > 1 && [...said].every((w) => known.has(w) && deniedNow.has(w) === deniedBefore.has(w));
 }
 
 // Longer openers first. "Mình hiểu rồi" is a sentence of its own, not an opener.
@@ -126,7 +151,7 @@ const UNSURE: Record<Lang, RegExp> = {
 };
 const ADDED: Record<Lang, RegExp> = {
   vi: / (không|hông|hong|hổng|chẳng|chả|chưa|chứ|thay vì|giờ|có lẽ|hình như|chắc là|bạn (ấy )?(nói|kể|dạy|giảng|bảo)) /,
-  en: / (not|n t|dont|doesnt|isnt|arent|cant|wont|didnt|cannot|no|never|nobody|nothing|without|instead|rather|now|anymore|maybe|perhaps|probably|might|the child|you (said|told|taught)) /,
+  en: / (not|\p{L}*n t|dont|doesnt|isnt|arent|cant|wont|didnt|cannot|no|never|nobody|nothing|without|instead|rather|now|anymore|maybe|perhaps|probably|might|the child|you (said|told|taught)) /u,
 };
 
 /**

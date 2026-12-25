@@ -21,20 +21,20 @@ const en = (p: ClassBoard["students"][number]) => pupilComment("en", lesson, p);
 describe("pupilComment", () => {
   it("has all three parts when there is something in each", () => {
     const p = pupil(["right", "wrong", "unknown"]);
-    expect(vi(p)).toBe("Tự giảng được 1/3 ý bằng lời của mình. Cần xem lại: ngưng tụ. Chưa nhắc tới: mưa.");
+    expect(vi(p)).toBe("Giảng đúng 1/3 ý bằng lời của mình. Cần xem lại: ngưng tụ. Chưa nhắc tới: mưa.");
     expect(en(p)).toBe("Taught 1/3 ideas right, in own words. To look at again: ngưng tụ. Not mentioned yet: mưa.");
   });
 
   it("is one sentence when every idea was taught right", () => {
     const p = pupil(["right", "right", "right"]);
-    expect(vi(p)).toBe("Tự giảng được 3/3 ý bằng lời của mình.");
+    expect(vi(p)).toBe("Giảng đúng 3/3 ý bằng lời của mình.");
     expect(en(p)).toBe("Taught 3/3 ideas right, in own words.");
   });
 
   it("leaves out the part about ideas never mentioned, or taught wrong, when there are none", () => {
-    expect(vi(pupil(["right", "wrong", "right"]))).toBe("Tự giảng được 2/3 ý bằng lời của mình. Cần xem lại: ngưng tụ.");
+    expect(vi(pupil(["right", "wrong", "right"]))).toBe("Giảng đúng 2/3 ý bằng lời của mình. Cần xem lại: ngưng tụ.");
     expect(vi(pupil(["right", "unknown", "unknown"]))).toBe(
-      "Tự giảng được 1/3 ý bằng lời của mình. Chưa nhắc tới: ngưng tụ; mưa.",
+      "Giảng đúng 1/3 ý bằng lời của mình. Chưa nhắc tới: ngưng tụ; mưa.",
     );
   });
 
@@ -45,7 +45,7 @@ describe("pupilComment", () => {
 
   it("says the teaching was mostly read from the page, in place of own words", () => {
     const p = pupil(["right", "right", "unknown"], "read_aloud");
-    expect(vi(p)).toBe("Tự giảng được 2/3 ý. Phần lớn đọc lại theo sách. Chưa nhắc tới: mưa.");
+    expect(vi(p)).toBe("Giảng đúng 2/3 ý. Phần lớn đọc lại theo sách. Chưa nhắc tới: mưa.");
     expect(en(p)).toBe("Taught 2/3 ideas right. Mostly read aloud from the page. Not mentioned yet: mưa.");
     expect(vi(pupil(["wrong", "unknown", "unknown"], "read_aloud"))).toBe(
       "Phần lớn đọc lại theo sách. Cần xem lại: bay hơi. Chưa nhắc tới: ngưng tụ; mưa.",
@@ -54,7 +54,7 @@ describe("pupilComment", () => {
 
   it("claims nothing about own words for a partly read session or a lesson with no page", () => {
     for (const label of ["partly_read", "no_source"] as const) {
-      expect(vi(pupil(["right", "right", "right"], label))).toBe("Tự giảng được 3/3 ý.");
+      expect(vi(pupil(["right", "right", "right"], label))).toBe("Giảng đúng 3/3 ý.");
       expect(en(pupil(["right", "right", "right"], label))).toBe("Taught 3/3 ideas right.");
     }
   });
@@ -78,9 +78,9 @@ describe("classComments", () => {
       reteachOrder: [],
     };
     expect(classComments("vi", board).split("\n")).toEqual([
-      "Lan\tTự giảng được 3/3 ý bằng lời của mình.",
+      "Lan\tGiảng đúng 3/3 ý bằng lời của mình.",
       "'=1+1\tChưa nhắc tới: bay hơi; ngưng tụ; mưa.",
-      "'\"Tí\" bé nè\tTự giảng được 3/3 ý bằng lời của mình.",
+      "'\"Tí\" bé nè\tGiảng đúng 3/3 ý bằng lời của mình.",
     ]);
   });
 });

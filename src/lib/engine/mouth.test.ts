@@ -31,6 +31,10 @@ describe("unsaidWords", () => {
 describe("repeats", () => {
   const smoke = "Còn mây là khói đó, khói bay lên cao rồi tụ lại thành mây";
   it.each([
+    ["vi", "sông với biển đâu có bay hơi", "Sông với biển hổng có bay hơi"],
+    ["vi", "nước mưa chảy ra sông", "nước mưa chảy ra sông, hổng có biến mất"],
+    ["vi", "nước bay hơi", "nước bay hơi vào không khí"],
+    ["en", "plants can't make food", "A plant can't make food, so it eats the soil"],
     ["vi", "mây là khói á bạn", smoke],
     ["vi", "nước rơi vào hồ", "nước rớt vô hồ nè"],
     ["en", "The plants eat soil!", "Plants eat the soil, that's their food"],
@@ -42,6 +46,15 @@ describe("repeats", () => {
     ["vi", "mây hả", smoke],
     ["en", "plants do not eat soil", "Plants eat the soil, that's their food"],
     ["en", "plants eat rocks", "Plants eat the soil, that's their food"],
+    ["en", "plants don't eat soil", "Plants eat the soil, that's their food"],
+    // A denial, and then its opposite.
+    ["vi", "Sông với biển có bay hơi á", "Sông với biển hổng có bay hơi"],
+    ["vi", "Sông với biển hổng có bay hơi", "Sông với biển có bay hơi á"],
+    ["vi", "cây có ăn đất đâu", "cây có ăn đất"],
+    ["vi", "nước mưa hổng chảy ra sông", "nước mưa chảy ra sông, hổng có biến mất"],
+    ["vi", "mây là bông gòn", "mây là khói, hổng phải bông gòn"],
+    ["en", "actually plants make food", "plants can't make food"],
+    ["en", "plants can't make food", "plants make food"],
   ] as const)("not %s: %s", (lang, text, earlier) => expect(repeats(text, earlier, lang)).toBe(false));
 });
 

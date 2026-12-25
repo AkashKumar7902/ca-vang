@@ -79,8 +79,8 @@ const vi = {
   "bd.cm.copied": "Đã chép",
   "bd.cm.failed": "Không chép được. Thầy cô bôi đen đoạn dưới đây để chép.",
 
-  "cm.own": "Tự giảng được {a}/{total} ý bằng lời của mình.",
-  "cm.right": "Tự giảng được {a}/{total} ý.",
+  "cm.own": "Giảng đúng {a}/{total} ý bằng lời của mình.",
+  "cm.right": "Giảng đúng {a}/{total} ý.",
   "cm.read": "Phần lớn đọc lại theo sách.",
   "cm.wrong": "Cần xem lại: {ideas}.",
   "cm.unknown": "Chưa nhắc tới: {ideas}.",

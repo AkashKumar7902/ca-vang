@@ -1,5 +1,6 @@
-import { beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { lesson, say } from "../engine/fixtures";
+import { sampleLesson } from "../samples/lessons";
 import type { ListenRequest, ListenResponse } from "../types";
 import { listen } from "./listen";
 
@@ -63,4 +64,54 @@ it("counts what the model proposed, in both modes, and strips the openings of th
       thrownOut: { repeated: 1, quote_not_found: 1, unknown_point: 1 },
     });
   }
+});
+
+describe("a claim that would cross out a sentence, but whose words fit another idea", () => {
+  const water = sampleLesson("NUOC-1001")!;
+  const gone = "Nước mưa rơi xuống là hết luôn, biến mất tiêu";
+  const heavy = "mưa là mấy giọt nước nặng quá nên rớt xuống";
+  const change = (text = gone) => ({
+    lesson: water,
+    utterances: [say("u1", heavy), say("u2", text)],
+    newUtteranceIds: ["u2"],
+    believed: [{ pointId: "k3", verdict: "right" as const, said: heavy, quote: heavy }],
+  });
+  const then = (...claims: object[]) => callModel.mockResolvedValueOnce({ ok: true, ms: 5, output: { claims } });
+
+  it("is read again with only that idea, and leaves the held sentence alone", async () => {
+    then(claim("k3", gone, "taught_wrong"));
+    then(claim("k4", gone, "taught_wrong"));
+    const { claims, reply, counts } = await ask(change());
+    expect(claims.map((c) => c.pointId)).toEqual(["k4"]);
+    expect(reply?.text).toContain("«Nước mưa rơi xuống");
+    expect(reply?.text).not.toContain("sửa lại");
+    expect(counts).toMatchObject({ ms: 10, proposed: 1, kept: 1, thrownOut: {} });
+    const { lesson: shown, goldfish_believes } = JSON.parse(callModel.mock.lastCall![4]);
+    expect([shown.key_points.map((k: { id: string }) => k.id), goldfish_believes]).toEqual([["k4"], []]);
+  });
+
+  it("stands when the second reading finds nothing, fails, or is not allowed", async () => {
+    then(claim("k3", gone, "taught_wrong"));
+    then();
+    expect((await ask(change())).claims.map((c) => c.pointId)).toEqual(["k3"]);
+    then(claim("k3", gone, "taught_wrong"));
+    callModel.mockResolvedValueOnce({ ok: false, code: "model_failed", message: "" });
+    expect((await ask(change())).claims.map((c) => c.pointId)).toEqual(["k3"]);
+    then(claim("k3", gone, "taught_wrong"));
+    callModel.mockClear();
+    const answer = (await listen(request(change()), 1, undefined, async () => false)) as ListenResponse;
+    expect(answer.claims.map((c) => c.pointId)).toEqual(["k3"]);
+    expect(callModel).toHaveBeenCalledTimes(1);
+  });
+
+  it("needs one reading only for a real change, for an idea not held yet, or when both ideas came back", async () => {
+    const drops = "mưa là hạt nước trong mây nặng lên rồi rơi xuống";
+    then(claim("k3", drops));
+    expect((await ask(change(drops))).reply?.text).toContain("sửa lại");
+    then(claim("k3", gone, "taught_wrong"));
+    expect((await ask({ ...change(), believed: [] })).claims.map((c) => c.pointId)).toEqual(["k3"]);
+    then(claim("k3", gone, "taught_wrong"), claim("k4", gone, "taught_wrong"));
+    expect((await ask(change())).claims.map((c) => c.pointId)).toEqual(["k4"]);
+    expect(callModel).toHaveBeenCalledTimes(3);
+  });
 });

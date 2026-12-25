@@ -30,12 +30,13 @@ export async function POST(request: Request) {
     // Checked before the guard, so a server without a key does not use up anyone's limit.
     if (!hasKey()) return reply(noKey());
     // Before the lesson is looked up, because an unknown code costs reads of the store.
-    const stopped = await guard(mode, request.headers, getStore(), Date.now());
+    const ask = () => guard(mode, request.headers, getStore(), Date.now());
+    const stopped = await ask();
     if (stopped) return reply(stopped);
     const found = await findLesson(read.body.lesson.id);
     if (!found) return reply(routeError("not_found", "There is no lesson with this code."));
     const { lesson } = found;
     const believed = read.body.believed.filter((b) => lesson.keyPoints.some((k) => k.id === b.pointId));
-    return reply(await listen({ ...read.body, lesson, believed }, Date.now()));
+    return reply(await listen({ ...read.body, lesson, believed }, Date.now(), undefined, async () => (await ask()) === null));
   });
 }
