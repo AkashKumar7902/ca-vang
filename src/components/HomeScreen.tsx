@@ -22,6 +22,8 @@ const STATE_WORD: Record<MemoryState, StringKey> = {
 function Remembered() {
   const [lang] = useLang();
   const bowl = useBowl();
+  const days = bowl.timeShiftDays;
+  const shiftKey: StringKey = days === 0 ? "home.bowl.shift.today" : days === 1 ? "home.bowl.shift.one" : "home.bowl.shift";
   const byLesson = new Map<string, Memory[]>();
   for (const m of bowl.memories) byLesson.set(m.lessonId, [...(byLesson.get(m.lessonId) ?? []), m]);
 
@@ -59,7 +61,7 @@ function Remembered() {
             );
           })}
           <label className="cv-shift">
-            <span>{t(lang, "home.bowl.shift", { n: bowl.timeShiftDays })}</span>
+            <span>{t(lang, shiftKey, { n: days })}</span>
             <input
               type="range"
               min={0}

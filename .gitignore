@@ -43,3 +43,7 @@ next-env.d.ts
 # local store (lessons, reports, counters)
 /.data/
 /pitch/.preview/
+
+# the demo film: large, rebuilt by scripts/film
+/film/*
+!/film/README.md

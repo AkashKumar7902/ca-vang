@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 export interface NotebookLine {
   id: string;
@@ -23,8 +23,31 @@ export function Notebook({
   emptyText: string;
   footer?: ReactNode;
 }) {
+  const box = useRef<HTMLElement>(null);
+  const seen = useRef(new Map<string, string>());
+
+  // Bring the newest added or rewritten line into view; on first display that is the last one.
+  useEffect(() => {
+    let changed = -1;
+    lines.forEach((line, i) => {
+      if (seen.current.get(line.id) !== line.text) changed = i;
+    });
+    seen.current = new Map(lines.map((line) => [line.id, line.text]));
+    const nb = box.current;
+    const item = nb?.querySelectorAll("li")[changed];
+    if (!nb || !item) return;
+    // Only the box's own scrollTop: scrollIntoView would move the page as well.
+    const style = getComputedStyle(nb);
+    const line = item.getBoundingClientRect();
+    const top = line.top - nb.getBoundingClientRect().top - nb.clientTop + nb.scrollTop;
+    const highest = top - parseFloat(style.paddingTop);
+    const lowest = top + line.height + parseFloat(style.paddingBottom) - nb.clientHeight;
+    if (nb.scrollTop < lowest) nb.scrollTop = Math.min(lowest, highest);
+    else if (nb.scrollTop > highest) nb.scrollTop = highest;
+  }, [lines]);
+
   return (
-    <section className="cv-nb" aria-label={title}>
+    <section ref={box} className="cv-nb" aria-label={title}>
       <h2 className="cv-nb__label">{title}</h2>
       {lines.length === 0 ? (
         <p className="cv-nb__empty">{emptyText}</p>

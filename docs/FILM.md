@@ -59,7 +59,7 @@ Screen: `/teach/NUOC-1001`, English interface, name Minh, 1280 by 720.
 | A8 | Scroll the “Ask your child tonight” card into view. Hold 4 s. | For tonight: three questions for a parent to ask, starting with what went wrong. | the parent card |
 | A9 | Press “Teach the 3 missing ideas again”. Type r1, send, hold. | So Minh teaches it again, and fixes his own mistake: “Not smoke: water vapour meets the cold and turns into tiny droplets.” | re-teaching |
 | A10 | Type r2, send, hold; type r3, send, hold. | “It goes round and round and never stops.” “Water on Earth is never lost; it only moves.” | the two missing ideas |
-| A11 | Press the quiz button. Hold until the marks finish, then 4 s. | 6 out of 6. Every answer still traces to Minh's own words. | the paper changed |
+| A11 | Press the quiz button. Hold until the marks finish, then 4 s. The caption starts when the paper appears; until then there is none. | 6 out of 6. Every answer still traces to Minh's own words. | the paper changed |
 
 If the goldfish does not credit a sentence on a take, that take is not used and is counted in the notes; the sentences are not changed to chase a result without writing it down.
 
@@ -81,8 +81,8 @@ Three screens at once: the teacher (1280 by 720) on the left, Minh's and Lan's p
 |---|---|---|---|
 | C0 | Teacher opens the room; Minh and Lan join. Hold 3 s. | A live class. The teacher's screen is on the left; Minh and Lan are on their phones. | three devices, one room |
 | C1 | Minh sends s1, Lan s2, Minh s3, Lan s4, each after the goldfish has answered the one before. | Everyone teaches one goldfish. AGORA-CAPTION | words arrive with names |
-| C2 | Hold 4 s on the teacher's “Who taught what”. | The teacher sees who has taught what, and who has not spoken yet. | the panel |
-| C3 | Teacher presses the quiz button; hold until marks finish, then 6 s. | The paper names whose words taught each answer. Wrong, “because Lan said” clouds are smoke. | attribution |
+| C2 | Hold 4 s on the teacher's “Who taught what”. | The teacher sees who has taught what, and how many pupils have spoken. | the panel |
+| C3 | Teacher presses the quiz button; hold until marks finish, then 6 s. The caption starts when the paper appears; until then there is none. | The paper names whose words taught each answer. Wrong, “because Lan said” clouds are smoke. | attribution |
 
 `AGORA-CAPTION` has two versions, and the one used must be true of the recording:
 
@@ -91,20 +91,20 @@ Three screens at once: the teacher (1280 by 720) on the left, Minh's and Lan's p
 
 ### D. A lesson from the teacher's own page (about 22 seconds)
 
-Screen: `/make`, 1280 by 720. The pasted text is the seven sentences on photosynthesis in `scripts/look/deck-shots.mts`.
+Screen: `/make`, 1280 by 720. The pasted text is the seven sentences on photosynthesis in `scripts/look/deck-shots.mts`. While recording, the two addresses on the result (the class link, and the private class-board link with its key) are blurred; nothing on the page moves.
 
 | Step | Screen | Caption | Shows |
 |---|---|---|---|
 | D0 | The text is pasted; “Find the key ideas” is pressed. Hold through the wait. | Any lesson: the teacher pastes the text, or photographs the textbook page. | the wait is real |
 | D1 | The result. Hold 4 s, then scroll slowly through the ideas for 5 s. | Six key ideas, each beside the sentence it came from, for the teacher to check. The class gets a short code. | source sentences |
 
-### E. A week later (about 8 seconds)
+### E. Three days later (about 8 seconds)
 
 Screen: the home page after section A in the same browser, so the bowl remembers the lesson.
 
 | Step | Screen | Caption | Shows |
 |---|---|---|---|
-| E0 | The “remembered” strip; move its day slider from today to day 7 over 3 s; hold 3 s. | A week later the goldfish has forgotten some of it, and asks to be taught again. | fading pebbles |
+| E0 | The “remembered” strip; move its day slider from today to day 3 over 3 s (the first day on which a lesson taught once is all “forgotten”); hold 3 s. | Three days later the goldfish has forgotten it, and asks to be taught again. Taught again after a gap, it remembers for longer. | fading pebbles |
 
 ### F. End card (7 seconds, drawn)
 
@@ -123,7 +123,7 @@ If Akash records a voice, it is these words, one paragraph per section, and the 
 - B: "Next morning the teacher sees what the class believes, in the children's own words, and which idea to teach again first."
 - C: "In a live class on Agora, everyone teaches one goldfish, and the paper names whose words taught each answer."
 - D: "Any lesson works: paste the text or photograph the page."
-- E and F: "A week later it has forgotten, and asks to be taught again. Cá Vàng: in this classroom, the AI is the pupil."
+- E and F: "Three days later it has forgotten, and asks to be taught again. Cá Vàng: in this classroom, the AI is the pupil."
 
 ## Before publishing
 

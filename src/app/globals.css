@@ -911,6 +911,9 @@ p {
 /* ---------- motion two and three: writing in, and the red pen ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
+  .cv-nb {
+    scroll-behavior: smooth;
+  }
   .cv-chalk__line:last-of-type,
   .cv-nb__lines li:last-child {
     animation: cv-write 0.7s ease-out both;
@@ -985,6 +988,9 @@ p {
   .cv-top__home {
     margin-right: auto;
     font-size: 22px;
+  }
+  .cv-top .cv-btn {
+    min-height: var(--tap);
   }
   .cv-teach {
     grid-template-columns: 1fr;
