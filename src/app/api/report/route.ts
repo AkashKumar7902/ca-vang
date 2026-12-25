@@ -45,7 +45,11 @@ function storeReport(request: Request): Promise<Response> {
       return reply(routeError("bad_request", "The quiz does not match the lesson."));
     }
 
-    const kept = await store.addReport(report, MAX_REPORTS);
+    // Question and truth are the stored lesson's: what the browser sent for them is not kept.
+    const ownRows = found.lesson.keyPoints.flatMap((k) =>
+      rows.filter((r) => r.pointId === k.id).map((r) => ({ ...r, question: k.question, truth: k.text })),
+    );
+    const kept = await store.addReport({ ...report, quiz: { rows: ownRows, ...totals } }, MAX_REPORTS);
     return reply(kept ? { ok: true } : routeError("rate_limited", `This lesson already has ${MAX_REPORTS} reports.`));
   });
 }

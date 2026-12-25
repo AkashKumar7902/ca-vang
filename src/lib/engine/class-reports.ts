@@ -5,8 +5,11 @@ import { beliefs } from "./claims";
 import { runQuiz } from "./quiz";
 import { buildReport } from "./report";
 
+/** Only the server gives out ids that start like this; api/report refuses them from a browser. */
+export const CLASS_ID = "class-";
+
 /** What every report of one session starts its id with, so that saving the session again finds them. */
-const prefix = (sessionId: string) => `class-${sessionId}-`;
+const prefix = (sessionId: string) => `${CLASS_ID}${sessionId}-`;
 
 export function classReports(
   lesson: Lesson,

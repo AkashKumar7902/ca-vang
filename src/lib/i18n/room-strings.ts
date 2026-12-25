@@ -70,6 +70,7 @@ const vi = {
   "mode.one.line": "Một máy tính trước lớp. Không cần điện thoại.",
   "mode.many": "Mỗi bạn một máy",
   "mode.many.line": "Các bạn vào lớp bằng đường dẫn, trên điện thoại hoặc máy tính của mình.",
+  "mode.many.tabs": "Lúc này chỉ thử được trên một máy: mỗi học sinh là một thẻ của trình duyệt này. Điện thoại và máy khác chưa vào lớp được.",
   "mode.change": "Chọn cách khác",
 
   "list.title": "Danh sách lớp",
@@ -200,6 +201,7 @@ const en: Record<RoomStringKey, string> = {
   "mode.one.line": "One computer at the front. No phones.",
   "mode.many": "One device per pupil",
   "mode.many.line": "Pupils join with a link, on their own phone or computer.",
+  "mode.many.tabs": "Only a trial on this computer for now: each pupil is a tab of this browser. Phones and other computers cannot join yet.",
   "mode.change": "Choose another way",
 
   "list.title": "Class list",

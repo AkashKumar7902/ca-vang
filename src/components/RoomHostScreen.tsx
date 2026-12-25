@@ -115,8 +115,8 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
         {net}
         <main className="cv-room__lobby">
           <h1>{t(lang, "room.lead")}</h1>
-          <PupilLink lang={lang} lessonId={lesson.id} />
-          {link.kind === "tabs" && <TrialPupils lang={lang} lessonId={lesson.id} />}
+          {/* The link would let nobody in from another device while the room only links tabs. */}
+          {link.kind === "tabs" ? <TrialPupils lang={lang} lessonId={lesson.id} /> : <PupilLink lang={lang} lessonId={lesson.id} />}
           <section className="cv-room__joined" aria-live="polite">
             <h2>{pupils.length > 0 ? rt(lang, "lobby.count", { n: pupils.length }) : rt(lang, "lobby.none")}</h2>
             <ul>

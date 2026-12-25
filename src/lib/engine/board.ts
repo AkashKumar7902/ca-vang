@@ -117,9 +117,10 @@ export function buildBoard(lesson: Lesson, reports: readonly SessionReport[]): C
 
 function csvCell(value: string | number): string {
   let s = String(value);
-  // Names come from children; a spreadsheet must not run one as a formula.
+  // Names come from children; a spreadsheet must not run one as a formula. The quotes go around
+  // every cell: a program that also splits at ";" or a tab would start a cell inside "x;=1+1".
   if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
-  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  return `"${s.replace(/"/g, '""')}"`;
 }
 
 /**

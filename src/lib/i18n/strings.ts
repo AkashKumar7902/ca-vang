@@ -157,7 +157,7 @@ const vi = {
   "home.bowl.bright": "còn nhớ",
   "home.bowl.fading": "sắp quên",
   "home.bowl.forgotten": "đã quên",
-  "home.foot": "Lời nói được bộ nhận dạng giọng nói của trình duyệt chuyển thành chữ; trên Chrome, âm thanh được gửi đến Google. Máy chủ của chúng tôi chỉ nhận chữ.",
+  "home.foot": "Nếu bạn dùng micro, bộ nhận dạng giọng nói của trình duyệt sẽ đổi lời nói thành chữ; trên Chrome, âm thanh được gửi đến Google. Máy chủ của chúng tôi chỉ nhận chữ.",
 
   "teach.book": "Mở sách xem lại bài",
   "teach.book.note": "Xem lại thì được, nhưng đọc nguyên văn thì thầy cô sẽ biết.",
@@ -166,7 +166,7 @@ const vi = {
   "home.teachers.lead": "Dán bài học, gửi mã cho lớp. Sáng hôm sau thầy cô biết nên dạy lại ý nào, cho em nào.",
   "home.board.sample": "Xem bảng lớp mẫu",
   "home.room.sample": "Mở thử lớp cùng dạy",
-  "home.credits": "Claude đọc lời giảng · Trình duyệt nhận dạng giọng nói",
+  "home.credits": "Claude đọc lời giảng",
   "home.bowl.again": "Dạy lại bài này",
   "home.bowl.reset": "Về hôm nay",
 
@@ -181,7 +181,7 @@ export type StringKey = keyof typeof vi;
 const en: Record<StringKey, string> = {
   "home.kicker": "In this classroom, the AI is the pupil.",
   "home.title": `Today you are ${N_WHOLE}'s teacher`,
-  "home.lead": `${N} the goldfish knows nothing. Explain today's lesson to it, out loud or by typing. Then it sits the quiz with exactly what you said.`,
+  "home.lead": `${N} the goldfish knows nothing. Explain today's lesson to it. Then it sits the quiz with exactly what you said.`,
   "home.try": "Try it in 40 seconds, no microphone",
   "home.pick": "Pick a lesson to teach",
   "home.teacher": "Teachers: make a lesson",
@@ -326,7 +326,7 @@ const en: Record<StringKey, string> = {
   "home.bowl.bright": "remembered",
   "home.bowl.fading": "fading",
   "home.bowl.forgotten": "forgotten",
-  "home.foot": "Speech is turned into text by the browser's own speech recognition, which in Chrome sends the audio to Google. Our server receives only text.",
+  "home.foot": "If you use the microphone, the browser's own speech recognition turns speech into text; in Chrome that sends the audio to Google. Our server receives only text.",
 
   "teach.book": "Peek at the lesson",
   "teach.book.note": "Peeking is fine. Reading it out word for word shows up on the teacher's board.",
@@ -335,7 +335,7 @@ const en: Record<StringKey, string> = {
   "home.teachers.lead": "Paste a lesson and send the code to your class. Next morning you know which idea to re-teach, and to whom.",
   "home.board.sample": "See a sample class board",
   "home.room.sample": "Try it with a whole class",
-  "home.credits": "Claude reads the teaching · The browser recognises speech",
+  "home.credits": "Claude reads the teaching",
   "home.bowl.again": "Teach this lesson again",
   "home.bowl.reset": "Back to today",
 

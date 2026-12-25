@@ -97,6 +97,18 @@ function Notice({ title, children }: { title?: string; children: ReactNode }) {
 /** Two ways to run the class; the choice goes into the address, so a reload and the back button keep it. */
 function ModeChoice({ lesson, pathTo }: { lesson: Lesson; pathTo(mode: string): string }) {
   const [lang] = useLang();
+  // Without Agora only tabs of this browser can join, and the card says so before it is chosen.
+  // Until the server has answered, the card promises nothing.
+  const [manyLine, setManyLine] = useState<"mode.many.line" | "mode.many.tabs" | null>(null);
+  useEffect(() => {
+    let live = true;
+    void getHealth().then((health) => {
+      if (live && !isRouteError(health)) setManyLine(health.agora === "set" ? "mode.many.line" : "mode.many.tabs");
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
   return (
     <div className="cv-page cv-room">
       <TopBar title={lesson.title} />
@@ -109,7 +121,7 @@ function ModeChoice({ lesson, pathTo }: { lesson: Lesson; pathTo(mode: string): 
         </Link>
         <Link className="cv-room__mode" href={pathTo("devices")}>
           <strong>{rt(lang, "mode.many")}</strong>
-          <span>{rt(lang, "mode.many.line")}</span>
+          <span>{manyLine && rt(lang, manyLine)}</span>
         </Link>
       </main>
     </div>

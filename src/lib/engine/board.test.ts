@@ -115,9 +115,9 @@ describe("boardToCsv", () => {
       inClass("c1", "Bảo", ["unknown", "wrong", "unknown"]),
     ]));
     expect(csv.slice(1).split("\r\n")).toEqual([
-      "name,taught,right,total,bay hơi,ngưng tụ,mưa",
-      "Bảo,alone,1,3,right,unknown,unknown",
-      "Bảo,in class,0,,,wrong,",
+      '"name","taught","right","total","bay hơi","ngưng tụ","mưa"',
+      '"Bảo","alone","1","3","right","unknown","unknown"',
+      '"Bảo","in class","0","","","wrong",""',
       "",
     ]);
   });
@@ -129,10 +129,17 @@ describe("boardToCsv", () => {
     ]));
     expect(csv.charCodeAt(0)).toBe(0xfeff);
     expect(csv.slice(1).split("\r\n")).toEqual([
-      "name,right,total,bay hơi,ngưng tụ,mưa",
-      "'=1+1,0,3,unknown,unknown,unknown",
-      "\"Lê, \"\"Tí\"\"\",1,3,right,wrong,unknown",
+      '"name","right","total","bay hơi","ngưng tụ","mưa"',
+      `"'=1+1","0","3","unknown","unknown","unknown"`,
+      '"Lê, ""Tí""","1","3","right","wrong","unknown"',
       "",
     ]);
+  });
+
+  it("keeps a name in one cell for a program that also splits at a semicolon or a tab", () => {
+    const none = ["unknown", "unknown", "unknown"] as const;
+    const csv = boardToCsv(buildBoard(lesson, [report("1", "x;=1+1", [...none]), report("2", "y\t=1+1", [...none])]));
+    expect(csv).toContain('\r\n"x;=1+1",');
+    expect(csv).toContain('\r\n"y\t=1+1",');
   });
 });

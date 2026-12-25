@@ -2,6 +2,8 @@
 // and everything in a listen request is paid for by the token.
 import { z } from "zod";
 import { MAX_UTTERANCE_CHARS } from "../client/listen-window";
+import { CLASS_ID } from "../engine/class-reports";
+import { words } from "../engine/text";
 
 const short = z.string().max(200);
 const sentence = z.string().max(1000);
@@ -57,8 +59,12 @@ export const MakeLessonSchema = z.object({
 
 const count = z.number().int().min(0).max(100_000);
 
+/** A mark stands on the child's words, two at least (as in engine/claims.ts); an idea nobody taught has none. */
+const holdsUp = (r: { mark: string; answer: string | null; quote: string | null }) =>
+  r.mark === "unknown" ? r.answer === null && r.quote === null : !!r.answer?.trim() && words(r.quote ?? "").length >= 2;
+
 export const ReportSchema = z.object({
-  id,
+  id: id.refine((v) => !v.startsWith(CLASS_ID), "reports from class are made by the server"),
   lessonId: id,
   studentName: z.string().trim().min(1).max(60),
   attempt: z.number().int().min(1).max(1000),
@@ -74,7 +80,7 @@ export const ReportSchema = z.object({
           speakerId: id.nullable(),
           speakerName: short.nullable(),
           truth: sentence,
-        }),
+        }).refine(holdsUp, "a right or wrong mark needs an answer and the pupil's words, an unknown one has neither"),
       )
       .max(12),
     right: count,

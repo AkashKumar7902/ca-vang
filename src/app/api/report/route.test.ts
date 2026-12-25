@@ -22,11 +22,42 @@ it("asks the guard before it looks anything up", async () => {
   expect(await refused.json()).toMatchObject({ ok: false, code: "daily_cap" });
 });
 
+const { id: lessonId, keyPoints } = SAMPLE_LESSONS[0];
+const blank = keyPoints.map((k) => ({ pointId: k.id, question: k.question, answer: null, mark: "unknown", quote: null, speakerId: null, speakerName: null, truth: k.text }));
+/** A report on the first lesson: `first` changes the row of its first idea, `change` the report itself. */
+const paper = (first: { mark?: string; quote?: string | null; [field: string]: unknown } = {}, change = {}) => {
+  const rows = [{ ...blank[0], ...first }, ...blank.slice(1)];
+  const count = (mark: string) => rows.filter((r) => r.mark === mark).length;
+  return { ...report, lessonId, quiz: { rows, right: count("right"), wrong: count("wrong"), unknown: count("unknown"), total: rows.length }, ...change };
+};
+const taught = { mark: "right", answer: "Nước bay hơi.", quote: "nước bay hơi" };
+const shared = globalThis as typeof globalThis & { __cavangStore?: Store };
+
+it("keeps the stored lesson's question and truth, not the browser's", async () => {
+  const before = shared.__cavangStore;
+  const store = (shared.__cavangStore = memoryStore());
+  try {
+    expect((await send(paper({ ...taught, question: "FAKE Q", truth: "FAKE TRUTH" }))).status).toBe(200);
+    const [kept] = await store.listReports(lessonId);
+    expect(kept.quiz.rows[0]).toMatchObject({ ...taught, question: keyPoints[0].question, truth: keyPoints[0].text });
+    expect(kept.quiz).toMatchObject({ right: 1, wrong: 0, unknown: keyPoints.length - 1, total: keyPoints.length });
+  } finally {
+    shared.__cavangStore = before;
+  }
+});
+
+it.each([
+  ["a right mark without a quote", paper({ ...taught, quote: null })],
+  ["a wrong mark on one word", paper({ ...taught, mark: "wrong", quote: "“nước!”" })],
+  ["a right mark without an answer", paper({ ...taught, answer: " " })],
+  ["words under an idea nobody taught", paper({ ...taught, mark: "unknown" })],
+  ["the id of a report from class", paper(taught, { id: "class-abcdefgh-seat-4" })],
+])("refuses %s", async (_, body) => {
+  expect((await send(body)).status).toBe(400);
+});
+
 it("answers within ten seconds when the write hangs", async () => {
-  const { id: lessonId, keyPoints } = SAMPLE_LESSONS[0];
-  const rows = keyPoints.map((k) => ({ pointId: k.id, question: k.question, answer: null, mark: "unknown", quote: null, speakerId: null, speakerName: null, truth: k.text }));
-  const good = { ...report, lessonId, quiz: { rows, right: 0, wrong: 0, unknown: rows.length, total: rows.length } };
-  const shared = globalThis as typeof globalThis & { __cavangStore?: Store };
+  const good = paper();
   const before = shared.__cavangStore;
   const addReport = vi.fn(() => new Promise<boolean>(() => {}));
   shared.__cavangStore = { ...memoryStore(), addReport };
