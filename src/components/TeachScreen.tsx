@@ -218,7 +218,7 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
   }
 
   return (
-    <div className="cv-page">
+    <div className="cv-page cv-page--fit">
       <TopBar title={lesson.title}>
         <button type="button" className="cv-btn cv-btn--small" aria-pressed={!sound.muted} onClick={sound.toggle}>
           {t(lang, sound.muted ? "teach.sound.on" : "teach.sound.off")}

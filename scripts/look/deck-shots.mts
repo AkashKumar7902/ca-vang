@@ -1,0 +1,258 @@
+// The product screenshots for the pitch deck, written to pitch/shots/.
+//   npx tsx scripts/look/deck-shots.mts [home teach phone board room make] [--base http://localhost:3457] [--out dir]
+// No names = the whole set. Needs a running dev server with the model key.
+// Makes real model calls: about 12 listening calls, 3 quizzes and 1 paid lesson.
+import { chromium, type Browser, type BrowserContext, type BrowserContextOptions, type Page } from "playwright-core";
+import { mkdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const args = process.argv.slice(2);
+const flag = (name: string, fallback: string) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? args.splice(i, 2)[1] : fallback;
+};
+const base = flag("--base", "http://localhost:3457");
+const out = flag("--out", fileURLToPath(new URL("../../pitch/shots", import.meta.url)));
+mkdirSync(out, { recursive: true });
+
+const SAID = [
+  "nước ở sông ở biển á trời nắng nóng thì nó bay hơi lên trời",
+  "rồi mây là khói bay lên tụ lại đó",
+  "mấy hạt nước trong mây nó to lên nặng quá thì rớt xuống thành mưa",
+  "mưa xong nước chảy ra sông ra biển với ngấm xuống đất nữa",
+];
+const BOOK =
+  "Cây xanh tự tạo ra thức ăn cho mình. Quá trình đó gọi là quang hợp và diễn ra chủ yếu ở lá. Lá có màu xanh vì chứa chất diệp lục, chất này hấp thụ năng lượng của ánh sáng mặt trời. Rễ hút nước từ đất, nước theo thân đi lên lá. Lá lấy khí các-bô-níc từ không khí qua những lỗ rất nhỏ gọi là khí khổng. Nhờ năng lượng ánh sáng, cây biến nước và khí các-bô-níc thành đường và khí ô-xi. Cây dùng đường để lớn lên, còn khí ô-xi thoát ra ngoài không khí.";
+
+const DESKTOP: BrowserContextOptions = { viewport: { width: 1366, height: 768 }, deviceScaleFactor: 2, locale: "en-US" };
+const PHONE: BrowserContextOptions = { ...DESKTOP, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+
+const calls: Record<string, number> = {};
+const browser: Browser = await chromium.launch({
+  executablePath: process.env.CHROME ?? "/opt/google/chrome/chrome",
+  headless: true,
+  args: ["--autoplay-policy=no-user-gesture-required"],
+});
+
+async function fresh(options: BrowserContextOptions): Promise<BrowserContext> {
+  const context = await browser.newContext(options);
+  context.on("request", (r) => {
+    const path = new URL(r.url()).pathname;
+    if (r.method() === "POST" && path.startsWith("/api/")) calls[path] = (calls[path] ?? 0) + 1;
+  });
+  context.on("response", (r) => {
+    if (r.url().includes("/api/") && !r.ok()) console.log("[api]", r.status(), r.url());
+  });
+  context.on("page", (page) => {
+    page.on("console", (m) => {
+      if (m.type() === "error") console.log("[console.error]", m.text().slice(0, 300));
+    });
+    page.on("pageerror", (e) => console.log("[pageerror]", e.message.slice(0, 300)));
+  });
+  return context;
+}
+
+async function shot(page: Page, file: string) {
+  await page.bringToFront();
+  await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" }); // the Next.js dev badge
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await page.waitForTimeout(400);
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  if (wide > 0) console.log(`WRONG: ${file} page is ${wide}px too wide`);
+  await page.screenshot({ path: `${out}/${file}` });
+  console.log("saved", file);
+}
+
+const lines = (page: Page) => page.locator(".cv-nb__lines li").count();
+
+/** Opens the lesson as Minh and teaches the four sentences. False if the goldfish left one out. */
+async function teach(page: Page): Promise<boolean> {
+  await page.goto(`${base}/teach/NUOC-1001`);
+  await page.fill("#cv-name", "Minh");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("#cv-typed");
+  await page.waitForTimeout(700);
+  for (const [i, text] of SAID.entries()) {
+    await page.fill("#cv-typed", text);
+    await page.keyboard.press("Enter");
+    try {
+      await page.waitForFunction((n) => document.querySelectorAll(".cv-nb__lines li").length >= n, i + 1, { timeout: 40_000 });
+    } catch {
+      console.log(`not credited: "${text}" (${await lines(page)} lines); goldfish: ${await page.innerText(".cv-bubble")}`);
+      return false;
+    }
+    await page.waitForTimeout(900);
+    console.log(`said: ${text}\n  fish: ${await page.innerText(".cv-bubble")}`);
+  }
+  return true;
+}
+
+/** Up to three attempts, each in a new browser context. */
+async function taught(options: BrowserContextOptions, then: (page: Page) => Promise<void>) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const context = await fresh(options);
+    const page = await context.newPage();
+    const ok = await teach(page);
+    if (ok) await then(page);
+    await context.close();
+    if (ok) return console.log(`attempts: ${attempt}`);
+  }
+  throw new Error("the goldfish did not credit all four sentences in 3 attempts");
+}
+
+async function quiz(page: Page) {
+  await page.click(".cv-btn--quiz");
+  await page.waitForSelector(".cv-paper", { timeout: 60_000 });
+  await page.waitForTimeout(7000);
+  console.log(await page.innerText(".cv-paper"));
+  await page.evaluate(() => window.scrollTo(0, 0));
+}
+
+const scenarios: Record<string, () => Promise<void>> = {
+  async home() {
+    const context = await fresh(DESKTOP);
+    const page = await context.newPage();
+    await page.goto(base);
+    await page.waitForTimeout(2000);
+    await shot(page, "01-home.png");
+    await context.close();
+  },
+
+  async teach() {
+    await taught(DESKTOP, async (page) => {
+      await shot(page, "02-teach.png");
+      await quiz(page);
+      await shot(page, "03-paper.png");
+      // Question 2 to the top, so that as many of rows 2 to 6 as fit are in the frame.
+      const seen = await page.evaluate(() => {
+        const rows = [...document.querySelectorAll(".cv-paper__rows > li")];
+        window.scrollBy(0, rows[1].getBoundingClientRect().top - 8);
+        return rows.map((r, i) => `q${i + 1} ${Math.round(r.getBoundingClientRect().top)}..${Math.round(r.getBoundingClientRect().bottom)} ${r.className}`);
+      });
+      console.log("rows after scroll", seen.join("; "));
+      await shot(page, "04-paper-rows.png");
+    });
+  },
+
+  async phone() {
+    await taught(PHONE, async (page) => {
+      await page.evaluate(() => {
+        (document.activeElement as HTMLElement | null)?.blur();
+        window.scrollTo(0, 0);
+      });
+      await shot(page, "05-teach-phone.png");
+      await quiz(page);
+      await shot(page, "06-paper-phone.png");
+    });
+  },
+
+  async board() {
+    const context = await fresh(DESKTOP);
+    const page = await context.newPage();
+    await page.goto(`${base}/board/NUOC-1001?key=sample`);
+    await page.waitForSelector(".cv-bd", { timeout: 30_000 });
+    await page.waitForTimeout(800);
+    await shot(page, "07-board.png");
+    await page.evaluate(() => document.querySelector(".cv-bd__grid")!.scrollIntoView());
+    await shot(page, "08-board-grid.png");
+    await context.close();
+  },
+
+  async room() {
+    const context = await fresh(DESKTOP); // one context: the trial room links tabs of one profile only
+    const open = async (query: string, phone = false) => {
+      const page = await context.newPage();
+      if (phone) await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`${base}/room/NUOC-1001?${query}`);
+      return page;
+    };
+    const teacher = await open("key=sample&as=t1");
+    const minh = await open("as=p1");
+    const lan = await open("as=p2", true);
+    await teacher.waitForSelector(".cv-room__lobby");
+    for (const [page, name] of [[minh, "Minh"], [lan, "Lan"]] as const) {
+      await page.bringToFront();
+      await page.fill("#cv-name", name);
+      await page.keyboard.press("Enter");
+    }
+    await teacher.waitForFunction(() => document.querySelectorAll(".cv-room__joined li").length === 2, null, { timeout: 15_000 });
+    await teacher.bringToFront();
+    await teacher.click(".cv-room__lobby .cv-btn--go");
+    for (const p of [minh, lan]) await p.waitForSelector("#cv-typed", { timeout: 10_000 });
+
+    for (const [i, text] of SAID.entries()) {
+      const pupil = i % 2 === 0 ? minh : lan;
+      const before = await teacher.locator(".cv-bubble").innerText();
+      const had = await lines(teacher);
+      await pupil.bringToFront();
+      await pupil.fill("#cv-typed", text);
+      await pupil.keyboard.press("Enter");
+      await teacher.waitForFunction((old) => document.querySelector(".cv-bubble")?.textContent !== old, before, { timeout: 40_000 });
+      await teacher
+        .waitForFunction((n) => document.querySelectorAll(".cv-nb__lines li").length > n, had, { timeout: 8_000 })
+        .catch(() => console.log(`no new notebook line for: "${text}"`));
+      await teacher.waitForTimeout(900);
+      console.log(`said: ${text}\n  fish: ${await teacher.locator(".cv-bubble").innerText()}`);
+    }
+    const known = await lines(teacher);
+    console.log("room notebook lines", known);
+    if (known < 3) throw new Error("room: fewer than three notebook lines");
+    for (const [page, file] of [[teacher, "09-room-teacher.png"], [lan, "10-room-pupil-phone.png"]] as const) {
+      await page.bringToFront(); // hidden tabs do not animate
+      await page.evaluate(() => {
+        (document.activeElement as HTMLElement | null)?.blur();
+        window.scrollTo(0, 0);
+      });
+      await page.waitForTimeout(800);
+      await shot(page, file);
+    }
+    await teacher.bringToFront();
+    await teacher.click(".cv-btn--quiz");
+    await teacher.waitForSelector(".cv-paper", { timeout: 60_000 });
+    await teacher.waitForTimeout(7000);
+    console.log(await teacher.innerText(".cv-paper"));
+    await teacher.evaluate(() => window.scrollTo(0, 0));
+    await shot(teacher, "11-room-paper.png");
+    await context.close();
+  },
+
+  /** One paid call. Never retried. */
+  async make() {
+    const context = await fresh(DESKTOP);
+    const page = await context.newPage();
+    await page.goto(`${base}/make`);
+    await page.waitForTimeout(1200);
+    await page.fill("#cv-text", BOOK);
+    await page.locator("input[name=lang]").first().check(); // Vietnamese
+    await page.click("form button[type=submit]");
+    await page.waitForSelector(".cv-mk__points, .cv-mk__error", { timeout: 60_000 });
+    if (await page.$(".cv-mk__error")) throw new Error(`make: ${await page.innerText(".cv-mk__error")}`);
+    await page.waitForTimeout(1000);
+    console.log(await page.innerText(".cv-mk__lesson"));
+    await page.evaluate(() => {
+      (document.activeElement as HTMLElement | null)?.blur();
+      window.scrollTo(0, 0);
+    });
+    await shot(page, "12-make.png");
+    await context.close();
+  },
+};
+
+const wanted = args.length ? args : Object.keys(scenarios);
+for (const name of wanted) if (!scenarios[name]) throw new Error(`scenario? one of: ${Object.keys(scenarios).join(", ")}`);
+
+try {
+  for (const name of wanted) {
+    console.log(`--- ${name}`);
+    try {
+      await scenarios[name]();
+    } catch (cause) {
+      console.log("FAILED:", name, cause instanceof Error ? cause.message : cause);
+      process.exitCode = 1;
+      for (const context of browser.contexts()) await context.close();
+    }
+  }
+} finally {
+  console.log("POSTs to /api:", JSON.stringify(calls));
+  await browser.close();
+}

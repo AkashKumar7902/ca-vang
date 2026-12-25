@@ -394,6 +394,10 @@ p {
   display: flex;
   flex-direction: column;
 }
+/* One screen tall, never taller: the board and the notebook scroll inside it. */
+.cv-page--fit {
+  height: 100dvh;
+}
 .cv-top {
   display: flex;
   align-items: center;
@@ -447,7 +451,6 @@ p {
   grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
   grid-template-rows: minmax(0, 1fr);
   gap: 28px;
-  height: calc(100dvh - 60px);
 }
 .cv-board {
   display: flex;
@@ -594,6 +597,7 @@ p {
 }
 .cv-bubble {
   position: relative;
+  z-index: 0;
   max-width: 340px;
   min-height: 56px;
   padding: 12px 18px;
@@ -615,6 +619,7 @@ p {
   background: #fff;
   transform: rotate(45deg);
   border-radius: 3px;
+  z-index: -1;
 }
 .cv-bubble--problem {
   color: var(--text);
@@ -986,7 +991,6 @@ p {
     grid-template-rows: auto minmax(0, 1fr);
     gap: 12px;
     padding: 0 12px 10px;
-    height: calc(100dvh - 60px);
   }
   .cv-side {
     order: -1;
