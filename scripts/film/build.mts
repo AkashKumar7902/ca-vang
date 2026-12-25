@@ -1,280 +1,483 @@
-// Assembles film/ca-vang-film.mp4 from the takes in film/takes.
-//   npx tsx scripts/film/build.mts [--base http://localhost:3457] [--without E]
-// --base is the address printed on the end card, and must be the one the takes were recorded on.
-// Every section is required; --without leaves one out on purpose, and film/README.md says so.
+// Assembles film/ca-vang-film.mp4 from the last good takes. Records nothing, sends nothing.
+//   npx tsx scripts/film/build.mts [--address https://…] [--voice film/voice] [--out film/ca-vang-film.mp4]
+//
+// Nothing is sped up, slowed down or enlarged: every picture of the film is a picture of the take,
+// shown at the time it was taken. Captions, the word "Cut" and the sound hang on the take's own log.
+// Optional, laid in when they exist: <voice>/narration.(m4a|wav|mp3) over the whole film, and
+// <voice>/take.(mp4|webm|mov) before the class board (docs/FILM.md, "If the builder sends a voice take").
 import { chromium, type Page } from "playwright-core";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { AGORA_CAPTION, END_CARD, SECTIONS, type Marks } from "./script.ts";
+import {
+  BOARD,
+  CLASS,
+  END_CARD,
+  FPS,
+  LIMIT,
+  NARRATION,
+  OPENING,
+  PICTURE,
+  SENTENCE,
+  SOLO,
+  VOICE,
+  type Marks,
+  type SectionId,
+  type Shot,
+  type Try,
+  type When,
+} from "./script.ts";
 
 const args = process.argv.slice(2);
-const command = `nice -n 15 npx tsx scripts/film/build.mts ${args.join(" ")}`.trim();
 const flag = (name: string) => {
   const i = args.indexOf(name);
   return i < 0 ? undefined : args.splice(i, 2)[1];
 };
-const base = (flag("--base") ?? "http://localhost:3457").replace(/\/$/, "");
-const without = (flag("--without") ?? "").split(",").filter(Boolean);
-if (args.length) throw new Error(`what is ${args.join(" ")}?`);
-
 const film = fileURLToPath(new URL("../../film", import.meta.url));
+const address = flag("--address")?.replace(/\/+$/, "");
+const voiceDir = resolve(flag("--voice") ?? `${film}/voice`);
+const out = resolve(flag("--out") ?? `${film}/ca-vang-film.mp4`);
+if (args.length) throw new Error(`what is ${args.join(" ")}?`);
+if (address !== undefined) {
+  const host = /^https:\/\/([^/:]+)/.exec(address)?.[1] ?? "";
+  if (!host.includes(".") || /^[\d.]+$|TO-FILL/i.test(host)) throw new Error(`--address must be the public https address, not ${address}`);
+}
+
 const work = `${film}/build`;
-const out = `${film}/ca-vang-film.mp4`;
 rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });
 
-const FPS = 30;
-const PICTURE = { x: 160, y: 14, w: 1600, h: 900 };
-const BAND = { y: 924, h: 156 };
-/** Section C: three pages side by side, as wide as the frame allows. Labels sit above. */
-const TRIO: Record<string, { x: number; y: number; w: number; h: number; label: string }> = {
-  teacher: { x: 24, y: 144, w: 1216, h: 684, label: "Teacher" },
-  minh: { x: 1264, y: 144, w: 304, h: 658, label: "Minh" },
-  lan: { x: 1592, y: 144, w: 304, h: 658, label: "Lan" },
-};
+const BAND = 1080 - PICTURE.h;
+const RATE = 48000;
+/** The product's peak is 0.06 of full scale, set for a laptop in a room; a film is watched at a lower volume. */
+const LOUDER = 2;
+/** The product's sounds under a narration. */
+const UNDER_VOICE = 0.35;
+/** Reading speed the plan asks for. */
+const WORDS_A_SECOND = 3.5;
 
 const ffmpeg = (...a: (string | number)[]) =>
   execFileSync("nice", ["-n", "15", "ffmpeg", "-v", "error", "-y", ...a.map(String)], { stdio: ["ignore", "inherit", "inherit"] });
 const probe = (file: string, entries: string) =>
   execFileSync("ffprobe", ["-v", "error", "-show_entries", entries, "-of", "json", file], { encoding: "utf8" });
+const seconds = (file: string) => Number((JSON.parse(probe(file, "format=duration")) as { format: { duration: string } }).format.duration);
 
-const X264 = ["-c:v", "libx264", "-preset", "medium", "-crf", 18, "-threads", 4, "-r", FPS, "-video_track_timescale", 15360];
-const TO_YUV = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv";
+// ---------- what there is ----------
 
-// ---------- the takes ----------
+const takes = Object.fromEntries(
+  (["solo", "board", "class"] as SectionId[]).map((s) => {
+    const file = `${film}/takes/${s}/marks.json`;
+    if (!existsSync(file)) throw new Error(`no good take of "${s}": record it first (scripts/film/record.mts ${s})`);
+    return [s, JSON.parse(readFileSync(file, "utf8")) as Marks];
+  }),
+) as Record<SectionId, Marks>;
 
-const names = (Object.keys(SECTIONS) as Marks["section"][]).filter((s) => !without.includes(s));
-const takes = names.map((s): Marks => {
-  const file = `${film}/takes/${s}/marks.json`;
-  if (!existsSync(file)) throw new Error(`no good take of section ${s}: record it, or leave it out with --without ${s}`);
-  const marks = JSON.parse(readFileSync(file, "utf8")) as Marks;
-  if (marks.base !== base) throw new Error(`section ${s} was recorded on ${marks.base}, not ${base}: the end card would be untrue`);
-  if (marks.steps.map((x) => x.id).join() !== SECTIONS[s].map((x) => x.id).join()) throw new Error(`section ${s}: steps differ from script.ts`);
-  return marks;
-});
+const optional = (name: string, kinds: string[]) => kinds.map((k) => `${voiceDir}/${name}.${k}`).find((f) => existsSync(f));
+const narration = optional("narration", ["m4a", "wav", "mp3"]);
+const voiceTake = optional("take", ["mp4", "webm", "mov"]);
+console.log(`narration:  ${narration ?? "none found, the product's own sounds only"}`);
+console.log(`voice take: ${voiceTake ?? "none found, the film goes out as planned without it"}`);
+if (!address) console.warn("WARNING: no --address, so the end card leaves the address line out. Build again with --address https://… before publishing.");
 
-// ---------- drawing with Chrome: the real fonts, the Vietnamese letters right ----------
+// ---------- the timeline ----------
+
+const frameOf = (t: number) => Math.round(t * FPS);
+function at(marks: Marks, [event, plus = 0]: When): number {
+  const t = marks.events[event];
+  if (t === undefined) throw new Error(`the take of "${marks.section}" has no event "${event}": record it again`);
+  return t + plus;
+}
+
+interface Part {
+  id: string;
+  /** Film frames. */
+  from: number;
+  count: number;
+  standing?: string;
+}
+interface Caption {
+  shot: string;
+  text: string;
+  from: number;
+  to: number;
+}
+type Layer = "sentence" | "end" | { cut: true } | { corner: string };
+
+const parts: Part[] = [];
+const captions: Caption[] = [];
+const layers: { what: Layer; from: number; count: number }[] = [];
+const pictures: string[] = [];
+const tones: { t: number; length: number; hz: number; type: string }[] = [];
+
+/** The newest picture the browser had sent by then. */
+function pictureAt(marks: Marks, t: number): string {
+  let i = marks.frames.findIndex((f) => f.t > t + 0.001);
+  if (i < 0) i = marks.frames.length;
+  return `${film}/takes/${marks.section}/${marks.frames[Math.max(0, i - 1)].file}`;
+}
+
+function addShot(shot: Shot) {
+  const marks = takes[shot.section];
+  const [start, end] = [at(marks, shot.from), at(marks, shot.to)];
+  // Whole-take frame numbers, so that two shots that follow on share no picture and lose none.
+  const [first, last] = [frameOf(start), frameOf(end)];
+  if (last <= first) throw new Error(`shot ${shot.id} has no length`);
+  const from = pictures.length;
+  for (let i = first; i < last; i++) pictures.push(pictureAt(marks, i / FPS));
+  const filmTime = (t: number) => from + (frameOf(t) - first);
+  parts.push({ id: shot.id, from, count: last - first, standing: shot.standing });
+  for (const cue of shot.captions ?? []) {
+    const before = captions.at(-1);
+    const wanted = Math.max(filmTime(at(marks, cue.at)), before && cue.after ? before.from + frameOf(cue.after) : 0);
+    if (before) before.to = Math.min(before.to, wanted);
+    captions.push({ shot: shot.id, text: cue.text, from: wanted, to: Infinity });
+  }
+  if (shot.cut) layers.push({ what: { cut: true }, from, count: frameOf(shot.cut) });
+  if (shot.corner) layers.push({ what: { corner: shot.corner.text }, from, count: frameOf(shot.corner.seconds) });
+  for (const tone of marks.tones) {
+    if (tone.t >= first / FPS && tone.t < last / FPS) tones.push({ ...tone, t: (from + tone.t * FPS - first) / FPS });
+  }
+}
+
+/** Ends the caption on screen here. */
+const clearCaption = () => {
+  const last = captions.at(-1);
+  if (last && last.to === Infinity) last.to = pictures.length;
+};
+function hold(id: string, picture: string, secs: number, what: Layer) {
+  clearCaption();
+  const count = frameOf(secs);
+  parts.push({ id, from: pictures.length, count });
+  layers.push({ what, from: pictures.length, count });
+  for (let i = 0; i < count; i++) pictures.push(picture);
+}
+
+addShot(OPENING);
+hold(SENTENCE.id, pictures.at(-1)!, SENTENCE.seconds, "sentence");
+SOLO.flatMap((s) => (voiceTake && s.id === "3f" ? VOICE.quiz : [s])).forEach(addShot);
+
+let voiceAt: number | undefined;
+let voiceLasts = 0;
+if (voiceTake) {
+  voiceLasts = Math.min(VOICE.maxSeconds, seconds(voiceTake));
+  mkdirSync(`${work}/voice`);
+  ffmpeg(
+    ...["-i", voiceTake, "-t", voiceLasts, "-threads", 4, "-q:v", 1, "-vf"],
+    `fps=${FPS},scale=${PICTURE.w}:${PICTURE.h}:force_original_aspect_ratio=decrease:flags=lanczos,pad=${PICTURE.w}:${PICTURE.h}:-1:-1:color=0x142a25,format=yuvj420p`,
+    `${work}/voice/%06d.jpg`,
+  );
+  const files = readdirSync(`${work}/voice`).sort();
+  if (!files.length) throw new Error(`no picture in ${voiceTake}`);
+  voiceAt = pictures.length / FPS;
+  clearCaption();
+  parts.push({ id: VOICE.id, from: pictures.length, count: files.length });
+  captions.push({ shot: VOICE.id, text: VOICE.caption, from: pictures.length, to: Infinity });
+  pictures.push(...files.map((f) => `${work}/voice/${f}`));
+}
+BOARD.forEach(addShot);
+(voiceTake ? VOICE.class : CLASS).forEach(addShot);
+hold(END_CARD.id, pictures.at(-1)!, END_CARD.seconds, "end");
+
+const total = pictures.length / FPS;
+const clock = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
+if (total > LIMIT) throw new Error(`the film would run ${clock(total)}, over ${clock(LIMIT)}`);
+for (const c of captions) {
+  const needs = c.text.split(/\s+/).length / WORDS_A_SECOND;
+  const has = (c.to - c.from) / FPS;
+  if (has < needs - 0.05) console.warn(`WARNING: caption in ${c.shot} has ${has.toFixed(1)} s and needs ${needs.toFixed(1)}: ${c.text}`);
+}
+
+// ---------- drawing with Chrome: the real faces, the Vietnamese letters right ----------
 
 const HEAD = `<!doctype html><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=block" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; }
-  :root { --board: #1d3b34; --board-line: #2c5249; --chalk: #f3f0e6; --chalk-dim: #a9c0b8; --gold: #ff8a1f;
-          --hand: "Patrick Hand"; --ui: "Be Vietnam Pro"; }
+  :root { --board: #1d3b34; --deep: #11241f; --chalk: #f3f0e6; --dim: #b9cdc6; --gold: #ff8a1f; --hand: "Patrick Hand"; --ui: "Be Vietnam Pro"; }
   body { width: 1920px; font-family: var(--ui); color: var(--chalk); -webkit-font-smoothing: antialiased; }
-  .band { height: ${BAND.h}px; padding: 0 60px; display: grid; align-content: center; justify-items: center; text-align: center; }
-  .band p { max-width: 1760px; font-size: 36px; font-weight: 500; line-height: 46px; text-wrap: balance; }
-  .band q { quotes: none; color: var(--gold); }
-  .band small { margin-top: 2px; font-size: 22px; line-height: 28px; color: var(--chalk-dim); }
-  .stage { position: relative; height: 1080px; background: var(--board); }
-  .frame { position: absolute; outline: 2px solid #3a6257; box-shadow: 0 10px 34px rgba(0,0,0,.45); background: #142a25; }
-  .label { position: absolute; font-size: 22px; font-weight: 600; line-height: 30px; color: var(--chalk-dim); }
-  .end { height: 1080px; padding: 0 180px; display: grid; align-content: center; background: radial-gradient(1800px 1050px at 30% 20%, #23463d, var(--board)); }
-  .end h1 { font: 400 210px/0.95 var(--hand); text-shadow: 0 0 1px rgba(243,240,230,.6); }
-  .end h2 { margin-top: 64px; font: 400 74px/1.1 var(--hand); color: var(--gold); }
-  .end p { margin-top: 30px; max-width: 1560px; font-size: 38px; font-weight: 500; line-height: 1.4; text-wrap: balance; color: var(--chalk); }
-  .end h2 + p { margin-top: 60px; }
-  .end p.credit { margin-top: 56px; font-size: 28px; font-weight: 400; color: var(--chalk-dim); }
+  .band { height: ${BAND}px; padding: 0 50px; background: var(--deep); display: grid; align-content: center; justify-items: center; text-align: center; }
+  .band p { max-width: 1820px; font-size: 48px; font-weight: 600; line-height: 56px; text-wrap: balance; }
+  .band q { quotes: none; color: #ffb066; }
+  .band small { margin-top: 4px; font-size: 31px; font-weight: 500; line-height: 40px; color: var(--dim); }
+  .over { position: relative; height: ${PICTURE.h}px; }
+  .dim { position: absolute; inset: 0; background: rgba(13, 28, 24, .92); display: grid; place-items: center; text-align: center; }
+  .dim h1 { max-width: 1700px; font: 400 168px/1.05 var(--hand); text-wrap: balance; }
+  .dim.cut { background: rgba(13, 28, 24, .72); }
+  .dim.cut h1 { padding: 0 90px 14px; border-radius: 30px; background: var(--deep); box-shadow: 0 0 0 6px var(--gold); font-size: 210px; color: var(--gold); }
+  .corner { position: absolute; right: 26px; top: 16px; padding: 8px 30px 14px; border-radius: 18px; background: var(--deep); box-shadow: 0 0 0 4px var(--gold); font: 400 58px/1.15 var(--hand); color: var(--gold); }
+  .end { height: 1080px; padding: 0 150px; display: grid; align-content: center; background: radial-gradient(1800px 1050px at 30% 20%, #23463d, var(--board)); }
+  .end h1 { font: 400 220px/.95 var(--hand); }
+  .end h2 { margin-top: 70px; font: 400 92px/1.1 var(--hand); color: var(--gold); }
+  .end h3 { margin-top: 8px; font: 400 58px/1.2 var(--hand); color: var(--dim); }
+  .end p { margin-top: 26px; font-size: 48px; font-weight: 600; line-height: 1.3; }
+  .end p.address { margin-top: 40px; font-size: 60px; }
+  .end h3 + p.ask { margin-top: 56px; }
+  .end p.price { margin-top: 34px; font-size: 32px; font-weight: 400; line-height: 1.4; text-wrap: balance; }
+  .end p.date { margin-top: 26px; font-size: 27px; font-weight: 400; color: var(--dim); }
 </style>`;
 const safe = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? "/opt/google/chrome/chrome", headless: true });
 const pen: Page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
-async function draw(html: string, file: string, height: number) {
+async function draw(html: string, height: number) {
   await pen.setViewportSize({ width: 1920, height });
   await pen.setContent(`${HEAD}${html}`, { waitUntil: "networkidle" });
   const missing = await pen.evaluate(async () => {
     await document.fonts.ready;
-    const used = new Set([...document.querySelectorAll("p, h1, h2, small, .label")].map((e) => getComputedStyle(e).fontFamily.replace(/"/g, "")));
+    const used = new Set([...document.querySelectorAll("p, h1, h2, h3, small, .corner")].map((e) => getComputedStyle(e).fontFamily.replace(/"/g, "")));
     return [...used].filter((family) => ![...document.fonts].some((f) => f.family.replace(/"/g, "") === family && f.status === "loaded"));
   });
   if (missing.length) throw new Error(`fonts did not load: ${missing.join(", ")}`);
-  await pen.screenshot({ path: file, omitBackground: true });
+}
+const shoot = (file: string, clip?: { x: number; y: number; width: number; height: number }) => pen.screenshot({ path: file, omitBackground: true, clip });
+
+let drawn = 0;
+const bands = new Map<string, string>();
+async function band(caption: string, standing = ""): Promise<string> {
+  const key = `${caption}|${standing}`;
+  let file = bands.get(key);
+  if (!file) {
+    file = `${work}/band-${++drawn}.png`;
+    const quoted = safe(caption).replace(/“[^”]*”/g, "<q>$&</q>");
+    await draw(`<div class="band">${caption ? `<p>${quoted}</p>` : ""}${standing ? `<small>${safe(standing)}</small>` : ""}</div>`, BAND);
+    const fits = await pen.evaluate((h) => {
+      const all = [...document.querySelectorAll(".band > *")].map((e) => e.getBoundingClientRect());
+      return all.every((r) => r.top >= 4 && r.bottom <= h - 4);
+    }, BAND);
+    if (!fits) throw new Error(`the caption does not fit: ${caption}`);
+    await shoot(file);
+    bands.set(key, file);
+  }
+  return file;
 }
 
-function captionOf(text: string, small: string | undefined, marks: Marks): string {
-  const words = text.replace("AGORA-CAPTION", AGORA_CAPTION[marks.agoraCaption]);
-  return `<div class="band"><p>${safe(words).replace(/“[^”]*”/g, "<q>$&</q>")}</p>${small ? `<small>${safe(small)}</small>` : ""}</div>`;
-}
-
-async function drawCaption(shown: Shown, marks: Marks, file: string) {
-  await draw(captionOf(shown.text, shown.small, marks), file, BAND.h);
-  const size = await pen.evaluate(() => {
-    const p = document.querySelector(".band p")!.getBoundingClientRect();
-    const all = [...document.querySelectorAll(".band > *")].map((e) => e.getBoundingClientRect());
-    return { lines: Math.round(p.height / 46), top: Math.min(...all.map((r) => r.top)), bottom: Math.max(...all.map((r) => r.bottom)) };
-  });
-  if (size.lines > 2 || size.top < 0 || size.bottom > BAND.h) throw new Error(`caption ${shown.name} does not fit: ${JSON.stringify(size)}`);
-}
-
-/** One caption and the time it is on screen, in seconds from the section's start. */
-interface Shown {
-  name: string;
-  text: string;
-  small?: string;
-  from: number;
-  to: number;
-  stays?: boolean;
-}
-
-function captionsOf(marks: Marks): Shown[] {
-  const all: Shown[] = [];
-  for (const [i, step] of SECTIONS[marks.section].entries()) {
-    const { start, end, moment } = marks.steps[i];
-    if ((step.fromMoment || step.atMoment) && moment === undefined) {
-      throw new Error(`step ${step.id}: the take does not say when its result appeared; record it again`);
+/** Pictures laid over the product's, one for each frame; the last one stays. */
+async function overlay(what: Layer): Promise<string[]> {
+  const name = `${work}/over-${++drawn}`;
+  if (what === "sentence") {
+    await draw(`<div class="over"><div class="dim"><h1>${safe(SENTENCE.text)}</h1></div></div>`, PICTURE.h);
+    const files = [];
+    for (let i = 1; i <= 12; i++) {
+      await pen.evaluate((o) => (document.querySelector<HTMLElement>(".dim")!.style.opacity = String(o)), i / 12);
+      files.push(`${name}-${i}.png`);
+      await shoot(files.at(-1)!);
     }
-    const from = step.fromMoment ? moment! : start;
-    const before = all.at(-1);
-    if (before?.stays) before.to = from;
-    all.push({ name: step.id, text: step.caption, small: step.small, from, to: step.atMoment ? moment! : end, stays: step.stays });
-    if (step.atMoment) all.push({ name: `${step.id}-then`, text: step.atMoment, from: moment!, to: end });
+    return files;
   }
-  return all;
+  if (what === "end") return [endTop];
+  if ("cut" in what) await draw(`<div class="over"><div class="dim cut"><h1>Cut</h1></div></div>`, PICTURE.h);
+  else await draw(`<div class="over"><div class="corner">${safe(what.corner)}</div></div>`, PICTURE.h);
+  await shoot(`${name}.png`);
+  return [`${name}.png`];
 }
 
-const box = (r: { x: number; y: number; w: number; h: number }) => `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
-await draw(`<div class="stage"><div class="frame" style="${box(PICTURE)}"></div></div>`, `${work}/one.png`, 1080);
+// The end card is drawn whole, then cut where the picture and the caption band meet.
+const day = (iso: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(iso));
+const takenOn = day(takes.solo.recordedAt);
 await draw(
-  `<div class="stage">${Object.values(TRIO)
-    .map((r) => `<div class="frame" style="${box(r)}"></div><p class="label" style="left:${r.x + 2}px;top:${r.y - 40}px">${r.label}</p>`)
-    .join("")}</div>`,
-  `${work}/trio.png`,
+  `<div class="end"><h1>${END_CARD.title}</h1><h2>${END_CARD.line}</h2><h3>${END_CARD.vi}</h3>${
+    address ? `<p class="address">${safe(address.replace("https://", ""))}</p>` : ""
+  }<p class="ask">${END_CARD.ask}</p><p class="price">${END_CARD.price}</p><p class="date">${END_CARD.recorded} ${takenOn}.</p></div>`,
   1080,
 );
-const today = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
-const overAgora = takes.find((m) => m.section === "C")?.agoraCaption === "agora";
-const credit = (overAgora ? END_CARD.agoraCredit : "") + END_CARD.credit.replace("BUILD-TO-FILL", `${new URL(base).host}, ${today}`);
-await draw(
-  `<div class="end"><h1>${END_CARD.title}</h1><h2>${END_CARD.line}</h2>${END_CARD.small
-    .map((s) => `<p>${safe(s)}</p>`)
-    .join("")}<p class="credit">${safe(credit)}</p></div>`,
-  `${work}/end.png`,
-  1080,
-);
+const [endTop, endBottom] = [`${work}/end-top.png`, `${work}/end-bottom.png`];
+await shoot(endTop, { x: 0, y: 0, width: 1920, height: PICTURE.h });
+await shoot(endBottom, { x: 0, y: PICTURE.h, width: 1920, height: BAND });
 
-// ---------- one section ----------
-
-/** One picture for each frame of the film: the newest the browser had sent by then. */
-function lineUp(marks: Marks, track: Marks["tracks"][number], count: number): string {
-  const dir = `${work}/${marks.section}-${track.name}`;
-  mkdirSync(dir);
-  let at = 0;
-  for (let i = 0; i < count; i++) {
-    while (at + 1 < track.frames.length && track.frames[at + 1].t <= i / FPS) at++;
-    symlinkSync(`../../takes/${marks.section}/${track.frames[at].file}`, `${dir}/${String(i).padStart(6, "0")}.jpg`);
+const bandOf: string[] = [];
+for (const part of parts) {
+  for (let i = part.from; i < part.from + part.count; i++) {
+    const caption = captions.find((c) => i >= c.from && i < c.to)?.text ?? "";
+    bandOf.push(part.id === END_CARD.id ? endBottom : await band(caption, part.standing));
   }
-  return `${dir}/%06d.jpg`;
 }
-
-const parts: { name: string; file: string; seconds: number }[] = [];
-for (const marks of takes) {
-  const count = Math.round(marks.duration * FPS);
-  const trio = marks.tracks.length > 1;
-  const inputs: (string | number)[] = ["-loop", 1, "-framerate", FPS, "-i", `${work}/${trio ? "trio" : "one"}.png`];
-  const filters = ["[0]format=gbrp[v]"];
-  let input = 1;
-  for (const track of marks.tracks) {
-    const at = trio ? TRIO[track.name] : PICTURE;
-    inputs.push("-framerate", FPS, "-i", lineUp(marks, track, count));
-    filters.push(`[${input}]scale=${at.w}:${at.h}:flags=lanczos,format=gbrp[p${input}]`, `[v][p${input}]overlay=${at.x}:${at.y}:format=gbrp[v]`);
-    input++;
-  }
-  for (const shown of captionsOf(marks)) {
-    const png = `${work}/${shown.name}.png`;
-    await drawCaption(shown, marks, png);
-    inputs.push("-i", png);
-    // Half a frame early, so that rounding never moves a caption to the next frame.
-    const [a, b] = [shown.from, shown.to].map((t) => (t - 0.5 / FPS).toFixed(4));
-    filters.push(`[v][${input}]overlay=0:${BAND.y}:format=gbrp:enable='gte(t,${a})*lt(t,${b})'[v]`);
-    input++;
-  }
-  filters.push(`[v]${TO_YUV}[out]`);
-  const file = `${work}/${marks.section}.mp4`;
-  ffmpeg(...inputs, "-filter_complex_threads", 4, "-filter_complex", filters.join(";"), "-map", "[out]", "-frames:v", count, ...X264, file);
-  parts.push({ name: marks.section, file, seconds: count / FPS });
-  console.log(`${marks.section}: ${(count / FPS).toFixed(1)} s`);
+const nothing = `${work}/nothing.png`;
+await pen.setViewportSize({ width: 1920, height: PICTURE.h });
+await pen.setContent("");
+await shoot(nothing);
+const overOf: string[] = pictures.map(() => nothing);
+for (const { what, from, count } of layers) {
+  const files = await overlay(what);
+  for (let i = 0; i < count; i++) overOf[from + i] = files[Math.min(i, files.length - 1)];
 }
-ffmpeg("-loop", 1, "-framerate", FPS, "-i", `${work}/end.png`, "-vf", TO_YUV, "-frames:v", END_CARD.seconds * FPS, ...X264, `${work}/F.mp4`);
-parts.push({ name: "F", file: `${work}/F.mp4`, seconds: END_CARD.seconds });
 await browser.close();
+
+function sequence(name: string, files: string[], kind: string): string {
+  mkdirSync(`${work}/${name}`);
+  files.forEach((file, i) => symlinkSync(file, `${work}/${name}/${String(i).padStart(6, "0")}.${kind}`));
+  return `${work}/${name}/%06d.${kind}`;
+}
+
+// ---------- the sound: the product's own tones, at the moments it played them ----------
+
+/** The envelope and the chirp are those of src/lib/client/blips.ts; pitch, start and length come from the take's log. */
+function productSound(): Buffer {
+  const track = new Float32Array(Math.ceil(total * RATE));
+  const PEAK = 0.06 * LOUDER;
+  const ATTACK = 0.008;
+  for (const tone of tones) {
+    const n = Math.floor(tone.length * RATE);
+    const from = Math.round(tone.t * RATE);
+    let turn = 0;
+    for (let i = 0; i < n && from + i < track.length; i++) {
+      const t = i / RATE;
+      turn += (tone.hz * 1.06 ** (t / tone.length)) / RATE;
+      const wave = tone.type === "triangle" ? (2 / Math.PI) * Math.asin(Math.sin(2 * Math.PI * turn)) : Math.sin(2 * Math.PI * turn);
+      const level = t < ATTACK ? t / ATTACK : (0.0001 / 0.06) ** ((t - ATTACK) / (tone.length - ATTACK));
+      track[from + i] += wave * level * PEAK;
+    }
+  }
+  return Buffer.from(track.buffer);
+}
+writeFileSync(`${work}/product.f32`, productSound());
+
+const sound: (string | number)[] = ["-f", "f32le", "-ar", RATE, "-ac", 1, "-i", `${work}/product.f32`];
+const mix = [`[0]${narration ? `volume=${UNDER_VOICE},` : ""}aformat=channel_layouts=stereo[product]`];
+const voices = ["[product]"];
+if (narration) {
+  const lasts = seconds(narration);
+  if (lasts > total) console.warn(`WARNING: the narration runs ${clock(lasts)}, the film ${clock(total)}: its end is cut off`);
+  sound.push("-i", narration);
+  mix.push(`[${voices.length}]aresample=${RATE},loudnorm=I=-16:TP=-1.5,aresample=${RATE},aformat=channel_layouts=stereo[narration]`);
+  voices.push("[narration]");
+}
+if (voiceTake) {
+  const hasSound = (JSON.parse(probe(voiceTake, "stream=codec_type")) as { streams: { codec_type: string }[] }).streams.some((s) => s.codec_type === "audio");
+  if (!hasSound) console.warn(`WARNING: ${voiceTake} has no sound; its caption says that somebody is speaking`);
+  else {
+    sound.push("-t", voiceLasts, "-i", voiceTake);
+    const ms = Math.round(voiceAt! * 1000);
+    mix.push(`[${voices.length}]aresample=${RATE},loudnorm=I=-16:TP=-1.5,aresample=${RATE},aformat=channel_layouts=stereo,adelay=${ms}:all=1[take]`);
+    voices.push("[take]");
+  }
+}
+mix.push(`${voices.join("")}amix=inputs=${voices.length}:normalize=0:duration=first[a]`);
+ffmpeg(...sound, "-filter_complex", mix.join(";"), "-map", "[a]", "-t", total.toFixed(4), `${work}/sound.wav`);
 
 // ---------- the film ----------
 
-const total = parts.reduce((sum, p) => sum + p.seconds, 0);
-writeFileSync(`${work}/parts.txt`, parts.map((p) => `file '${p.file}'\n`).join(""));
 ffmpeg(
-  ...["-f", "concat", "-safe", 0, "-i", `${work}/parts.txt`],
-  ...["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"],
-  ...["-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-t", total.toFixed(4), "-movflags", "+faststart", out],
-);
-
-const every = 5;
-const tiles = Math.ceil(total / every);
-const columns = 5;
-ffmpeg(
-  ...["-i", out, "-frames:v", 1, "-q:v", 3, "-update", 1, "-vf"],
+  ...["-framerate", FPS, "-i", sequence("picture", pictures, "jpg")],
+  ...["-framerate", FPS, "-i", sequence("over", overOf, "png")],
+  ...["-framerate", FPS, "-i", sequence("band", bandOf, "png")],
+  ...["-i", `${work}/sound.wav`, "-filter_complex_threads", 4, "-filter_complex"],
   [
-    `select='isnan(prev_selected_t)+gte(t-prev_selected_t,${every}-0.001)'`,
-    "scale=640:-2",
-    "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='%{pts\\:hms}':x=8:y=8:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.7:boxborderw=5",
-    `tile=${columns}x${Math.ceil(tiles / columns)}:padding=6:color=0x888888`,
-  ].join(","),
-  `${film}/contact-sheet.jpg`,
+    `[0]crop=${PICTURE.w}:${PICTURE.h}:0:0,format=gbrp[p]`,
+    "[p][1]overlay=0:0:format=gbrp[p]",
+    "[2]format=gbrp[b]",
+    "[p][b]vstack,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv[v]",
+  ].join(";"),
+  ...["-map", "[v]", "-map", "3:a", "-frames:v", pictures.length],
+  ...["-c:v", "libx264", "-preset", "medium", "-crf", 17, "-threads", 4, "-r", FPS],
+  ...["-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", `${work}/film.mp4`],
 );
+renameSync(`${work}/film.mp4`, out);
+
+const main = out === `${film}/ca-vang-film.mp4`;
+if (main) {
+  const every = 3;
+  const columns = 6;
+  ffmpeg(
+    ...["-i", out, "-frames:v", 1, "-q:v", 3, "-update", 1, "-threads", 4, "-vf"],
+    [
+      `select='isnan(prev_selected_t)+gte(t-prev_selected_t,${every}-0.001)'`,
+      "scale=640:-2",
+      "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='%{pts\\:hms}':x=8:y=8:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.7:boxborderw=5",
+      `tile=${columns}x${Math.ceil(Math.ceil(total / every) / columns)}:padding=6:color=0x888888`,
+    ].join(","),
+    `${film}/contact-sheet.jpg`,
+  );
+}
 
 // ---------- the notes ----------
 
-interface Try { at: string; section: string; ok: boolean; step?: string; why?: string; modelCalls: Record<string, number> }
-const logFile = `${film}/takes/log.jsonl`;
-const tries = existsSync(logFile)
-  ? readFileSync(logFile, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l) as Try)
-  : [];
-const calls: Record<string, number> = {};
-for (const t of tries) for (const [k, n] of Object.entries(t.modelCalls)) calls[k] = (calls[k] ?? 0) + n;
-const failed = tries.filter((t) => !t.ok);
-const clock = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
-let begins = 0;
-const rows = parts.map((p) => {
-  const row = `| ${p.name} | ${clock(begins)} | ${p.seconds.toFixed(1)} s | ${takes.find((m) => m.section === p.name)?.recordedAt ?? "drawn"} |`;
-  begins += p.seconds;
-  return row;
-});
-const c = takes.find((m) => m.section === "C");
-const changed = takes.flatMap((m) => (m.changed ? [`- ${m.changed}`] : []));
-writeFileSync(
-  `${film}/README.md`,
-  `# The demo film
+const captionRows = captions.map((c) => ({ shot: c.shot, from: c.from / FPS, seconds: (c.to - c.from) / FPS, text: c.text }));
+const shotRows = parts.map((p) => ({ id: p.id, from: p.from / FPS, seconds: p.count / FPS }));
+if (main) {
+  writeFileSync(`${film}/timeline.json`, `${JSON.stringify({ total, shots: shotRows, captions: captionRows, tones: tones.length }, null, 1)}\n`);
+  const tries = readFileSync(`${film}/takes/log.jsonl`, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l) as Try);
+  const recut = tries.filter((t) => t.section.length > 1);
+  const before = tries.filter((t) => t.section.length === 1);
+  const count = (list: Try[]) => {
+    const calls: Record<string, number> = {};
+    for (const t of list) for (const [k, n] of Object.entries(t.modelCalls)) calls[k] = (calls[k] ?? 0) + n;
+    return Object.entries(calls).map(([k, n]) => `${n} ${k}`).join(", ") || "none";
+  };
+  const thrown = (list: Try[]) => list.filter((t) => !t.ok).map((t) => `- Thrown away, ${t.at}, ${t.section}, after ${t.step}: ${t.why}`).join("\n") || "- None thrown away.";
+  const attempts = (["solo", "board", "class"] as SectionId[]).map((s) => {
+    const of = recut.filter((t) => t.section === s);
+    return `| ${s} | ${of.length} | ${of.filter((t) => !t.ok).length} | ${of.filter((t) => t.ok).length - 1} | ${takes[s].recordedAt} |`;
+  });
+  writeFileSync(
+    `${film}/README.md`,
+    `# The demo film
 
 Written by \`scripts/film/build.mts\`; do not edit by hand. The plan and the words are in \`docs/FILM.md\`.
 
-- Built: ${today}
-- Recorded on: ${base}
-- Duration: ${clock(total)} (${total.toFixed(1)} s), 1920x1080, ${FPS} frames a second, one silent audio track
-${without.length ? `- **Not finished: section ${without.join(", ")} is left out** (no good take when this was built)\n` : ""}- Agora caption: ${c ? `“${AGORA_CAPTION[c.agoraCaption]}”` : "none, section C is left out"}
-
-| Section | Starts at | Length | Recorded (UTC) |
-|---|---|---|---|
-${rows.join("\n")}
-${changed.length ? `\nChanged for the recording\n\n${changed.join("\n")}\n` : ""}
-## Every attempt
-
-${tries.length} attempts, ${failed.length} failed. Model calls in all of them: ${Object.entries(calls).map(([k, n]) => `${n} ${k}`).join(", ") || "none"}.
-
-${failed.map((t) => `- Failed, ${t.at}, section ${t.section}, step ${t.step}: ${t.why}`).join("\n") || "- None failed."}
+- Film: \`film/ca-vang-film.mp4\`, ${clock(total)} (${total.toFixed(1)} s), 1920x1080, ${FPS} frames a second, H.264, one AAC stream
+- Recorded on the running product on ${takenOn}; built on ${day(new Date().toISOString())}
+- Address on the end card: ${address ?? "**none yet: build again with `--address https://…` before publishing**"}
+- Narration: ${narration ? "laid in" : "none"}. Voice take: ${voiceTake ? "laid in" : "none"}.
+- Sound: only the tones the product itself played, made again from the pitch, start and length its own code asked for during the take, ${LOUDER} times as loud. It plays them when the goldfish answers and at no other moment, so the film has none beside the paper.
 
 ## Commands
 
+Everything again: records three sections (${["solo", "board", "class"].map((s) => `${s} ${Math.round(takes[s as SectionId].duration)} s`).join(", ")}), tries each up to three times, then builds. Five to eight minutes when every first try is good, and about ${count((["solo", "class"] as SectionId[]).map((s) => ({ modelCalls: takes[s].modelCalls }) as unknown as Try))} calls to the model:
+
 \`\`\`
-nice -n 15 npx tsx scripts/film/record.mts --base ${base}      # everything
-nice -n 15 npx tsx scripts/film/record.mts C --base ${base}    # one section (A and E always go together)
-${command}
+nice -n 15 npx tsx scripts/film/record.mts --build --address https://ADDRESS
 \`\`\`
 
-Add \`--agora\` when recording over Agora. A new good take replaces the old one; a failed one is deleted and the old one stays.
+Only a caption, the address or the voice has changed: builds from the last good takes, two to four minutes, no call to the model:
+
+\`\`\`
+nice -n 15 npx tsx scripts/film/build.mts --address https://ADDRESS
+\`\`\`
+
+Needs the product on http://localhost:3457 (or \`--base\`) for the first, Chrome and ffmpeg for both. \`record.mts solo\` (or \`board\`, \`class\`) records one section. A new good take replaces the old one; a bad one is deleted, counted below, and the old one stays.
+
+Optional, laid in when the file is there: \`film/voice/narration.m4a\` (or .wav, .mp3) from 0:00, with the product's sounds lowered under it; \`film/voice/take.mp4\` (or .webm, .mov), up to ${VOICE.maxSeconds} seconds, before the class board.
+
+## Shots
+
+| Shot | Starts at | Length |
+|---|---|---|
+${shotRows.map((s) => `| ${s.id} | ${clock(s.from)} | ${s.seconds.toFixed(1)} s |`).join("\n")}
+
+| Caption starts | Stays | Words |
+|---|---|---|
+${captionRows.map((c) => `| ${clock(c.from)} | ${c.seconds.toFixed(1)} s | ${c.text} |`).join("\n")}
+
+For the narration, each paragraph starts at the true time of its shot:
+
+${NARRATION.map(([id, words]) => `- ${clock(shotRows.find((s) => s.id === id)?.from ?? shotRows.find((s) => s.id.startsWith(id))!.from)} “${words}”`).join("\n")}
+
+## Every attempt
+
+A take is kept only if it is the one the captions describe; \`record.mts\` checks this itself.
+
+| Section | Attempts | Thrown away | Good, replaced by a later one | The take in the film (UTC) |
+|---|---|---|---|---|
+${attempts.join("\n")}
+
+Model calls in all of them: ${count(recut)}.
+
+${thrown(recut)}
+
+What the goldfish and the papers said in the takes that are in the film:
+
+${Object.values(takes).flatMap((m) => Object.entries(m.seen).map(([k, v]) => `- ${m.section}, ${k}: ${v}`)).join("\n")}
+
+## The earlier long cut
+
+3:22, silent, replaced by this film. ${before.length} attempts, ${before.filter((t) => !t.ok).length} thrown away; model calls: ${count(before)}.
+
+${thrown(before)}
 `,
-);
+  );
+}
 rmSync(work, { recursive: true, force: true });
-console.log(`film: ${out} (${clock(total)})`);
+for (const s of shotRows) console.log(`${clock(s.from).padStart(7)}  ${s.seconds.toFixed(1).padStart(5)} s  ${s.id}`);
+console.log(`film: ${out} (${clock(total)}), ${tones.length} tones`);
 console.log(probe(out, "format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,channels"));
