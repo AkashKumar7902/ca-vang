@@ -1,0 +1,242 @@
+// Shared data shapes. This file is the contract between the engine (pure code),
+// the model routes, the browser logic and the screens. Change it only through
+// the person coordinating the build.
+
+export type Lang = "vi" | "en";
+
+/** One idea of the lesson. The quiz has exactly one question per key point. */
+export interface KeyPoint {
+  id: string; // "k1", "k2", ...
+  /** The idea in one sentence, in the lesson's language. Shown only after the quiz. */
+  text: string;
+  /** Quiz question whose full answer is this key point. */
+  question: string;
+  /** A question a parent can ask at dinner to hear the idea again. */
+  askTonight: string;
+  /** Verbatim span of the teacher's source text that backs the idea ("" if the lesson was made from a topic only). Code checks it. */
+  sourceQuote: string;
+  /** Two or three words naming the idea, for the pebble label, e.g. "bay hơi". */
+  label: string;
+}
+
+export interface Lesson {
+  id: string; // short share code, e.g. "NUOC-4821"
+  title: string;
+  lang: Lang;
+  grade: string; // free text, e.g. "Lớp 4" ("" if unknown)
+  /** Teacher's own text the key points were read from ("" for topic-only lessons). */
+  sourceText: string;
+  keyPoints: KeyPoint[];
+  createdAt: number; // ms since epoch
+  /** True for the built-in lessons shipped with the app. */
+  sample: boolean;
+}
+
+export interface Utterance {
+  id: string; // "u1", "u2", ... unique inside a session
+  speakerId: string; // "me" in solo sessions, the room member id in live rooms
+  speakerName: string;
+  text: string; // exactly as recognised or typed
+  at: number; // ms since epoch
+  via: "voice" | "typed";
+}
+
+/** What the model proposes after reading the transcript. Never trusted as is. */
+export interface ProposedClaim {
+  pointId: string;
+  verdict: "right" | "wrong";
+  /** Must be a continuous span copied from ONE utterance. */
+  quote: string;
+  /** What the goldfish now believes, first person, lesson language. */
+  fishBelieves: string;
+}
+
+/** A proposed claim that passed the code checks. */
+export interface Claim extends ProposedClaim {
+  utteranceId: string;
+  speakerId: string;
+  speakerName: string;
+  at: number;
+  /** "live" = fast model during the talk; "audit" = stronger model before the quiz; "teacher" = a person changed the mark. */
+  source: "live" | "audit" | "teacher";
+}
+
+export type RejectReason =
+  | "unknown_point" // pointId is not in the lesson
+  | "quote_not_found" // quote is not a span of any utterance
+  | "quote_too_short" // fewer than 2 words
+  | "empty_belief";
+
+export interface RejectedClaim {
+  claim: ProposedClaim;
+  reason: RejectReason;
+}
+
+export type Mood = "idle" | "listening" | "thinking" | "curious" | "confused" | "delighted" | "sleepy" | "deaf";
+
+export interface FishReply {
+  mood: "curious" | "confused" | "delighted" | "thinking";
+  /** At most about 22 words, lesson language, never explains the lesson. */
+  text: string;
+  /** Key point the question leads toward, or null. */
+  asksAbout: string | null;
+}
+
+/** Everything about one teaching session. Lives in the browser. */
+export interface Session {
+  id: string;
+  lessonId: string;
+  studentName: string;
+  utterances: Utterance[];
+  /** Accepted claims in the order they were accepted. The LAST claim per point is what the goldfish believes. */
+  claims: Claim[];
+  replies: { afterUtteranceId: string; reply: FishReply }[];
+  attempt: number; // 1 for the first try, +1 each time the child teaches again after a quiz
+  startedAt: number;
+}
+
+export type Mark = "right" | "wrong" | "unknown";
+
+export interface QuizRow {
+  pointId: string;
+  question: string;
+  /** The goldfish's answer: its belief, or null when nobody taught it. */
+  answer: string | null;
+  mark: Mark;
+  /** The words that taught it (null when unknown). */
+  quote: string | null;
+  speakerId: string | null;
+  speakerName: string | null;
+  /** The key point itself, revealed with the marks. */
+  truth: string;
+}
+
+export interface QuizResult {
+  rows: QuizRow[];
+  right: number;
+  wrong: number;
+  unknown: number;
+  total: number;
+}
+
+export interface OwnWords {
+  /** Share (0..1) of the child's 4-word runs that also appear in the source text. NaN-free: 0 when there is no source or too little speech. */
+  overlap: number;
+  /** "own_words" below 0.35, "partly_read" up to 0.7, "read_aloud" above; "no_source" when the lesson has no source text. */
+  label: "own_words" | "partly_read" | "read_aloud" | "no_source";
+}
+
+/** What is stored for the teacher after a quiz. No audio, ever. */
+export interface SessionReport {
+  id: string;
+  lessonId: string;
+  studentName: string;
+  attempt: number;
+  quiz: QuizResult;
+  ownWords: OwnWords;
+  turns: number; // utterances by the child
+  words: number; // words spoken or typed
+  finishedAt: number;
+  /** True for the made-up class shipped for demos. */
+  sample: boolean;
+}
+
+/** Teacher's view of one lesson across many reports (latest attempt per student). */
+export interface ClassBoard {
+  lesson: Lesson;
+  students: { name: string; reportId: string; marks: Record<string, Mark>; right: number; total: number; ownWords: OwnWords["label"]; attempt: number }[];
+  perPoint: {
+    pointId: string;
+    right: number;
+    wrong: number;
+    unknown: number;
+    /** Wrong beliefs heard for this point, most common first: the students' own words. */
+    wrongQuotes: { quote: string; studentName: string }[];
+  }[];
+  /** Key point ids, the one most worth re-teaching first. */
+  reteachOrder: string[];
+}
+
+/** One remembered key point in the goldfish's long-term bowl. */
+export interface Memory {
+  lessonId: string;
+  pointId: string;
+  label: string;
+  /** 0 = taught once; each successful re-teach moves one stage up. */
+  stage: number;
+  lastTaughtAt: number;
+}
+
+export type MemoryState = "bright" | "fading" | "forgotten";
+
+// ---- Live room (several children teach one goldfish) ----
+
+export interface RoomMember {
+  id: string;
+  name: string;
+  role: "teacher" | "student";
+}
+
+/** Messages on the room transport. The teacher's tab is the authority and the only one that calls the model. */
+export type RoomMessage =
+  | { t: "hello"; member: RoomMember }
+  | { t: "bye"; memberId: string }
+  | { t: "say"; utterance: Utterance } // a member's own speech, recognised on their own device
+  | { t: "state"; state: RoomState } // full state from the teacher's tab
+  | { t: "speaking"; memberId: string; on: boolean };
+
+export interface RoomState {
+  lesson: Lesson;
+  members: RoomMember[];
+  session: Session;
+  phase: "lobby" | "teaching" | "quiz" | "done";
+  mood: Mood;
+  lastReply: FishReply | null;
+  quiz: QuizResult | null;
+  /** Bumped by the teacher's tab on every change, so late or repeated messages can be ignored. */
+  rev: number;
+}
+
+// ---- Route payloads ----
+
+export interface ListenRequest {
+  lesson: Lesson;
+  utterances: Utterance[]; // whole session so far, oldest first (the route caps length)
+  /** Ids of utterances the model has not seen yet. */
+  newUtteranceIds: string[];
+  believed: { pointId: string; verdict: "right" | "wrong" }[]; // what the goldfish believes now
+  mode: "live" | "audit";
+}
+
+export interface ListenResponse {
+  ok: true;
+  claims: Claim[]; // already checked by code on the server
+  rejected: RejectedClaim[];
+  reply: FishReply | null; // null in audit mode
+  model: string;
+  ms: number;
+}
+
+/** Every route answers failures in this one shape. Nothing that looks like a result is ever returned with ok:false. */
+export interface RouteError {
+  ok: false;
+  code: "no_key" | "rate_limited" | "daily_cap" | "model_refused" | "model_failed" | "bad_request" | "not_found" | "too_long";
+  message: string;
+}
+
+export interface MakeLessonRequest {
+  lang: Lang;
+  title?: string;
+  grade?: string;
+  sourceText?: string; // teacher's pasted text
+  imageBase64?: string; // photo of a page (jpeg/png), without the data: prefix
+  imageMediaType?: "image/jpeg" | "image/png" | "image/webp";
+  topic?: string; // used only when there is neither text nor photo
+}
+
+export interface Health {
+  model: "connected" | "no_key";
+  store: "file" | "memory" | "blob";
+  agora: "set" | "not_set";
+  dailyCapLeft: number;
+}

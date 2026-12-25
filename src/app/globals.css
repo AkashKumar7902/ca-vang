@@ -1,49 +1,408 @@
+/*
+  The look, in one closed vocabulary.
+
+  Three surfaces, each taken from a Vietnamese classroom and each with one job:
+    board     (bảng đen)   what the CHILD says, in chalk. The child is the teacher, so the child gets the board.
+    notebook  (vở ô li)    what the GOLDFISH believes, in purple school ink.
+    paper     (bài kiểm tra) the marked quiz. Red is the teacher's pen and appears nowhere else.
+
+  Five colours with one job each, two typefaces, three kinds of motion
+  (the fish and water, chalk writing in, the red pen). Everything else is plain.
+*/
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --board: #1d3b34; /* chalkboard green-black: the ground of the teaching screens */
+  --board-deep: #142a25;
+  --board-line: #2c5249;
+  --chalk: #f3f0e6; /* child's words */
+  --chalk-dim: #a9c0b8; /* secondary text on the board, 7.4:1 on --board */
+  --paper: #ffffff; /* notebook and test paper */
+  --grid: #bfe3de; /* ô li lines */
+  --ink: #3f2f9a; /* mực tím: the goldfish's handwriting */
+  --pen: #d1202f; /* teacher's red pen: marks only */
+  --text: #1c2422; /* plain text on paper */
+  --muted: #5a6a66; /* 5.9:1 on white */
+  --gold: #ff8a1f; /* the goldfish, and the one primary action */
+  --gold-ink: #7a3a00;
+  --wood: #b98552;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  --hand: var(--font-hand), "Patrick Hand", "Comic Sans MS", cursive;
+  --ui: var(--font-ui), "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --r: 14px;
+  --tap: 48px; /* smallest touch target */
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
+}
+
+html,
+body {
   margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--board);
+  color: var(--chalk);
+  font-family: var(--ui);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.cv-hand {
+  font-family: var(--hand);
+  letter-spacing: 0.01em;
+}
+
+.cv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- plain controls ---------- */
+
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 2px solid var(--chalk);
+  background: transparent;
+  color: var(--chalk);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cv-btn:focus-visible,
+.cv-input:focus-visible,
+.cv-mic:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.cv-btn--go {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #2a1500;
+}
+.cv-btn--paper {
+  border-color: var(--text);
+  color: var(--text);
+}
+.cv-btn--pen {
+  background: var(--pen);
+  border-color: var(--pen);
+  color: #fff;
+}
+.cv-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.cv-btn--small {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.cv-input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  border-radius: var(--r);
+  border: 2px solid var(--board-line);
+  background: var(--board-deep);
+  color: var(--chalk);
+  font-size: 16px; /* under 16px some phones zoom the page on focus */
+}
+.cv-input::placeholder {
+  color: var(--chalk-dim);
+}
+.cv-input--paper {
+  background: #fff;
+  border-color: #c9d3d0;
+  color: var(--text);
+}
+.cv-input--paper::placeholder {
+  color: var(--muted);
+}
+
+/* ---------- the bowl ---------- */
+
+.cv-bowl {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.cv-ink {
+  stroke: #1b1b2f;
+}
+.cv-pupil {
+  fill: #1b1b2f;
+}
+.cv-lid {
+  fill: #ff8a1f;
+}
+.cv-mouth-open {
+  fill: #7a2d12;
+}
+.cv-qmark {
+  font-family: var(--hand);
+  font-size: 30px;
+  fill: #fff;
+}
+.cv-zzz {
+  font-size: 22px;
+}
+.cv-water {
+  transition: transform 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+.cv-fish-pos {
+  transition: transform 1.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+.cv-pebble ellipse {
+  fill: #f1d9a0;
+  stroke: #c9a96a;
+  stroke-width: 1.5;
+}
+.cv-pebble--right ellipse {
+  fill: #ffd166;
+  stroke: #c98a00;
+}
+.cv-pebble--wrong ellipse {
+  fill: #b9b3a6;
+  stroke: #7d776b;
+}
+.cv-pebble--fading ellipse {
+  fill: #f1d9a0;
+  opacity: 0.4;
+  stroke-dasharray: 3 3;
+}
+.cv-crack {
+  fill: none;
+  stroke: #4a463e;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.cv-fish--deaf {
+  filter: saturate(0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cv-wave {
+    animation: cv-wave 5s linear infinite;
   }
+  .cv-wave--back {
+    animation-duration: 8s;
+    animation-direction: reverse;
+  }
+  .cv-swim {
+    animation: cv-bob 4.2s ease-in-out infinite;
+  }
+  .cv-tail {
+    transform-origin: 30px 0;
+    animation: cv-wag 1.1s ease-in-out infinite;
+  }
+  .cv-fin {
+    transform-origin: -2px 8px;
+    animation: cv-flap 0.9s ease-in-out infinite;
+  }
+  .cv-eye {
+    transform-origin: -24px -8px;
+    animation: cv-blink 5.5s infinite;
+  }
+  .cv-fish--listening .cv-swim,
+  .cv-fish--listening {
+    animation-duration: 2s;
+  }
+  .cv-fish--listening .cv-tail {
+    animation-duration: 0.5s;
+  }
+  .cv-hear path {
+    animation: cv-pulse 1s ease-in-out infinite;
+  }
+  .cv-hear path:last-child {
+    animation-delay: 0.2s;
+  }
+  .cv-think circle {
+    animation: cv-rise 1.8s ease-in infinite;
+  }
+  .cv-think circle:nth-child(2) {
+    animation-delay: 0.3s;
+  }
+  .cv-think circle:nth-child(3) {
+    animation-delay: 0.6s;
+  }
+  .cv-fish--delighted {
+    animation: cv-hop 0.9s ease-in-out 2;
+  }
+  .cv-spark path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cv-twinkle 0.9s ease-in-out infinite;
+  }
+  .cv-fish--confused {
+    animation: cv-wobble 1.2s ease-in-out infinite;
+  }
+  .cv-fish--sleepy .cv-tail,
+  .cv-fish--deaf .cv-tail,
+  .cv-fish--deaf .cv-fin {
+    animation-duration: 3s;
+  }
+  .cv-pebble {
+    animation: cv-drop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+}
+
+@keyframes cv-wave {
+  to {
+    transform: translateX(80px);
+  }
+}
+@keyframes cv-bob {
+  0%,
+  100% {
+    transform: translate(-10px, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate(12px, -7px) rotate(2deg);
+  }
+}
+@keyframes cv-wag {
+  0%,
+  100% {
+    transform: rotate(-11deg);
+  }
+  50% {
+    transform: rotate(11deg);
+  }
+}
+@keyframes cv-flap {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+@keyframes cv-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes cv-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes cv-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@keyframes cv-hop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  40% {
+    transform: translateY(-34px) rotate(-14deg);
+  }
+  70% {
+    transform: translateY(4px) rotate(4deg);
+  }
+}
+@keyframes cv-twinkle {
+  0%,
+  100% {
+    transform: scale(0.5);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+@keyframes cv-wobble {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes cv-drop {
+  from {
+    transform: translateY(-150px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ---------- development sheet ---------- */
+
+.cv-dev {
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.cv-dev figure {
+  margin: 0;
+  padding: 8px;
+  border: 1px dashed var(--board-line);
+  border-radius: var(--r);
+}
+.cv-dev figcaption {
+  text-align: center;
+  color: var(--chalk-dim);
+  font-size: 13px;
 }
