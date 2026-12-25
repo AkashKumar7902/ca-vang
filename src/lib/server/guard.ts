@@ -8,7 +8,9 @@ import type { Store } from "./store";
  * What is counted, each on its own: a re-read costs about twenty live readings, and a
  * report costs no model money but uses up storage operations.
  */
-export type CallKind = "live" | "audit" | "lesson" | "report";
+type CappedKind = "live" | "audit" | "lesson" | "report";
+/** "lookup" (opening a lesson by its code) has an allowance per caller only: counting it would cost what it protects. */
+export type CallKind = CappedKind | "lookup";
 
 /** Per caller: `capacity` calls, coming back evenly over `refillMs`. */
 export const CALLER_LIMITS = {
@@ -18,16 +20,18 @@ export const CALLER_LIMITS = {
   lesson: { capacity: 6, refillMs: 60 * 60_000 },
   // A class of 50 behind one address, with retakes.
   report: { capacity: 120, refillMs: 10 * 60_000 },
+  // Every unknown code costs two reads of the store.
+  lookup: { capacity: 90, refillMs: 10 * 60_000 },
 };
 
 /** For the whole app, per day in Vietnam. The model calls come to about US$1.50, US$2.75 and US$1.20 when used up. */
-export const DAILY_CAPS: Record<CallKind, number> = {
+export const DAILY_CAPS: Record<CappedKind, number> = {
   live: 3000, // about US$0.0005 each
   audit: 250, // the re-read before the quiz, about US$0.011 each
   lesson: 40, // about US$0.03 each
   report: 150, // one write to the store each; docs/DEPLOY.md has the monthly quota
 };
-const CAP_VARIABLES: Record<CallKind, string> = {
+const CAP_VARIABLES: Record<CappedKind, string> = {
   live: "CAVANG_CAP_LIVE",
   audit: "CAVANG_CAP_AUDIT",
   lesson: "CAVANG_CAP_LESSON",
@@ -35,7 +39,7 @@ const CAP_VARIABLES: Record<CallKind, string> = {
 };
 
 /** Today's cap for one kind of call. 0 switches that kind off; anything that is not a whole number is ignored. */
-export function dailyCap(kind: CallKind): number {
+export function dailyCap(kind: CappedKind): number {
   const set = process.env[CAP_VARIABLES[kind]]?.trim() ?? "";
   return /^\d+$/.test(set) ? Number(set) : DAILY_CAPS[kind];
 }
@@ -76,6 +80,7 @@ export async function guard(
   buckets.set(key, bucket);
   if (buckets.size > MAX_CALLERS) buckets.delete(buckets.keys().next().value!);
   if (!ok) return routeError("rate_limited", "Too many calls from here. Wait a little and try again.");
+  if (kind === "lookup") return null; // no daily cap, and the store is not touched
 
   const cap = dailyCap(kind);
   if (cap === 0) return routeError("daily_cap", "This part of the app is switched off.");

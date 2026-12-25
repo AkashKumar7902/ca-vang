@@ -85,6 +85,18 @@ describe("guard", () => {
     expect(await guard("report", new Headers({ "x-real-ip": "b" }), store, NOW, buckets)).toMatchObject({ code: "daily_cap" });
   });
 
+  it("gives one address 90 lookups, with no daily cap and without the store", async () => {
+    const fail = () => {
+      throw new Error("the store must not be asked");
+    };
+    const store = { ...memoryStore(), readCounter: fail, bumpCounter: fail };
+    const buckets = new Map<string, Bucket>();
+    const ask = (ip: string) => guard("lookup", new Headers({ "x-real-ip": ip }), store, NOW, buckets);
+    for (let i = 0; i < 90; i++) expect(await ask("a")).toBeNull();
+    expect(await ask("a")).toMatchObject({ code: "rate_limited" });
+    expect(await ask("b")).toBeNull();
+  });
+
   it("0 switches one kind off and leaves the others", async () => {
     vi.stubEnv("CAVANG_CAP_AUDIT", "0");
     const store = memoryStore();

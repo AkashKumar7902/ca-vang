@@ -706,6 +706,10 @@ p {
   position: sticky;
   top: 12px;
 }
+/* Keeps the goldfish's place until the score is inked. */
+.cv-bubble--held {
+  visibility: hidden;
+}
 .cv-actions {
   display: grid;
   gap: 10px;
@@ -920,8 +924,9 @@ p {
   }
   .cv-q__mark,
   .cv-q__marking {
-    animation: cv-pen 0.35s ease-out both;
-    animation-delay: calc(0.7s + var(--i) * 0.6s);
+    /* The --pen-* timings come from components/reveal.ts. */
+    animation: cv-pen var(--pen-mark) ease-out both;
+    animation-delay: calc(var(--pen-start) + var(--i) * var(--pen-step));
   }
   .cv-q__marking {
     animation-name: cv-fade;
@@ -929,8 +934,8 @@ p {
   .cv-score,
   .cv-remark,
   .cv-paper__own {
-    animation: cv-pen 0.4s ease-out both;
-    animation-delay: calc(0.9s + var(--n) * 0.6s);
+    animation: cv-pen var(--pen-score) ease-out both;
+    animation-delay: calc(var(--pen-score-start) + var(--n) * var(--pen-step));
   }
   .cv-remark,
   .cv-paper__own {

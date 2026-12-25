@@ -41,6 +41,8 @@ Cá Vàng ("goldfish"; "não cá vàng" is the Vietnamese idiom for a forgetful 
 - A 400-utterance re-read was sent once: answered in 2.9 s.
 - Web Speech in headless Chrome with a fake microphone returns `no-speech` (two tries). Speech cannot be filmed on this machine without a person and a microphone.
 - Sources opened and read by Fable on 26 Dec for the deck's figures: VnExpress 3/9/2025 (An Phú ward, classes of 48 to 52); Thanh Niên 10/9/2026 (PISA 2025, 95.9%, 83 countries and economies); Ministry letter 5588/BGDĐT-GDPT as reproduced on hoatieu.vn (the sentence on assessment); Báo Khánh Hòa 27/8/2026 (19.08 million pupils, 1.27 million teachers); Báo Pháp Luật Việt Nam 27/8/2026 (HCMC school and pupil counts; 963,175 + 777,029 = 1,740,204); National Statistics Office press release on the 2024 living standards survey (9.5 million ₫ per learner, +36.3% on 2022, 21.4% on extra classes); agora.io/en/pricing (10,000 RTC minutes and 1 million Signaling messages free a month; Real-Time STT US$16.99 per 1,000 minutes). Prices of Monkey Junior (799,000 ₫ a year, App Store) and ELSA Premium (1,716,000 ₫ on its site, 1,749,000 ₫ on the App Store) came through a search summary, not the pages themselves.
+- Goldfish asking about an idea it already holds (26 Dec, 01:50 IST): a new live-prompt wording gave 84 of 84 (first set) but 87, then 88 of 96 (held-out), so it was **reverted**; the old prompt gave 90 of 96 the same hour (92 before).
+  Water lesson, k1 to k4 held and k5 taught, three tries each: both wordings asked only about k6, which was not held, 3 of 3 (mood "delighted" each time). The fault was not reproduced and is not fixed.
 
 ## Not checked yet
 

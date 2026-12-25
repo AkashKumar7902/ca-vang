@@ -31,23 +31,24 @@ When a chatbot can write the homework, a child's own explanation is the evidence
 
 ### What it does
 
-- **A child teaches.** By voice or by typing, in Vietnamese or English. Their words go up on the board in chalk. The goldfish writes in its notebook only what it was told, mistakes included, and asks what a younger classmate would ask. It never explains, corrects or hints.
-- **The goldfish sits the quiz** with exactly that knowledge. Taught wrong, it answers wrong, and the red pen says "Because you said:" and quotes the child. Never taught, it writes "I don't know. Nobody taught me this." The goldfish failed, not the child, so the child teaches the missing ideas again and it retakes the quiz.
+- **A child teaches.** By voice or by typing, in Vietnamese or English. Their words go up on the board in chalk. The goldfish is built to write in its notebook only what it was told, mistakes included. It is built not to explain, correct or hint: it asks what a younger classmate would ask.
+- **The goldfish sits the quiz** with exactly that knowledge. Taught wrong, it answers wrong, and the red pen says "Because you said:" and quotes the child. Never taught, it writes "I don't know. Nobody taught me this." That scores no mark: it shows what nobody has taught yet. The goldfish failed, not the child, so the child teaches the missing ideas again and it retakes the quiz.
 - **A parent** gets three questions to ask at dinner, starting with what the goldfish got wrong.
-- **A teacher** makes a lesson from pasted text or a photo of the textbook page, and gets a class board: which idea to teach again first, how many pupils taught it wrong, and what exactly they said. CSV for the gradebook.
+- **A teacher** makes a lesson from pasted text or a photo of the textbook page, and gets a class board: which idea to teach again first, how many pupils taught it wrong, and what exactly they said. CSV for the gradebook. A pupil's report is sent only when they finish a teacher-made lesson on their own; built-in sample lessons and live rooms send none.
 - **A live class** teaches one goldfish together, and its paper names whose words taught each answer. The teacher sees who has not spoken yet.
 - **Days later** the goldfish has forgotten some of it, on a spaced schedule, and asks to be taught again.
 
 ### How we built it
 
-- **Agora** carries the live room: the RTC SDK for the children's voices, the Signaling SDK for their recognised words and the room's shared state, and a token route on our server. The teacher's tab is the room's authority and the only caller of the model. AGORA-STATUS-TO-FILL
-- **Claude** does the reading. Claude Haiku 5.5 listens while the child talks (about 2 seconds a reading). Claude Opus 5.6 re-reads the whole session before the quiz and makes lessons from text or a photo.
-- **The model reads; code decides.** Every claim the model makes must quote the child, and code throws the claim out unless the quote is a continuous run of words the child actually said. The re-read replaces the live reading, so credit given too easily is withdrawn. The quiz, the score, the forgetting schedule and the class board are plain code with no model call.
-- Speech recognition is the browser's Web Speech API; only text leaves the device. Next.js, React and TypeScript; deployed on Vercel.
+- **Agora** is what the live room is written for (it has not yet run on Agora's servers): the RTC SDK for the children's voices, the Signaling SDK for their recognised words and the room's shared state, and a token route on our server. The teacher's tab is the room's authority and the only caller of the model. AGORA-STATUS-TO-FILL
+- **Claude** does the reading. Claude Haiku 5.5 listens while the child talks (median 1.8 to 2.4 seconds a reading in our test runs). Claude Opus 5.6 re-reads the whole session before the quiz and makes lessons from text or a photo.
+- **The model reads; code decides.** Every claim the model makes must quote the child, and code throws the claim out unless the quote is a continuous run of words the child actually said. The re-read replaces the live reading, so it can withdraw credit given too easily; if it fails, the live reading is used and the paper says so. The quiz, the score, the forgetting schedule and the class board are plain code with no model call.
+- Speech is turned into text by the browser's own speech recognition (Web Speech API; in Chrome that sends the audio to Google). Our server receives text only and stores no audio. In a live room over Agora the voices travel through Agora (not yet run: AGORA-STATUS-TO-FILL).
+- Next.js, React and TypeScript, written to deploy on Vercel and not yet run there. DEPLOY-STATUS-TO-FILL
 
 ### What we measured
 
-On 30 written test transcripts (180 key points) labelled before scoring: the re-read marked 180 of 180 as labelled. Live listening marked 92 of 96 on the set written after the prompt was last changed; its four misses were all corrected by the re-read. The transcripts are written, not recorded from children, and the labels came from a second model that had not seen the prompt, not from teachers. A teach-back costs under 2 US cents in model calls.
+On 30 written test transcripts (180 key points) labelled before scoring: the re-read marked 180 of 180 as labelled. Live listening marked 92 of 96 on a second set written after its marking rules were last changed; the re-read, run on the same transcripts, marked all four of those misses as labelled. The transcripts are written, not recorded from children, and the labels came from a second model that had not seen the prompt, not from teachers. A teach-back costs about 2 US cents in model calls.
 
 ### Business model
 
@@ -84,7 +85,7 @@ agora, agora-rtc, agora-signaling, claude, anthropic, next.js, react, typescript
 
 ## Third-party tools and services (the rules ask for these to be named)
 
-Anthropic API (Claude Haiku 5.5, Claude Opus 5.6); Agora RTC SDK, Signaling SDK and token library; the browser's Web Speech API; Next.js, React, zod; Vercel hosting and Vercel Blob; the typefaces Be Vietnam Pro and Patrick Hand (SIL Open Font License); Claude Code wrote most of the code under direction. The sample lessons are our own wording of standard school topics. The sample class of 34 pupils is made up and labelled so in the product.
+Anthropic API (Claude Haiku 5.5, Claude Opus 5.6); Agora RTC SDK, Signaling SDK and token library; the browser's Web Speech API; Next.js, React, zod; Vercel hosting and Vercel Blob (written for, not yet run on them: DEPLOY-STATUS-TO-FILL); the typefaces Be Vietnam Pro and Patrick Hand (SIL Open Font License); Claude Code wrote most of the code under direction. The sample lessons are our own wording of standard school topics. The sample class of 34 pupils is made up and labelled so in the product.
 
 ## Pictures for the gallery (in this order)
 
@@ -92,7 +93,7 @@ Anthropic API (Claude Haiku 5.5, Claude Opus 5.6); Agora RTC SDK, Signaling SDK 
 2. `pitch/shots/04-paper-rows.png`: the marked paper with a wrong answer and two "never taught".
 3. `pitch/shots/07-board.png`: the class board.
 4. `pitch/shots/11-room-paper.png`: the live room's paper, "Because Lan said".
-5. `pitch/shots/05-teach-phone.png`: on a phone.
+5. `pitch/shots/05-teach-phone.png`: at phone size.
 
 ## Before sending
 

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { Bowl, type PebbleTone } from "@/components/Bowl";
 import { Notebook } from "@/components/Notebook";
 import { Paper, ParentCard } from "@/components/Paper";
+import { useRevealed } from "@/components/reveal";
 import { TopBar } from "@/components/TopBar";
 import { playBlips, useSound } from "@/lib/client/blips";
 import { useBowl } from "@/lib/client/bowl";
@@ -56,7 +57,15 @@ export function MicButton({ listening, onClick, label }: { listening: boolean; o
   );
 }
 
-export function Bubble({ children, tone }: { children: ReactNode; tone?: "plain" | "problem" }) {
+/** `held`: takes its place on the page but is neither seen nor read out yet. */
+export function Bubble({ children, tone, held }: { children: ReactNode; tone?: "plain" | "problem"; held?: boolean }) {
+  if (held) {
+    return (
+      <div className="cv-bubble cv-hand cv-bubble--held" aria-hidden="true">
+        {children}
+      </div>
+    );
+  }
   return (
     <div className={`cv-bubble cv-hand ${tone === "problem" ? "cv-bubble--problem" : ""}`} role="status" aria-live="polite">
       {children}
@@ -97,17 +106,19 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
   const known = teach.beliefs.size;
   const total = lesson.keyPoints.length;
   const quiz = teach.quiz;
+  const revealed = useRevealed(quiz);
+  const marked = revealed ? quiz : null; // nothing beside the paper may tell the result before the pen does
 
   const pebbles = useMemo(
     () =>
       lesson.keyPoints
         .filter((k) => teach.beliefs.has(k.id))
         .map((k) => {
-          const mark = quiz?.rows.find((r) => r.pointId === k.id)?.mark;
+          const mark = marked?.rows.find((r) => r.pointId === k.id)?.mark;
           const tone: PebbleTone = mark === "right" ? "right" : mark === "wrong" ? "wrong" : "plain";
           return { id: k.id, tone };
         }),
-    [lesson.keyPoints, teach.beliefs, quiz],
+    [lesson.keyPoints, teach.beliefs, marked],
   );
   const notebook = useMemo(
     () => [...teach.beliefs.values()].sort((a, b) => a.at - b.at).map((c) => ({ id: c.pointId, text: c.fishBelieves })),
@@ -165,10 +176,13 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
     if (!lesson.sample) void teach.sendReport();
   }
 
+  const held = Boolean(quiz) && !revealed;
+  if (held) mood = "thinking";
+
   const label = known === 0 ? t(lang, "teach.knows.0") : t(lang, "teach.knows", { n: known, total });
   const fish = (
     <div className="cv-fishbox">
-      <Bubble tone={problem ? "problem" : "plain"}>
+      <Bubble tone={problem ? "problem" : "plain"} held={held}>
         {problem ? (
           <>
             {t(lang, problem)}{" "}
@@ -180,7 +194,7 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
           line
         )}
       </Bubble>
-      <Bowl mood={problem === "teach.deaf" ? "deaf" : mood} known={known} total={total} pebbles={pebbles} label={label} />
+      <Bowl mood={problem === "teach.deaf" && !held ? "deaf" : mood} known={known} total={total} pebbles={pebbles} label={label} />
       <p className="cv-knows">{label}</p>
     </div>
   );
@@ -199,20 +213,25 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
             taughtBy={studentName}
             ownWords={own.label}
             note={teach.auditFailed ? t(lang, "quiz.audit.failed") : undefined}
+            revealed={revealed}
           />
           <div className="cv-quiz__side">
             {fish}
-            <div className="cv-actions">
-              {left > 0 && (
-                <button type="button" className="cv-btn cv-btn--go" onClick={teach.teachAgain}>
-                  {t(lang, "quiz.again", { n: left })}
-                </button>
-              )}
-              <Link href="/" className="cv-btn">
-                {t(lang, "quiz.home")}
-              </Link>
-            </div>
-            <ParentCard lang={lang} lesson={lesson} quiz={quiz} childName={studentName} />
+            {revealed && (
+              <>
+                <div className="cv-actions">
+                  {left > 0 && (
+                    <button type="button" className="cv-btn cv-btn--go" onClick={teach.teachAgain}>
+                      {t(lang, "quiz.again", { n: left })}
+                    </button>
+                  )}
+                  <Link href="/" className="cv-btn">
+                    {t(lang, "quiz.home")}
+                  </Link>
+                </div>
+                <ParentCard lang={lang} lesson={lesson} quiz={quiz} childName={studentName} />
+              </>
+            )}
           </div>
         </main>
       </div>

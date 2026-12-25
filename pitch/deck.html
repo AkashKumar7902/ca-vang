@@ -104,11 +104,11 @@
             <small>On the board, in chalk: exactly what the child said.</small>
           </li>
           <li>
-            The goldfish writes down what it now believes: only what it was told, mistakes included.
+            The goldfish writes down what it now believes, built to be only what it was told, mistakes included.
             <small>In its notebook, in purple ink. Here it has been told that clouds are smoke.</small>
           </li>
           <li>
-            It never explains, corrects or hints. It asks what a younger classmate would ask.
+            It is built not to explain, correct or hint: it asks what a younger classmate would ask.
             <small>The water rises with each thing it has been taught.</small>
           </li>
         </ul>
@@ -118,7 +118,7 @@
         </figure>
       </div>
       <div class="foot">
-        <span>Every screenshot in this deck is a capture of the product answering through the real model. Regenerate: pitch/shots/README.md.</span>
+        <span>Screenshots are captures of the running product; the class board shows made-up data. Regenerate: pitch/shots/README.md.</span>
         <span><b>Cá Vàng</b> · 3</span>
       </div>
     </section>
@@ -135,7 +135,7 @@
           </li>
           <li>
             Never taught, it writes: “I don't know. Nobody taught me this.”
-            <small>For this product that is a correct answer, not a failure.</small>
+            <small>It scores no mark, and it is an honest answer: it shows what nobody has taught yet.</small>
           </li>
           <li>
             The goldfish failed, not the child. The child teaches the missing ideas again and it retakes the quiz.
@@ -163,34 +163,34 @@
         <ul class="points">
           <li>
             Which idea to teach again first, how many pupils taught it wrong, and what exactly they said.
-            <small>10 of this class told the goldfish that clouds are smoke, hot air or cotton wool.</small>
+            <small>10 in this made-up class told the goldfish that clouds are smoke, hot air or cotton wool.</small>
           </li>
           <li>
             Who never mentioned an idea, and who read the page aloud instead of explaining.
           </li>
           <li>
-            One grid of pupils by ideas, and a CSV for the gradebook. Text only: no audio is stored.
+            One grid of pupils by ideas, and a CSV for the gradebook. Our server receives text only and stores no audio.
           </li>
         </ul>
         <figure>
           <div class="shot"><img src="shots/07-board.png" alt="The class board with the re-teach list and pupils' quoted words" /></div>
-          <figcaption class="caption">A made-up sample class, labelled as such in the product. A real class's board is computed from its sessions by the same code.</figcaption>
+          <figcaption class="caption">A made-up sample class, labelled as such in the product. A real class's board is computed by the same code from teacher-made lessons pupils finish on their own; samples and live rooms send no report.</figcaption>
         </figure>
       </div>
       <div class="foot">
-        <span>A written quiz shows that an answer is wrong. This shows what the child believes instead.</span>
+        <span>A written quiz shows that an answer is wrong. This shows what the child said instead.</span>
         <span><b>Cá Vàng</b> · 5</span>
       </div>
     </section>
 
     <!-- 6 -->
     <section class="slide">
-      <p class="kicker">Live classroom, on Agora</p>
+      <p class="kicker">Live classroom, written for Agora</p>
       <h2>A whole class teaches one goldfish, and the paper says whose words taught what.</h2>
       <div class="two wide-text" style="grid-template-columns: 370px 1fr 196px; gap: 24px">
         <div>
           <div class="flow">
-            <div><b>Pupils' phones.</b> Each recognises its own pupil's speech and sends only the words.</div>
+            <div><b>Pupils' phones.</b> Each recognises its own pupil's speech and sends the words.</div>
             <div class="arrow">voice: Agora RTC · words: Agora Signaling</div>
             <div><b>Teacher's tab.</b> The room's authority and the only caller of the model.</div>
             <div class="arrow">↓ ↑</div>
@@ -198,7 +198,7 @@
           </div>
           <p class="limits" id="agora-status">
             As submitted: the room runs between tabs of one browser. The Agora transport (RTC voice, Signaling messages,
-            token route) is written and unit-tested, and had not been run against Agora's servers when this deck was made.
+            token route) is written and unit-tested, and had not been run against Agora's servers when this deck was made. AGORA-STATUS-TO-FILL
           </p>
         </div>
         <figure>
@@ -207,11 +207,11 @@
         </figure>
         <figure>
           <div class="shot phone"><img src="shots/10-room-pupil-phone.png" alt="A pupil's phone in the live room" /></div>
-          <figcaption class="caption">Lan's phone, during teaching.</figcaption>
+          <figcaption class="caption">Lan's screen at phone size.</figcaption>
         </figure>
       </div>
       <div class="foot">
-        <span>The teacher sees who has not spoken yet, and can call on them: the goldfish gives quiet pupils a reason to talk.</span>
+        <span>The teacher sees who has not spoken yet, and can call on them.</span>
         <span><b>Cá Vàng</b> · 6</span>
       </div>
     </section>
@@ -224,7 +224,7 @@
         <div class="flow">
           <div><b>1.</b> Claude reads the transcript and proposes claims: which idea, right or wrong, and the child's words that taught it.</div>
           <div class="code"><b>2.</b> Code throws out any claim whose quote is not a continuous span of something a child actually said.</div>
-          <div><b>3.</b> Before the quiz a stronger model re-reads everything, and its reading replaces the live one.</div>
+          <div><b>3.</b> Before the quiz a stronger model re-reads everything, and its reading replaces the live one (if that call fails, the paper says so).</div>
           <div class="code"><b>4.</b> The quiz, the score, the own-words measure, the forgetting schedule and the class board are plain code.</div>
         </div>
         <div>
@@ -254,7 +254,7 @@
         </div>
       </div>
       <div class="foot">
-        <span>Speech is recognised by the browser; the model receives text only.</span>
+        <span>Browser speech to text (Chrome sends audio to Google). Our server: text only, no audio stored. Agora rooms carry voices (not yet run). AGORA-STATUS-TO-FILL</span>
         <span><b>Cá Vàng</b> · 7</span>
       </div>
     </section>
@@ -262,7 +262,7 @@
     <!-- 8 -->
     <section class="slide">
       <p class="kicker">Getting a lesson in</p>
-      <h2>From a textbook page to a lesson in about a minute.</h2>
+      <h2>From a textbook page to a lesson.</h2>
       <div class="two">
         <ul class="points">
           <li>
@@ -270,13 +270,13 @@
           </li>
           <li>
             Claude proposes 4 to 7 key ideas, each with its quiz question and a dinner-table question.
-            <small>Every idea must be backed by a sentence found in the teacher's own text; code checks, and says so when one is not.</small>
+            <small>Each idea is shown with the sentence it came from, when code finds that sentence in the pasted text (for a photo, in the model's transcription of it). The teacher checks every idea.</small>
           </li>
           <li>
             The class gets a short code. The teacher keeps a private link to the class board.
           </li>
           <li>
-            No content licence and no curriculum mapping to buy: the lesson is the page the class is on.
+            No curriculum mapping to buy: the lesson is the page the class is on.
           </li>
         </ul>
         <figure>
@@ -285,7 +285,7 @@
         </figure>
       </div>
       <div class="foot">
-        <span>Measured: making a lesson from text took 6.9 seconds; from a page image, 10.6 seconds.</span>
+        <span>Making a lesson took 7 to 11 seconds in our few runs (6.9 from text, 10.6 from a page image).</span>
         <span><b>Cá Vàng</b> · 8</span>
       </div>
     </section>
@@ -326,8 +326,8 @@
         </div>
         <div>
           <h3>Where it goes next</h3>
-          Speech recognition is the browser's, so another language is a setting and a set of interface strings, not a
-          new speech system. The live room runs on Agora's network, which is not tied to one country. English is in the
+          Speech recognition is the browser's, so another language needs no
+          new speech system. The live room is written for Agora's network, which is not tied to one country (not yet run on it: AGORA-STATUS-TO-FILL). English is in the
           product today, for schools that teach subjects in English.
         </div>
       </div>
@@ -355,14 +355,14 @@
         <div class="plan">
           <h3>Family</h3>
           <div class="price">49,000 ₫ a month</div>
-          <p>The goldfish at home: it forgets on a schedule, so the child teaches again after 1, 3, 7, 16 and 35 days. Parents get the questions to ask.</p>
+          <p>The goldfish at home: it forgets on a schedule (half-lives of 1, 3, 7, 16 and 35 days), a reason to teach again. Parents get the questions to ask.</p>
         </div>
       </div>
       <div class="strip">
         <div>
-          <h3>What one use costs us (measured)</h3>
-          A teach-back is about ten live readings at about US$0.0004 each and one re-read at about US$0.011:
-          <b>under 2 US cents.</b> A pupil who teaches three times a week costs about US$0.25 a month in model calls.
+          <h3>What one use costs us (measured tokens, list prices)</h3>
+          A teach-back is about ten live readings at about US$0.0005 each and one re-read at about US$0.015:
+          <b>about 2 US cents.</b> A pupil who teaches three times a week costs about US$0.25 a month in model calls.
           The same re-read on Claude Sonnet 5.6 scored 180 of 180 on our test sets at about three quarters of the cost.
         </div>
         <div>
@@ -391,7 +391,7 @@
             <li>The parent's “ask tonight” card</li>
             <li>Lesson maker from text or a photo</li>
             <li>Class board with CSV</li>
-            <li>Live room with per-pupil attribution</li>
+            <li>Live room with per-pupil attribution, between tabs of one browser</li>
             <li>A bowl that forgets on a schedule</li>
           </ul>
         </div>
@@ -401,6 +401,7 @@
             <li>No classroom has used it. No learning gain is claimed.</li>
             <li>Speech recognition of children's voices on low-cost phones has not been measured.</li>
             <li>A teacher cannot yet overrule a mark.</li>
+            <li>A live room's result is not yet saved to the class board.</li>
             <li>No school accounts; a class board is protected by its private link.</li>
           </ul>
         </div>
@@ -419,7 +420,7 @@
         <span class="gold">What the product measures is narrower: what a child can explain, in their own words.</span>
       </p>
       <div class="foot">
-        <span>Everything under “Built” can be tried on the live link or run from the repository.</span>
+        <span>Everything under “Built” can be run from the repository with an Anthropic API key (the live room between tabs of one browser).</span>
         <span><b>Cá Vàng</b> · 11</span>
       </div>
     </section>
@@ -431,9 +432,9 @@
         <h2>In this classroom, the AI is the pupil.</h2>
         <p class="lead">It knows only what the children taught it. So its quiz paper is a picture of what they understand.</p>
         <div class="links">
-          <div><span>Try it</span><b id="link-live">link on the project page</b></div>
+          <div><span>Try it</span><b id="link-live">LIVE-ADDRESS-TO-FILL</b></div>
           <div><span>Code</span><b id="link-code">github.com/AkashKumar7902/ca-vang</b></div>
-          <div><span>Film</span><b id="link-film">link on the project page</b></div>
+          <div><span>Film</span><b id="link-film">FILM-ADDRESS-TO-FILL</b></div>
         </div>
         <p class="thanks">
           Built with: Claude Haiku 5.5 and Claude Opus 5.6 through the Anthropic API (listening and lesson making) ·

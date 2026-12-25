@@ -1,5 +1,6 @@
 "use client";
 import { useState, type CSSProperties } from "react";
+import { penStyle } from "@/components/reveal";
 import { BRAND } from "@/lib/brand";
 import { markWord, ownWordsLabel, remark, t } from "@/lib/i18n/strings";
 import type { Lang, Lesson, Mark, OwnWords, QuizResult } from "@/lib/types";
@@ -23,6 +24,7 @@ export function Paper({
   ownWords,
   showWho,
   note,
+  revealed,
 }: {
   lang: Lang;
   lesson: Lesson;
@@ -32,10 +34,12 @@ export function Paper({
   /** Live rooms: name the child whose words taught each answer. */
   showWho?: boolean;
   note?: string;
+  /** The score has been inked. */
+  revealed: boolean;
 }) {
   const own = ownWords ? ownWordsLabel(lang, ownWords) : "";
   return (
-    <article className="cv-paper" style={{ "--n": quiz.rows.length } as CSSProperties}>
+    <article className="cv-paper" style={penStyle(quiz.rows.length)} data-revealed={revealed || undefined}>
       <header className="cv-paper__head">
         <p className="cv-paper__grade-line">{lesson.grade}</p>
         <h2>{t(lang, "quiz.title")}</h2>
@@ -127,7 +131,10 @@ export function ParentCard({
     .slice(0, 3)
     .map((row) => lesson.keyPoints.find((k) => k.id === row.pointId)?.askTonight)
     .filter((q): q is string => Boolean(q));
-  const lead = t(lang, "quiz.parent.lead", { name: childName, title: lesson.title });
+  // With no name typed the session carries "Bạn" or "You", which in this message would mean the parent.
+  const unnamed = childName === t("vi", "teach.defaultName") || childName === t("en", "teach.defaultName");
+  const name = unnamed ? t(lang, "quiz.parent.child") : childName;
+  const lead = t(lang, "quiz.parent.lead", { name, title: lesson.title });
 
   async function share() {
     const text = [lead, ...picked.map((q) => `• ${q}`)].join("\n");

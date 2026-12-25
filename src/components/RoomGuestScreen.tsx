@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Bowl } from "@/components/Bowl";
 import { Notebook } from "@/components/Notebook";
 import { Paper } from "@/components/Paper";
+import { useRevealed } from "@/components/reveal";
 import {
   fishView,
   NetStrip,
@@ -68,6 +69,7 @@ export function RoomGuestScreen({ lesson, link, me }: { lesson: Lesson; link: Ro
   const [heard, setHeard] = useState("");
   const [refused, setRefused] = useState(false);
   const { state } = room;
+  const revealed = useRevealed(state?.quiz);
   const gone = useTeacherGone(link.transport, state?.members.find((m) => m.role === "teacher")?.id);
 
   function say(text: string, via: Utterance["via"]): boolean {
@@ -124,7 +126,7 @@ export function RoomGuestScreen({ lesson, link, me }: { lesson: Lesson; link: Ro
     );
   }
 
-  const view = fishView(lang, lesson, state);
+  const view = fishView(lang, lesson, state, revealed);
 
   if (state.quiz) {
     // A successful re-read replaces every claim, so one left from the talk means it did not run.
@@ -141,6 +143,7 @@ export function RoomGuestScreen({ lesson, link, me }: { lesson: Lesson; link: Ro
             taughtBy={taughtBy(lang, state)}
             showWho
             note={auditFailed ? t(lang, "quiz.audit.failed") : undefined}
+            revealed={revealed}
           />
           <div className="cv-quiz__side">
             <RoomFish view={view} />

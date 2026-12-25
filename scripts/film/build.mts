@@ -6,7 +6,7 @@ import { chromium, type Page } from "playwright-core";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { AGORA_CAPTION, END_CARD, SECTIONS, type Marks, type Step } from "./script.ts";
+import { AGORA_CAPTION, END_CARD, SECTIONS, type Marks } from "./script.ts";
 
 const args = process.argv.slice(2);
 const command = `nice -n 15 npx tsx scripts/film/build.mts ${args.join(" ")}`.trim();
@@ -27,11 +27,11 @@ mkdirSync(work, { recursive: true });
 const FPS = 30;
 const PICTURE = { x: 160, y: 14, w: 1600, h: 900 };
 const BAND = { y: 924, h: 156 };
-/** Section C: three pages side by side. */
+/** Section C: three pages side by side, as wide as the frame allows. Labels sit above. */
 const TRIO: Record<string, { x: number; y: number; w: number; h: number; label: string }> = {
-  teacher: { x: 36, y: 170, w: 1116, h: 628, label: "Teacher" },
-  minh: { x: 1176, y: 114, w: 342, h: 740, label: "Minh" },
-  lan: { x: 1542, y: 114, w: 342, h: 740, label: "Lan" },
+  teacher: { x: 24, y: 144, w: 1216, h: 684, label: "Teacher" },
+  minh: { x: 1264, y: 144, w: 304, h: 658, label: "Minh" },
+  lan: { x: 1592, y: 144, w: 304, h: 658, label: "Lan" },
 };
 
 const ffmpeg = (...a: (string | number)[]) =>
@@ -73,8 +73,9 @@ const HEAD = `<!doctype html><meta charset="utf-8">
   .end { height: 1080px; padding: 0 180px; display: grid; align-content: center; background: radial-gradient(1800px 1050px at 30% 20%, #23463d, var(--board)); }
   .end h1 { font: 400 210px/0.95 var(--hand); text-shadow: 0 0 1px rgba(243,240,230,.6); }
   .end h2 { margin-top: 64px; font: 400 74px/1.1 var(--hand); color: var(--gold); }
-  .end p { margin-top: 26px; max-width: 1420px; font-size: 28px; line-height: 1.5; color: var(--chalk-dim); }
-  .end h2 + p { margin-top: 70px; }
+  .end p { margin-top: 30px; max-width: 1560px; font-size: 38px; font-weight: 500; line-height: 1.4; text-wrap: balance; color: var(--chalk); }
+  .end h2 + p { margin-top: 60px; }
+  .end p.credit { margin-top: 56px; font-size: 28px; font-weight: 400; color: var(--chalk-dim); }
 </style>`;
 const safe = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
@@ -92,19 +93,45 @@ async function draw(html: string, file: string, height: number) {
   await pen.screenshot({ path: file, omitBackground: true });
 }
 
-function captionOf(step: Step, marks: Marks): string {
-  const text = step.caption.replace("AGORA-CAPTION", AGORA_CAPTION[marks.agoraCaption]);
-  return `<div class="band"><p>${safe(text).replace(/“[^”]*”/g, "<q>$&</q>")}</p>${step.small ? `<small>${safe(step.small)}</small>` : ""}</div>`;
+function captionOf(text: string, small: string | undefined, marks: Marks): string {
+  const words = text.replace("AGORA-CAPTION", AGORA_CAPTION[marks.agoraCaption]);
+  return `<div class="band"><p>${safe(words).replace(/“[^”]*”/g, "<q>$&</q>")}</p>${small ? `<small>${safe(small)}</small>` : ""}</div>`;
 }
 
-async function drawCaption(step: Step, marks: Marks, file: string) {
-  await draw(captionOf(step, marks), file, BAND.h);
+async function drawCaption(shown: Shown, marks: Marks, file: string) {
+  await draw(captionOf(shown.text, shown.small, marks), file, BAND.h);
   const size = await pen.evaluate(() => {
     const p = document.querySelector(".band p")!.getBoundingClientRect();
     const all = [...document.querySelectorAll(".band > *")].map((e) => e.getBoundingClientRect());
     return { lines: Math.round(p.height / 46), top: Math.min(...all.map((r) => r.top)), bottom: Math.max(...all.map((r) => r.bottom)) };
   });
-  if (size.lines > 2 || size.top < 0 || size.bottom > BAND.h) throw new Error(`caption ${step.id} does not fit: ${JSON.stringify(size)}`);
+  if (size.lines > 2 || size.top < 0 || size.bottom > BAND.h) throw new Error(`caption ${shown.name} does not fit: ${JSON.stringify(size)}`);
+}
+
+/** One caption and the time it is on screen, in seconds from the section's start. */
+interface Shown {
+  name: string;
+  text: string;
+  small?: string;
+  from: number;
+  to: number;
+  stays?: boolean;
+}
+
+function captionsOf(marks: Marks): Shown[] {
+  const all: Shown[] = [];
+  for (const [i, step] of SECTIONS[marks.section].entries()) {
+    const { start, end, moment } = marks.steps[i];
+    if ((step.fromMoment || step.atMoment) && moment === undefined) {
+      throw new Error(`step ${step.id}: the take does not say when its result appeared; record it again`);
+    }
+    const from = step.fromMoment ? moment! : start;
+    const before = all.at(-1);
+    if (before?.stays) before.to = from;
+    all.push({ name: step.id, text: step.caption, small: step.small, from, to: step.atMoment ? moment! : end, stays: step.stays });
+    if (step.atMoment) all.push({ name: `${step.id}-then`, text: step.atMoment, from: moment!, to: end });
+  }
+  return all;
 }
 
 const box = (r: { x: number; y: number; w: number; h: number }) => `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
@@ -117,10 +144,12 @@ await draw(
   1080,
 );
 const today = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+const overAgora = takes.find((m) => m.section === "C")?.agoraCaption === "agora";
+const credit = (overAgora ? END_CARD.agoraCredit : "") + END_CARD.credit.replace("BUILD-TO-FILL", `${new URL(base).host}, ${today}`);
 await draw(
   `<div class="end"><h1>${END_CARD.title}</h1><h2>${END_CARD.line}</h2>${END_CARD.small
-    .map((s) => `<p>${safe(s.replace("BUILD-TO-FILL", `${new URL(base).host}, ${today}`))}</p>`)
-    .join("")}</div>`,
+    .map((s) => `<p>${safe(s)}</p>`)
+    .join("")}<p class="credit">${safe(credit)}</p></div>`,
   `${work}/end.png`,
   1080,
 );
@@ -152,15 +181,12 @@ for (const marks of takes) {
     filters.push(`[${input}]scale=${at.w}:${at.h}:flags=lanczos,format=gbrp[p${input}]`, `[v][p${input}]overlay=${at.x}:${at.y}:format=gbrp[v]`);
     input++;
   }
-  for (const [i, step] of SECTIONS[marks.section].entries()) {
-    const png = `${work}/${step.id}.png`;
-    await drawCaption(step, marks, png);
-    const mark = marks.steps[i];
-    const from = step.captionFrom === "paper" ? mark.paper : mark.start;
-    if (from === undefined) throw new Error(`step ${step.id}: the take does not say when the paper appeared; record it again`);
+  for (const shown of captionsOf(marks)) {
+    const png = `${work}/${shown.name}.png`;
+    await drawCaption(shown, marks, png);
     inputs.push("-i", png);
     // Half a frame early, so that rounding never moves a caption to the next frame.
-    const [a, b] = [from, mark.end].map((t) => (t - 0.5 / FPS).toFixed(4));
+    const [a, b] = [shown.from, shown.to].map((t) => (t - 0.5 / FPS).toFixed(4));
     filters.push(`[v][${input}]overlay=0:${BAND.y}:format=gbrp:enable='gte(t,${a})*lt(t,${b})'[v]`);
     input++;
   }

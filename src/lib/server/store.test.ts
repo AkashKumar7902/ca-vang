@@ -4,7 +4,9 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { Lesson, SessionReport } from "../types";
 import { fileStore, memoryStore, storeKind, type Store } from "./store";
-import { blobStore, BOARD_LIST_MS, FLUSH_EVERY, FLUSH_GAP_MS, REFRESH_IDLE_MS, REFRESH_MS, type BlobCalls } from "./store-blob";
+import {
+  blobStore, BOARD_LIST_MS, FIRST_LOOK_MS, FLUSH_EVERY, FLUSH_GAP_MS, LIST_WAIT_MS, REFRESH_IDLE_MS, REFRESH_MS, type BlobCalls,
+} from "./store-blob";
 
 let dir: string;
 beforeAll(async () => void (dir = await mkdtemp(path.join(tmpdir(), "cavang-store-"))));
@@ -206,6 +208,104 @@ describe("blob store with several server instances", () => {
     for (let i = 1; i <= FLUSH_EVERY; i++) expect(await store.bumpCounter("live", DAY)).toBe(i);
     await settle();
     expect(quiet).toHaveBeenCalledTimes(2);
+    quiet.mockRestore();
+  });
+
+  it("does not make a new instance wait long for the others' counters", async () => {
+    const blob = fakeBlob();
+    await blob.put(`counters/${DAY}/other.json`, JSON.stringify({ live: 7 }), true);
+    let answer = () => {};
+    const gate = new Promise<void>((done) => (answer = done));
+    const store = blobStore({ ...blob, list: async (...args) => { await gate; return blob.list(...args); } });
+    vi.useFakeTimers();
+    try {
+      let got: number | null = null;
+      void store.bumpCounter("live", DAY).then((n) => (got = n));
+      await vi.advanceTimersByTimeAsync(FIRST_LOOK_MS - 1);
+      expect(got).toBeNull();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(got).toBe(1); // its own count only
+      expect(await store.readCounter("live", DAY)).toBe(1); // and nobody waits again
+      answer();
+      await vi.advanceTimersByTimeAsync(0);
+      expect(await store.readCounter("live", DAY)).toBe(8);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("looks again a minute after a failed look", async () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    const blob = fakeBlob();
+    await blob.put(`counters/${DAY}/other.json`, JSON.stringify({ live: 7 }), true);
+    let down = true;
+    let time = 1_000_000;
+    const list: BlobCalls["list"] = async (...args) => {
+      if (down) throw new Error("down");
+      return blob.list(...args);
+    };
+    const store = blobStore({ ...blob, list }, () => time);
+    expect(await store.readCounter("live", DAY)).toBe(0);
+    down = false;
+    time += REFRESH_MS - 1;
+    await store.readCounter("live", DAY);
+    await settle();
+    expect(await store.readCounter("live", DAY)).toBe(0);
+    time += 1;
+    await store.readCounter("live", DAY);
+    await settle();
+    expect(await store.readCounter("live", DAY)).toBe(7);
+    quiet.mockRestore();
+  });
+
+  it.each(["hangs", "fails"])("stores a report when the listing %s", async (how) => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    const blob = fakeBlob();
+    const list: BlobCalls["list"] = () => (how === "hangs" ? new Promise(() => {}) : Promise.reject(new Error("down")));
+    const store = blobStore({ ...blob, list });
+    vi.useFakeTimers();
+    try {
+      const kept = store.addReport(report("r1", "L"), 9);
+      await vi.advanceTimersByTimeAsync(LIST_WAIT_MS);
+      expect(await kept).toBe(true);
+      expect(blob.held.has("reports/L/r1.json")).toBe(true);
+    } finally {
+      vi.useRealTimers();
+      quiet.mockRestore();
+    }
+  });
+
+  it("tries a read once more after a network error or a 5xx, and not after anything else", async () => {
+    const blob = fakeBlob();
+    await blobStore(blob).addLesson({ lesson: lesson("NUOC-0001"), teacherKey: "a" });
+    /** A store whose first reads fail with these errors. */
+    const after = (...errors: Error[]) =>
+      blobStore({ ...blob, get: async (...args) => { const e = errors.shift(); if (e) throw e; return blob.get(...args); } });
+    const network = new TypeError("fetch failed");
+    const unavailable = new Error("Vercel Blob: Failed to fetch blob: 503 Service Unavailable");
+    for (const once of [network, unavailable]) expect((await after(once).getLesson("NUOC-0001"))?.teacherKey).toBe("a");
+    await expect(after(network, unavailable).getLesson("NUOC-0001")).rejects.toThrow("503");
+    const forbidden = new Error("Vercel Blob: Failed to fetch blob: 403 Forbidden");
+    await expect(after(forbidden).getLesson("NUOC-0001")).rejects.toThrow("403");
+  });
+
+  it("skips a damaged blob, naming it once and without its contents", async () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    const blob = fakeBlob();
+    let time = 1_000_000;
+    await blobStore(blob).addReport(report("r1", "L"), 9);
+    await blob.put("reports/L/r2.json", '{"studentName":"secret', true);
+    await blob.put("reports/L/r3.json", "null", true);
+    await blob.put(`counters/${DAY}/bad.json`, "secret", true);
+    await blob.put(`counters/${DAY}/good.json`, JSON.stringify({ live: 3 }), true);
+    const store = blobStore(blob, () => time);
+    for (let i = 0; i < 2; i++) {
+      expect((await store.listReports("L")).map((r) => r.id)).toEqual(["r1"]);
+      time += BOARD_LIST_MS;
+    }
+    expect(await store.readCounter("live", DAY)).toBe(3);
+    expect(quiet).toHaveBeenCalledTimes(3);
+    expect(JSON.stringify(quiet.mock.calls)).not.toContain("secret");
     quiet.mockRestore();
   });
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Notebook } from "@/components/Notebook";
 import { Paper } from "@/components/Paper";
+import { useRevealed } from "@/components/reveal";
 import {
   fishView,
   NetStrip,
@@ -70,7 +71,8 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
   });
   const { state } = room;
   const { quiz, phase } = state;
-  const view = fishView(lang, lesson, state);
+  const revealed = useRevealed(quiz);
+  const view = fishView(lang, lesson, state, revealed);
 
   // The goldfish's voice comes from this tab only: a class of phones blipping
   // together would be heard by every microphone. A reply restored after a
@@ -142,33 +144,36 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
             taughtBy={taughtBy(lang, state)}
             showWho
             note={room.auditFailed ? t(lang, "quiz.audit.failed") : undefined}
+            revealed={revealed}
           />
           <div className="cv-quiz__side">
             <RoomFish view={view} />
-            <div className="cv-actions">
-              {done ? (
-                <>
-                  <p>{rt(lang, "done.line")}</p>
-                  <button type="button" className="cv-btn" onClick={room.reset}>
-                    {t(lang, "teach.restart")}
-                  </button>
-                  <Link href="/" className="cv-btn">
-                    {t(lang, "quiz.home")}
-                  </Link>
-                </>
-              ) : (
-                <>
-                  {left > 0 && (
-                    <button type="button" className="cv-btn cv-btn--go" onClick={room.teachAgain}>
-                      {t(lang, "quiz.again", { n: left })}
+            {revealed && (
+              <div className="cv-actions">
+                {done ? (
+                  <>
+                    <p>{rt(lang, "done.line")}</p>
+                    <button type="button" className="cv-btn" onClick={room.reset}>
+                      {t(lang, "teach.restart")}
                     </button>
-                  )}
-                  <button type="button" className={`cv-btn ${left === 0 ? "cv-btn--go" : ""}`} onClick={room.finish}>
-                    {t(lang, "quiz.done")}
-                  </button>
-                </>
-              )}
-            </div>
+                    <Link href="/" className="cv-btn">
+                      {t(lang, "quiz.home")}
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    {left > 0 && (
+                      <button type="button" className="cv-btn cv-btn--go" onClick={room.teachAgain}>
+                        {t(lang, "quiz.again", { n: left })}
+                      </button>
+                    )}
+                    <button type="button" className={`cv-btn ${left === 0 ? "cv-btn--go" : ""}`} onClick={room.finish}>
+                      {t(lang, "quiz.done")}
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
           </div>
         </main>
       </div>

@@ -2,7 +2,7 @@
 //   npx tsx scripts/film/record.mts [A B C D E] [--base http://localhost:3457] [--agora]
 // No names = all. A and E are always recorded together: E shows what A left in the browser.
 // Makes real model calls. A section that goes wrong is thrown away and the run ends non-zero.
-import { chromium, type Browser, type BrowserContext, type CDPSession, type Page } from "playwright-core";
+import { chromium, errors, type Browser, type BrowserContext, type CDPSession, type Page } from "playwright-core";
 import { appendFileSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -87,6 +87,11 @@ class Camera {
 
 const calls: Record<string, number> = {}; // for the whole run
 
+/** Lets a step note its one moment (script.ts, Step.fromMoment). */
+interface Note {
+  moment(): void;
+}
+
 class Shoot {
   readonly dir: string;
   private cameras: Camera[] = [];
@@ -108,16 +113,16 @@ class Shoot {
   }
 
   /** Runs a step and holds its last picture. The next step starts where this one ends. */
-  async step(id: string, act: (note: { paper(): void }) => Promise<void>) {
+  async step(id: string, act: (note: Note) => Promise<void>) {
     const plan = SECTIONS[this.section].find((s) => s.id === id);
     if (!plan) throw new Error(`no step ${id} in script.ts`);
     this.current = id;
     const start = this.steps.at(-1)?.end ?? 0;
-    let paper: number | undefined;
-    await act({ paper: () => (paper = +(now() - this.from).toFixed(3)) });
+    let moment: number | undefined;
+    await act({ moment: () => (moment = +(now() - this.from).toFixed(3)) });
     await sleep(plan.hold * 1000);
     const end = +(now() - this.from).toFixed(3);
-    this.steps.push({ id, start, end, ...(paper === undefined ? {} : { paper }) });
+    this.steps.push({ id, start, end, ...(moment === undefined ? {} : { moment }) });
     console.log(`  ${id}  ${start.toFixed(1)} to ${end.toFixed(1)}`);
   }
 
@@ -248,6 +253,9 @@ async function teach(speaker: Page, text: string, watch = speaker, expect: "new"
     await watch.waitForFunction(
       ({ had, before, expect }) => {
         const lines = [...document.querySelectorAll<HTMLElement>(".cv-nb__lines li")].map((li) => li.innerText);
+        // The label under the bowl counts the same beliefs as the notebook; its first number must have caught up.
+        const counted = Number(document.querySelector<HTMLElement>(".cv-knows")?.innerText.match(/\d+/)?.[0]);
+        if (counted !== lines.length) return false;
         const wrote = expect === "new" ? lines.length > had.length : lines.some((line) => !had.includes(line));
         return wrote && (document.querySelector(".cv-bubble") as HTMLElement | null)?.innerText !== before;
       },
@@ -260,11 +268,29 @@ async function teach(speaker: Page, text: string, watch = speaker, expect: "new"
   console.log(`    said:  ${text}\n    wrote: ${wrote.join(" / ")}\n    fish:  ${await fishSays(watch)}`);
 }
 
-async function quiz(page: Page, note: { paper(): void }) {
+/** Notes the moment the goldfish's answer is on screen, after the line has had time to show. */
+async function answered(note: Note) {
+  await sleep(300);
+  note.moment();
+}
+
+/**
+ * Presses the quiz button and waits until the red marks and the score have been
+ * inked on every screen that shows the paper; that is the step's moment.
+ */
+async function quiz(page: Page, note: Note, screens: Page[] = [page]) {
   await page.click(".cv-btn--quiz");
-  await page.waitForSelector(".cv-paper");
-  note.paper();
+  await Promise.all(screens.map((s) => s.waitForSelector(".cv-paper")));
   await page.evaluate(() => window.scrollTo(0, 0));
+  await Promise.all(
+    screens.map((s) =>
+      s.waitForSelector('.cv-paper[data-revealed="true"]', { state: "attached", timeout: TIMING.revealMs }).catch((e: unknown) => {
+        if (!(e instanceof errors.TimeoutError)) throw e;
+        console.warn(`  WARNING: the paper never got data-revealed; taking ${TIMING.revealMs / 1000} s after it appeared`);
+      }),
+    ),
+  );
+  note.moment();
 }
 
 /** The captions state results, so a take with other results is not the film. */
@@ -293,10 +319,24 @@ async function sectionA(browser: Browser, shoot: Shoot): Promise<Page> {
 
   await shoot.roll([{ page, name: "page" }]);
   await shoot.step("A0", async () => {});
-  await shoot.step("A1", () => teach(page, SAY.s1));
-  await shoot.step("A2", () => teach(page, SAY.s2));
-  await shoot.step("A3", () => teach(page, SAY.s3));
-  await shoot.step("A4", () => teach(page, SAY.s4));
+  await shoot.step("A1", async (note) => {
+    await teach(page, SAY.s1);
+    await answered(note);
+  });
+  await shoot.step("A2", async (note) => {
+    await teach(page, SAY.s2);
+    await answered(note);
+  });
+  await shoot.step("A3", async (note) => {
+    await teach(page, SAY.s3);
+    await answered(note);
+  });
+  await shoot.step("A4", async (note) => {
+    await teach(page, SAY.s4);
+    const lines = (await notes(page)).length;
+    if (lines !== 4) throw new Error(`the caption says four of six ideas; the notebook has ${lines}`);
+    await answered(note);
+  });
   await shoot.step("A5", async (note) => {
     await quiz(page, note);
     await expectPaper(page, "3/6", { wrong: 1, unknown: 2 });
@@ -304,23 +344,24 @@ async function sectionA(browser: Browser, shoot: Shoot): Promise<Page> {
   await shoot.step("A6", async () => {});
   await shoot.step("A7", () => scrollTo(page, ".cv-paper__rows > li:nth-child(2)"));
   await shoot.step("A8", () => scrollTo(page, ".cv-parent", "center"));
-  await shoot.step("A9", async () => {
+  await shoot.step("A9", async (note) => {
     await scrollTo(page, ".cv-actions .cv-btn--go", "center", 500);
     await page.click(".cv-actions .cv-btn--go");
     await page.waitForSelector("#cv-typed");
     await page.evaluate(() => window.scrollTo(0, 0));
     await sleep(500);
     await teach(page, SAY.r1, page, "changed");
+    await answered(note);
   });
-  await shoot.step("A10", async () => {
+  await shoot.step("A10", async (note) => {
     await teach(page, SAY.r2, page, "changed");
     await sleep(1500);
     await teach(page, SAY.r3, page, "changed");
+    await answered(note);
   });
   await shoot.step("A11", async (note) => {
     await quiz(page, note);
     await expectPaper(page, "6/6", { wrong: 0, unknown: 0 });
-    await sleep(TIMING.marksMs);
   });
   await shoot.wrap();
   return page;
@@ -334,18 +375,21 @@ async function sectionE(page: Page, shoot: Shoot) {
   await sleep(500);
   await shoot.roll([{ page, name: "page" }]);
   await shoot.step("E0", async () => {
+    await sleep(TIMING.todayMs);
     await page.focus(".cv-shift input");
     for (let day = 1; day <= TIMING.sliderDays; day++) {
       await sleep(TIMING.sliderMs / TIMING.sliderDays);
       await page.keyboard.press("ArrowRight");
     }
-    const shows = await page.innerText(".cv-shift span");
-    if (!shows.includes(` ${TIMING.sliderDays} days`)) throw new Error(`the slider says: ${shows}`);
+    const day = await page.inputValue(".cv-shift input");
+    if (day !== String(TIMING.sliderDays)) throw new Error(`the slider is at day ${day}`);
     const ideas = await page.locator(".cv-mem__item").count();
     const forgotten = await page.locator(".cv-mem__item--forgotten").count();
     if (!ideas || forgotten !== ideas) throw new Error(`the caption says it has forgotten; ${forgotten} of ${ideas} ideas are`);
+    if (!(await page.locator(".cv-mem a").count())) throw new Error("the caption says it asks to be taught again; there is no link to do so");
     console.log(`    ${await page.innerText(".cv-mem")}`);
   });
+  await shoot.step("E1", async () => {});
   await shoot.wrap();
 }
 
@@ -357,7 +401,10 @@ async function sectionB(browser: Browser, shoot: Shoot) {
   await shoot.roll([{ page, name: "page" }]);
   await shoot.step("B0", async () => {});
   await shoot.step("B1", async () => {});
-  await shoot.step("B2", () => scrollTo(page, ".cv-bd__grid"));
+  await shoot.step("B2", async (note) => {
+    await scrollTo(page, ".cv-bd__grid");
+    note.moment();
+  });
   await shoot.wrap();
 }
 
@@ -379,6 +426,13 @@ async function sectionC(browser: Browser, shoot: Shoot) {
   await teacher.waitForSelector(".cv-room__lobby");
   for (const page of [minh, lan]) await page.waitForSelector("#cv-name");
   await Promise.all([teacher, minh, lan].map(settle));
+  if (["localhost", "127.0.0.1", "[::1]"].includes(new URL(base).hostname)) {
+    // The invite link in the teacher's lobby. As in section D, a filter paints only.
+    await teacher.addStyleTag({ content: ".cv-room__url { filter: blur(9px) !important; }" });
+    const blurred = await teacher.$$eval(".cv-room__url", (all) => all.filter((e) => getComputedStyle(e).filter.startsWith("blur")).length);
+    if (blurred !== 1) throw new Error(`the invite link should be blurred, ${blurred} are`);
+    shoot.changed = "Section C: the room's invite link on the teacher's lobby screen (a localhost address) is blurred.";
+  }
 
   await shoot.roll([
     { page: teacher, name: "teacher" },
@@ -408,13 +462,11 @@ async function sectionC(browser: Browser, shoot: Shoot) {
     console.log(`    ${(await teacher.innerText(".cv-room__who")).replace(/\n+/g, " | ")}`);
   });
   await shoot.step("C3", async (note) => {
-    await quiz(teacher, note);
-    for (const page of [minh, lan]) await page.waitForSelector(".cv-paper");
+    await quiz(teacher, note, [teacher, minh, lan]);
     await expectPaper(teacher, "3/6", { wrong: 1, unknown: 2 });
     const why = await teacher.innerText(".cv-q--wrong .cv-q__why");
     console.log(`    wrong row: ${why}`);
     if (!why.includes("Lan")) throw new Error(`the wrong answer does not name Lan: ${why}`);
-    await sleep(TIMING.marksMs);
   });
   await shoot.wrap();
 }

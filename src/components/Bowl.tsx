@@ -19,7 +19,7 @@ export interface BowlProps {
   known: number;
   total: number;
   pebbles?: { id: string; tone: PebbleTone }[];
-  /** Short text for screen readers, e.g. "Cá Vàng knows 3 of 6 things and is listening". */
+  /** Short text for screen readers, e.g. "Cá Vàng has been taught 3 of 6 things". */
   label: string;
   /** Face the other way (default: looks to the left, toward the board). */
   faceRight?: boolean;

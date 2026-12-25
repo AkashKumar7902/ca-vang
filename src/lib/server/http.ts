@@ -1,5 +1,6 @@
 // Shared by all routes: read a JSON body, answer JSON, and turn every failure
 // into the RouteError shape.
+import { unstable_rethrow } from "next/navigation";
 import type { z } from "zod";
 import { routeError } from "../model/call";
 import type { RouteError } from "../types";
@@ -46,6 +47,7 @@ export async function safely(work: () => Promise<Response>): Promise<Response> {
   try {
     return await work();
   } catch (e) {
+    unstable_rethrow(e); // Next throws on purpose, e.g. to stop prerendering a route that reads the request
     console.error("[route]", e);
     return Response.json(routeError("model_failed", "The server could not finish this."), { status: 500 });
   }

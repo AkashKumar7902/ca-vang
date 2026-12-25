@@ -101,12 +101,13 @@ function AgoraLine({ lang, transport, status }: { lang: Lang; transport: AgoraTr
 }
 
 /** Everything the goldfish shows, worked out from the room state the same way on every screen. */
-export function fishView(lang: Lang, lesson: Lesson, state: RoomState) {
+export function fishView(lang: Lang, lesson: Lesson, state: RoomState, revealed: boolean) {
   const { quiz, session, phase } = state;
   const beliefs = beliefsOf(session);
   const known = beliefs.size;
   const total = lesson.keyPoints.length;
   const marking = phase === "quiz" && !quiz;
+  const held = Boolean(quiz) && !revealed; // the pen is still marking: give nothing away
 
   let line: string;
   let mood: Mood = state.mood;
@@ -124,10 +125,12 @@ export function fishView(lang: Lang, lesson: Lesson, state: RoomState) {
     line = next ? t(lesson.lang, "fish.missing", { q: next.question }) : t(lesson.lang, "fish.greet");
   }
 
+  if (held) mood = "thinking";
+
   const pebbles = lesson.keyPoints
     .filter((k) => beliefs.has(k.id))
     .map((k) => {
-      const mark = quiz?.rows.find((r) => r.pointId === k.id)?.mark;
+      const mark = held ? undefined : quiz?.rows.find((r) => r.pointId === k.id)?.mark;
       const tone: PebbleTone = mark === "right" || mark === "wrong" ? mark : "plain";
       return { id: k.id, tone };
     });
@@ -138,7 +141,7 @@ export function fishView(lang: Lang, lesson: Lesson, state: RoomState) {
     .sort((a, b) => (said.get(b.utteranceId) ?? -1) - (said.get(a.utteranceId) ?? -1))
     .map((c) => ({ id: c.pointId, text: c.fishBelieves, by: c.speakerName }));
   const label = known === 0 ? t(lang, "teach.knows.0") : t(lang, "teach.knows", { n: known, total });
-  return { beliefs, known, total, marking, line, mood, pebbles, notebook, label };
+  return { beliefs, known, total, marking, held, line, mood, pebbles, notebook, label };
 }
 
 export type FishView = ReturnType<typeof fishView>;
@@ -147,7 +150,7 @@ export type FishView = ReturnType<typeof fishView>;
 export function RoomFish({ view, problem }: { view: FishView; problem?: ReactNode }) {
   return (
     <div className="cv-fishbox">
-      <Bubble tone={problem || view.marking ? "problem" : "plain"}>{problem ?? view.line}</Bubble>
+      <Bubble tone={problem || view.marking ? "problem" : "plain"} held={view.held}>{problem ?? view.line}</Bubble>
       <Bowl mood={view.mood} known={view.known} total={view.total} pebbles={view.pebbles} label={view.label} />
       <p className="cv-knows">{view.label}</p>
     </div>

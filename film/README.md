@@ -4,21 +4,25 @@ Written by `scripts/film/build.mts`; do not edit by hand. The plan and the words
 
 - Built: 26 December 2026
 - Recorded on: http://localhost:3457
-- Duration: 3:21.4 (201.4 s), 1920x1080, 30 frames a second, one silent audio track
-- **Not finished: section E is left out** (no good take when this was built)
+- Duration: 3:29.3 (209.3 s), 1920x1080, 30 frames a second, one silent audio track
 - Agora caption: “This recording links tabs of one browser. With Agora keys, voices travel over RTC and words over Signaling.”
 
 | Section | Starts at | Length | Recorded (UTC) |
 |---|---|---|---|
-| A | 0:00.0 | 97.3 s | 2026-12-25T19:22:21.756Z |
-| B | 1:37.3 | 19.0 s | 2026-12-25T19:18:24.650Z |
-| C | 1:56.3 | 54.6 s | 2026-12-25T19:24:00.451Z |
-| D | 2:51.0 | 23.4 s | 2026-12-25T19:24:42.255Z |
-| F | 3:14.4 | 7.0 s | drawn |
+| A | 0:00.0 | 99.7 s | 2026-12-25T20:04:40.255Z |
+| B | 1:39.7 | 19.0 s | 2026-12-25T19:18:24.650Z |
+| C | 1:58.7 | 54.6 s | 2026-12-25T19:24:00.451Z |
+| D | 2:53.3 | 22.9 s | 2026-12-25T20:05:16.913Z |
+| E | 3:16.3 | 6.0 s | 2026-12-25T20:04:48.596Z |
+| F | 3:22.3 | 7.0 s | drawn |
+
+Changed for the recording
+
+- Section D: the two addresses on screen (the class link, and the private class-board link with its key) are blurred.
 
 ## Every attempt
 
-7 attempts, 3 failed. Model calls in all of them: 22 listening, 5 quiz re-read, 1 lesson.
+10 attempts, 3 failed. Model calls in all of them: 29 listening, 7 quiz re-read, 2 lesson.
 
 - Failed, 2026-12-25T19:17:54.569Z, section B, step B2: page.evaluate: ReferenceError: __name is not defined
 - Failed, 2026-12-25T19:20:17.743Z, section A, step A9: the notebook did not gain a line (4 lines) for: "à không phải khói đâu hơi nước bay lên cao gặp lạnh thì thành mấy hạt nước nhỏ xíu tụ lại thành mây"; the goldfish said: Mây là khói bay lên tụ lại, rồi sao lại không phải khói nữa nhỉ?
@@ -29,7 +33,7 @@ Written by `scripts/film/build.mts`; do not edit by hand. The plan and the words
 ```
 nice -n 15 npx tsx scripts/film/record.mts --base http://localhost:3457      # everything
 nice -n 15 npx tsx scripts/film/record.mts C --base http://localhost:3457    # one section (A and E always go together)
-nice -n 15 npx tsx scripts/film/build.mts --without E
+nice -n 15 npx tsx scripts/film/build.mts
 ```
 
 Add `--agora` when recording over Agora. A new good take replaces the old one; a failed one is deleted and the old one stays.

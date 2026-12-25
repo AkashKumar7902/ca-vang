@@ -19,10 +19,10 @@ const vi = {
   "net.lost": "Mất kết nối với lớp ({why}) Hãy tải lại trang.",
   "net.reconnecting": "Mất mạng. Đang nối lại với lớp…",
   "net.sendFailed": "Có tin chưa gửi được.",
-  "voice.connecting": "Đang nối tiếng…",
-  "voice.reconnecting": "Mất tiếng. Đang nối lại…",
-  "voice.off": "Chưa nối tiếng.",
-  "voice.failed": "Tiếng chưa nối được, các bạn không nghe thấy nhau ({why})",
+  "voice.connecting": "Đang kết nối âm thanh…",
+  "voice.reconnecting": "Mất âm thanh. Đang kết nối lại…",
+  "voice.off": "Chưa kết nối âm thanh.",
+  "voice.failed": "Chưa kết nối được âm thanh, các bạn không nghe thấy nhau ({why})",
   "voice.textOk": "Chữ vẫn gửi được.",
   "voice.oneLost": "Có một bạn không nghe được tiếng.",
   "voice.mic.on": "Cho cả lớp nghe tiếng mình",
@@ -56,7 +56,7 @@ const vi = {
   "who.nobody": "Chưa có bạn nào trong lớp.",
 
   "quiz.more": "{names} và {n} bạn nữa",
-  "quiz.waitTeacher": "Chờ thầy cô: dạy tiếp hoặc kết thúc.",
+  "quiz.waitTeacher": "Chờ thầy cô chọn: dạy tiếp hay kết thúc nhé.",
   "done.line": "Buổi học đã xong.",
 } as const;
 
