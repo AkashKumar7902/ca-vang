@@ -14,28 +14,31 @@ import { recordedDay, type Recording } from "@/lib/client/replay";
 import { useRecordedTeaching, useTeachSession } from "@/lib/client/session";
 import { useSpeech } from "@/lib/client/speech";
 import { ownWords } from "@/lib/engine/ownWords";
+import { quoteSpan } from "@/lib/engine/text";
 import { t, type StringKey } from "@/lib/i18n/strings";
 import { useLang } from "@/lib/i18n/useLang";
 import { recordedLessonFor } from "@/lib/samples/recorded";
 import { tryOuts } from "@/lib/samples/tryout";
 import type { Claim, Lesson, Mood, Utterance } from "@/lib/types";
 
-/** The child's words in chalk, with the part the goldfish wrote down underlined. */
+/** The child's words in chalk, with every part the goldfish wrote down underlined. */
 export function ChalkLine({ utterance, claims, showName }: { utterance: Utterance; claims: Claim[]; showName?: boolean }) {
-  let body: ReactNode = utterance.text;
-  const quote = claims.find((c) => c.utteranceId === utterance.id)?.quote;
-  if (quote) {
-    const at = utterance.text.toLowerCase().indexOf(quote.toLowerCase());
-    if (at >= 0) {
-      body = (
-        <>
-          {utterance.text.slice(0, at)}
-          <mark>{utterance.text.slice(at, at + quote.length)}</mark>
-          {utterance.text.slice(at + quote.length)}
-        </>
-      );
-    }
+  const { text } = utterance;
+  // One sentence can teach several ideas, and their quotes can overlap.
+  const spans = claims
+    .filter((c) => c.utteranceId === utterance.id)
+    .map((c) => quoteSpan(c.quote, text))
+    .filter((span) => span !== null)
+    .sort((a, b) => a.start - b.start);
+  const body: ReactNode[] = [];
+  let done = 0;
+  for (const { start, end } of spans) {
+    if (end <= done) continue;
+    const from = Math.max(start, done);
+    body.push(text.slice(done, from), <mark key={from}>{text.slice(from, end)}</mark>);
+    done = end;
   }
+  body.push(text.slice(done));
   return (
     <p className="cv-chalk__line">
       {showName && <span className="cv-chalk__who">{utterance.speakerName}: </span>}

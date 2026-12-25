@@ -8,7 +8,7 @@ const kept = (pointId: string, quote: string, verdict: Claim["verdict"] = "right
 });
 const evaporate = "Trời nắng á, nước bốc hơi lên trời";
 const smoke = "mây là khói đó";
-const holds = (pointId: string, said: string, verdict: Claim["verdict"] = "right") => ({ pointId, said, verdict });
+const holds = (pointId: string, said: string, verdict: Claim["verdict"] = "right") => ({ pointId, said, verdict, quote: said });
 
 /** One sentence is said, `claims` are kept from it; `sentences` is its place in the session. */
 function reply(
@@ -62,16 +62,15 @@ describe("fishReply", () => {
     expect(reply(smoke, [], { believed }).text).toBe(text);
     // The same sentence read the other way is not a change the child made.
     expect(reply(smoke, [kept("k2", smoke)], { believed }).text).toBe(text);
-    expect(reply("mây không phải là khói", [], { believed }).text).not.toBe(text);
   });
 
   it("says so when nothing was written, in two ways", () => {
     const vi = [1, 2, 3].map((sentences) => reply("hôm qua ăn phở", [], { sentences }));
     expect(vi.map((r) => r.mood)).toEqual(["confused", "confused", "confused"]);
-    expect(vi[0].text).toBe("Câu đó mình chưa ghi được gì hết á. Bạn giảng lại cho mình nha?");
+    expect(vi[0].text).toBe("Câu đó mình chưa ghi được gì hết á. Bạn dạy mình về bài hôm nay đi!");
     expect(vi[1].text).not.toBe(vi[0].text);
     expect(vi[2].text).toBe(vi[0].text);
-    expect(reply("noodles", [], { lang: "en" }).text).toBe("I couldn't write anything down from that. Can you explain it to me?");
+    expect(reply("noodles", [], { lang: "en" }).text).toBe("I couldn't write anything down from that. Tell me about today's lesson!");
   });
 
   it("asks for the quiz once every idea is held, right or wrong", () => {
@@ -81,6 +80,26 @@ describe("fishReply", () => {
         mood: "delighted", text: "Vở mình đủ 3 ý rồi! Cho mình làm bài kiểm tra đi bạn!",
       });
     }
+  });
+
+  it("after that still says what each sentence did, and asks for the quiz instead of more ideas", () => {
+    const believed = [holds("k1", evaporate), holds("k2", smoke, "wrong"), holds("k3", "mưa rơi")];
+    const quiz = "Vở mình đủ 3 ý rồi! Cho mình làm bài kiểm tra đi bạn!";
+    expect(reply("x", [kept("k2", "mây là hạt nước nhỏ")], { believed }).text).toBe(`Ủa, mình sửa lại trong vở nha: «mây là hạt nước nhỏ». ${quiz}`);
+    expect(reply(smoke, [], { believed }).text).toBe(`Cái này mình ghi rồi nè. ${quiz}`);
+    expect(reply("hôm qua ăn phở", [], { believed }).text).toBe(`Câu đó mình chưa ghi được gì hết á. ${quiz}`);
+  });
+
+  it("lets go of a sentence the child takes back, whatever idea it was filed under", () => {
+    const believed = [holds("k1", evaporate), holds("k3", smoke, "wrong")];
+    const said = "À mình nói lộn, mây hổng phải khói đâu, hơi nước lạnh nên thành mây";
+    // One out, one in: a change, with the count of what is left.
+    expect(reply(said, [kept("k2", "hơi nước lạnh nên thành mây")], { believed }).text).toBe("Ủa, mình sửa lại trong vở nha: «hơi nước lạnh nên thành mây».");
+    expect(reply("mây hổng phải khói đâu", [], { believed })).toMatchObject({
+      mood: "curious", text: "Ủa, vậy mình xóa câu này trong vở nha: «mây là khói đó». Giờ mình ghi sao hả bạn?",
+    });
+    // Never "all" while one of the three has just gone.
+    expect(reply(said, [kept("k2", "hơi nước lạnh nên thành mây")], { believed: [...believed, holds("k2", "mây là bông gòn")] }).text).not.toContain("đủ");
   });
 
   it("never lets a verdict show: right and wrong get the same answer", () => {

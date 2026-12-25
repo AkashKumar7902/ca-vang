@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { BRAND } from "../brand";
 import { checkClaims } from "../engine/claims";
-import { fishReply } from "../engine/reply";
+import { fishReply, takenBack } from "../engine/reply";
 import type { Claim, ListenCounts, ListenRequest, ListenResponse, ProposedClaim, RejectedClaim, RouteError } from "../types";
 import { callModel } from "./call";
 import { MODEL_CONFIG, type ModelConfig } from "./config";
@@ -90,5 +90,15 @@ export async function listen(
   if (!res.ok) return res;
   const { accepted, rejected } = checkClaims(lesson, utterances, fromModel(res.output.claims), "live", now, req.newUtteranceIds);
   const counts = count(config, res.ms, res.output.claims.length, accepted, rejected, true);
-  return { ok: true, claims: accepted, rejected, reply: fishReply(req, accepted), model: config.model, ms: res.ms, counts };
+  const withdrawn = takenBack(req, accepted).map((b) => b.pointId);
+  return {
+    ok: true,
+    claims: accepted,
+    rejected,
+    ...(withdrawn.length > 0 && { withdrawn }),
+    reply: fishReply(req, accepted),
+    model: config.model,
+    ms: res.ms,
+    counts,
+  };
 }

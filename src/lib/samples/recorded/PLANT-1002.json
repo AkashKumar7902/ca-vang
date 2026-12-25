@@ -1,6 +1,6 @@
 {
   "lessonId": "PLANT-1002",
-  "recordedAt": "2026-12-25T22:13:45.522Z",
+  "recordedAt": "2026-12-25T22:38:41.756Z",
   "speakerName": "Sample pupil",
   "turns": [
     {
@@ -12,11 +12,11 @@
             "pointId": "k3",
             "verdict": "right",
             "quote": "The roots drink water from the ground, and it climbs up the stem to the leaves",
-            "fishBelieves": "Roots drink water from the ground, and the water climbs up the stem to the leaves.",
+            "fishBelieves": "Roots drink water from the ground and it climbs up the stem to the leaves.",
             "utteranceId": "u1",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798236825533,
+            "at": 1798238321765,
             "source": "live"
           }
         ],
@@ -28,10 +28,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1351,
+        "ms": 1314,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1351,
+          "ms": 1314,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
@@ -52,7 +52,7 @@
             "utteranceId": "u2",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798236826900,
+            "at": 1798238323090,
             "source": "live"
           }
         ],
@@ -64,10 +64,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1242,
+        "ms": 1392,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1242,
+          "ms": 1392,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
@@ -84,11 +84,11 @@
             "pointId": "k2",
             "verdict": "right",
             "quote": "The green stuff in a leaf catches the sunshine",
-            "fishBelieves": "The green stuff in a leaf catches sunshine to get energy.",
+            "fishBelieves": "The green stuff in a leaf catches sunshine for energy.",
             "utteranceId": "u3",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798236828153,
+            "at": 1798238324492,
             "source": "live"
           }
         ],
@@ -100,10 +100,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1102,
+        "ms": 1332,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1102,
+          "ms": 1332,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
@@ -122,22 +122,22 @@
               "pointId": "k1",
               "verdict": "wrong",
               "quote": "A plant can't make food, so it eats the soil",
-              "fishBelieves": "I believe a plant can't make its own food and eats the soil instead."
+              "fishBelieves": "I believe a plant cannot make food, so it eats the soil."
             },
             "reason": "heard_before"
           }
         ],
         "reply": {
           "mood": "confused",
-          "text": "I heard you, but I don't get it yet. Can you say a bit more?",
+          "text": "I heard you, but I don't know what to write down. Can you tell me more about today's lesson?",
           "asksAbout": null,
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1155,
+        "ms": 1406,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1155,
+          "ms": 1406,
           "proposed": 1,
           "kept": 0,
           "thrownOut": {
@@ -155,15 +155,15 @@
         "rejected": [],
         "reply": {
           "mood": "confused",
-          "text": "I couldn't write anything down from that. Can you explain it to me?",
+          "text": "I couldn't write anything down from that. Tell me about today's lesson!",
           "asksAbout": null,
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 872,
+        "ms": 1096,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 872,
+          "ms": 1096,
           "proposed": 0,
           "kept": 0,
           "thrownOut": {},
@@ -183,7 +183,7 @@
         "utteranceId": "u2",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798236831327,
+        "at": 1798238328370,
         "source": "audit"
       },
       {
@@ -194,7 +194,7 @@
         "utteranceId": "u3",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798236831327,
+        "at": 1798238328370,
         "source": "audit"
       },
       {
@@ -205,17 +205,17 @@
         "utteranceId": "u1",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798236831327,
+        "at": 1798238328370,
         "source": "audit"
       }
     ],
     "rejected": [],
     "reply": null,
     "model": "claude-opus-5-6",
-    "ms": 2263,
+    "ms": 2648,
     "counts": {
       "model": "claude-opus-5-6",
-      "ms": 2263,
+      "ms": 2648,
       "proposed": 3,
       "kept": 3,
       "thrownOut": {},

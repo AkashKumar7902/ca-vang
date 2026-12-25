@@ -8,31 +8,23 @@ const said = (...texts: string[]) => texts.map((text) => ({ text }));
 const minh = said("nước ở sông ở biển á trời nắng nóng thì nó bay hơi lên trời", "rồi mây là khói bay lên tụ lại đó");
 
 describe("unsaidWords", () => {
-  it("finds the lesson words nobody has said", () => {
+  it("finds the words nobody has said, of the lesson or not", () => {
     const line = "Ồ, vậy hơi nước lên cao thì lạnh thì sao nhỉ?";
-    expect(unsaidWords(line, water, minh)).toEqual(["cao", "lạnh"]);
-    expect(unsaidWords(line, water, [...minh, ...said("lên cao thì lạnh lắm")])).toEqual([]);
-  });
-
-  it("does not mind capitals, punctuation or words the lesson does not use", () => {
-    expect(unsaidWords("NƯỚC bay hơi, tuyệt vời! Con mèo thì sao?", water, minh)).toEqual([]);
+    expect(unsaidWords(line, "vi", minh)).toEqual(["cao", "lạnh"]);
+    expect(unsaidWords(line, "vi", [...minh, ...said("lên cao thì lạnh lắm")])).toEqual([]);
+    expect(unsaidWords("NƯỚC bay hơi, con mèo cũng vậy!", "vi", minh)).toEqual(["mèo"]);
   });
 
   it("allows question phrases, but counts their parts as words elsewhere", () => {
-    expect(unsaidWords("Làm sao vậy bạn?", water, [])).toEqual([]);
-    const lesson = { ...water, title: "Ong làm mật" };
-    expect(unsaidWords("Làm sao vậy bạn?", lesson, [])).toEqual([]);
-    expect(unsaidWords("Ong làm hả?", lesson, [])).toEqual(["ong", "làm"]);
+    expect(unsaidWords("Làm sao vậy bạn?", "vi", [])).toEqual([]);
+    expect(unsaidWords("Ong làm hả?", "vi", [])).toEqual(["ong", "làm"]);
   });
 
-  it("covers the title and the quiz questions, and English", () => {
-    expect(unsaidWords("Is it a tuần thing?", water, [])).toEqual(["tuần"]);
-    expect(unsaidWords("So where does a plant's food come from?", plants, said("the plant eats"))).toEqual(["food", "come", "from"]);
-  });
-
-  it("takes a dialect pair or a final s for the same word", () => {
-    expect(unsaidWords("Mưa rơi vào hồ hả?", water, said("mưa rớt vô hồ"))).toEqual([]);
-    expect(unsaidWords("The root takes water?", plants, said("roots take water"))).toEqual([]);
+  it("takes a dialect pair or another ending for the same word", () => {
+    expect(unsaidWords("Mưa rơi vào hồ hả?", "vi", said("mưa rớt vô hồ"))).toEqual([]);
+    expect(unsaidWords("The root takes water?", "en", said("roots take water"))).toEqual([]);
+    expect(unsaidWords("Making food, eating dirt", "en", said("it makes food and eats dirt"))).toEqual([]);
+    expect(unsaidWords("Plants need glass", "en", said("the plant feeds on gas"))).toEqual(["need", "glass"]);
   });
 });
 
@@ -115,6 +107,22 @@ describe("notebookLine", () => {
   it("keeps not knowing when the child's sentence is about that", () => {
     const quote = "giặc đâu có biết dưới sông có cọc";
     expect(note(water, [quote], quote, "Giặc không biết dưới sông có cọc.")).toBe("Giặc không biết dưới sông có cọc.");
+  });
+
+  it("writes the child's words when the note adds a clause of its own", () => {
+    const space = "the oxygen goes up to space and disappears";
+    expect(note(plants, ["plants make oxygen", space], space, "Oxygen goes up to space and disappears, so plants give it away and it is gone.")).toBe(
+      "The oxygen goes up to space and disappears.",
+    );
+  });
+
+  it("answers with the part that teaches the idea when one sentence teaches two", () => {
+    const two = "Plants give out oxygen into the air when they make their food";
+    expect(note(plants, [two], two, "Plants make their own food.")).toBe("They make their food.");
+    expect(note(plants, [two], two, "Plants release oxygen into the air.")).toBe("Plants give out oxygen into the air when they make their food.");
+    // Several unsaid words may be other words for the part that looks left out: all of it stays.
+    const cloud = "hơi nước lên cao bị lạnh, thành mấy giọt nhỏ xíu";
+    expect(note(water, [cloud], cloud, "Hơi nước lên cao bị lạnh thì ngưng tụ.")).toBe("Hơi nước lên cao bị lạnh, thành mấy giọt nhỏ xíu.");
   });
 
   it("writes the child's words when the note holds a lesson word nobody said", () => {

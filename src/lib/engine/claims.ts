@@ -30,14 +30,12 @@ export function checkClaims(
       rejected.push({ claim, reason: "quote_too_short" });
       continue;
     }
-    const utteranceId = findQuote(claim.quote, utterances);
+    // The new sentences only: a child who says the same words again taught them now, not the first time.
+    const utteranceId = findQuote(claim.quote, fresh ?? utterances);
     const said = utterances.find((u) => u.id === utteranceId);
     if (!said) {
-      rejected.push({ claim, reason: "quote_not_found" });
-      continue;
-    }
-    if (fresh && findQuote(claim.quote, fresh) === null) {
-      rejected.push({ claim, reason: "heard_before" });
+      const before = fresh !== undefined && findQuote(claim.quote, utterances) !== null;
+      rejected.push({ claim, reason: before ? "heard_before" : "quote_not_found" });
       continue;
     }
     if (!claim.fishBelieves.trim()) {
@@ -71,8 +69,9 @@ export function beliefs(session: Session): Map<string, Claim> {
   return new Map(session.claims.map((c) => [c.pointId, c]));
 }
 
-export function addClaims(session: Session, accepted: readonly Claim[]): Session {
-  return { ...session, claims: [...session.claims, ...accepted] };
+/** `withdrawn`: ideas the child took back in the same words; what was held for them goes before the new claims come in. */
+export function addClaims(session: Session, accepted: readonly Claim[], withdrawn: readonly string[] = []): Session {
+  return { ...session, claims: [...session.claims.filter((c) => !withdrawn.includes(c.pointId)), ...accepted] };
 }
 
 /**

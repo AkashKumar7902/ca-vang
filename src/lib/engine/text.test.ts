@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { say } from "./fixtures";
-import { findQuote, normalize, words } from "./text";
+import { findQuote, normalize, quoteSpan, words } from "./text";
 
 describe("normalize and words", () => {
   it("keeps Vietnamese diacritics and drops case, punctuation and symbols", () => {
@@ -24,5 +24,18 @@ describe("findQuote", () => {
   });
   it("finds nothing for an empty quote", () => {
     expect(findQuote("?!", said)).toBeNull();
+  });
+});
+
+describe("quoteSpan", () => {
+  const span = (quote: string, text: string) => {
+    const at = quoteSpan(quote, text);
+    return at && text.slice(at.start, at.end);
+  };
+  it("finds the words as they stand, whatever the marks and capitals", () => {
+    expect(span("mây là khói", "Ồ, Mây, là KHÓI đó!")).toBe("Mây, là KHÓI");
+    expect(span("là mây", "mai là mấy, là mây")).toBe("là mây");
+    expect(span("mây là", "mây")).toBeNull();
+    expect(span("...", "mây")).toBeNull();
   });
 });

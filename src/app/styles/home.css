@@ -24,7 +24,7 @@
   margin: 6px 0 14px;
   font-size: clamp(40px, 6.4vw, 76px);
   font-weight: 400;
-  line-height: 1.02;
+  line-height: 1.2; /* less, and the marks above one line's letters land on the tails of the line above */
   text-shadow: 0 0 1px rgba(243, 240, 230, 0.55);
 }
 .cv-hero__lead {

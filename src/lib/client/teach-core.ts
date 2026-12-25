@@ -41,7 +41,7 @@ export interface TeachDeps {
   /** Passed in, so this file has no runtime import outside its folder. */
   engine: {
     beliefs(session: Session): Map<string, Claim>;
-    addClaims(session: Session, accepted: Claim[]): Session;
+    addClaims(session: Session, accepted: Claim[], withdrawn?: string[]): Session;
     replaceClaims(session: Session, audited: Claim[]): Session;
     runQuiz(lesson: Lesson, session: Session): QuizResult;
   };
@@ -277,9 +277,10 @@ export class TeachCore extends Store<TeachSnapshot> {
     return {
       lesson: this.lesson,
       ...words,
-      believed: [...this.deps.engine.beliefs(this.session).values()].map(({ pointId, verdict, utteranceId }) => ({
+      believed: [...this.deps.engine.beliefs(this.session).values()].map(({ pointId, verdict, utteranceId, quote }) => ({
         pointId,
         verdict,
+        quote,
         said: this.session.utterances.find((u) => u.id === utteranceId)?.text,
       })),
       mode,
@@ -362,7 +363,7 @@ export class TeachCore extends Store<TeachSnapshot> {
     this.pending = this.pending.filter((id) => !heard.has(id));
     const { addClaims, replaceClaims } = this.deps.engine;
     if (request.mode === "audit") this.session = replaceClaims(this.session, answer.claims);
-    else if (answer.claims.length > 0) this.session = addClaims(this.session, answer.claims);
+    else if (answer.claims.length > 0 || answer.withdrawn?.length) this.session = addClaims(this.session, answer.claims, answer.withdrawn);
   }
 
   private setInterim(on: boolean): void {

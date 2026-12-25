@@ -1,9 +1,9 @@
 // The fence on the goldfish's notebook. The model words what the goldfish now
-// believes; this code writes it down only if it uses no lesson word that nobody has
-// said yet and does not hint that something is missing or wrong. What fails is
-// replaced by the child's own words (see notebookLine).
-// It works on words: a hint built only from the child's own words, or from a
-// synonym the lesson does not use, still passes.
+// believes; this code writes it down only if every word in it that carries something
+// was said by a child, and if it does not hint that something is missing or wrong.
+// What fails is replaced by the child's own words (see notebookLine).
+// It works on words: a sentence that puts the children's own words together in a new
+// way still passes.
 // What the goldfish SAYS is never the model's: reply.ts writes it.
 import type { Lang, Lesson } from "../types";
 import { normalize, words } from "./text";
@@ -18,7 +18,7 @@ const EMPTY_WORDS: Record<Lang, ReadonlySet<string>> = {
     mình bạn tớ cậu tôi nó họ ta tụi bọn chúng nhau ông bà cô thầy anh chị em ai
     gì sao nào đâu mấy
     là có được bị
-    và hay hoặc nhưng mà thì rồi nên vì nếu khi vậy thế còn như để do
+    và hay hoặc nhưng mà thì rồi nên vì nếu khi vậy thế còn như để do ở với
     cái con chiếc các những
     này kia đó đấy ấy đây của
     không chưa chẳng hổng đừng
@@ -32,7 +32,7 @@ const EMPTY_WORDS: Record<Lang, ReadonlySet<string>> = {
     and or but so because if then than while though as
     this that these those there here a an the any some
     not no never nor
-    of to for with by at
+    of to for with by at in on
     oh too also very just please let
     s t d m ll re ve don didn doesn isn aren wasn weren can couldn won wouldn hasn haven
   `),
@@ -59,21 +59,23 @@ const SAME_WORD: Record<string, string> = {
   vào: "vô", rơi: "rớt", nghìn: "ngàn", sang: "qua", vỡ: "bể", lớn: "bự", to: "bự", nhanh: "lẹ",
 };
 
-/** One form for words that differ only by dialect (vi) or by a final s (en). */
+/** One form for words that differ only by dialect (vi) or by their ending (en): "make", "makes", "making". */
 function sameForm(word: string, lang: Lang): string {
   if (lang === "vi") return SAME_WORD[word] ?? word;
-  if (word.length < 4 || word.endsWith("ss")) return word;
-  return word.replace(/(?<=ch|sh|ss|x)es$|s$/, "");
+  return word.endsWith("ss") ? word : word.replace(/(?<=.{3})(?:ing|es|ed|e|s)$/, "");
+}
+
+/** The words of a text that carry something, in their one form, in order. */
+export function contentForms(text: string, lang: Lang): string[] {
+  return contentWords(text, lang).map((w) => sameForm(w, lang));
 }
 
 type Said = readonly { text: string }[];
 
-/** Lesson words in the line that nobody has said. The lesson's words are those of its title, ideas and quiz questions. */
-export function unsaidWords(line: string, lesson: Lesson, said: Said): string[] {
-  const form = (w: string) => sameForm(w, lesson.lang);
-  const secret = new Set([lesson.title, ...lesson.keyPoints.flatMap((k) => [k.text, k.question])].flatMap((t) => contentWords(t, lesson.lang)).map(form));
-  const heard = new Set(said.flatMap((u) => words(u.text)).map(form));
-  return [...new Set(contentWords(line, lesson.lang))].filter((w) => secret.has(form(w)) && !heard.has(form(w)));
+/** Words in the line that carry something and that nobody has said. */
+export function unsaidWords(line: string, lang: Lang, said: Said): string[] {
+  const heard = new Set(said.flatMap((u) => words(u.text)).map((w) => sameForm(w, lang)));
+  return [...new Set(contentWords(line, lang))].filter((w) => !heard.has(sameForm(w, lang)));
 }
 
 /**
@@ -84,7 +86,7 @@ export function repeats(text: string, earlier: string, lang: Lang): boolean {
   const flat = (t: string) => ` ${normalize(t)} `;
   if (ADDED[lang].test(flat(text)) && !ADDED[lang].test(flat(earlier))) return false;
   const known = new Set(words(earlier).map((w) => sameForm(w, lang)));
-  const said = new Set(contentWords(text, lang).map((w) => sameForm(w, lang)));
+  const said = new Set(contentForms(text, lang));
   return said.size > 1 && [...said].every((w) => known.has(w));
 }
 
@@ -132,9 +134,9 @@ const ADDED: Record<Lang, RegExp> = {
  * The notebook is open while the child teaches, so its wording may not give the marks away.
  * - "..., but I do not know how" is the model's own sign that nothing was taught. Refused,
  *   unless the quoted words are themselves about not knowing ("giặc không biết có cọc").
- * - A lesson word nobody has said, or a "not from eating dirt" the child did not say in
- *   that sentence, is the model's addition. The child did teach something, so the mark
- *   stands and the notebook holds the child's words as they were said.
+ * - A word nobody has said ("..., so it is gone"), or a "not from eating dirt" the child
+ *   did not say in that sentence, is the model's addition. The child did teach something,
+ *   so the mark stands and the notebook holds the child's words as they were said.
  */
 export function notebookLine(claim: { quote: string; fishBelieves: string }, lesson: Lesson, said: Said, sentence: string): string | null {
   const { lang } = lesson;
@@ -144,8 +146,37 @@ export function notebookLine(claim: { quote: string; fishBelieves: string }, les
 
   const line = plainBelief(claim.fishBelieves);
   const added = ADDED[lang].test(belief) && !ADDED[lang].test(flat(sentence)) && !UNSURE[lang].test(flat(sentence));
-  if (added || unsaidWords(line, lesson, said).length > 0) return ownWordsLine(claim.quote);
+  const unsaid = unsaidWords(line, lang, said);
+  if (added || unsaid.length > 0) return ownWordsLine(unsaid.length > 1 ? claim.quote : partMeant(claim.quote, line, lang));
   return lang === "vi" ? southern(line) : line;
+}
+
+/** Where one thing said ends and the next begins; the joining word opens the next. */
+const NEXT_PART: Record<Lang, RegExp> = {
+  vi: /[,;.!:]\s*|\s+(?=(?:khi|lúc|còn|nhưng)\s)/iu,
+  en: /[,;.!:]\s*|\s+(?=(?:when|while|because|and|but|so)\s)/iu,
+};
+const JOINS: Record<Lang, RegExp> = { vi: /^(?:khi|lúc|còn|nhưng)\s+/iu, en: /^(?:when|while|because|and|but|so)\s+/iu };
+
+/**
+ * One sentence can teach two ideas: "plants give out oxygen when they make their food". For
+ * the idea the model worded as "plants make their own food", the child's words are "they
+ * make their food". Only a whole part at either end is left out, only one that shares no
+ * more than one word with the model's line, and never when the rest would be a fragment.
+ * Not for a line with several words nobody said: they may be other words for that very part.
+ */
+function partMeant(quote: string, line: string, lang: Lang): string {
+  const meant = new Set(contentForms(line, lang));
+  const other = (part: string) => {
+    const forms = contentForms(part, lang);
+    return forms.length > 2 && forms.filter((w) => meant.has(w)).length < 2;
+  };
+  const parts = quote.split(NEXT_PART[lang]).filter(Boolean);
+  const first = parts.findIndex((p) => !other(p));
+  const last = parts.findLastIndex((p) => !other(p));
+  if (first < 0 || (first === 0 && last === parts.length - 1)) return quote;
+  const kept = quote.slice(quote.indexOf(parts[first]), quote.lastIndexOf(parts[last]) + parts[last].length).replace(JOINS[lang], "");
+  return contentForms(kept, lang).filter((w) => meant.has(w)).length < 2 ? quote : kept;
 }
 
 /** The child's words as a sentence: a capital, a full stop, nothing else changed. */

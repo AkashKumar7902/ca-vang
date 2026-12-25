@@ -6,10 +6,12 @@ import { BRAND } from "../brand";
 // and the goldfish calls itself "mình".
 
 const N = BRAND.name;
+/** For the big headline: never broken between its two words. */
+const N_WHOLE = N.replaceAll(" ", "\u00a0");
 
 const vi = {
   "home.kicker": "Ở lớp này, AI là học trò.",
-  "home.title": `Hôm nay bạn là thầy cô của ${N}`,
+  "home.title": `Hôm nay bạn là thầy cô của ${N_WHOLE}`,
   "home.lead": `Bạn giảng bài hôm nay cho ${N} nghe. Rồi ${N} làm bài kiểm tra, chỉ dựa vào đúng những gì bạn đã dạy.`,
   "home.try": "Thử 40 giây, không cần micro",
   "home.pick": "Chọn một bài để dạy",
@@ -176,7 +178,7 @@ export type StringKey = keyof typeof vi;
 
 const en: Record<StringKey, string> = {
   "home.kicker": "In this classroom, the AI is the pupil.",
-  "home.title": `Today you are ${N}'s teacher`,
+  "home.title": `Today you are ${N_WHOLE}'s teacher`,
   "home.lead": `${N} the goldfish knows nothing. Explain today's lesson to it out loud. Then it sits the quiz with exactly what you said.`,
   "home.try": "Try it in 40 seconds, no microphone",
   "home.pick": "Pick a lesson to teach",

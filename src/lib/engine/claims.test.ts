@@ -33,9 +33,9 @@ describe("checkClaims", () => {
     const live = checkClaims(lesson, said, [old, now], "live", 99, ["u2"]);
     expect(live.accepted.map((c) => c.pointId)).toEqual(["k2"]);
     expect(live.rejected).toEqual([{ claim: old, reason: "heard_before" }]);
-    // The same words said again are new words.
-    const again = [...said, say("u3", "bốc hơi lên đó")];
-    expect(checkClaims(lesson, again, [old], "live", 99, ["u3"]).accepted).toHaveLength(1);
+    // The same words said again are new words, and the claim points at them.
+    const again = [...said, say("u3", "bốc hơi lên đó", "Tí")];
+    expect(checkClaims(lesson, again, [old], "live", 99, ["u3"]).accepted).toMatchObject([{ utteranceId: "u3", speakerName: "Tí" }]);
     expect(checkClaims(lesson, said, [old, now], "audit", 99).accepted).toHaveLength(2);
   });
 
@@ -58,6 +58,12 @@ describe("beliefs and addClaims", () => {
     expect(beliefs(second).size).toBe(1);
     expect(start.claims).toEqual([]);
     expect(first.claims).toHaveLength(1);
+  });
+
+  it("drops what the child took back before adding", () => {
+    const held = addClaims(session(said), check(propose("k1", "nước ở sông"), propose("k2", "nó thành mây")).accepted);
+    const after = addClaims(held, check(propose("k3", "bốc hơi lên")).accepted, ["k2"]);
+    expect([...beliefs(after).keys()]).toEqual(["k1", "k3"]);
   });
 
   it("replaceClaims withdraws what the audit does not repeat, without mutating", () => {

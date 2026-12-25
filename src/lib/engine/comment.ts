@@ -9,10 +9,13 @@ type Pupil = ClassBoard["students"][number];
 /** A line break or a tab inside a value would split a pasted spreadsheet row. */
 const oneLine = (text: string) => text.replace(/\s+/g, " ").trim();
 
+/** Not a comma: a label can hold one ("về sông, biển"), and would read as two ideas. */
+const BETWEEN_IDEAS = "; ";
+
 /** Each sentence is left out when it has nothing to say; at least one always does. */
 export function pupilComment(lang: Lang, lesson: Lesson, pupil: Pupil): string {
   const ideas = (mark: Mark) =>
-    lesson.keyPoints.filter((k) => pupil.marks[k.id] === mark).map((k) => oneLine(k.label)).join(", ");
+    lesson.keyPoints.filter((k) => pupil.marks[k.id] === mark).map((k) => oneLine(k.label)).join(BETWEEN_IDEAS);
   const wrong = ideas("wrong");
   const unknown = ideas("unknown");
   const parts: string[] = [];

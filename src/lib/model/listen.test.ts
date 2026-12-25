@@ -33,8 +33,8 @@ it("never passes on the model's line or its mood, and says code wrote this one",
 
 it("picks the line by the whole session's count, and answers when the model says nothing", async () => {
   modelSays([], "");
-  expect((await ask()).reply?.text).toBe("Câu đó mình chưa ghi được gì hết á. Bạn giảng lại cho mình nha?");
-  expect((await ask({ sentenceCount: 14 })).reply?.text).toBe("Mình nghe mà chưa hiểu. Bạn nói kĩ hơn chút được không?");
+  expect((await ask()).reply?.text).toBe("Câu đó mình chưa ghi được gì hết á. Bạn dạy mình về bài hôm nay đi!");
+  expect((await ask({ sentenceCount: 14 })).reply?.text).toBe("Mình nghe mà chưa biết ghi gì vô vở. Bạn kể thêm về bài hôm nay nha?");
 });
 
 it("does not show the model the sentence behind a belief", async () => {
@@ -42,6 +42,14 @@ it("does not show the model the sentence behind a belief", async () => {
   const { reply } = await ask({ believed: [{ pointId: "k1", verdict: "right", said: "nước bốc hơi" }] });
   expect(reply?.text).toContain("ghi rồi");
   expect(JSON.parse(callModel.mock.lastCall![4]).goldfish_believes).toEqual([{ point_id: "k1", taught: "right" }]);
+});
+
+it("names the ideas the child took back, and only then", async () => {
+  modelSays([claim("k2", "hơi nước lạnh thành mây")], "");
+  const believed = [{ pointId: "k3", verdict: "wrong" as const, said: "mây là khói", quote: "mây là khói" }];
+  const say2 = (text: string) => ({ believed, utterances: [say("u1", "mây là khói"), say("u2", text)], newUtteranceIds: ["u2"] });
+  expect((await ask(say2("mây hổng phải khói đâu, hơi nước lạnh thành mây"))).withdrawn).toEqual(["k3"]);
+  expect(await ask(say2("hơi nước lạnh thành mây"))).not.toHaveProperty("withdrawn");
 });
 
 it("counts what the model proposed, in both modes, and strips the openings of the kept beliefs", async () => {

@@ -212,8 +212,11 @@ export interface ListenRequest {
   utterances: Utterance[]; // whole session so far, oldest first (the route caps length)
   /** Ids of utterances the model has not seen yet. */
   newUtteranceIds: string[];
-  /** What the goldfish believes now. `said` is the sentence that taught it: only code reads it, to tell a repeat from a change. */
-  believed: { pointId: string; verdict: "right" | "wrong"; said?: string }[];
+  /**
+   * What the goldfish believes now. `said` is the sentence that taught it, `quote` the words in it that did.
+   * Only code reads them, to tell a repeat from a change and to see when the child takes the words back.
+   */
+  believed: { pointId: string; verdict: "right" | "wrong"; said?: string; quote?: string }[];
   mode: "live" | "audit";
   /** Sentences said in the whole session; a live call may carry fewer. Only picks the goldfish's line. */
   sentenceCount?: number;
@@ -223,6 +226,8 @@ export interface ListenResponse {
   ok: true;
   claims: Claim[]; // already checked by code on the server
   rejected: RejectedClaim[];
+  /** Live only: ideas whose words the child took back ("mây hổng phải bông gòn đâu"). The goldfish stops holding them. */
+  withdrawn?: string[];
   reply: FishReply | null; // null in audit mode
   model: string;
   ms: number;

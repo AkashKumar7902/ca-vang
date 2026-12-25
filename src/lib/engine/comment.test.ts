@@ -34,13 +34,13 @@ describe("pupilComment", () => {
   it("leaves out the part about ideas never mentioned, or taught wrong, when there are none", () => {
     expect(vi(pupil(["right", "wrong", "right"]))).toBe("Tự giảng được 2/3 ý bằng lời của mình. Cần xem lại: ngưng tụ.");
     expect(vi(pupil(["right", "unknown", "unknown"]))).toBe(
-      "Tự giảng được 1/3 ý bằng lời của mình. Chưa nhắc tới: ngưng tụ, mưa.",
+      "Tự giảng được 1/3 ý bằng lời của mình. Chưa nhắc tới: ngưng tụ; mưa.",
     );
   });
 
   it("leaves out the count when no idea was taught right", () => {
-    expect(vi(pupil(["wrong", "wrong", "unknown"]))).toBe("Cần xem lại: bay hơi, ngưng tụ. Chưa nhắc tới: mưa.");
-    expect(en(pupil(["unknown", "unknown", "unknown"]))).toBe("Not mentioned yet: bay hơi, ngưng tụ, mưa.");
+    expect(vi(pupil(["wrong", "wrong", "unknown"]))).toBe("Cần xem lại: bay hơi; ngưng tụ. Chưa nhắc tới: mưa.");
+    expect(en(pupil(["unknown", "unknown", "unknown"]))).toBe("Not mentioned yet: bay hơi; ngưng tụ; mưa.");
   });
 
   it("says the teaching was mostly read from the page, in place of own words", () => {
@@ -48,7 +48,7 @@ describe("pupilComment", () => {
     expect(vi(p)).toBe("Tự giảng được 2/3 ý. Phần lớn đọc lại theo sách. Chưa nhắc tới: mưa.");
     expect(en(p)).toBe("Taught 2/3 ideas right. Mostly read aloud from the page. Not mentioned yet: mưa.");
     expect(vi(pupil(["wrong", "unknown", "unknown"], "read_aloud"))).toBe(
-      "Phần lớn đọc lại theo sách. Cần xem lại: bay hơi. Chưa nhắc tới: ngưng tụ, mưa.",
+      "Phần lớn đọc lại theo sách. Cần xem lại: bay hơi. Chưa nhắc tới: ngưng tụ; mưa.",
     );
   });
 
@@ -58,6 +58,11 @@ describe("pupilComment", () => {
       expect(en(pupil(["right", "right", "right"], label))).toBe("Taught 3/3 ideas right.");
     }
   });
+});
+
+it("keeps a label with a comma in it apart from the next idea", () => {
+  const comma = { ...lesson, keyPoints: lesson.keyPoints.map((k, i) => (i === 1 ? { ...k, label: "về sông, biển" } : k)) };
+  expect(pupilComment("vi", comma, pupil(["wrong", "wrong", "wrong"]))).toBe("Cần xem lại: bay hơi; về sông, biển; mưa.");
 });
 
 describe("classComments", () => {
@@ -74,7 +79,7 @@ describe("classComments", () => {
     };
     expect(classComments("vi", board).split("\n")).toEqual([
       "Lan\tTự giảng được 3/3 ý bằng lời của mình.",
-      "'=1+1\tChưa nhắc tới: bay hơi, ngưng tụ, mưa.",
+      "'=1+1\tChưa nhắc tới: bay hơi; ngưng tụ; mưa.",
       "'\"Tí\" bé nè\tTự giảng được 3/3 ý bằng lời của mình.",
     ]);
   });
