@@ -1,6 +1,6 @@
 # Product screenshots
 
-Captured 2026-12-26, 00:22 to 00:35 IST (02 to 06 and 09 to 11 again after two layout fixes, at 1366 by 768), from the dev server at http://localhost:3457. English interface, Vietnamese lesson, 2x scale.
+Captured 2026-12-26, 02:00 to 02:02 IST (whole set in one run, at 1366 by 768), from the dev server at http://localhost:3457. English interface, Vietnamese lesson, 2x scale.
 
 | File | Shows |
 | --- | --- |
