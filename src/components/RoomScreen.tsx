@@ -154,7 +154,7 @@ export function RoomGate() {
       return `/room/${encodeURIComponent(id)}?${next}`;
     };
     const mode = query.get("mode");
-    if (mode === "one") return <RoomOneScreen key={id} lesson={lesson} choosePath={pathTo(null)} />;
+    if (mode === "one") return <RoomOneScreen key={id} lesson={lesson} teacherKey={key ?? ""} choosePath={pathTo(null)} />;
     if (mode !== "devices") return <ModeChoice lesson={lesson} pathTo={pathTo} />;
   }
   return <RoomEntry key={`${id}:${role}`} lesson={lesson} role={role} as={query.get("as")} />;

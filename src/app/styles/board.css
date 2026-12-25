@@ -77,7 +77,6 @@
 .cv-bd__bar {
   display: flex;
   height: 10px;
-  max-width: 420px;
   border: 1px solid var(--text);
 }
 .cv-bd__bar i {

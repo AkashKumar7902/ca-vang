@@ -3,7 +3,7 @@
 // The class sees who taught a right answer; a wrong one is "a classmate".
 // Names behind mistakes are only in the closed section for the teacher.
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Paper } from "@/components/Paper";
 import { isSampleClass } from "@/components/RoomClassSetup";
 import { classPaper, fishView, pupilName, RoomFish, TeacherOnly } from "@/components/RoomParts";
@@ -21,12 +21,18 @@ export function RoomOneResult({
   room,
   core,
   revealed,
+  toBoard,
+  onBoard,
 }: {
   lesson: Lesson;
   list: ClassList;
   room: OneScreenSnapshot;
   core: OneScreenCore;
   revealed: boolean;
+  /** The way to the teacher's class board (RoomToBoard.tsx). */
+  toBoard: ReactNode;
+  /** This paper has been added to it. */
+  onBoard: boolean;
 }) {
   const [lang] = useLang();
   const [paperAgain, setPaperAgain] = useState(false);
@@ -57,7 +63,8 @@ export function RoomOneResult({
       <div className="cv-page cv-room cv-one">
         <TopBar title={title} />
         <main className="cv-again">
-          <Reteach lang={lang} lesson={lesson} quiz={quiz} />
+          <Reteach lang={lang} lesson={lesson} quiz={quiz} onBoard={onBoard} />
+          {toBoard}
           {teacher}
           <div className="cv-again__go">
             <button type="button" className="cv-btn" onClick={() => setPaperAgain(true)}>
@@ -116,6 +123,7 @@ export function RoomOneResult({
               </button>
             </div>
           )}
+          {revealed && toBoard}
         </div>
       </main>
     </div>
@@ -123,7 +131,7 @@ export function RoomOneResult({
 }
 
 /** Pure code from the paper: ideas taught wrong first, then ideas nobody taught. */
-function Reteach({ lang, lesson, quiz }: { lang: Lang; lesson: Lesson; quiz: QuizResult }) {
+function Reteach({ lang, lesson, quiz, onBoard }: { lang: Lang; lesson: Lesson; quiz: QuizResult; onBoard: boolean }) {
   const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
   const { wrong, missing } = reteach(quiz);
 
@@ -176,7 +184,8 @@ function Reteach({ lang, lesson, quiz }: { lang: Lang; lesson: Lesson; quiz: Qui
       )}
       <footer>
         <p>
-          <b>{rt(lang, "again.unsaved")}</b> {wrong.length + missing.length > 0 && rt(lang, "again.keep")}
+          {!onBoard && <b>{rt(lang, lesson.sample ? "again.sample" : "again.unsaved")}</b>}{" "}
+          {wrong.length + missing.length > 0 && rt(lang, "again.keep")}
         </p>
         {wrong.length + missing.length > 0 && (
           <button type="button" className="cv-btn cv-btn--paper cv-btn--small" onClick={copy}>

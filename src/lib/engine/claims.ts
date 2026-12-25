@@ -65,7 +65,7 @@ export function checkClaims(
 }
 
 /** What the goldfish believes now: the last accepted claim for each point. */
-export function beliefs(session: Session): Map<string, Claim> {
+export function beliefs(session: Pick<Session, "claims">): Map<string, Claim> {
   return new Map(session.claims.map((c) => [c.pointId, c]));
 }
 

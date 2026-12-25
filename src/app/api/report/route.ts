@@ -5,9 +5,8 @@ import { guard } from "../../../lib/server/guard";
 import { readBody, reply, safely } from "../../../lib/server/http";
 import { findLesson } from "../../../lib/server/lessons";
 import { ReportSchema } from "../../../lib/server/schemas";
-import { getStore } from "../../../lib/server/store";
+import { getStore, MAX_REPORTS } from "../../../lib/server/store";
 
-const MAX_REPORTS = 400;
 /** The browser gives up after 15 seconds, and the way there and back comes out of that too. */
 const ROUTE_MS = 10_000;
 

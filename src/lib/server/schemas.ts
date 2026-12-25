@@ -93,6 +93,23 @@ export const ReportSchema = z.object({
   sample: z.literal(false),
 });
 
+/** The key is only compared, and the route counts the letters of the whole session. */
+export const ClassSessionSchema = z.object({
+  key: z.string().max(200),
+  // Becomes part of every report's id, which must stay a SAFE_ID.
+  session: z.string().regex(/^[A-Za-z0-9_-]{8,40}$/),
+  sentences: z
+    .array(
+      z.object({
+        seat: z.number().int().min(1).max(99),
+        name: z.string().trim().min(1).max(60),
+        text: z.string().trim().min(1).max(MAX_UTTERANCE_CHARS),
+      }),
+    )
+    .min(1),
+  madeUpNames: z.boolean(),
+});
+
 export const AgoraTokenSchema = z.object({
   channel: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
   uid: z.union([z.string().min(1).max(255), z.number().int().min(0)]),

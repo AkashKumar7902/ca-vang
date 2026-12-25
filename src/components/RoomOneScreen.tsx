@@ -14,11 +14,13 @@ import {
   useFishVoice,
   useNewestInView,
 } from "@/components/RoomParts";
+import { RoomToBoard } from "@/components/RoomToBoard";
 import { useRevealed } from "@/components/reveal";
 import { ChalkLine } from "@/components/TeachScreen";
 import { TopBar } from "@/components/TopBar";
 import { useSound } from "@/lib/client/blips";
 import { pupilsOf, spokenIds, type ClassList } from "@/lib/client/room/class-list";
+import { useBoardSave } from "@/lib/client/room/class-to-board";
 import { useOneScreen } from "@/lib/client/room/one-screen";
 import type { OneScreenCore, OneScreenSnapshot } from "@/lib/client/room/one-screen-core";
 import { useSpeech } from "@/lib/client/speech";
@@ -27,15 +29,21 @@ import { t } from "@/lib/i18n/strings";
 import { useLang } from "@/lib/i18n/useLang";
 import type { Lesson } from "@/lib/types";
 
-export function RoomOneScreen({ lesson, choosePath }: { lesson: Lesson; choosePath: string }) {
+export function RoomOneScreen({ lesson, teacherKey, choosePath }: { lesson: Lesson; teacherKey: string; choosePath: string }) {
   const [room, core] = useOneScreen(lesson);
   const { list, state } = room;
+  const [saving, save] = useBoardSave(lesson, teacherKey, state.session);
   // Here, not in the result screen, so that going back to the paper does not hide the result again.
   const revealed = useRevealed(state.quiz);
   if (!list || state.phase === "lobby") {
     return <RoomClassSetup lesson={lesson} choosePath={choosePath} onStart={(given) => core.start(given)} />;
   }
-  if (state.quiz) return <RoomOneResult lesson={lesson} list={list} room={room} core={core} revealed={revealed} />;
+  if (state.quiz) {
+    const toBoard = <RoomToBoard lesson={lesson} teacherKey={teacherKey} list={list} state={state} saving={saving} onSave={save} />;
+    return (
+      <RoomOneResult lesson={lesson} list={list} room={room} core={core} revealed={revealed} toBoard={toBoard} onBoard={saving.is === "saved"} />
+    );
+  }
   return <Teaching lesson={lesson} list={list} room={room} core={core} />;
 }
 

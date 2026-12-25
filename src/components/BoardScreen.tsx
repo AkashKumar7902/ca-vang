@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { ClassLink } from "@/components/MakeScreen";
 import { TopBar } from "@/components/TopBar";
 import { getBoard, isRouteError } from "@/lib/client/api";
-import { boardToCsv } from "@/lib/engine/board";
+import { withClassInTab } from "@/lib/client/room/class-to-board";
+import { boardToCsv, neverMentioned, pupilCount } from "@/lib/engine/board";
 import { classComments, pupilComment } from "@/lib/engine/comment";
 import { normalize } from "@/lib/engine/text";
 import { markWord, ownWordsLabel, t } from "@/lib/i18n/strings";
@@ -59,7 +60,11 @@ function ReteachRow({ board, pointId, place }: { board: ClassBoard; pointId: str
   if (!point || !count) return null;
   const heard = sameWords(count.wrongQuotes);
   const more = heard.slice(SHOWN_QUOTES);
-  const missed = board.students.filter((s) => s.marks[pointId] === "unknown").map((s) => s.name);
+  const missed = neverMentioned(board.students, pointId);
+  // Shorter than the others where pupils who taught in class were not asked, so that one right
+  // answer out of thirty pupils does not look like a whole class. Full length when all taught alone.
+  const counted = count.wrong + count.unknown + count.right;
+  const share = Math.min(1, counted / pupilCount(board.students));
   return (
     <li className="cv-bd__point">
       <div className="cv-bd__what">
@@ -67,6 +72,7 @@ function ReteachRow({ board, pointId, place }: { board: ClassBoard; pointId: str
           {place}. {point.text}
         </h3>
         <p className="cv-bd__counts">
+          {counted === 0 && <span>{tt(lang, "bd.class.nobody")}</span>}
           {(["wrong", "unknown", "right"] as const)
             .filter((mark) => count[mark] > 0)
             .map((mark) => (
@@ -75,11 +81,13 @@ function ReteachRow({ board, pointId, place }: { board: ClassBoard; pointId: str
               </span>
             ))}
         </p>
-        <div className="cv-bd__bar" aria-hidden="true">
-          {(["wrong", "unknown", "right"] as const).map((mark) => (
-            <i key={mark} className={`cv-bd__part--${mark}`} style={{ flexGrow: count[mark] }} hidden={count[mark] === 0} />
-          ))}
-        </div>
+        {counted > 0 && (
+          <div className="cv-bd__bar" aria-hidden="true" style={{ width: `${share * 100}%`, maxWidth: share * 420 }}>
+            {(["wrong", "unknown", "right"] as const).map((mark) => (
+              <i key={mark} className={`cv-bd__part--${mark}`} style={{ flexGrow: count[mark] }} hidden={count[mark] === 0} />
+            ))}
+          </div>
+        )}
         {missed.length > 0 && (
           <details>
             <summary>{tt(lang, "bd.missed")}</summary>
@@ -139,7 +147,7 @@ function Grid({ board }: { board: ClassBoard }) {
   const [lang] = useLang();
   const points = board.lesson.keyPoints;
   // Whichever of right / never taught fills most cells is printed quietly, so the exceptions stand out.
-  const cells = board.students.flatMap((s) => points.map((p) => s.marks[p.id]));
+  const cells = board.students.filter((s) => !s.inClass).flatMap((s) => points.map((p) => s.marks[p.id]));
   const many = (mark: Mark) => cells.filter((m) => m === mark).length;
   const quiet: Mark = many("right") >= many("unknown") ? "right" : "unknown";
   const cell = (mark: Mark) => `cv-bd__mark cv-bd__mark--${mark} ${mark === quiet ? "cv-bd__mark--quiet" : ""}`;
@@ -155,6 +163,7 @@ function Grid({ board }: { board: ClassBoard }) {
           </span>
         ))}
       </p>
+      {board.students.some((s) => s.inClass) && <p className="cv-bd__legend">{tt(lang, "bd.class.key")}</p>}
       <div className="cv-bd__comments">
         <p>{tt(lang, "bd.cm.note")}</p>
         <button type="button" className="cv-btn cv-btn--paper cv-btn--small" onClick={() => void comments.copy(ALL)}>
@@ -191,11 +200,20 @@ function Grid({ board }: { board: ClassBoard }) {
                     <div>
                       <span className="cv-bd__name">
                         {s.name}{" "}
-                        <b>
-                          {s.right}/{s.total}
-                        </b>
+                        {!s.inClass && (
+                          <b>
+                            {s.right}/{s.total}
+                          </b>
+                        )}
                       </span>
-                      {(s.ownWords === "read_aloud" || s.ownWords === "partly_read") && (
+                      {s.inClass && (
+                        <span className="cv-bd__own">
+                          {tt(lang, "bd.class")}
+                          {s.madeUp && ` · ${tt(lang, "bd.madeup")}`}
+                        </span>
+                      )}
+                      {/* Not for a pupil in class: one sentence is too little to judge reading aloud by. */}
+                      {!s.inClass && (s.ownWords === "read_aloud" || s.ownWords === "partly_read") && (
                         <span className={`cv-bd__own cv-bd__own--${s.ownWords}`}>{ownWordsLabel(lang, s.ownWords)}</span>
                       )}
                     </div>
@@ -209,14 +227,20 @@ function Grid({ board }: { board: ClassBoard }) {
                     </button>
                   </div>
                 </th>
-                {points.map((p) => (
-                  <td key={p.id}>
-                    <span className={cell(s.marks[p.id])} aria-hidden="true">
-                      {GLYPH[lang][s.marks[p.id]]}
-                    </span>
-                    <span className="cv-sr">{markWord(lang, s.marks[p.id])}</span>
-                  </td>
-                ))}
+                {points.map((p) =>
+                  s.inClass && s.marks[p.id] === "unknown" ? (
+                    <td key={p.id}>
+                      <span className="cv-sr">{tt(lang, "bd.class.blank")}</span>
+                    </td>
+                  ) : (
+                    <td key={p.id}>
+                      <span className={cell(s.marks[p.id])} aria-hidden="true">
+                        {GLYPH[lang][s.marks[p.id]]}
+                      </span>
+                      <span className="cv-sr">{markWord(lang, s.marks[p.id])}</span>
+                    </td>
+                  ),
+                )}
               </tr>
             ))}
           </tbody>
@@ -240,7 +264,14 @@ export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: st
   const [lang] = useLang();
   const { lesson, students } = board;
   const empty = students.length === 0;
-  const allRight = !empty && students.every((s) => s.right === s.total);
+  const pupils = pupilCount(students);
+  const allRight = !empty && board.perPoint.every((p) => p.right > 0 && p.wrong + p.unknown === 0);
+  // A pupil taught in class was heard on some ideas only, so "the whole class" would claim too much.
+  const allRightLine = tt(lang, students.some((s) => s.inClass) ? "bd.class.allright" : "bd.allright");
+  const taughtInTab = lesson.sample && students.some((s) => s.inClass); // the server never stores one for these lessons
+  const sampleLine = !taughtInTab
+    ? t(lang, "board.sample")
+    : tt(lang, students.every((s) => s.inClass) ? "bd.tab.only" : "bd.tab");
 
   return (
     <main className="cv-bd">
@@ -249,9 +280,9 @@ export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: st
           <h1 lang={lesson.lang}>{lesson.title}</h1>
           <p>
             {t(lang, "board.title")} ·{" "}
-            <b>{students.length === 1 ? tt(lang, "bd.count.one") : t(lang, "board.count", { n: students.length })}</b>
+            <b>{pupils === 1 ? tt(lang, "bd.count.one") : t(lang, "board.count", { n: pupils })}</b>
           </p>
-          {lesson.sample && <p className="cv-bd__sample">{t(lang, "board.sample")}</p>}
+          {lesson.sample && <p className="cv-bd__sample">{sampleLine}</p>}
         </div>
         <div className="cv-mk__buttons">
           <Link
@@ -277,7 +308,7 @@ export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: st
       ) : (
         <>
           <section className="cv-paper cv-bd__first" aria-labelledby="cv-first">
-            <h2 id="cv-first">{allRight ? tt(lang, "bd.allright") : t(lang, "board.first")}</h2>
+            <h2 id="cv-first">{allRight ? allRightLine : t(lang, "board.first")}</h2>
             <ol>
               {board.reteachOrder.map((id, i) => (
                 <ReteachRow key={id} board={board} pointId={id} place={i + 1} />
@@ -307,7 +338,7 @@ export function BoardScreen() {
     void getBoard(id, key).then((r) => {
       if (!live) return;
       // Only the server's own "not found" may say so; a dropped connection is a different sentence.
-      const answer = !isRouteError(r) ? r.board : r.code === "not_found" ? "missing" : "failed";
+      const answer = !isRouteError(r) ? withClassInTab(r.board) : r.code === "not_found" ? "missing" : "failed";
       setFetched({ asked, answer });
     });
     return () => {

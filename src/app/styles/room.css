@@ -649,6 +649,28 @@
   gap: 10px;
 }
 
+/* the session, on the teacher's class board */
+.cv-toboard {
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--board-line);
+  font-size: clamp(15px, 1.15vw, 28px);
+  line-height: 1.35;
+}
+.cv-toboard .cv-btn {
+  min-height: clamp(48px, 4vw, 90px);
+  font-size: clamp(17px, 1.5vw, 36px);
+  line-height: 1.2;
+}
+.cv-toboard small {
+  color: var(--chalk-dim);
+  font-size: 1em;
+}
+.cv-again .cv-toboard {
+  justify-items: start;
+}
+
 /* A tablet or phone in the teacher's hand: one column, and the page scrolls. */
 @media (max-width: 860px) {
   .cv-one.cv-room--teach {

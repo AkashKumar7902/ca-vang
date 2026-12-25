@@ -5,6 +5,8 @@
 //   if (isRouteError(r)) show(r.message); else use(r.lesson);
 import type {
   ClassBoard,
+  ClassSessionRequest,
+  ClassSessionResponse,
   Health,
   Lesson,
   ListenRequest,
@@ -101,6 +103,14 @@ export function postReport(report: SessionReport): Promise<{ ok: true } | RouteE
 export function getBoard(id: string, key: string): Promise<{ ok: true; board: ClassBoard } | RouteError> {
   return call(`/api/board/${encodeURIComponent(id)}?key=${encodeURIComponent(key)}`, { timeoutMs: 15_000 }, (b) =>
     b.ok === true && isFields(b.board),
+  );
+}
+
+/** A session at the front of the class. Pupils' names leave this browser here and nowhere else in one-screen mode. */
+export function postClassSession(lessonId: string, body: ClassSessionRequest): Promise<ClassSessionResponse | RouteError> {
+  // Longer than the route's own deadline, so that its answer is the one that arrives.
+  return call(`/api/board/${encodeURIComponent(lessonId)}/session`, { body, timeoutMs: 60_000 }, (b) =>
+    b.ok === true && typeof b.pupils === "number",
   );
 }
 

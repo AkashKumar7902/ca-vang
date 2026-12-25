@@ -99,7 +99,7 @@ export function RoomClassSetup({ lesson, choosePath, onStart }: { lesson: Lesson
           <button type="submit" className="cv-btn cv-btn--go cv-btn--quiz" disabled={!ready}>
             {t(lang, "room.start")}
           </button>
-          {kind === "names" && <p className="cv-list__private">{rt(lang, "list.private")}</p>}
+          {kind === "names" && <p className="cv-list__private">{rt(lang, lesson.sample ? "list.private.sample" : "list.private")}</p>}
           <Link href={choosePath}>{rt(lang, "mode.change")}</Link>
         </form>
       </main>

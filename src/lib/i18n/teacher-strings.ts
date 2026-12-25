@@ -72,6 +72,14 @@ const vi = {
   "bd.key.wrong": "dạy sai",
   "bd.key.unknown": "chưa nhắc tới",
   "bd.empty.share": "Gửi đường dẫn này cho lớp. Em nào dạy xong sẽ hiện ở đây.",
+  "bd.class": "dạy trước lớp",
+  "bd.class.key": "Em “dạy trước lớp” chỉ được tính ở những ý em ấy đã dạy. Ô trống là ý em ấy không được hỏi tới.",
+  "bd.class.blank": "không được hỏi tới",
+  "bd.class.nobody": "Chưa em nào dạy ý này",
+  "bd.class.allright": "Ý nào cũng đã có em dạy đúng, chưa có câu nào sai.",
+  "bd.madeup": "tên mẫu, không có thật",
+  "bd.tab": "Lớp mẫu (bịa) + buổi vừa dạy (chỉ lưu trong tab này)",
+  "bd.tab.only": "Buổi vừa dạy (chỉ lưu trong tab này)",
 
   "bd.cm.note": "Ghép từ bài kiểm tra đã chấm của Cá Vàng. Thầy cô sửa lại trước khi dùng.",
   "bd.cm.copy": "Chép nhận xét",
@@ -85,6 +93,7 @@ const vi = {
   "cm.read": "Phần lớn đọc lại theo sách.",
   "cm.wrong": "Cần xem lại: {ideas}.",
   "cm.unknown": "Chưa nhắc tới: {ideas}.",
+  "cm.class": "Giảng đúng trước lớp: {ideas}.",
 };
 
 export type TeacherKey = keyof typeof vi;
@@ -157,6 +166,14 @@ const en: Record<TeacherKey, string> = {
   "bd.key.wrong": "taught it wrong",
   "bd.key.unknown": "never mentioned it",
   "bd.empty.share": "Send this link to the class. Each pupil appears here after teaching.",
+  "bd.class": "taught in class",
+  "bd.class.key": "A pupil marked “taught in class” counts only for the ideas they taught. An empty cell is an idea they were not asked about.",
+  "bd.class.blank": "was not asked",
+  "bd.class.nobody": "Nobody has taught this idea yet",
+  "bd.class.allright": "Every idea has been taught right, and none taught wrong.",
+  "bd.madeup": "made-up name",
+  "bd.tab": "Sample class (made-up) + the session just taught (kept in this tab only)",
+  "bd.tab.only": "The session just taught (kept in this tab only)",
 
   "bd.cm.note": "Assembled from the goldfish's marked paper. Edit before use.",
   "bd.cm.copy": "Copy comment",
@@ -170,6 +187,7 @@ const en: Record<TeacherKey, string> = {
   "cm.read": "Mostly read aloud from the page.",
   "cm.wrong": "To look at again: {ideas}.",
   "cm.unknown": "Not mentioned yet: {ideas}.",
+  "cm.class": "Taught right in class: {ideas}.",
 };
 
 const TABLE: Record<Lang, Record<TeacherKey, string>> = { vi, en };

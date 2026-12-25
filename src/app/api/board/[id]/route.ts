@@ -1,8 +1,9 @@
-import { buildBoard } from "@/lib/engine/board";
-import { routeError } from "@/lib/model/call";
-import { reply, safely } from "@/lib/server/http";
-import { findLesson, sampleReports } from "@/lib/server/lessons";
-import { getStore } from "@/lib/server/store";
+// Relative imports, as in the token route: vitest does not know the "@/" alias.
+import { buildBoard } from "../../../../lib/engine/board";
+import { routeError } from "../../../../lib/model/call";
+import { reply, safely } from "../../../../lib/server/http";
+import { findLesson, sampleReports } from "../../../../lib/server/lessons";
+import { getStore } from "../../../../lib/server/store";
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   return safely(async () => {

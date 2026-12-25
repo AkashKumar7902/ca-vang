@@ -141,18 +141,37 @@ export interface SessionReport {
   turns: number; // utterances by the child
   words: number; // words spoken or typed
   finishedAt: number;
-  /** True for the made-up class shipped for demos. */
+  /** True for the made-up class shipped for demos, and for a session taught under its made-up names. */
   sample: boolean;
+  /**
+   * Taught at the front of the class (one screen, whole class): the paper holds only the ideas this
+   * pupil was heard on. "unknown" then means "was not asked", never "did not mention".
+   */
+  inClass?: true;
 }
 
 /** Teacher's view of one lesson across many reports (latest attempt per student). */
 export interface ClassBoard {
   lesson: Lesson;
-  students: { name: string; reportId: string; marks: Record<string, Mark>; right: number; total: number; ownWords: OwnWords["label"]; attempt: number }[];
+  students: {
+    name: string;
+    reportId: string;
+    marks: Record<string, Mark>;
+    right: number;
+    total: number;
+    ownWords: OwnWords["label"];
+    attempt: number;
+    /** See SessionReport. The same name can have a second row, for a paper made alone. */
+    inClass?: true;
+    /** A name from the made-up class, on a real lesson's board. */
+    madeUp?: true;
+  }[];
+  /** Pupils, not rows: a name with two rows counts once for each mark. */
   perPoint: {
     pointId: string;
     right: number;
     wrong: number;
+    /** Pupils who taught alone and never mentioned it, neither then nor in class. */
     unknown: number;
     /** Wrong beliefs heard for this point, most common first: the students' own words. */
     wrongQuotes: { quote: string; studentName: string }[];
@@ -239,6 +258,24 @@ export interface RouteError {
   ok: false;
   code: "no_key" | "rate_limited" | "daily_cap" | "model_refused" | "model_failed" | "bad_request" | "not_found" | "too_long";
   message: string;
+}
+
+/** The teacher adds a session at the front to the lesson's class board (POST /api/board/[id]/session). */
+export interface ClassSessionRequest {
+  /** The lesson's teacher key. */
+  key: string;
+  /** The session's id: sending the same session again replaces what was stored for it. */
+  session: string;
+  /** Everything said, in order, each with the pupil's seat and the name or roll number on the screen. */
+  sentences: { seat: number; name: string; text: string }[];
+  /** The class list was the made-up one. */
+  madeUpNames: boolean;
+}
+
+export interface ClassSessionResponse {
+  ok: true;
+  /** Pupils now on the board from this session. */
+  pupils: number;
 }
 
 export interface MakeLessonRequest {

@@ -1,20 +1,55 @@
 // The teacher's view of a class. Everything is counted here, from the reports.
 import type { ClassBoard, Lesson, Mark, SessionReport } from "../types";
+import { isHeard } from "./class-reports";
 import { normalize } from "./text";
 
-const byName = new Intl.Collator("vi").compare;
+/** Roll numbers in order: "Số 2" before "Số 10". */
+const byName = new Intl.Collator("vi", { numeric: true }).compare;
 
-/** One report per student: highest attempt, then latest. "Lan" and "lan " are one child. */
+/** "Lan" and "lan " are one child. */
+const nameKey = (name: string) => name.normalize("NFC").trim().toLowerCase();
+
+/** One report per student who taught alone: highest attempt, then latest. */
 function latestPerStudent(reports: readonly SessionReport[]): SessionReport[] {
   const best = new Map<string, SessionReport>();
   for (const r of reports) {
-    const key = r.studentName.normalize("NFC").trim().toLowerCase();
+    const key = nameKey(r.studentName);
     const old = best.get(key);
     if (!old || r.attempt > old.attempt || (r.attempt === old.attempt && r.finishedAt > old.finishedAt)) {
       best.set(key, r);
     }
   }
-  return [...best.values()].sort((a, b) => byName(a.studentName, b.studentName));
+  return [...best.values()];
+}
+
+/**
+ * One report per student who taught in class. A session holds only the ideas that pupil was heard
+ * on, so a later session adds to an earlier one, and replaces only the marks of its own ideas.
+ */
+function togetherInClass(reports: readonly SessionReport[]): SessionReport[] {
+  const rows = new Map<string, SessionReport>();
+  for (const r of reports.filter(isHeard).sort((a, b) => a.finishedAt - b.finishedAt)) {
+    const before = rows.get(nameKey(r.studentName))?.quiz.rows ?? [];
+    const merged = r.quiz.rows.map((row) =>
+      row.mark === "unknown" ? (before.find((b) => b.pointId === row.pointId) ?? row) : row,
+    );
+    rows.set(nameKey(r.studentName), { ...r, quiz: { ...r.quiz, rows: merged } });
+  }
+  return [...rows.values()];
+}
+
+type Rows = ClassBoard["students"];
+
+/** Pupils, not rows: a name can have a paper made alone and a row from class. */
+export const pupilCount = (students: Rows): number => new Set(students.map((s) => nameKey(s.name))).size;
+
+/**
+ * Who taught alone and left this idea out. Not a pupil whose only row is from class: nobody asked
+ * them for the other ideas. Nor one who taught this idea in class: that name did mention it.
+ */
+export function neverMentioned(students: Rows, pointId: string): string[] {
+  const taught = new Set(students.filter((s) => s.marks[pointId] !== "unknown").map((s) => nameKey(s.name)));
+  return students.filter((s) => !s.inClass && !taught.has(nameKey(s.name))).map((s) => s.name);
 }
 
 /** Students who said the same wrong thing are put together, biggest group first. */
@@ -24,15 +59,22 @@ function wrongQuotesFor(pointId: string, reports: SessionReport[]) {
     const row = r.quiz.rows.find((x) => x.pointId === pointId);
     if (row?.mark !== "wrong" || !row.quote) continue;
     const key = normalize(row.quote);
-    groups.set(key, [...(groups.get(key) ?? []), { quote: row.quote, studentName: r.studentName }]);
+    const group = groups.get(key) ?? [];
+    // The same words from the same name, alone and in class, are listed once.
+    if (group.some((g) => nameKey(g.studentName) === nameKey(r.studentName))) continue;
+    groups.set(key, [...group, { quote: row.quote, studentName: r.studentName }]);
   }
   return [...groups.values()].sort((a, b) => b.length - a.length).flat();
 }
 
 export function buildBoard(lesson: Lesson, reports: readonly SessionReport[]): ClassBoard {
-  const latest = latestPerStudent(reports.filter((r) => r.lessonId === lesson.id));
+  const own = reports.filter((r) => r.lessonId === lesson.id);
+  const latest = [
+    ...latestPerStudent(own.filter((r) => !r.inClass)),
+    ...togetherInClass(own.filter((r) => r.inClass)),
+  ].sort((a, b) => byName(a.studentName, b.studentName));
 
-  const students = latest.map((r) => {
+  const students: Rows = latest.map((r) => {
     const marks: Record<string, Mark> = {};
     for (const point of lesson.keyPoints) {
       marks[point.id] = r.quiz.rows.find((x) => x.pointId === point.id)?.mark ?? "unknown";
@@ -47,22 +89,27 @@ export function buildBoard(lesson: Lesson, reports: readonly SessionReport[]): C
       total: lesson.keyPoints.length,
       ownWords: r.ownWords.label,
       attempt: r.attempt,
+      ...(r.inClass && { inClass: true as const }),
+      ...(r.inClass && r.sample && !lesson.sample && { madeUp: true as const }),
     };
   });
 
   const perPoint = lesson.keyPoints.map((point) => {
-    const count = (mark: Mark) => students.filter((s) => s.marks[point.id] === mark).length;
+    const count = (mark: Mark) => pupilCount(students.filter((s) => s.marks[point.id] === mark));
     return {
       pointId: point.id,
       right: count("right"),
       wrong: count("wrong"),
-      unknown: count("unknown"),
+      unknown: neverMentioned(students, point.id).length,
       wrongQuotes: wrongQuotesFor(point.id, latest),
     };
   });
 
   // A wrong idea weighs double: it has to be unlearnt. The sort is stable, so ties keep lesson order.
-  const need = (p: { wrong: number; unknown: number }) => p.wrong * 2 + p.unknown;
+  // An idea with no count at all (the class taught only at the front, and nobody taught this one)
+  // comes after the ideas taught wrong and before those only taught right.
+  const need = (p: { right: number; wrong: number; unknown: number }) =>
+    p.right + p.wrong + p.unknown === 0 ? 1 : p.wrong * 2 + p.unknown;
   const reteachOrder = [...perPoint].sort((a, b) => need(b) - need(a)).map((p) => p.pointId);
 
   return { lesson, students, perPoint, reteachOrder };
@@ -75,12 +122,22 @@ function csvCell(value: string | number): string {
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-/** The BOM makes Excel read Vietnamese as UTF-8. */
+/**
+ * The BOM makes Excel read Vietnamese as UTF-8. Pupils who taught in class have no total and an
+ * empty cell for an idea they were not asked about; a column says who they are when there are any.
+ */
 export function boardToCsv(board: ClassBoard): string {
   const points = board.lesson.keyPoints;
+  const mixed = board.students.some((s) => s.inClass);
   const table: (string | number)[][] = [
-    ["name", "right", "total", ...points.map((p) => p.label)],
-    ...board.students.map((s) => [s.name, s.right, s.total, ...points.map((p) => s.marks[p.id])]),
+    ["name", ...(mixed ? ["taught"] : []), "right", "total", ...points.map((p) => p.label)],
+    ...board.students.map((s) => [
+      s.name,
+      ...(mixed ? [s.inClass ? "in class" : "alone"] : []),
+      s.right,
+      s.inClass ? "" : s.total,
+      ...points.map((p) => (s.inClass && s.marks[p.id] === "unknown" ? "" : s.marks[p.id])),
+    ]),
   ];
   return "\uFEFF" + table.map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }

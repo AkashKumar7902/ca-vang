@@ -60,6 +60,13 @@ describe("pupilComment", () => {
   });
 });
 
+it("says of a pupil who taught in class only what they taught, not a count or what was never asked", () => {
+  const front = (...marks: [Mark, Mark, Mark]) => ({ ...pupil(marks), inClass: true as const });
+  expect(vi(front("right", "wrong", "unknown"))).toBe("Giảng đúng trước lớp: bay hơi. Cần xem lại: ngưng tụ.");
+  expect(en(front("right", "unknown", "right"))).toBe("Taught right in class: bay hơi; mưa.");
+  expect(vi(front("unknown", "wrong", "unknown"))).toBe("Cần xem lại: ngưng tụ.");
+});
+
 it("keeps a label with a comma in it apart from the next idea", () => {
   const comma = { ...lesson, keyPoints: lesson.keyPoints.map((k, i) => (i === 1 ? { ...k, label: "về sông, biển" } : k)) };
   expect(pupilComment("vi", comma, pupil(["wrong", "wrong", "wrong"]))).toBe("Cần xem lại: bay hơi; về sông, biển; mưa.");

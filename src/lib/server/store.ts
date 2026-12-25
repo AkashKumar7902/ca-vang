@@ -9,6 +9,9 @@ import type { Health, Lesson, SessionReport } from "../types";
 import { SAFE_ID } from "./safe-id";
 import { blobStore, hasBlobCredential } from "./store-blob";
 
+/** For one lesson, from all its pupils. */
+export const MAX_REPORTS = 400;
+
 export interface StoredLesson {
   lesson: Lesson;
   teacherKey: string;

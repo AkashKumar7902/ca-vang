@@ -17,6 +17,11 @@ export function pupilComment(lang: Lang, lesson: Lesson, pupil: Pupil): string {
   const ideas = (mark: Mark) =>
     lesson.keyPoints.filter((k) => pupil.marks[k.id] === mark).map((k) => oneLine(k.label)).join(BETWEEN_IDEAS);
   const wrong = ideas("wrong");
+  if (pupil.inClass) {
+    // Heard on some ideas only: no count out of the whole lesson, and nothing about the ideas nobody asked for.
+    const right = ideas("right");
+    return [right && tt(lang, "cm.class", { ideas: right }), wrong && tt(lang, "cm.wrong", { ideas: wrong })].filter(Boolean).join(" ");
+  }
   const unknown = ideas("unknown");
   const parts: string[] = [];
   // "In own words" is said only when the measure says so: not for a partly read session, and not
