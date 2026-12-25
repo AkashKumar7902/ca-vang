@@ -4,7 +4,7 @@ import { hasKey, noKey, routeError } from "@/lib/model/call";
 import { makeLesson } from "@/lib/model/lesson";
 import { guard } from "@/lib/server/guard";
 import { readBody, reply, safely } from "@/lib/server/http";
-import { findLesson } from "@/lib/server/lessons";
+import { findLesson, rememberLesson } from "@/lib/server/lessons";
 import { MakeLessonSchema } from "@/lib/server/schemas";
 import { getStore } from "@/lib/server/store";
 import type { Lesson } from "@/lib/types";
@@ -49,6 +49,7 @@ export async function POST(request: Request) {
     for (let i = 0; i < 20; i++) {
       const lesson: Lesson = { id: lessonCode(made.lesson.title, Math.random), ...made.lesson };
       if ((await findLesson(lesson.id)) === null && (await store.addLesson({ lesson, teacherKey }))) {
+        rememberLesson({ lesson, teacherKey }); // the look just above remembered this code as unknown
         return reply({ ok: true, lesson, teacherKey });
       }
     }

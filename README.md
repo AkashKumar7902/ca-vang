@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cá Vàng: children teach the lesson to a goldfish, and its quiz paper shows what they understand
 
-## Getting Started
+A child teaches today's lesson out loud to a goldfish that knows nothing. It sits the quiz with only what it was told, and the marked paper quotes the child.
 
-First, run the development server:
+Asked about something nobody taught it, the goldfish writes "I don't know. Nobody taught me this." That is marked as what happened, not hidden.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+![Four sentences a child typed, in chalk; the goldfish's question; its notebook holding only what it was told, including that clouds are smoke](pitch/shots/02-teach.png)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+![The marked paper: one answer wrong "because you said" clouds are smoke, and two answers "never taught"](pitch/shots/04-paper-rows.png)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+"Cá vàng" is goldfish. "Não cá vàng", goldfish brain, is what Vietnamese children call a forgetful friend.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Try it:** LIVE-ADDRESS-TO-FILL. No account. Pick the water-cycle lesson, type or say a few sentences (say one wrong on purpose), and send the goldfish to the quiz. Then open the sample class board, or a live room in two tabs.
 
-## Learn More
+## Run it
 
-To learn more about Next.js, take a look at the following resources:
+No key is needed to start. Without one, the landing page, the sample class board (`/board/NUOC-1001?key=sample`) and the goldfish's moods (`/dev/fish`) work; teaching does not, and the goldfish says the server is not connected.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    git clone https://github.com/AkashKumar7902/ca-vang && cd ca-vang
+    npm install
+    npm run dev          # http://localhost:3000
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To teach it, put an Anthropic API key in `.env.local` as `ANTHROPIC_API_KEY=...` and start again. A teach-back costs under 2 US cents. The live room over Agora needs `AGORA_APP_ID` and `AGORA_APP_CERTIFICATE` ([docs/AGORA.md](docs/AGORA.md)); without them it links tabs of one browser, and says so on screen.
 
-## Deploy on Vercel
+## What is in it
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| For | What they get |
+|---|---|
+| A pupil | Teach by voice or typing, in Vietnamese or English. The goldfish writes down only what it was told, asks what a classmate would ask, then sits the quiz. Teach the missing ideas again and it retakes it. Days later it has forgotten some, on a schedule. |
+| A parent | Three questions to ask at dinner, starting with what the goldfish got wrong or was never taught. |
+| A teacher | A lesson from pasted text or a photo of the page. A class board: which idea to teach again first, how many taught it wrong, and what they said. CSV. |
+| A class | A live room: everyone teaches one goldfish, and its paper names whose words taught each answer. |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## What was measured
+
+The model reads; code decides. Every claim the model makes has to quote the child, and code throws the claim out unless the quote is a continuous span of something the child said. A stronger model re-reads everything before the quiz, and its reading replaces the live one. The quiz, the score and the class board are plain code.
+
+| What | Result | Set, model, date | Command |
+|---|---|---|---|
+| The re-read before the quiz marks a key point as the label does | 180 of 180 | 30 written transcripts, Claude Opus 5.6, 25 Dec 2026 | `scripts/with-key.sh npx tsx scripts/eval-listen.mts --route listen-audit`, and again with `--set heldout` |
+| Live listening, on transcripts written after the prompt was last changed | 92 of 96 | 16 transcripts, Claude Haiku 5.5, 25 Dec 2026 | `... --route listen-live --set heldout` |
+| Live listening, on the first set | 83 of 84 | 14 transcripts. One rule was added from this set's own misses (79 before), so this row is not a clean measure. | `... --route listen-live` |
+| One session in a driven browser | 4 typed sentences, one wrong: paper 3 of 6, the wrong answer quoted, 2 never taught | development build, 26 Dec 2026 | `npx tsx scripts/look/deck-shots.mts teach` |
+| Unit tests | 141 passed | 26 Dec 2026 | `npx vitest run` |
+
+The four live misses: a right answer kept after another child contradicted it; a question taken as wrong teaching; a confident mistake not noticed; a half-remembered name given credit. The re-read marked all four as labelled. Each run, with its misses, is in [evals/runs](evals/runs).
+
+## What it cannot do
+
+- No classroom has used it, and it claims no learning gain. It shows what a child can explain; that is all it measures.
+- The test transcripts are written, not recorded. The labels were written by a second model that had not seen the prompt, not by teachers.
+- Speech is recognised by the browser (Chrome and Safari; Firefox has to type). How well that hears a ten-year-old on a cheap phone in a noisy room has not been measured.
+- The live room over Agora (voice, messages, tokens) is written and unit-tested with the SDKs replaced by stand-ins. AGORA-STATUS-TO-FILL
+- A teacher cannot overrule a mark. There are no accounts: a class board is protected only by its private link.
+- A lesson made from a photo is only as good as the reading of that photo; the teacher is shown each idea beside the sentence it came from, and has to check.
+
+More: [how it works](docs/HOW-IT-WORKS.md) | [measurements](evals/README.md) | [the live room](docs/AGORA.md) | [pitch deck](pitch/ca-vang-deck.pdf)
+
+Built for the Agora Edtech Sprint (HCM), December 2026, with the Anthropic API (Claude Haiku 5.5 and Opus 5.6), the Agora RTC and Signaling SDKs, the browser's Web Speech API, Next.js and React, and the typefaces Be Vietnam Pro and Patrick Hand. Most of the code was written by Claude Code under direction. The sample lessons are our own wording of standard school topics; the sample class is made up and labelled so.

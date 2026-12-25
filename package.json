@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
+    "@vercel/blob": "^3.0.1",
     "agora-rtc-sdk-ng": "^4.25.0",
     "agora-rtm": "^2.3.0",
     "agora-token": "^2.0.7",

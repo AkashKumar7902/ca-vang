@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     }
     // Checked before the guard, so a server without a key does not use up anyone's limit.
     if (!hasKey()) return reply(noKey());
-    const stopped = await guard("listen", request.headers, getStore(), Date.now());
+    const stopped = await guard(mode, request.headers, getStore(), Date.now());
     return reply(stopped ?? (await listen(read.body, Date.now())));
   });
 }

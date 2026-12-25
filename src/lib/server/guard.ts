@@ -1,18 +1,44 @@
-// Keeps one caller, or one bad day, from spending the whole model budget.
+// Keeps one caller, or one bad day, from spending the whole model budget or the month's storage quota.
 import { takeToken, type Bucket } from "../engine/limits";
 import { routeError } from "../model/call";
 import type { RouteError } from "../types";
 import type { Store } from "./store";
 
-export type GuardedRoute = "listen" | "lesson";
+/**
+ * What is counted, each on its own: a re-read costs about twenty live readings, and a
+ * report costs no model money but uses up storage operations.
+ */
+export type CallKind = "live" | "audit" | "lesson" | "report";
 
 /** Per caller: `capacity` calls, coming back evenly over `refillMs`. */
-export const CALLER_LIMITS: Record<GuardedRoute, { capacity: number; refillMs: number }> = {
-  listen: { capacity: 40, refillMs: 10 * 60_000 },
+export const CALLER_LIMITS = {
+  // Live readings and re-reads together. High, because a school often sits behind one
+  // address, and in the live room the teacher's browser makes every call for the class.
+  listen: { capacity: 300, refillMs: 10 * 60_000 },
   lesson: { capacity: 6, refillMs: 60 * 60_000 },
+  // A class of 50 behind one address, with retakes.
+  report: { capacity: 120, refillMs: 10 * 60_000 },
 };
-/** For the whole app, per day in Vietnam. */
-export const DAILY_CAPS: Record<GuardedRoute, number> = { listen: 4000, lesson: 150 };
+
+/** For the whole app, per day in Vietnam. The model calls come to about US$1.50, US$2.75 and US$1.20 when used up. */
+export const DAILY_CAPS: Record<CallKind, number> = {
+  live: 3000, // about US$0.0005 each
+  audit: 250, // the re-read before the quiz, about US$0.011 each
+  lesson: 40, // about US$0.03 each
+  report: 150, // one write to the store each; docs/DEPLOY.md has the monthly quota
+};
+const CAP_VARIABLES: Record<CallKind, string> = {
+  live: "CAVANG_CAP_LIVE",
+  audit: "CAVANG_CAP_AUDIT",
+  lesson: "CAVANG_CAP_LESSON",
+  report: "CAVANG_CAP_REPORT",
+};
+
+/** Today's cap for one kind of call. 0 switches that kind off; anything that is not a whole number is ignored. */
+export function dailyCap(kind: CallKind): number {
+  const set = process.env[CAP_VARIABLES[kind]]?.trim() ?? "";
+  return /^\d+$/.test(set) ? Number(set) : DAILY_CAPS[kind];
+}
 
 const MAX_CALLERS = 5000;
 
@@ -36,26 +62,34 @@ const sharedBuckets = () => (shared.__cavangBuckets ??= new Map());
 
 /** Null when the call may go ahead. Counts the call, so ask once and only when it is about to be made. */
 export async function guard(
-  route: GuardedRoute,
+  kind: CallKind,
   headers: Headers,
   store: Store,
   now: number,
   buckets: Map<string, Bucket> = sharedBuckets(),
 ): Promise<RouteError | null> {
-  const key = `${route}:${callerId(headers)}`;
-  const { ok, bucket } = takeToken(buckets.get(key), now, CALLER_LIMITS[route]);
+  const allowance = kind === "live" || kind === "audit" ? "listen" : kind;
+  const key = `${allowance}:${callerId(headers)}`;
+  const { ok, bucket } = takeToken(buckets.get(key), now, CALLER_LIMITS[allowance]);
   // Deleting first keeps the map in order of last use, so the oldest caller is dropped when it is full.
   buckets.delete(key);
   buckets.set(key, bucket);
   if (buckets.size > MAX_CALLERS) buckets.delete(buckets.keys().next().value!);
   if (!ok) return routeError("rate_limited", "Too many calls from here. Wait a little and try again.");
 
-  if ((await store.bumpCounter(route, dayKey(now))) > DAILY_CAPS[route]) {
-    return routeError("daily_cap", "The app has used up today's model budget. It opens again tomorrow.");
+  const cap = dailyCap(kind);
+  if (cap === 0) return routeError("daily_cap", "This part of the app is switched off.");
+  const day = dayKey(now);
+  // Read first, so refused calls are not counted: with the blob store counting costs operations.
+  // The second check catches calls that arrived at the same moment.
+  if ((await store.readCounter(kind, day)) >= cap || (await store.bumpCounter(kind, day)) > cap) {
+    const spent = kind === "report" ? "The app has stored all the reports it can today." : "The app has used up today's model budget.";
+    return routeError("daily_cap", `${spent} It opens again tomorrow.`);
   }
   return null;
 }
 
+/** Live readings left today. */
 export async function dailyCapLeft(store: Store, now: number): Promise<number> {
-  return Math.max(0, DAILY_CAPS.listen - (await store.readCounter("listen", dayKey(now))));
+  return Math.max(0, dailyCap("live") - (await store.readCounter("live", dayKey(now))));
 }

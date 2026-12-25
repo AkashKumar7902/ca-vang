@@ -1,8 +1,10 @@
-import { routeError } from "@/lib/model/call";
-import { readBody, reply, safely } from "@/lib/server/http";
-import { findLesson } from "@/lib/server/lessons";
-import { ReportSchema } from "@/lib/server/schemas";
-import { getStore } from "@/lib/server/store";
+// Relative imports, as in the token route: vitest does not know the "@/" alias.
+import { routeError } from "../../../lib/model/call";
+import { guard } from "../../../lib/server/guard";
+import { readBody, reply, safely } from "../../../lib/server/http";
+import { findLesson } from "../../../lib/server/lessons";
+import { ReportSchema } from "../../../lib/server/schemas";
+import { getStore } from "../../../lib/server/store";
 
 const MAX_REPORTS = 400;
 
@@ -11,6 +13,11 @@ export async function POST(request: Request) {
     const read = await readBody(request, ReportSchema, 100_000);
     if (!read.ok) return reply(read);
     const report = read.body;
+
+    // Before the lesson is looked up, because that already costs a storage operation.
+    const store = getStore();
+    const stopped = await guard("report", request.headers, store, Date.now());
+    if (stopped) return reply(stopped);
 
     const found = await findLesson(report.lessonId);
     if (!found) return reply(routeError("not_found", "There is no lesson with this code."));
@@ -28,7 +35,7 @@ export async function POST(request: Request) {
       return reply(routeError("bad_request", "The quiz does not match the lesson."));
     }
 
-    const kept = await getStore().addReport(report, MAX_REPORTS);
+    const kept = await store.addReport(report, MAX_REPORTS);
     return reply(kept ? { ok: true } : routeError("rate_limited", `This lesson already has ${MAX_REPORTS} reports.`));
   });
 }

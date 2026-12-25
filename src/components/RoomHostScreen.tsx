@@ -94,9 +94,11 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
   const problem: StringKey | null = room.error
     ? room.error.code === "no_key"
       ? "teach.deaf"
-      : room.error.code === "rate_limited" || room.error.code === "daily_cap"
-        ? "teach.limit"
-        : "teach.failed"
+      : room.error.code === "daily_cap"
+        ? "teach.cap"
+        : room.error.code === "rate_limited"
+          ? "teach.limit"
+          : "teach.failed"
     : null;
   const net = <NetStrip lang={lang} link={link} voices={voices} joinError={room.joinError} isTeacher />;
   const pupils = state.members.filter((m) => m.role === "student");

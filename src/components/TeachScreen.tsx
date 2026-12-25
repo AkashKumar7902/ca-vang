@@ -135,9 +135,11 @@ export function TeachScreen({ lesson, studentName }: { lesson: Lesson; studentNa
   const problem: StringKey | null = teach.error
     ? teach.error.code === "no_key"
       ? "teach.deaf"
-      : teach.error.code === "rate_limited" || teach.error.code === "daily_cap"
-        ? "teach.limit"
-        : "teach.failed"
+      : teach.error.code === "daily_cap"
+        ? "teach.cap"
+        : teach.error.code === "rate_limited"
+          ? "teach.limit"
+          : "teach.failed"
     : null;
   const micProblem: StringKey | null = !speech.supported
     ? "teach.mic.unsupported"

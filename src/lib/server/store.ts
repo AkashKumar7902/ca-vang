@@ -1,10 +1,13 @@
-// Where lessons, reports and daily counts are kept. Two drivers today:
+// Where lessons, reports and daily counts are kept. Three drivers:
 //   file    JSON under .data/, for development on one machine
 //   memory  gone when the process ends, and separate in every server instance
+//   blob    Vercel Blob, shared by all server instances (store-blob.ts)
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Health, Lesson, SessionReport } from "../types";
+import { SAFE_ID } from "./safe-id";
+import { blobStore, hasBlobCredential } from "./store-blob";
 
 export interface StoredLesson {
   lesson: Lesson;
@@ -21,18 +24,15 @@ export interface Store {
   addReport(report: SessionReport, cap: number): Promise<boolean>;
   /** `day` is any string naming the day, e.g. "2026-12-25". */
   readCounter(name: string, day: string): Promise<number>;
-  /** Adds one and returns the new count. */
+  /** Adds one and returns the new count. In the blob driver both counts are approximate; store-blob.ts says by how much. */
   bumpCounter(name: string, day: string): Promise<number>;
 }
 
-/** What a driver has to provide; the rules above are written once, on top of it. */
+/** What the file and memory drivers provide; the rules above are written once, on top of it. */
 interface Documents {
   read<T>(key: string): Promise<T | null>;
   write(key: string, value: unknown): Promise<void>;
 }
-
-/** Ids become file names, so only plain ones are let through ("../x" is simply not found). */
-const SAFE_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
 function storeOver(kind: Store["kind"], docs: Documents): Store {
   // Read-then-write steps run one after another, or two children finishing
@@ -109,20 +109,24 @@ export function fileStore(dir: string): Store {
   });
 }
 
+/** Which driver these settings mean. On Vercel without a Blob store the app must still start; /api/health then shows "memory". */
+export function storeKind(env: Record<string, string | undefined>): string {
+  if (env.CAVANG_STORE) return env.CAVANG_STORE;
+  if (!env.VERCEL) return "file";
+  return hasBlobCredential(env) ? "blob" : "memory";
+}
+
 function pick(): Store {
-  const wanted = process.env.CAVANG_STORE || (process.env.VERCEL ? "memory" : "file");
+  const wanted = storeKind(process.env);
   switch (wanted) {
     case "file":
       return fileStore(path.join(process.cwd(), ".data"));
     case "memory":
       return memoryStore();
-    // ---- THIRD DRIVER GOES HERE ----
-    // case "blob": return blobStore();   kind "blob" is already in the Health type.
-    // storeOver() is enough if one process writes; with several server instances
-    // addReport and bumpCounter need the driver's own atomic step instead of inTurn().
-    // Then make it the default on Vercel, in `wanted` above.
+    case "blob":
+      return blobStore();
     default:
-      throw new Error(`CAVANG_STORE="${wanted}" is not a known store (file, memory)`);
+      throw new Error(`CAVANG_STORE="${wanted}" is not a known store (file, memory, blob)`);
   }
 }
 

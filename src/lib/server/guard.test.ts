@@ -1,9 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Bucket } from "../engine/limits";
-import { CALLER_LIMITS, callerId, DAILY_CAPS, dailyCapLeft, dayKey, guard } from "./guard";
+import { CALLER_LIMITS, callerId, DAILY_CAPS, dailyCap, dailyCapLeft, dayKey, guard } from "./guard";
 import { memoryStore } from "./store";
 
 const NOW = Date.UTC(2026, 11, 25, 10, 0, 0);
+afterEach(() => vi.unstubAllEnvs());
 
 describe("callerId", () => {
   it("prefers Vercel's own header, then x-real-ip, then the first forwarded hop", () => {
@@ -36,10 +37,74 @@ describe("guard", () => {
     expect(await guard("lesson", new Headers(), store, NOW + 86_400_000, new Map())).toBeNull();
   });
 
-  it("counts what is left of the listen cap", async () => {
+  it("counts live readings, re-reads and lessons apart", async () => {
+    vi.stubEnv("CAVANG_CAP_LIVE", "3");
+    vi.stubEnv("CAVANG_CAP_AUDIT", "1");
+    vi.stubEnv("CAVANG_CAP_LESSON", "1");
     const store = memoryStore();
-    await guard("listen", new Headers(), store, NOW, new Map());
-    expect(await dailyCapLeft(store, NOW)).toBe(DAILY_CAPS.listen - 1);
+    const ask = (kind: "live" | "audit" | "lesson") => guard(kind, new Headers(), store, NOW, new Map());
+    expect(await ask("audit")).toBeNull();
+    expect(await ask("audit")).toMatchObject({ code: "daily_cap" });
+    expect(await ask("lesson")).toBeNull();
+    expect(await ask("lesson")).toMatchObject({ code: "daily_cap" });
+    expect(await dailyCapLeft(store, NOW)).toBe(3); // only live readings use it up
+    for (let left = 2; left >= 0; left--) {
+      expect(await ask("live")).toBeNull();
+      expect(await dailyCapLeft(store, NOW)).toBe(left);
+    }
+    expect(await ask("live")).toMatchObject({ code: "daily_cap" });
+    expect(await store.readCounter("live", dayKey(NOW))).toBe(3); // a refused call is not counted
+  });
+
+  it("holds the cap when calls arrive at the same moment", async () => {
+    vi.stubEnv("CAVANG_CAP_LIVE", "2");
+    const store = memoryStore();
+    const answers = await Promise.all([1, 2, 3, 4].map(() => guard("live", new Headers(), store, NOW, new Map())));
+    expect(answers.filter((a) => a === null)).toHaveLength(2);
+  });
+
+  it("gives one address 300 listen calls, live and re-read together, apart from lessons", async () => {
+    const store = memoryStore();
+    const buckets = new Map<string, Bucket>();
+    const ask = (kind: "live" | "audit" | "lesson") => guard(kind, new Headers(), store, NOW, buckets);
+    for (let i = 0; i < 299; i++) expect(await ask("live")).toBeNull();
+    expect(await ask("audit")).toBeNull();
+    expect(await ask("live")).toMatchObject({ code: "rate_limited" });
+    expect(await ask("audit")).toMatchObject({ code: "rate_limited" });
+    expect(await ask("lesson")).toBeNull();
+  });
+
+  it("gives one address 120 reports, and does not take them from the listen calls", async () => {
+    const store = memoryStore();
+    const buckets = new Map<string, Bucket>();
+    const ask = (kind: "live" | "report") => guard(kind, new Headers(), store, NOW, buckets);
+    for (let i = 0; i < 120; i++) expect(await ask("report")).toBeNull();
+    expect(await ask("report")).toMatchObject({ code: "rate_limited" });
+    expect(await ask("live")).toBeNull();
+    vi.stubEnv("CAVANG_CAP_REPORT", "120");
+    expect(await guard("report", new Headers({ "x-real-ip": "b" }), store, NOW, buckets)).toMatchObject({ code: "daily_cap" });
+  });
+
+  it("0 switches one kind off and leaves the others", async () => {
+    vi.stubEnv("CAVANG_CAP_AUDIT", "0");
+    const store = memoryStore();
+    expect(await guard("audit", new Headers(), store, NOW, new Map())).toMatchObject({ code: "daily_cap" });
+    expect(await guard("live", new Headers(), store, NOW, new Map())).toBeNull();
+  });
+});
+
+describe("dailyCap", () => {
+  it("has the agreed defaults", () => {
+    for (const name of ["LIVE", "AUDIT", "LESSON", "REPORT"]) vi.stubEnv(`CAVANG_CAP_${name}`, undefined);
+    expect([dailyCap("live"), dailyCap("audit"), dailyCap("lesson"), dailyCap("report")]).toEqual([3000, 250, 40, 150]);
+  });
+  it("takes a number from the environment and ignores anything else", () => {
+    vi.stubEnv("CAVANG_CAP_LIVE", " 12 ");
+    expect(dailyCap("live")).toBe(12);
+    for (const bad of ["", "many", "-1", "1.5", "1e3"]) {
+      vi.stubEnv("CAVANG_CAP_LIVE", bad);
+      expect(dailyCap("live")).toBe(DAILY_CAPS.live);
+    }
   });
 });
 
