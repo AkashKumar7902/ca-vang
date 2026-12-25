@@ -1,5 +1,7 @@
 // Shared by the tests in this folder; not imported by the app.
-import type { Claim, Lesson, ListenRequest, ListenResponse, RouteError, Session } from "@/lib/types";
+import type { Claim, Lesson, ListenRequest, ListenResponse, RouteError } from "@/lib/types";
+import { addClaims, beliefs, replaceClaims } from "../engine/claims";
+import { runQuiz } from "../engine/quiz";
 import type { TeachDeps } from "./teach-core";
 import type { Clock } from "./timers";
 
@@ -40,8 +42,14 @@ export const lesson: Lesson = {
   keyPoints: [{ id: "k1", text: "t", question: "q", askTonight: "", sourceQuote: "", label: "bay hơi" }],
 };
 
-export const claim = (verdict: "right" | "wrong", source: Claim["source"] = "live"): Claim => ({
-  pointId: "k1",
+/** Same lesson with a second idea, for tests where the points fare differently. */
+export const twoPoints: Lesson = {
+  ...lesson,
+  keyPoints: [lesson.keyPoints[0], { ...lesson.keyPoints[0], id: "k2", label: "mây" }],
+};
+
+export const claim = (verdict: "right" | "wrong", source: Claim["source"] = "live", pointId = "k1"): Claim => ({
+  pointId,
   verdict,
   quote: "nước bay hơi",
   fishBelieves: "b",
@@ -63,12 +71,11 @@ export const heard = (claims: Claim[] = []): ListenResponse => ({
 
 export const deaf: RouteError = { ok: false, code: "model_failed", message: "offline?" };
 
-/** Calls are answered by hand, in any order. The engine is a two-line stand-in. */
+/** Calls are answered by hand, in any order. The engine is the real one. */
 export function bench() {
   const clock = new FakeClock();
   const calls: { request: ListenRequest; answer(a: ListenResponse | RouteError): Promise<void> }[] = [];
   let ids = 0;
-  const beliefs = (s: Session) => new Map(s.claims.map((c) => [c.pointId, c]));
   const deps: TeachDeps = {
     clock,
     newId: () => `id${++ids}`,
@@ -82,14 +89,7 @@ export function bench() {
           },
         });
       }),
-    engine: {
-      beliefs,
-      addClaims: (s, accepted) => ({ ...s, claims: [...s.claims, ...accepted] }),
-      runQuiz: (_, s) => {
-        const right = [...beliefs(s).values()].filter((c) => c.verdict === "right").length;
-        return { rows: [], right, wrong: 0, unknown: 1 - right, total: 1 };
-      },
-    },
+    engine: { addClaims, beliefs, replaceClaims, runQuiz },
   };
   return { clock, calls, deps };
 }

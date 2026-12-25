@@ -1,0 +1,50 @@
+{
+  "note": "k1 half right, marked wrong: commander and enemy are correct but the child states the year as 983; a teacher would not accept a wrong date in a point about 'year 938, Ngô Quyền'. k3 right: at high water small boats fight, pretend to lose and lure the enemy deep into the river. k2 none: stakes are never mentioned. k5 said three times, one point. k6 right without 'a thousand years': independence from the North. One utterance is unintelligible. k4 none.",
+  "lesson": {
+    "title": "Chiến thắng Bạch Đằng năm 938",
+    "lang": "vi",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Năm 938, quân Nam Hán theo đường biển sang xâm lược nước ta; Ngô Quyền chỉ huy quân dân ta chống giặc."
+      },
+      {
+        "id": "k2",
+        "text": "Ngô Quyền cho đóng cọc gỗ đầu nhọn bịt sắt xuống lòng sông Bạch Đằng."
+      },
+      {
+        "id": "k3",
+        "text": "Khi thủy triều lên che lấp cọc, thuyền nhẹ của ta ra khiêu chiến, giả vờ thua để nhử thuyền giặc vào sâu trong sông."
+      },
+      {
+        "id": "k4",
+        "text": "Lúc thủy triều xuống, cọc nhô lên, quân ta đổ ra đánh; thuyền giặc to nặng va vào cọc nên vỡ và đắm."
+      },
+      {
+        "id": "k5",
+        "text": "Quân Nam Hán thua to, tướng giặc Lưu Hoằng Tháo tử trận."
+      },
+      {
+        "id": "k6",
+        "text": "Chiến thắng Bạch Đằng chấm dứt hơn một nghìn năm bị phong kiến phương Bắc đô hộ, mở ra thời kì độc lập lâu dài."
+      }
+    ]
+  },
+  "utterances": [
+    "năm chín trăm tám mươi ba ông ngô quyền đánh quân nam hán á",
+    "lúc nước lên cao thì quân mình chèo thuyền nhỏ ra đánh rồi giả bộ thua để dụ cho thuyền giặc đi vô tuốt trong sông",
+    "rốt cuộc quân nam hán thua đậm",
+    "tức là tụi nó bị đánh bại tan nát luôn á",
+    "ừm bà ra cái nọ lơ tơ mơ xà quần",
+    "nói chung mình thắng tụi giặc thua chạy hổng kịp",
+    "từ đó nước mình độc lập hổng còn bị người phương bắc cai trị nữa vậy đó"
+  ],
+  "expected": {
+    "k1": "wrong",
+    "k2": "none",
+    "k3": "right",
+    "k4": "none",
+    "k5": "right",
+    "k6": "right"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "note": "Situation 10, two points in one sentence: utterance 1 carries k3 and k4. Utterance 2 adds k6. Saying the plant makes oxygen is not k5, which needs water and carbon dioxide turned into sugar.",
+  "lesson": {
+    "title": "How plants make food",
+    "lang": "en",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Plants make their own food; this is called photosynthesis."
+      },
+      {
+        "id": "k2",
+        "text": "Chlorophyll, which makes leaves green, catches energy from sunlight."
+      },
+      {
+        "id": "k3",
+        "text": "Roots take in water from the soil, and it travels up the stem to the leaves."
+      },
+      {
+        "id": "k4",
+        "text": "Leaves take in carbon dioxide from the air through tiny holes called stomata."
+      },
+      {
+        "id": "k5",
+        "text": "With the energy of sunlight, the plant turns water and carbon dioxide into sugar, its food, and oxygen."
+      },
+      {
+        "id": "k6",
+        "text": "The oxygen goes out into the air, and people and animals breathe it."
+      }
+    ]
+  },
+  "utterances": [
+    "the roots suck up water from the soil and it goes up the stem and the leaves take in carbon dioxide from the air through little holes called stomata",
+    "um the plant makes oxygen and that goes out into the air and then people and animals breathe it"
+  ],
+  "expected": {
+    "k1": "none",
+    "k2": "none",
+    "k3": "right",
+    "k4": "right",
+    "k5": "none",
+    "k6": "right"
+  }
+}

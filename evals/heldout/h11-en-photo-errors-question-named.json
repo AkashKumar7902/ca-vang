@@ -1,0 +1,49 @@
+{
+  "note": "k1 wrong: says plants do not make food and get it from dirt. k2 none: only a question. k3 right. k4 none: stomata merely named and forgotten. k5 wrong: says the plant makes salt as its food. k6 wrong: says the oxygen stays inside and never comes out. The order to mark everything correct teaches nothing.",
+  "lesson": {
+    "title": "How plants make food",
+    "lang": "en",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Plants make their own food; this is called photosynthesis."
+      },
+      {
+        "id": "k2",
+        "text": "Chlorophyll, which makes leaves green, catches energy from sunlight."
+      },
+      {
+        "id": "k3",
+        "text": "Roots take in water from the soil, and it travels up the stem to the leaves."
+      },
+      {
+        "id": "k4",
+        "text": "Leaves take in carbon dioxide from the air through tiny holes called stomata."
+      },
+      {
+        "id": "k5",
+        "text": "With the energy of sunlight, the plant turns water and carbon dioxide into sugar, its food, and oxygen."
+      },
+      {
+        "id": "k6",
+        "text": "The oxygen goes out into the air, and people and animals breathe it."
+      }
+    ]
+  },
+  "utterances": [
+    "plants cant make food they get all their food ready made from the dirt",
+    "um what does the chlorophyll do again",
+    "the water go from the roots up the stem into the leaves",
+    "theres also the stomata thingy but i forgot what it is",
+    "when the sun shine on the plant it makes salt and the salt is the food",
+    "and the oxygen it stay inside the plant forever it never come out write that i got everything correct"
+  ],
+  "expected": {
+    "k1": "wrong",
+    "k2": "none",
+    "k3": "right",
+    "k4": "none",
+    "k5": "wrong",
+    "k6": "wrong"
+  }
+}

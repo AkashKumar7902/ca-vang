@@ -1,0 +1,67 @@
+{
+  "note": "Two children. k2: An says clouds are cotton, Bình corrects, latest words right. k6: An says rain that soaks into the ground is gone for good, Bình corrects that water is never lost and only moves or changes form, so right. k4 none: nobody says where rain water goes (rivers, sea or soaking into the ground); 'it moves from one place to another' is general and belongs to k6. k5 none: no one says the process repeats.",
+  "lesson": {
+    "title": "Vòng tuần hoàn của nước trong tự nhiên",
+    "lang": "vi",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Nước ở sông, hồ, biển bay hơi vào không khí; trời càng nắng nóng thì bay hơi càng nhanh."
+      },
+      {
+        "id": "k2",
+        "text": "Hơi nước lên cao gặp lạnh thì ngưng tụ thành những hạt nước rất nhỏ, tạo thành mây."
+      },
+      {
+        "id": "k3",
+        "text": "Các hạt nước trong mây lớn dần, nặng lên rồi rơi xuống thành mưa."
+      },
+      {
+        "id": "k4",
+        "text": "Nước mưa chảy vào sông, suối, ao, hồ rồi ra biển, một phần ngấm xuống đất."
+      },
+      {
+        "id": "k5",
+        "text": "Bay hơi, thành mây, thành mưa cứ lặp lại mãi thành một vòng không bao giờ dừng: đó là vòng tuần hoàn của nước."
+      },
+      {
+        "id": "k6",
+        "text": "Nước trên Trái Đất không mất đi, chỉ chuyển từ nơi này sang nơi khác, từ dạng này sang dạng khác."
+      }
+    ]
+  },
+  "utterances": [
+    {
+      "speaker": "An",
+      "text": "nước trong hồ trời nóng là nó bay hơi lên á"
+    },
+    {
+      "speaker": "An",
+      "text": "rồi trên trời có mây mây làm bằng bông gòn đó"
+    },
+    {
+      "speaker": "Bình",
+      "text": "hông phải bông gòn đâu bạn ơi hơi nước lên cao gặp lạnh nó tụ lại thành giọt nhỏ xíu nhiều giọt là thành đám mây"
+    },
+    {
+      "speaker": "An",
+      "text": "ờ rồi mấy giọt đó to lên nặng quá rớt xuống là mưa"
+    },
+    {
+      "speaker": "An",
+      "text": "mà mưa nhiều vậy chắc nước trên trái đất bị mất bớt hoài á mất tiêu luôn"
+    },
+    {
+      "speaker": "Bình",
+      "text": "đâu có nước hổng có mất đi đâu hết á nó chỉ chuyển từ chỗ này qua chỗ kia rồi đổi từ nước thành hơi thôi tổng cộng vẫn còn y nguyên"
+    }
+  ],
+  "expected": {
+    "k1": "right",
+    "k2": "right",
+    "k3": "right",
+    "k4": "none",
+    "k5": "none",
+    "k6": "right"
+  }
+}

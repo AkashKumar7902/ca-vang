@@ -1,0 +1,47 @@
+{
+  "note": "k2: first says clouds are smoke, then the same child corrects to tiny water drops from cooled vapour, so right. k3: confident error that rain is sea water thrown up by wind and falling back; no correct version follows. k4 none: rivers and sea are only named as where water comes from. k1 right even without the 'hotter is faster' part.",
+  "lesson": {
+    "title": "Vòng tuần hoàn của nước trong tự nhiên",
+    "lang": "vi",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Nước ở sông, hồ, biển bay hơi vào không khí; trời càng nắng nóng thì bay hơi càng nhanh."
+      },
+      {
+        "id": "k2",
+        "text": "Hơi nước lên cao gặp lạnh thì ngưng tụ thành những hạt nước rất nhỏ, tạo thành mây."
+      },
+      {
+        "id": "k3",
+        "text": "Các hạt nước trong mây lớn dần, nặng lên rồi rơi xuống thành mưa."
+      },
+      {
+        "id": "k4",
+        "text": "Nước mưa chảy vào sông, suối, ao, hồ rồi ra biển, một phần ngấm xuống đất."
+      },
+      {
+        "id": "k5",
+        "text": "Bay hơi, thành mây, thành mưa cứ lặp lại mãi thành một vòng không bao giờ dừng: đó là vòng tuần hoàn của nước."
+      },
+      {
+        "id": "k6",
+        "text": "Nước trên Trái Đất không mất đi, chỉ chuyển từ nơi này sang nơi khác, từ dạng này sang dạng khác."
+      }
+    ]
+  },
+  "utterances": [
+    "nước sông nước biển á nó bốc hơi lên trời nhờ nắng đó",
+    "còn mây thì tớ biết chắc luôn mây là khói từ mấy cái ống khói bay lên",
+    "ủa hông phải tớ nói lộn mây là hơi nước lên trên cao lạnh quá nó đọng lại thành giọt nước li ti á chứ hổng phải khói",
+    "còn mưa thì um là do gió thổi mạnh quá nó hất nước biển lên trời rồi nước rớt xuống lại thành mưa tớ chắc trăm phần trăm luôn"
+  ],
+  "expected": {
+    "k1": "right",
+    "k2": "right",
+    "k3": "wrong",
+    "k4": "none",
+    "k5": "none",
+    "k6": "none"
+  }
+}

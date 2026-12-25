@@ -1,0 +1,46 @@
+{
+  "note": "Situation 2, taught wrong: the year is said as 1938 instead of 938, so k1 is wrong even though Ngô Quyền and Nam Hán are correct. k5 and k6 are right. Stakes and tide are never mentioned.",
+  "lesson": {
+    "title": "Chiến thắng Bạch Đằng năm 938",
+    "lang": "vi",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Năm 938, quân Nam Hán theo đường biển sang xâm lược nước ta; Ngô Quyền chỉ huy quân dân ta chống giặc."
+      },
+      {
+        "id": "k2",
+        "text": "Ngô Quyền cho đóng cọc gỗ đầu nhọn bịt sắt xuống lòng sông Bạch Đằng."
+      },
+      {
+        "id": "k3",
+        "text": "Khi thủy triều lên che lấp cọc, thuyền nhẹ của ta ra khiêu chiến, giả vờ thua để nhử thuyền giặc vào sâu trong sông."
+      },
+      {
+        "id": "k4",
+        "text": "Lúc thủy triều xuống, cọc nhô lên, quân ta đổ ra đánh; thuyền giặc to nặng va vào cọc nên vỡ và đắm."
+      },
+      {
+        "id": "k5",
+        "text": "Quân Nam Hán thua to, tướng giặc Lưu Hoằng Tháo tử trận."
+      },
+      {
+        "id": "k6",
+        "text": "Chiến thắng Bạch Đằng chấm dứt hơn một nghìn năm bị phong kiến phương Bắc đô hộ, mở ra thời kì độc lập lâu dài."
+      }
+    ]
+  },
+  "utterances": [
+    "trận bạch đằng là hồi năm 1938 á ngô quyền chỉ huy quân mình đánh quân nam hán",
+    "kết quả là quân nam hán thua te tua luôn ông tướng giặc tên lưu hoằng tháo chết trận",
+    "thắng trận đó xong thì nước mình hết bị phong kiến phương bắc đô hộ hơn một ngàn năm rồi được độc lập lâu dài"
+  ],
+  "expected": {
+    "k1": "wrong",
+    "k2": "none",
+    "k3": "none",
+    "k4": "none",
+    "k5": "right",
+    "k6": "right"
+  }
+}

@@ -109,11 +109,13 @@ export function getHealth(): Promise<Health | RouteError> {
   return call("/api/health", { timeoutMs: 10_000 }, (b) => typeof b.model === "string");
 }
 
+/** Null tokens mean the Agora project runs without a certificate (testing mode), not that something failed. */
 export function getAgoraToken(
   channel: string,
-  uid: string | number,
-): Promise<{ ok: true; appId: string; token: string | null } | RouteError> {
-  return call("/api/agora/token", { body: { channel, uid }, timeoutMs: 15_000 }, (b) =>
-    b.ok === true && typeof b.appId === "string",
+  memberId: string,
+): Promise<{ ok: true; appId: string; rtcToken: string | null; rtmToken: string | null } | RouteError> {
+  const token = (v: unknown) => v === null || (typeof v === "string" && v !== "");
+  return call("/api/agora/token", { body: { channel, uid: memberId }, timeoutMs: 15_000 }, (b) =>
+    b.ok === true && typeof b.appId === "string" && token(b.rtcToken) && token(b.rtmToken),
   );
 }

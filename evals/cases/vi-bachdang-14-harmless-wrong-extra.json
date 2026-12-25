@@ -1,0 +1,46 @@
+{
+  "note": "Situation 14, wrong extra detail that does not touch a key point: Ngô Quyền was not from Huế, but no key point is about where he came from, so k1 stays right. The stake size is also an aside; k2 stays right.",
+  "lesson": {
+    "title": "Chiến thắng Bạch Đằng năm 938",
+    "lang": "vi",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Năm 938, quân Nam Hán theo đường biển sang xâm lược nước ta; Ngô Quyền chỉ huy quân dân ta chống giặc."
+      },
+      {
+        "id": "k2",
+        "text": "Ngô Quyền cho đóng cọc gỗ đầu nhọn bịt sắt xuống lòng sông Bạch Đằng."
+      },
+      {
+        "id": "k3",
+        "text": "Khi thủy triều lên che lấp cọc, thuyền nhẹ của ta ra khiêu chiến, giả vờ thua để nhử thuyền giặc vào sâu trong sông."
+      },
+      {
+        "id": "k4",
+        "text": "Lúc thủy triều xuống, cọc nhô lên, quân ta đổ ra đánh; thuyền giặc to nặng va vào cọc nên vỡ và đắm."
+      },
+      {
+        "id": "k5",
+        "text": "Quân Nam Hán thua to, tướng giặc Lưu Hoằng Tháo tử trận."
+      },
+      {
+        "id": "k6",
+        "text": "Chiến thắng Bạch Đằng chấm dứt hơn một nghìn năm bị phong kiến phương Bắc đô hộ, mở ra thời kì độc lập lâu dài."
+      }
+    ]
+  },
+  "utterances": [
+    "ngô quyền quê ở huế á ổng chỉ huy quân dân mình đánh quân nam hán",
+    "hồi đó là năm 938 tụi nó đi thuyền chiến theo đường biển qua xâm lược nước ta",
+    "ngô quyền kêu người ta đóng cộc gỗ đầu nhọn bịt sắt xuống dưới lòng sông bạch đằng cây nào cây nấy bự như cột nhà"
+  ],
+  "expected": {
+    "k1": "right",
+    "k2": "right",
+    "k3": "none",
+    "k4": "none",
+    "k5": "none",
+    "k6": "none"
+  }
+}

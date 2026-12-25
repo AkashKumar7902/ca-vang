@@ -14,7 +14,8 @@ export interface ModelConfig {
 
 export const MODEL_CONFIG: Record<ModelRoute, ModelConfig> = {
   "listen-live": { model: "claude-haiku-5-5", effort: "low", thinkingOff: true, maxTokens: 1500, timeoutMs: 20_000 },
-  "listen-audit": { model: "claude-opus-5-6", effort: "low", maxTokens: 3000, timeoutMs: 45_000 },
+  // Room to think over a long transcript; a cut-off answer would fail the whole audit. Billed by use, not by this cap.
+  "listen-audit": { model: "claude-opus-5-6", effort: "low", maxTokens: 8000, timeoutMs: 45_000 },
   lesson: { model: "claude-opus-5-6", effort: "medium", maxTokens: 6000, timeoutMs: 90_000 },
 };
 

@@ -58,3 +58,12 @@ export function beliefs(session: Session): Map<string, Claim> {
 export function addClaims(session: Session, accepted: readonly Claim[]): Session {
   return { ...session, claims: [...session.claims, ...accepted] };
 }
+
+/**
+ * After a successful audit the goldfish believes exactly what the audit found.
+ * Earlier claims are dropped, not kept as history, so everything that reads
+ * `session.claims` (beliefs, quiz, report, room state, screens) agrees.
+ */
+export function replaceClaims(session: Session, audited: readonly Claim[]): Session {
+  return { ...session, claims: [...audited] };
+}

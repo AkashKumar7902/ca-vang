@@ -1,0 +1,47 @@
+{
+  "note": "Several ideas packed into single sentences. k4 right without the word stomata: leaves take carbon dioxide from the air through little holes. k2 none: sunlight is mentioned as energy but nothing about chlorophyll or the green part catching it.",
+  "lesson": {
+    "title": "How plants make food",
+    "lang": "en",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Plants make their own food; this is called photosynthesis."
+      },
+      {
+        "id": "k2",
+        "text": "Chlorophyll, which makes leaves green, catches energy from sunlight."
+      },
+      {
+        "id": "k3",
+        "text": "Roots take in water from the soil, and it travels up the stem to the leaves."
+      },
+      {
+        "id": "k4",
+        "text": "Leaves take in carbon dioxide from the air through tiny holes called stomata."
+      },
+      {
+        "id": "k5",
+        "text": "With the energy of sunlight, the plant turns water and carbon dioxide into sugar, its food, and oxygen."
+      },
+      {
+        "id": "k6",
+        "text": "The oxygen goes out into the air, and people and animals breathe it."
+      }
+    ]
+  },
+  "utterances": [
+    "um so plants they dont eat like us they make their own food by themself its called photo synthesis",
+    "the roots drink water from the ground and it goes up the stem to the leaf and the leaf also takes in carbon dioxide from the air with like tiny little holes",
+    "then with the sun energy the plant change the water and the carbon dioxide into sugar and oxygen",
+    "the sugar is the food and the oxygen go out to the air and we breathe it"
+  ],
+  "expected": {
+    "k1": "right",
+    "k2": "none",
+    "k3": "right",
+    "k4": "right",
+    "k5": "right",
+    "k6": "right"
+  }
+}

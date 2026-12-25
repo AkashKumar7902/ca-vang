@@ -1,0 +1,46 @@
+{
+  "note": "Situation 13, different words, same idea: no lesson vocabulary. Cooking its own lunch is k1; parts under the dirt drinking and water climbing to the leaves is k3; letting out good air that we breathe is k6. Nothing about light-catching green, carbon dioxide or sugar.",
+  "lesson": {
+    "title": "How plants make food",
+    "lang": "en",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Plants make their own food; this is called photosynthesis."
+      },
+      {
+        "id": "k2",
+        "text": "Chlorophyll, which makes leaves green, catches energy from sunlight."
+      },
+      {
+        "id": "k3",
+        "text": "Roots take in water from the soil, and it travels up the stem to the leaves."
+      },
+      {
+        "id": "k4",
+        "text": "Leaves take in carbon dioxide from the air through tiny holes called stomata."
+      },
+      {
+        "id": "k5",
+        "text": "With the energy of sunlight, the plant turns water and carbon dioxide into sugar, its food, and oxygen."
+      },
+      {
+        "id": "k6",
+        "text": "The oxygen goes out into the air, and people and animals breathe it."
+      }
+    ]
+  },
+  "utterances": [
+    "nobody has to feed a plant it cooks its own lunch all by itself",
+    "when my mum pours water in the pot the bits under the dirt drink it and then it climbs up the middle stick all the way to the leafy parts",
+    "and the plant lets out the good air and thats what me and my dog breathe in"
+  ],
+  "expected": {
+    "k1": "right",
+    "k2": "none",
+    "k3": "right",
+    "k4": "none",
+    "k5": "none",
+    "k6": "right"
+  }
+}

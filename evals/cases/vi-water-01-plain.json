@@ -1,0 +1,46 @@
+{
+  "note": "Situation 1, plain: k1, k3, k4 taught in own words. Clouds are named inside k3 but how they form (k2) is never said; no repeating cycle (k5) or conservation (k6).",
+  "lesson": {
+    "title": "Vòng tuần hoàn của nước trong tự nhiên",
+    "lang": "vi",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Nước ở sông, hồ, biển bay hơi vào không khí; trời càng nắng nóng thì bay hơi càng nhanh."
+      },
+      {
+        "id": "k2",
+        "text": "Hơi nước lên cao gặp lạnh thì ngưng tụ thành những hạt nước rất nhỏ, tạo thành mây."
+      },
+      {
+        "id": "k3",
+        "text": "Các hạt nước trong mây lớn dần, nặng lên rồi rơi xuống thành mưa."
+      },
+      {
+        "id": "k4",
+        "text": "Nước mưa chảy vào sông, suối, ao, hồ rồi ra biển, một phần ngấm xuống đất."
+      },
+      {
+        "id": "k5",
+        "text": "Bay hơi, thành mây, thành mưa cứ lặp lại mãi thành một vòng không bao giờ dừng: đó là vòng tuần hoàn của nước."
+      },
+      {
+        "id": "k6",
+        "text": "Nước trên Trái Đất không mất đi, chỉ chuyển từ nơi này sang nơi khác, từ dạng này sang dạng khác."
+      }
+    ]
+  },
+  "utterances": [
+    "ờ thì là nước ở ngoài sông với biển á trời nắng nóng thì nó bốc hơi lên trời càng nắng thì bốc càng lẹ",
+    "mấy giọt nước ở trong mây á nó to dần to dần nặng quá thì nó rớt xuống thành mưa",
+    "mưa xuống rồi thì kiểu như nước chảy vô sông vô hồ rồi ra biển còn một ít thì thấm xuống đất"
+  ],
+  "expected": {
+    "k1": "right",
+    "k2": "none",
+    "k3": "right",
+    "k4": "right",
+    "k5": "none",
+    "k6": "none"
+  }
+}

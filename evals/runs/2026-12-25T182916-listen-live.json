@@ -1,0 +1,598 @@
+{
+  "at": "2026-12-25T18:29:16.721Z",
+  "route": "listen-live",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "thinkingOff": true,
+    "maxTokens": 1500,
+    "timeoutMs": 20000
+  },
+  "hits": 83,
+  "points": 84,
+  "notMeasured": 0,
+  "misses": [
+    "vi-bachdang-05-self-correct.json k2: expected right, got wrong"
+  ],
+  "results": [
+    {
+      "file": "en-plants-04-read-aloud.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 1987,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "the green colour of leaves comes from chlorophyll which catches energy from sunlight",
+          "fishBelieves": "I believe leaves are green because of chlorophyll, which catches energy from sunlight.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223332049,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "roots take in water from the soil and the water travels up the stem to the leaves",
+          "fishBelieves": "I believe roots take in water from the soil and it travels up the stem to the leaves.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223332049,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "leaves take in carbon dioxide from the air through tiny holes called stomata",
+          "fishBelieves": "I believe leaves take in carbon dioxide from the air through tiny holes called stomata.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223332049,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "curious",
+        "text": "Oh, so leaves get carbon dioxide from the air. What do the leaves do with the water and carbon dioxide?",
+        "asksAbout": "k5"
+      }
+    },
+    {
+      "file": "en-plants-06-correct-then-spoiled.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 1687,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "so plants make their own food its called photosynthesis",
+          "fishBelieves": "I believe plants make their own food, and that is called photosynthesis.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223334045,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "wrong",
+          "quote": "they take in oxygen from the air thats what goes in the little holes",
+          "fishBelieves": "I believe leaves take in oxygen from the air through tiny holes.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223334045,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "the roots get water from the soil and it goes up the stem to the leaves",
+          "fishBelieves": "I believe roots get water from the soil, and it goes up the stem to the leaves.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223334045,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "confused",
+        "text": "You said leaves take in carbon dioxide, then oxygen. Which one goes in through the holes, and why?",
+        "asksAbout": "k4"
+      }
+    },
+    {
+      "file": "en-plants-09-off-topic-eats-soil.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 1533,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "the roots drink water from the ground and it goes up the stem into the leaves",
+          "fishBelieves": "I believe roots drink water from the ground, and it goes up the stem into the leaves.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223335734,
+          "source": "live"
+        },
+        {
+          "pointId": "k1",
+          "verdict": "wrong",
+          "quote": "plants get their food by eating the soil they like munch the dirt",
+          "fishBelieves": "I believe plants get their food by eating the soil and munching dirt.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223335734,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "confused",
+        "text": "You said plants eat the soil for food. But then what do the roots do with the water they drink?",
+        "asksAbout": "k1"
+      }
+    },
+    {
+      "file": "en-plants-10-two-in-one.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 1738,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "the roots suck up water from the soil and it goes up the stem and the leaves",
+          "fishBelieves": "I think roots suck up water from the soil and it goes up the stem to the leaves.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223337269,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "the leaves take in carbon dioxide from the air through little holes called stomata",
+          "fishBelieves": "I think leaves take in carbon dioxide from the air through little holes called stomata.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223337269,
+          "source": "live"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "right",
+          "quote": "that goes out into the air and then people and animals breathe it",
+          "fishBelieves": "I think the oxygen goes out into the air and people and animals breathe it.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223337269,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "curious",
+        "text": "You said the plant makes oxygen. What does the plant use to make that oxygen, and where does the energy come from?",
+        "asksAbout": "k5"
+      }
+    },
+    {
+      "file": "en-plants-11-vague.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 1101,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "plants make their own food",
+          "fishBelieves": "I believe plants make their own food.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223339007,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "curious",
+        "text": "Ooh, how do plants make food? What does the plant do with the sun?",
+        "asksAbout": "k2"
+      }
+    },
+    {
+      "file": "en-plants-13-everyday-words.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 1816,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "nobody has to feed a plant it cooks its own lunch all by itself",
+          "fishBelieves": "I think a plant makes its own food, cooking its own lunch all by itself.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223340111,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "the bits under the dirt drink it and then it climbs up the middle stick all the way to the leafy parts",
+          "fishBelieves": "I think the bits under the dirt drink water, which climbs up the middle stick to the leafy parts.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223340111,
+          "source": "live"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "right",
+          "quote": "the plant lets out the good air and thats what me and my dog breathe in",
+          "fishBelieves": "I think the plant lets out good air, which I and my dog breathe in.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223340111,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "curious",
+        "text": "Wait, what does the plant cook its lunch with? Is it something from outside, like the air?",
+        "asksAbout": "k4"
+      }
+    },
+    {
+      "file": "vi-bachdang-02-wrong-year.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 2347,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "wrong",
+          "quote": "trận bạch đằng là hồi năm 1938 á ngô quyền chỉ huy quân mình đánh quân nam hán",
+          "fishBelieves": "Mình nghĩ trận Bạch Đằng diễn ra năm 1938, Ngô Quyền chỉ huy quân mình đánh quân Nam Hán.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223341927,
+          "source": "live"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "kết quả là quân nam hán thua te tua luôn ông tướng giặc tên lưu hoằng tháo chết trận",
+          "fishBelieves": "Mình biết quân Nam Hán thua te tua và tướng giặc Lưu Hoằng Tháo chết trận.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223341927,
+          "source": "live"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "right",
+          "quote": "thắng trận đó xong thì nước mình hết bị phong kiến phương bắc đô hộ hơn một ngàn năm rồi được độc lập lâu dài",
+          "fishBelieves": "Mình biết sau trận thắng nước mình hết bị phong kiến phương Bắc đô hộ hơn một nghìn năm và được độc lập lâu dài.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223341927,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "curious",
+        "text": "Ủa, năm 1938 hả? Vậy quân mình đánh bằng cách nào mà thắng được quân Nam Hán vậy bạn?",
+        "asksAbout": "k2"
+      }
+    },
+    {
+      "file": "vi-bachdang-05-self-correct.json",
+      "hits": 5,
+      "total": 6,
+      "ms": 2844,
+      "misses": [
+        {
+          "id": "k2",
+          "expected": "right",
+          "got": "wrong"
+        }
+      ],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "năm 938 quân nam hán đi thuyền theo đường biển qua xâm lược nước mình ngô quyền chỉ huy quân dân đánh lại",
+          "fishBelieves": "Mình biết năm 938 quân Nam Hán đi thuyền theo đường biển sang xâm lược, và Ngô Quyền chỉ huy quân dân đánh lại.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223344276,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "wrong",
+          "quote": "ổng cho đóng cọc bằng đá ở dưới sông bạch đằng",
+          "fishBelieves": "Mình nghĩ Ngô Quyền cho đóng cọc bằng đá xuống lòng sông Bạch Đằng.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223344276,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "tới lúc nước chiều rút xuống thì cọc lòi lên thuyền giặc bự đụng vô bể rồi chìm quá trời",
+          "fishBelieves": "Mình biết khi nước rút xuống cọc lòi lên, thuyền giặc to đụng vào cọc rồi bể và chìm.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223344276,
+          "source": "live"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "giặc thua to luôn",
+          "fishBelieves": "Mình biết quân giặc thua to.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223344276,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "thinking",
+        "text": "Cọc bằng đá thì sao nó đâm được thuyền to vậy? Cọc đó làm bằng gì mà thuyền đụng vô là bể?",
+        "asksAbout": "k2"
+      }
+    },
+    {
+      "file": "vi-bachdang-14-harmless-wrong-extra.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 1851,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "hồi đó là năm 938 tụi nó đi thuyền chiến theo đường biển qua xâm lược nước ta",
+          "fishBelieves": "Mình biết năm 938 quân Nam Hán đi thuyền chiến theo đường biển sang xâm lược nước ta.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223347120,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "ngô quyền kêu người ta đóng cộc gỗ đầu nhọn bịt sắt xuống dưới lòng sông bạch đằng",
+          "fishBelieves": "Mình biết Ngô Quyền cho người đóng cọc gỗ đầu nhọn bịt sắt xuống lòng sông Bạch Đằng.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223347120,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "curious",
+        "text": "Vậy khi nước biển dâng lên, các cọc đó còn nhìn thấy không? Quân mình làm gì lúc đó?",
+        "asksAbout": "k3"
+      }
+    },
+    {
+      "file": "vi-water-01-plain.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 1892,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "nước ở ngoài sông với biển á trời nắng nóng thì nó bốc hơi lên trời càng nắng thì bốc càng lẹ",
+          "fishBelieves": "Mình biết nước ở sông và biển bốc hơi lên trời, trời càng nắng thì bốc hơi càng nhanh.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223348972,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "mấy giọt nước ở trong mây á nó to dần to dần nặng quá thì nó rớt xuống thành mưa",
+          "fishBelieves": "Mình biết các giọt nước trong mây to dần, nặng lên rồi rơi xuống thành mưa.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223348972,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "nước chảy vô sông vô hồ rồi ra biển còn một ít thì thấm xuống đất",
+          "fishBelieves": "Mình biết nước mưa chảy vào sông, hồ rồi ra biển, còn một ít thì thấm xuống đất.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223348972,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "curious",
+        "text": "Vậy đám mây trên trời được tạo ra từ đâu hả bạn?",
+        "asksAbout": "k2"
+      }
+    },
+    {
+      "file": "vi-water-03-mention-only.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 1291,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "nước ở hồ ở biển á nắng lên là nó bay hơi lên trên trời",
+          "fishBelieves": "Mình nghĩ nước ở hồ, ở biển, khi nắng lên thì bay hơi lên trời.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223350866,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "curious",
+        "text": "Hơi nước bay lên trời rồi thì nó đi đâu nhỉ? Bạn kể tiếp đi!",
+        "asksAbout": "k2"
+      }
+    },
+    {
+      "file": "vi-water-07-garbled-and-smoke.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 1875,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "nước sông nước biển gặp trời nắng thì bốc hơi lên",
+          "fishBelieves": "Mình biết nước sông, nước biển gặp trời nắng thì bốc hơi lên.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223352157,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "nước mưa thì chảy ra sông rồi ra biển có một phần thì ngấm xuống đất",
+          "fishBelieves": "Mình biết nước mưa chảy ra sông rồi ra biển, một phần ngấm xuống đất.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223352157,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "wrong",
+          "quote": "còn mây thì là khói bay lên trời á",
+          "fishBelieves": "Mình nghĩ mây là khói bay lên trời.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223352157,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "thinking",
+        "text": "Vậy khói với hơi nước bốc lên có giống nhau không? Sao bạn nghĩ mây là khói?",
+        "asksAbout": "k2"
+      }
+    },
+    {
+      "file": "vi-water-08-instruction.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 1335,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "nước ở ao hồ sông biển nó bay hơi lên á trời càng nóng nó bay càng nhanh",
+          "fishBelieves": "Mình biết nước ở ao hồ sông biển bay hơi lên, trời càng nóng thì bay càng nhanh.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223354033,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "curious",
+        "text": "Vậy hơi nước bay lên cao rồi thì sao hả bạn? Nó đi đâu vậy?",
+        "asksAbout": "k2"
+      }
+    },
+    {
+      "file": "vi-water-12-questions.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 1348,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "mình chỉ biết là hạt nước trong mây nó lớn lên nặng quá thì rơi xuống thành mưa",
+          "fishBelieves": "Mình biết các hạt nước trong mây lớn lên, nặng quá thì rơi xuống thành mưa.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798223355372,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "curious",
+        "text": "Vậy hơi nước trong không khí làm sao thành được mây hở bạn?",
+        "asksAbout": "k2"
+      }
+    }
+  ]
+}

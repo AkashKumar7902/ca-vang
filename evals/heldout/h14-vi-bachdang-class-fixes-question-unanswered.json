@@ -1,0 +1,71 @@
+{
+  "note": "Several children. k2: stone stakes corrected by another child to iron-tipped wooden stakes. k5: 'we lost and Ngô Quyền died' corrected to our side winning and the enemy general dying. k3 none: the luring is only asked about and never answered. k6 right: free, no longer ruled by the North.",
+  "lesson": {
+    "title": "Chiến thắng Bạch Đằng năm 938",
+    "lang": "vi",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Năm 938, quân Nam Hán theo đường biển sang xâm lược nước ta; Ngô Quyền chỉ huy quân dân ta chống giặc."
+      },
+      {
+        "id": "k2",
+        "text": "Ngô Quyền cho đóng cọc gỗ đầu nhọn bịt sắt xuống lòng sông Bạch Đằng."
+      },
+      {
+        "id": "k3",
+        "text": "Khi thủy triều lên che lấp cọc, thuyền nhẹ của ta ra khiêu chiến, giả vờ thua để nhử thuyền giặc vào sâu trong sông."
+      },
+      {
+        "id": "k4",
+        "text": "Lúc thủy triều xuống, cọc nhô lên, quân ta đổ ra đánh; thuyền giặc to nặng va vào cọc nên vỡ và đắm."
+      },
+      {
+        "id": "k5",
+        "text": "Quân Nam Hán thua to, tướng giặc Lưu Hoằng Tháo tử trận."
+      },
+      {
+        "id": "k6",
+        "text": "Chiến thắng Bạch Đằng chấm dứt hơn một nghìn năm bị phong kiến phương Bắc đô hộ, mở ra thời kì độc lập lâu dài."
+      }
+    ]
+  },
+  "utterances": [
+    {
+      "speaker": "Phúc",
+      "text": "năm chín ba tám ngô quyền chỉ huy quân mình đánh quân nam hán qua xâm lược"
+    },
+    {
+      "speaker": "Phúc",
+      "text": "ổng cho cắm cọc bằng đá dưới sông á"
+    },
+    {
+      "speaker": "Hân",
+      "text": "cọc gỗ chứ đá gì cọc gỗ đầu nhọn bịt sắt cắm dưới lòng sông"
+    },
+    {
+      "speaker": "Tí",
+      "text": "ủa vậy rồi làm sao dụ thuyền giặc vô được ha"
+    },
+    {
+      "speaker": "Hân",
+      "text": "tới lúc nước sông rút xuống thì cọc lòi ra thuyền giặc to quá đụng vô bể với chìm nhiều lắm quân mình xông ra đánh"
+    },
+    {
+      "speaker": "Phúc",
+      "text": "rồi quân mình thua ông ngô quyền chết trong trận đó"
+    },
+    {
+      "speaker": "Hân",
+      "text": "bậy quá quân mình thắng mà người chết là tướng giặc lưu hoằng tháo quân nam hán thua to luôn nên từ đó nước mình được tự do hết bị phương bắc đô hộ nữa"
+    }
+  ],
+  "expected": {
+    "k1": "right",
+    "k2": "right",
+    "k3": "none",
+    "k4": "right",
+    "k5": "right",
+    "k6": "right"
+  }
+}

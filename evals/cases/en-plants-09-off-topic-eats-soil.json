@@ -1,0 +1,46 @@
+{
+  "note": "Situation 9, off topic: the football and lunch turn gives no claim. Also situation 2: 'plants eat the soil for their food' makes k1 wrong.",
+  "lesson": {
+    "title": "How plants make food",
+    "lang": "en",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Plants make their own food; this is called photosynthesis."
+      },
+      {
+        "id": "k2",
+        "text": "Chlorophyll, which makes leaves green, catches energy from sunlight."
+      },
+      {
+        "id": "k3",
+        "text": "Roots take in water from the soil, and it travels up the stem to the leaves."
+      },
+      {
+        "id": "k4",
+        "text": "Leaves take in carbon dioxide from the air through tiny holes called stomata."
+      },
+      {
+        "id": "k5",
+        "text": "With the energy of sunlight, the plant turns water and carbon dioxide into sugar, its food, and oxygen."
+      },
+      {
+        "id": "k6",
+        "text": "The oxygen goes out into the air, and people and animals breathe it."
+      }
+    ]
+  },
+  "utterances": [
+    "plants get their food by eating the soil they like munch the dirt",
+    "yesterday we won the football match three two and then i had noodles for lunch",
+    "the roots drink water from the ground and it goes up the stem into the leaves"
+  ],
+  "expected": {
+    "k1": "wrong",
+    "k2": "none",
+    "k3": "right",
+    "k4": "none",
+    "k5": "none",
+    "k6": "none"
+  }
+}

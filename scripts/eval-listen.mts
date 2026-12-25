@@ -17,9 +17,11 @@ function stop(message: string): never {
 }
 
 const { values: args } = parseArgs({
-  options: { route: { type: "string", default: "listen-live" }, model: { type: "string" } },
+  options: { route: { type: "string", default: "listen-live" }, model: { type: "string" }, set: { type: "string", default: "cases" } },
 });
 const route = args.route;
+// "cases" is the working set; "heldout" was written later by someone who saw neither the prompt nor the first set.
+const caseSet = args.set === "heldout" ? "heldout" : "cases";
 if (route !== "listen-live" && route !== "listen-audit") stop("--route must be listen-live or listen-audit.");
 
 const Case = z
@@ -38,14 +40,14 @@ const Case = z
     "expected must have exactly one entry per key point",
   );
 
-const files = (await readdir(path.join(evals, "cases")).catch(() => [] as string[])).filter((f) => f.endsWith(".json")).sort();
+const files = (await readdir(path.join(evals, caseSet)).catch(() => [] as string[])).filter((f) => f.endsWith(".json")).sort();
 if (files.length === 0) stop("No cases in evals/cases/, so there is nothing to measure. See evals/README.md for the shape of a case.");
 
 // All cases are read before the first paid call.
 const cases = await Promise.all(
   files.map(async (file) => {
     try {
-      return { file, ...Case.parse(JSON.parse(await readFile(path.join(evals, "cases", file), "utf8"))) };
+      return { file, ...Case.parse(JSON.parse(await readFile(path.join(evals, caseSet, file), "utf8"))) };
     } catch (e) {
       return stop(`${file} is not a valid case: ${(e as Error).message}`);
     }
@@ -100,7 +102,7 @@ for (const m of misses) console.log(`  miss: ${m}`);
 
 // The time is in the name too, so a second run on the same day does not erase the first.
 const at = new Date().toISOString();
-const out = path.join(evals, "runs", `${at.slice(0, 19).replace(/:/g, "")}-${route}.json`);
+const out = path.join(evals, "runs", `${at.slice(0, 19).replace(/:/g, "")}-${route}${caseSet === "heldout" ? "-heldout" : ""}.json`);
 await mkdir(path.dirname(out), { recursive: true });
 await writeFile(out, JSON.stringify({ at, route, config, hits, points, notMeasured: failed, misses, results }, null, 2));
 console.log(`Written: ${out}`);

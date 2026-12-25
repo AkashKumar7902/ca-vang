@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { RoomMember, RoomMessage } from "@/lib/types";
-import { bench, claim, heard, lesson } from "../test-kit";
+import { bench, claim, deaf, heard, lesson } from "../test-kit";
 import { GuestCore } from "./guest-core";
 import { HostCore } from "./host-core";
 
@@ -34,6 +34,24 @@ test("a guest's words go through the host to one call, and the reply comes back"
   expect(guest.getSnapshot().unconfirmed).toEqual([]);
   await calls[0].answer(heard([claim("right")]));
   expect(guest.getSnapshot().state).toMatchObject({ mood: "curious", session: { claims: [{ verdict: "right" }] } });
+});
+
+test("room quiz: a successful audit withdraws a live claim, a failed one does not", async () => {
+  for (const [audit, mark] of [[heard(), "unknown"], [deaf, "right"]] as const) {
+    const { host, guest, calls } = room();
+    host.startTeaching();
+    guest.say("nước bay hơi", "typed");
+    await calls[0].answer(heard([claim("right")]));
+    const quiz = host.startQuiz();
+    guest.say("còn mây nữa", "voice"); // while the audit runs
+    await calls[1].answer(audit);
+    await quiz;
+    const state = guest.getSnapshot().state;
+    expect(state?.quiz?.rows[0].mark).toBe(mark);
+    expect(state?.session.claims).toHaveLength(mark === "right" ? 1 : 0);
+    expect(state?.session.utterances).toHaveLength(2);
+    expect(host.getSnapshot()).toMatchObject({ auditFailed: !audit.ok, waiting: 1 });
+  }
 });
 
 test("lost words are sent again; repeats and strangers add nothing", () => {

@@ -1,0 +1,49 @@
+{
+  "note": "No lesson vocabulary at all (no photosynthesis, chlorophyll, carbon dioxide, oxygen, sugar), but every idea is there in a child's own picture: own kitchen (k1), green stuff like a solar panel catching sunshine (k2), drinking at the bottom and water climbing to the leaves (k3), leaf sucks in from the air the gas we breathe out (k4), sunshine turns water and that gas into sweet food and good air (k5), good air comes out and we breathe it (k6).",
+  "lesson": {
+    "title": "How plants make food",
+    "lang": "en",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Plants make their own food; this is called photosynthesis."
+      },
+      {
+        "id": "k2",
+        "text": "Chlorophyll, which makes leaves green, catches energy from sunlight."
+      },
+      {
+        "id": "k3",
+        "text": "Roots take in water from the soil, and it travels up the stem to the leaves."
+      },
+      {
+        "id": "k4",
+        "text": "Leaves take in carbon dioxide from the air through tiny holes called stomata."
+      },
+      {
+        "id": "k5",
+        "text": "With the energy of sunlight, the plant turns water and carbon dioxide into sugar, its food, and oxygen."
+      },
+      {
+        "id": "k6",
+        "text": "The oxygen goes out into the air, and people and animals breathe it."
+      }
+    ]
+  },
+  "utterances": [
+    "okay so a plant is like it has its own little kitchen it cooks its own lunch nobody have to feed it",
+    "the green stuff inside the leaf is like a tiny solar panel it grabs the sunshine power",
+    "when i pour water at the bottom of my grandmas chili plant the feet in the dirt drink it and it climbs up the stick part all the way to the leaves",
+    "and you know the used gas we breathe out the leaf sucks that in from the air",
+    "then using the sunshine it turns the water and that gas into sweet stuff for its food and also good air",
+    "the good air comes out of the leaf and me and my dog we breathe it"
+  ],
+  "expected": {
+    "k1": "right",
+    "k2": "right",
+    "k3": "right",
+    "k4": "right",
+    "k5": "right",
+    "k6": "right"
+  }
+}

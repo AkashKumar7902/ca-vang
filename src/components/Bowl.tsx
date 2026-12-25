@@ -171,9 +171,9 @@ export function Bowl({ mood, known, total, pebbles = [], label, faceRight, class
         {/* gravel line, then one pebble per belief */}
         <path d="M60 292 C100 304 220 304 260 292 V310 H60 Z" fill="#D9C7A0" opacity=".9" />
         {pebbles.map((p, i) => {
-          const x = n === 1 ? 160 : 104 + (112 * i) / (n - 1);
-          const dx = (x - 160) / 64;
-          const y = 291 - 7 * dx * dx;
+          const x = n === 1 ? 160 : 160 + (i - (n - 1) / 2) * 21;
+          const dx = (x - 160) / 60;
+          const y = 287 - 9 * dx * dx;
           return (
             <g key={p.id} className={`cv-pebble cv-pebble--${p.tone}`} style={{ transformOrigin: `${x}px ${y}px` }}>
               <ellipse cx={x} cy={y} rx={10 + (i % 3)} ry={7 + (i % 2)} />

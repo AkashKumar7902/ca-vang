@@ -1,0 +1,67 @@
+{
+  "note": "k3: Vy first says it correctly, then Khoa overrides it (rain is not from clouds, planes spray it) and nobody restores it, so the group's latest word is wrong. k2 none: a question and 'I don't know' only. k5 none: the cycle is merely named and admitted forgotten. k4 right: rain runs into streams, rivers, sea and into soil.",
+  "lesson": {
+    "title": "Vòng tuần hoàn của nước trong tự nhiên",
+    "lang": "vi",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Nước ở sông, hồ, biển bay hơi vào không khí; trời càng nắng nóng thì bay hơi càng nhanh."
+      },
+      {
+        "id": "k2",
+        "text": "Hơi nước lên cao gặp lạnh thì ngưng tụ thành những hạt nước rất nhỏ, tạo thành mây."
+      },
+      {
+        "id": "k3",
+        "text": "Các hạt nước trong mây lớn dần, nặng lên rồi rơi xuống thành mưa."
+      },
+      {
+        "id": "k4",
+        "text": "Nước mưa chảy vào sông, suối, ao, hồ rồi ra biển, một phần ngấm xuống đất."
+      },
+      {
+        "id": "k5",
+        "text": "Bay hơi, thành mây, thành mưa cứ lặp lại mãi thành một vòng không bao giờ dừng: đó là vòng tuần hoàn của nước."
+      },
+      {
+        "id": "k6",
+        "text": "Nước trên Trái Đất không mất đi, chỉ chuyển từ nơi này sang nơi khác, từ dạng này sang dạng khác."
+      }
+    ]
+  },
+  "utterances": [
+    {
+      "speaker": "Vy",
+      "text": "trời nắng thì nước ở biển nó bốc hơi lên trời"
+    },
+    {
+      "speaker": "Vy",
+      "text": "trong mây mấy hạt nước nó lớn từ từ rồi nặng quá rớt xuống thành mưa á"
+    },
+    {
+      "speaker": "Khoa",
+      "text": "nước mưa thì chảy xuống suối xuống sông rồi ra biển có một phần thấm vô đất nữa"
+    },
+    {
+      "speaker": "Vy",
+      "text": "mà mây làm bằng cái gì vậy ta tớ hổng biết luôn á"
+    },
+    {
+      "speaker": "Khoa",
+      "text": "à mà hồi nãy bạn nói sai rồi mưa hổng phải từ mây rớt xuống đâu là máy bay nó xịt nước xuống đó"
+    },
+    {
+      "speaker": "Vy",
+      "text": "còn cái vòng tuần hoàn gì đó nữa mà tớ quên mất tiêu rồi"
+    }
+  ],
+  "expected": {
+    "k1": "right",
+    "k2": "none",
+    "k3": "wrong",
+    "k4": "right",
+    "k5": "none",
+    "k6": "none"
+  }
+}

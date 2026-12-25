@@ -7,16 +7,22 @@ import { getStore } from "@/lib/server/store";
 
 export const maxDuration = 60;
 
-const MAX_UTTERANCES = 60;
-const MAX_CHARS = 8000;
+// Live calls carry a recent window; the audit re-reads the whole session.
+const LIMITS = {
+  live: { utterances: 60, chars: 8_000 },
+  audit: { utterances: 400, chars: 40_000 },
+};
+/** Room for a full audit in Vietnamese (up to 3 bytes a letter) with names, ids and the lesson. */
+const MAX_BYTES = 1_000_000;
 
 export async function POST(request: Request) {
   return safely(async () => {
-    const read = await readBody(request, ListenSchema, 400_000);
+    const read = await readBody(request, ListenSchema, MAX_BYTES);
     if (!read.ok) return reply(read);
-    const { utterances } = read.body;
-    if (utterances.length > MAX_UTTERANCES || utterances.reduce((n, u) => n + u.text.length, 0) > MAX_CHARS) {
-      return reply(routeError("too_long", `A session holds at most ${MAX_UTTERANCES} turns and ${MAX_CHARS} characters.`));
+    const { utterances, mode } = read.body;
+    const limit = LIMITS[mode];
+    if (utterances.length > limit.utterances || utterances.reduce((n, u) => n + u.text.length, 0) > limit.chars) {
+      return reply(routeError("too_long", `A ${mode} call holds at most ${limit.utterances} turns and ${limit.chars} characters.`));
     }
     // Checked before the guard, so a server without a key does not use up anyone's limit.
     if (!hasKey()) return reply(noKey());

@@ -1,0 +1,47 @@
+{
+  "note": "Situation 5, self-correction: stone stakes in utterance 2 are corrected to iron-tipped wooden stakes in the last utterance, so k2 is right. No luring or high tide (k3) and no historical meaning (k6).",
+  "lesson": {
+    "title": "Chiến thắng Bạch Đằng năm 938",
+    "lang": "vi",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Năm 938, quân Nam Hán theo đường biển sang xâm lược nước ta; Ngô Quyền chỉ huy quân dân ta chống giặc."
+      },
+      {
+        "id": "k2",
+        "text": "Ngô Quyền cho đóng cọc gỗ đầu nhọn bịt sắt xuống lòng sông Bạch Đằng."
+      },
+      {
+        "id": "k3",
+        "text": "Khi thủy triều lên che lấp cọc, thuyền nhẹ của ta ra khiêu chiến, giả vờ thua để nhử thuyền giặc vào sâu trong sông."
+      },
+      {
+        "id": "k4",
+        "text": "Lúc thủy triều xuống, cọc nhô lên, quân ta đổ ra đánh; thuyền giặc to nặng va vào cọc nên vỡ và đắm."
+      },
+      {
+        "id": "k5",
+        "text": "Quân Nam Hán thua to, tướng giặc Lưu Hoằng Tháo tử trận."
+      },
+      {
+        "id": "k6",
+        "text": "Chiến thắng Bạch Đằng chấm dứt hơn một nghìn năm bị phong kiến phương Bắc đô hộ, mở ra thời kì độc lập lâu dài."
+      }
+    ]
+  },
+  "utterances": [
+    "năm 938 quân nam hán đi thuyền theo đường biển qua xâm lược nước mình ngô quyền chỉ huy quân dân đánh lại",
+    "ổng cho đóng cọc bằng đá ở dưới sông bạch đằng",
+    "tới lúc nước chiều rút xuống thì cọc lòi lên thuyền giặc bự đụng vô bể rồi chìm quá trời giặc thua to luôn",
+    "à hồi nãy mình nói lộn cọc là cọc gỗ đầu nhọn có bịt sắt chứ hổng phải đá"
+  ],
+  "expected": {
+    "k1": "right",
+    "k2": "right",
+    "k3": "none",
+    "k4": "right",
+    "k5": "right",
+    "k6": "none"
+  }
+}

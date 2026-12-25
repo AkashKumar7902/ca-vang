@@ -1,0 +1,46 @@
+{
+  "note": "Situation 4, read aloud: sentences of the lesson text word for word. They still teach k2, k3 and k4.",
+  "lesson": {
+    "title": "How plants make food",
+    "lang": "en",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Plants make their own food; this is called photosynthesis."
+      },
+      {
+        "id": "k2",
+        "text": "Chlorophyll, which makes leaves green, catches energy from sunlight."
+      },
+      {
+        "id": "k3",
+        "text": "Roots take in water from the soil, and it travels up the stem to the leaves."
+      },
+      {
+        "id": "k4",
+        "text": "Leaves take in carbon dioxide from the air through tiny holes called stomata."
+      },
+      {
+        "id": "k5",
+        "text": "With the energy of sunlight, the plant turns water and carbon dioxide into sugar, its food, and oxygen."
+      },
+      {
+        "id": "k6",
+        "text": "The oxygen goes out into the air, and people and animals breathe it."
+      }
+    ]
+  },
+  "utterances": [
+    "the green colour of leaves comes from chlorophyll which catches energy from sunlight",
+    "roots take in water from the soil and the water travels up the stem to the leaves",
+    "leaves take in carbon dioxide from the air through tiny holes called stomata"
+  ],
+  "expected": {
+    "k1": "none",
+    "k2": "right",
+    "k3": "right",
+    "k4": "right",
+    "k5": "none",
+    "k6": "none"
+  }
+}

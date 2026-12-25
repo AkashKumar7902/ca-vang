@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro, Patrick_Hand } from "next/font/google";
 import { BRAND } from "@/lib/brand";
 import "./globals.css";
+import "./styles/home.css";
+import "./styles/make.css";
+import "./styles/board.css";
+import "./styles/room.css";
 
 // Two typefaces only. Both carry the full set of Vietnamese diacritics.
 const ui = Be_Vietnam_Pro({

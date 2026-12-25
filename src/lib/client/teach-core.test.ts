@@ -1,10 +1,10 @@
 import { expect, test } from "vitest";
 import { TeachCore } from "./teach-core";
-import { bench, claim, deaf, heard, lesson, settle } from "./test-kit";
+import { bench, claim, deaf, heard, lesson, settle, twoPoints } from "./test-kit";
 
-function begin() {
+function begin(taught = lesson) {
   const b = bench();
-  const core = new TeachCore(lesson, "An", b.deps);
+  const core = new TeachCore(taught, "An", b.deps);
   core.hydrate(null);
   return { ...b, core, snap: core.getSnapshot };
 }
@@ -112,7 +112,7 @@ test("quiz: the audit covers waiting words and has the last word over a late liv
   expect(core.say("ba", "typed")).toBeNull();
   core.teachAgain();
   expect(snap()).toMatchObject({ quiz: null, session: { attempt: 2 } });
-  expect(snap().session.claims).toHaveLength(2);
+  expect(snap().session.claims).toEqual([claim("right", "audit")]);
 });
 
 test("quiz: a failed audit still marks on the live claims", async () => {
@@ -123,6 +123,74 @@ test("quiz: a failed audit still marks on the live claims", async () => {
   await calls[1].answer(deaf);
   expect((await quiz).right).toBe(1);
   expect(snap().auditFailed).toBe(true);
+});
+
+test("quiz: a live claim the audit does not repeat is withdrawn, one it flips is flipped", async () => {
+  const { core, calls, snap } = begin(twoPoints);
+  core.say("một", "typed");
+  await calls[0].answer(heard([claim("right"), claim("right", "live", "k2")]));
+  const quiz = core.startQuiz();
+  await calls[1].answer(heard([claim("wrong", "audit", "k2")]));
+  expect((await quiz).rows.map((r) => [r.pointId, r.mark])).toEqual([["k1", "unknown"], ["k2", "wrong"]]);
+  expect(snap().auditFailed).toBe(false);
+  // The next attempt goes on from what the audit found.
+  core.teachAgain();
+  core.say("hai", "typed");
+  expect(calls[2].request.believed).toEqual([{ pointId: "k2", verdict: "wrong" }]);
+  await calls[2].answer(heard([claim("right")]));
+  const again = core.startQuiz();
+  await calls[3].answer(deaf);
+  expect((await again).rows.map((r) => r.mark)).toEqual(["right", "wrong"]);
+});
+
+test("quiz: an audit that finds nothing leaves a blank paper", async () => {
+  const { core, calls } = begin();
+  core.say("một", "typed");
+  await calls[0].answer(heard([claim("right")]));
+  const quiz = core.startQuiz();
+  await calls[1].answer(heard());
+  expect((await quiz).rows[0]).toMatchObject({ mark: "unknown", answer: null });
+});
+
+test("words said while the audit runs are kept for the next attempt", async () => {
+  const { core, clock, calls, snap } = begin();
+  core.say("một", "typed");
+  await calls[0].answer(heard());
+  const quiz = core.startQuiz();
+  core.say("hai", "voice");
+  await calls[1].answer(heard());
+  await quiz;
+  expect(snap().waiting).toBe(1);
+  core.teachAgain();
+  clock.advance(1_200);
+  expect(calls[2].request).toMatchObject({ mode: "live", newUtteranceIds: ["u2"] });
+});
+
+test("a backlog drains by itself while calls succeed; the audit carries everything", async () => {
+  const { core, clock, calls, snap } = begin();
+  for (let i = 0; i < 100; i++) core.say(`câu ${i}`, "voice");
+  clock.advance(1_200);
+  expect(calls[0].request.newUtteranceIds).toHaveLength(40);
+  await calls[0].answer(deaf);
+  expect(calls).toHaveLength(1);
+  expect(snap().waiting).toBe(100);
+  core.retry();
+  await calls[1].answer(heard());
+  await calls[2].answer(heard());
+  await calls[3].answer(heard());
+  expect(calls.slice(1).flatMap((c) => c.request.newUtteranceIds)).toEqual(snap().session.utterances.map((u) => u.id));
+  expect(snap().waiting).toBe(0);
+  expect(calls).toHaveLength(4);
+  void core.startQuiz();
+  expect(calls[4].request.mode).toBe("audit");
+  expect(calls[4].request.utterances).toHaveLength(100);
+});
+
+test("one very long text is cut into utterances that fit", () => {
+  const { core, calls, snap } = begin();
+  core.say("nước bay hơi ".repeat(700), "typed");
+  expect(snap().session.utterances.map((u) => u.id)).toEqual(["u1", "u1.2", "u1.3", "u1.4", "u1.5"]);
+  expect(calls[0].request.newUtteranceIds).toEqual(["u1", "u1.2", "u1.3"]);
 });
 
 test("quiz with nothing said makes no call and finishes", async () => {

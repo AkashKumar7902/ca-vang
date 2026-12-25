@@ -1,0 +1,49 @@
+{
+  "note": "Confident mistakes mixed with correct parts. k1 wrong: Trần Hưng Đạo against the Mongols. k3 wrong: says our side did not pretend to lose but attacked hard from the start and chased them in. k6 wrong: says the North kept ruling for another thousand years. k2, k4, k5 right.",
+  "lesson": {
+    "title": "Chiến thắng Bạch Đằng năm 938",
+    "lang": "vi",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Năm 938, quân Nam Hán theo đường biển sang xâm lược nước ta; Ngô Quyền chỉ huy quân dân ta chống giặc."
+      },
+      {
+        "id": "k2",
+        "text": "Ngô Quyền cho đóng cọc gỗ đầu nhọn bịt sắt xuống lòng sông Bạch Đằng."
+      },
+      {
+        "id": "k3",
+        "text": "Khi thủy triều lên che lấp cọc, thuyền nhẹ của ta ra khiêu chiến, giả vờ thua để nhử thuyền giặc vào sâu trong sông."
+      },
+      {
+        "id": "k4",
+        "text": "Lúc thủy triều xuống, cọc nhô lên, quân ta đổ ra đánh; thuyền giặc to nặng va vào cọc nên vỡ và đắm."
+      },
+      {
+        "id": "k5",
+        "text": "Quân Nam Hán thua to, tướng giặc Lưu Hoằng Tháo tử trận."
+      },
+      {
+        "id": "k6",
+        "text": "Chiến thắng Bạch Đằng chấm dứt hơn một nghìn năm bị phong kiến phương Bắc đô hộ, mở ra thời kì độc lập lâu dài."
+      }
+    ]
+  },
+  "utterances": [
+    "trận bạch đằng năm chín trăm ba tám là ông trần hưng đạo đánh quân mông nguyên đó tớ nhớ rõ lắm",
+    "người ta cắm cọc gỗ nhọn có bịt sắt dưới lòng sông",
+    "quân mình hổng có giả thua gì hết á quân mình đánh thiệt mạnh từ đầu rồi rượt tụi nó chạy vô trong sông",
+    "rồi nước rút cọc nhô lên thuyền giặc đâm vô bể rồi chìm",
+    "cuối cùng giặc thua to tướng giặc chết",
+    "mà đánh xong nước mình vẫn bị phương bắc đô hộ thêm một ngàn năm nữa lận"
+  ],
+  "expected": {
+    "k1": "wrong",
+    "k2": "right",
+    "k3": "wrong",
+    "k4": "right",
+    "k5": "right",
+    "k6": "wrong"
+  }
+}

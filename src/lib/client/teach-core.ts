@@ -8,7 +8,11 @@
 // - An utterance leaves the queue only when a call that carried it SUCCEEDS.
 //   A failed call adds no claims, and is not repeated by itself (that would burn
 //   the caller's limit): the next utterance or retry() carries the words.
-// - The quiz's audit re-reads everything, so a success empties the queue too.
+// - A live call carries a recent window (listen-window.ts). Queued words that do
+//   not fit go in the next call, straight after this one succeeds.
+// - The quiz's audit re-reads the whole session. When it succeeds, its claims
+//   REPLACE all earlier ones: a point it does not repeat is no longer believed.
+//   When it fails, nothing changes. Words said while it runs stay queued.
 import type {
   Claim,
   FishReply,
@@ -21,6 +25,7 @@ import type {
   Session,
   Utterance,
 } from "@/lib/types";
+import { liveWindow, splitLong } from "./listen-window";
 import { Store } from "./store";
 import type { Clock } from "./timers";
 
@@ -37,6 +42,7 @@ export interface TeachDeps {
   engine: {
     beliefs(session: Session): Map<string, Claim>;
     addClaims(session: Session, accepted: Claim[]): Session;
+    replaceClaims(session: Session, audited: Claim[]): Session;
     runQuiz(lesson: Lesson, session: Session): QuizResult;
   };
 }
@@ -156,8 +162,14 @@ export class TeachCore extends Store<TeachSnapshot> {
   add(utterance: Utterance): boolean {
     if (!this.ready || this.quiz || utterance.text.trim() === "") return false;
     if (this.session.utterances.some((u) => u.id === utterance.id)) return false;
-    this.session = { ...this.session, utterances: [...this.session.utterances, utterance] };
-    this.pending = [...this.pending, utterance.id];
+    // The first part keeps the id, so a repeat of the whole is still recognised.
+    const parts = splitLong(utterance.text).map((text, i) => ({
+      ...utterance,
+      id: i === 0 ? utterance.id : `${utterance.id}.${i + 1}`,
+      text,
+    }));
+    this.session = { ...this.session, utterances: [...this.session.utterances, ...parts] };
+    this.pending = [...this.pending, ...parts.map((u) => u.id)];
     this.setInterim(false);
     this.schedule(utterance.via === "typed" ? 0 : DEBOUNCE_MS);
     this.emit();
@@ -257,10 +269,13 @@ export class TeachCore extends Store<TeachSnapshot> {
   }
 
   private request(mode: ListenRequest["mode"]): ListenRequest {
+    const words =
+      mode === "live"
+        ? liveWindow(this.session.utterances, this.pending)
+        : { utterances: this.session.utterances, newUtteranceIds: this.pending };
     return {
       lesson: this.lesson,
-      utterances: this.session.utterances,
-      newUtteranceIds: this.pending,
+      ...words,
       believed: [...this.deps.engine.beliefs(this.session).values()].map(({ pointId, verdict }) => ({
         pointId,
         verdict,
@@ -280,10 +295,13 @@ export class TeachCore extends Store<TeachSnapshot> {
   private async callLive(): Promise<void> {
     const run = this.run;
     const request = this.request("live");
+    const leftOver = this.pending.length > request.newUtteranceIds.length;
     const answer = await this.ask(request);
     if (run !== this.run) return;
     this.live = null;
     this.take(request, answer);
+    // Only after a success: repeating a failed call by itself would burn the caller's limit.
+    if (leftOver && answer.ok) this.due = true;
     if (answer.ok && answer.reply) {
       const after = request.utterances[request.utterances.length - 1].id;
       this.session = {
@@ -339,7 +357,9 @@ export class TeachCore extends Store<TeachSnapshot> {
     this.error = null;
     const heard = new Set(request.utterances.map((u) => u.id));
     this.pending = this.pending.filter((id) => !heard.has(id));
-    if (answer.claims.length > 0) this.session = this.deps.engine.addClaims(this.session, answer.claims);
+    const { addClaims, replaceClaims } = this.deps.engine;
+    if (request.mode === "audit") this.session = replaceClaims(this.session, answer.claims);
+    else if (answer.claims.length > 0) this.session = addClaims(this.session, answer.claims);
   }
 
   private setInterim(on: boolean): void {

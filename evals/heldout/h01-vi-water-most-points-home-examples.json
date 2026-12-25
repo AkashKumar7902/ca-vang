@@ -1,0 +1,48 @@
+{
+  "note": "Most points taught with home-made examples. k1: sun heats pond and sea water so it goes up. k2: the pot-lid example is tied to vapour going up, meeting cold and making clouds. k5: 'cứ vậy hoài' after the whole chain. k6 none: repeating the loop never says the amount of water is not lost.",
+  "lesson": {
+    "title": "Vòng tuần hoàn của nước trong tự nhiên",
+    "lang": "vi",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Nước ở sông, hồ, biển bay hơi vào không khí; trời càng nắng nóng thì bay hơi càng nhanh."
+      },
+      {
+        "id": "k2",
+        "text": "Hơi nước lên cao gặp lạnh thì ngưng tụ thành những hạt nước rất nhỏ, tạo thành mây."
+      },
+      {
+        "id": "k3",
+        "text": "Các hạt nước trong mây lớn dần, nặng lên rồi rơi xuống thành mưa."
+      },
+      {
+        "id": "k4",
+        "text": "Nước mưa chảy vào sông, suối, ao, hồ rồi ra biển, một phần ngấm xuống đất."
+      },
+      {
+        "id": "k5",
+        "text": "Bay hơi, thành mây, thành mưa cứ lặp lại mãi thành một vòng không bao giờ dừng: đó là vòng tuần hoàn của nước."
+      },
+      {
+        "id": "k6",
+        "text": "Nước trên Trái Đất không mất đi, chỉ chuyển từ nơi này sang nơi khác, từ dạng này sang dạng khác."
+      }
+    ]
+  },
+  "utterances": [
+    "ờ để tớ kể cho nghe nha nước ngoài ao ngoài biển á bị ông mặt trời nung nóng thì nó bốc lên trời á nắng càng gắt nó bốc càng lẹ",
+    "rồi kiểu như cái nắp nồi canh nhà tớ á hơi nó đụng chỗ mát thì thành giọt giọt thì trên trời cũng y chang hơi nước lên cao gặp lạnh thành mấy giọt nhỏ xíu rồi thành mây",
+    "mấy giọt trong mây nó dính vô nhau bự lên nặng quá mây ôm hổng nổi nên rớt xuống thành mưa đó",
+    "mưa xuống thì nó chảy xuống mương xuống sông rồi chạy ra biển có khúc thì chui xuống đất luôn",
+    "xong rồi nắng lên nó lại bay lên lại thành mây lại mưa nữa cứ vậy hoài hổng có nghỉ luôn á"
+  ],
+  "expected": {
+    "k1": "right",
+    "k2": "right",
+    "k3": "right",
+    "k4": "right",
+    "k5": "right",
+    "k6": "none"
+  }
+}

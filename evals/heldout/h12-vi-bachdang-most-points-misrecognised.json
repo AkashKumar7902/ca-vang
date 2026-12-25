@@ -1,0 +1,49 @@
+{
+  "note": "Most of the battle told well, with a misheard name ('lưu hoàng tháo'). k5 right despite the misrecognition. k6 none: 'this battle is very important' names no consequence.",
+  "lesson": {
+    "title": "Chiến thắng Bạch Đằng năm 938",
+    "lang": "vi",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Năm 938, quân Nam Hán theo đường biển sang xâm lược nước ta; Ngô Quyền chỉ huy quân dân ta chống giặc."
+      },
+      {
+        "id": "k2",
+        "text": "Ngô Quyền cho đóng cọc gỗ đầu nhọn bịt sắt xuống lòng sông Bạch Đằng."
+      },
+      {
+        "id": "k3",
+        "text": "Khi thủy triều lên che lấp cọc, thuyền nhẹ của ta ra khiêu chiến, giả vờ thua để nhử thuyền giặc vào sâu trong sông."
+      },
+      {
+        "id": "k4",
+        "text": "Lúc thủy triều xuống, cọc nhô lên, quân ta đổ ra đánh; thuyền giặc to nặng va vào cọc nên vỡ và đắm."
+      },
+      {
+        "id": "k5",
+        "text": "Quân Nam Hán thua to, tướng giặc Lưu Hoằng Tháo tử trận."
+      },
+      {
+        "id": "k6",
+        "text": "Chiến thắng Bạch Đằng chấm dứt hơn một nghìn năm bị phong kiến phương Bắc đô hộ, mở ra thời kì độc lập lâu dài."
+      }
+    ]
+  },
+  "utterances": [
+    "ờ năm chín trăm ba mươi tám á quân nam hán đi thuyền theo đường biển qua đánh nước mình ông ngô quyền chỉ huy đánh lại",
+    "ổng cho người đóng cọc gỗ nhọn hoắt đầu bịt sắt xuống dưới sông bạch đằng",
+    "lúc nước lên che hết cọc thì mấy chiếc thuyền nhỏ ra chọc tụi nó rồi giả bộ thua bỏ chạy để dụ tụi nó vô sâu",
+    "tới hồi nước rút cọc lòi lên quân mình hai bên bờ xông ra đánh thuyền tụi nó bự chà bá đụng cọc bể chìm quá trời",
+    "quân nam hán thua te tua ông tướng lưu hoàng tháo chết luôn",
+    "trận này quan trọng lắm luôn á nha"
+  ],
+  "expected": {
+    "k1": "right",
+    "k2": "right",
+    "k3": "right",
+    "k4": "right",
+    "k5": "right",
+    "k6": "none"
+  }
+}

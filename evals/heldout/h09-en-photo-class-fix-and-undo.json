@@ -1,0 +1,67 @@
+{
+  "note": "Two children. k1: Nam says plants eat soil, Linh corrects, so right. k2: Nam says the flower petals catch the sunlight, Linh corrects to the green chlorophyll in leaves, so right. k3: Linh is right first, then Nam insists water enters through the leaves and not the roots, and nobody answers, so wrong. k4, k5, k6 none.",
+  "lesson": {
+    "title": "How plants make food",
+    "lang": "en",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Plants make their own food; this is called photosynthesis."
+      },
+      {
+        "id": "k2",
+        "text": "Chlorophyll, which makes leaves green, catches energy from sunlight."
+      },
+      {
+        "id": "k3",
+        "text": "Roots take in water from the soil, and it travels up the stem to the leaves."
+      },
+      {
+        "id": "k4",
+        "text": "Leaves take in carbon dioxide from the air through tiny holes called stomata."
+      },
+      {
+        "id": "k5",
+        "text": "With the energy of sunlight, the plant turns water and carbon dioxide into sugar, its food, and oxygen."
+      },
+      {
+        "id": "k6",
+        "text": "The oxygen goes out into the air, and people and animals breathe it."
+      }
+    ]
+  },
+  "utterances": [
+    {
+      "speaker": "Nam",
+      "text": "plants get their food by eating the soil with their roots"
+    },
+    {
+      "speaker": "Linh",
+      "text": "no um they dont eat soil they make their own food themself"
+    },
+    {
+      "speaker": "Linh",
+      "text": "and the roots suck up water from the soil and it goes up the stem to the leaves"
+    },
+    {
+      "speaker": "Nam",
+      "text": "the flower petals are the part that catch the sunlight"
+    },
+    {
+      "speaker": "Linh",
+      "text": "not the petals its the green stuff in the leaves the chlorophyll that catch the sunlight energy"
+    },
+    {
+      "speaker": "Nam",
+      "text": "but the water doesnt come from the roots actually the leaves drink the rain and thats how the plant gets water not from roots"
+    }
+  ],
+  "expected": {
+    "k1": "right",
+    "k2": "right",
+    "k3": "wrong",
+    "k4": "none",
+    "k5": "none",
+    "k6": "none"
+  }
+}

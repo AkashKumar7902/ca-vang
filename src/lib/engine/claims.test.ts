@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addClaims, beliefs, checkClaims } from "./claims";
+import { addClaims, beliefs, checkClaims, replaceClaims } from "./claims";
 import { lesson, propose, say, session } from "./fixtures";
 
 const said = [say("u1", "Nước ở sông, bốc hơi lên.", "Lan"), say("u2", "Rồi nó thành mây", "Minh")];
@@ -45,5 +45,13 @@ describe("beliefs and addClaims", () => {
     expect(beliefs(second).size).toBe(1);
     expect(start.claims).toEqual([]);
     expect(first.claims).toHaveLength(1);
+  });
+
+  it("replaceClaims withdraws what the audit does not repeat, without mutating", () => {
+    const live = addClaims(session(said), check(propose("k1", "nước ở sông"), propose("k2", "nó thành mây")).accepted);
+    const audited = replaceClaims(live, check(propose("k2", "nó thành mây", "wrong")).accepted);
+    expect([...beliefs(audited)].map(([id, c]) => [id, c.verdict])).toEqual([["k2", "wrong"]]);
+    expect(beliefs(replaceClaims(live, [])).size).toBe(0);
+    expect(live.claims).toHaveLength(2);
   });
 });

@@ -1,5 +1,5 @@
 // Joins the teaching core to the real clock, route, engine and storage.
-import { addClaims, beliefs } from "@/lib/engine/claims";
+import { addClaims, beliefs, replaceClaims } from "@/lib/engine/claims";
 import { runQuiz } from "@/lib/engine/quiz";
 import { listen } from "./api";
 import { randomId } from "./ids";
@@ -10,7 +10,7 @@ export const browserTeachDeps: TeachDeps = {
   clock: realClock,
   newId: randomId,
   listen,
-  engine: { addClaims, beliefs, runQuiz },
+  engine: { addClaims, beliefs, replaceClaims, runQuiz },
 };
 
 /** Guards against half-written or older saved data; anything odd means a fresh start. */
