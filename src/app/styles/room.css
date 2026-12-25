@@ -131,6 +131,45 @@
   color: var(--chalk-dim);
 }
 
+/* A sentence on the teacher's board and the way to take it off. */
+.cv-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 12px;
+}
+.cv-line .cv-chalk__line {
+  flex: 1;
+  min-width: 0;
+}
+.cv-line__off {
+  min-width: 48px;
+  min-height: 36px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--chalk-dim);
+  font: 600 15px var(--ui);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.cv-line__off:hover {
+  color: var(--chalk);
+}
+.cv-line__off:focus-visible {
+  outline: 3px solid #fff;
+}
+.cv-line__ask {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+  font: 600 16px var(--ui);
+}
+
 /* The teacher's one gold action is the quiz, so their microphone is plain. */
 .cv-room--host .cv-mic {
   background: var(--chalk);
@@ -363,6 +402,14 @@
   font-size: 0.68em;
   font-weight: 600;
 }
+.cv-one .cv-line__off,
+.cv-one .cv-line__ask,
+.cv-one .cv-line__ask .cv-btn {
+  font-size: clamp(15px, 1.1vw, 24px);
+}
+.cv-one .cv-line__ask {
+  margin-bottom: 0;
+}
 .cv-one__missed {
   margin-top: 10px;
   font-family: var(--ui);
@@ -488,14 +535,37 @@
   top: 12px;
 }
 .cv-one .cv-q__question {
-  font-size: clamp(17px, 1.35vw, 26px);
+  font-size: clamp(18px, 1.55vw, 36px);
 }
 .cv-one .cv-q__answer {
-  font-size: clamp(25px, 2vw, 38px);
+  font-size: clamp(25px, 2.1vw, 48px);
 }
 .cv-one .cv-q__why,
 .cv-one .cv-q__truth {
-  font-size: clamp(16px, 1.25vw, 24px);
+  font-size: clamp(17px, 1.5vw, 36px); /* 28.8px at 1920: "because … said" is read from the last row */
+}
+.cv-one .cv-paper__head dl,
+.cv-one .cv-paper__grade-line,
+.cv-one .cv-paper__box-label,
+.cv-one .cv-paper__note {
+  font-size: clamp(14px, 1.25vw, 30px);
+}
+.cv-one .cv-paper__head h2 {
+  font-size: clamp(24px, 1.8vw, 44px);
+}
+.cv-one .cv-paper__ink {
+  font-size: 1.3em;
+}
+.cv-one .cv-actions .cv-btn,
+.cv-again__go .cv-btn,
+.cv-again__sheet .cv-btn {
+  min-height: clamp(48px, 4vw, 90px);
+  font-size: clamp(17px, 1.5vw, 36px);
+  line-height: 1.2;
+}
+.cv-one .cv-quiz__side .cv-knows,
+.cv-one .cv-only {
+  font-size: clamp(16px, 1.25vw, 30px);
 }
 .cv-one .cv-remark {
   font-size: clamp(23px, 1.8vw, 34px);
@@ -521,7 +591,7 @@
 }
 .cv-only h3 {
   margin-top: 10px;
-  font-size: 16px;
+  font-size: 1em;
 }
 .cv-only ul {
   margin: 4px 0 0;
@@ -540,7 +610,7 @@
   border-radius: 3px;
   background: var(--paper);
   color: var(--text);
-  font-size: clamp(16px, 1.3vw, 24px);
+  font-size: clamp(16px, 1.5vw, 36px);
 }
 .cv-again__sheet h1 {
   font-size: 1.8em;

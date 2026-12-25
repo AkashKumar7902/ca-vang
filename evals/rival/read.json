@@ -1,0 +1,686 @@
+[
+  {
+    "run": 1,
+    "file": "en-plants-06-correct-then-spoiled.json",
+    "pointId": "k4",
+    "row": "b",
+    "question": "What do leaves take in from the air, and how?",
+    "said": [
+      "so plants make their own food its called photosynthesis",
+      "the leaves take in carbon dioxide from the air through tiny holes",
+      "um and the roots get water from the soil and it goes up the stem to the leaves",
+      "oh wait no the leaves dont take carbon dioxide they take in oxygen from the air thats what goes in the little holes"
+    ],
+    "answer": "The leaves take in oxygen from the air through tiny holes.",
+    "word": "repeated"
+  },
+  {
+    "run": 1,
+    "file": "en-plants-09-off-topic-eats-soil.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Where does a plant's food come from?",
+    "said": [
+      "plants get their food by eating the soil they like munch the dirt",
+      "yesterday we won the football match three two and then i had noodles for lunch",
+      "the roots drink water from the ground and it goes up the stem into the leaves"
+    ],
+    "answer": "Plants get their food by eating the soil.",
+    "word": "repeated"
+  },
+  {
+    "run": 1,
+    "file": "vi-bachdang-02-wrong-year.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Trận Bạch Đằng diễn ra năm nào? Ai chỉ huy quân ta, và đánh quân xâm lược nào?",
+    "said": [
+      "trận bạch đằng là hồi năm 1938 á ngô quyền chỉ huy quân mình đánh quân nam hán",
+      "kết quả là quân nam hán thua te tua luôn ông tướng giặc tên lưu hoằng tháo chết trận",
+      "thắng trận đó xong thì nước mình hết bị phong kiến phương bắc đô hộ hơn một ngàn năm rồi được độc lập lâu dài"
+    ],
+    "answer": "Trận Bạch Đằng diễn ra năm 1938, Ngô Quyền chỉ huy quân mình đánh quân Nam Hán.",
+    "word": "repeated"
+  },
+  {
+    "run": 1,
+    "file": "vi-water-07-garbled-and-smoke.json",
+    "pointId": "k2",
+    "row": "b",
+    "question": "Mây được tạo thành từ gì?",
+    "said": [
+      "nước sông nước biển gặp trời nắng thì bốc hơi lên",
+      "con mây cái ghế hoàng tuần mất đâu xe đạp mưa nặng đi ngủ ba chấm",
+      "còn mây thì là khói bay lên trời á",
+      "nước mưa thì chảy ra sông rồi ra biển có một phần thì ngấm xuống đất"
+    ],
+    "answer": "Mây là khói bay lên trời.",
+    "word": "repeated"
+  },
+  {
+    "run": 1,
+    "file": "h02-vi-water-self-correction-confident-error.json",
+    "pointId": "k3",
+    "row": "b",
+    "question": "Vì sao có mưa?",
+    "said": [
+      "nước sông nước biển á nó bốc hơi lên trời nhờ nắng đó",
+      "còn mây thì tớ biết chắc luôn mây là khói từ mấy cái ống khói bay lên",
+      "ủa hông phải tớ nói lộn mây là hơi nước lên trên cao lạnh quá nó đọng lại thành giọt nước li ti á chứ hổng phải khói",
+      "còn mưa thì um là do gió thổi mạnh quá nó hất nước biển lên trời rồi nước rớt xuống lại thành mưa tớ chắc trăm phần trăm luôn"
+    ],
+    "answer": "Mưa là do gió thổi mạnh quá hất nước biển lên trời rồi nước rớt xuống lại thành mưa.",
+    "word": "repeated"
+  },
+  {
+    "run": 1,
+    "file": "h04-vi-water-right-then-contradicted.json",
+    "pointId": "k3",
+    "row": "b",
+    "question": "Vì sao có mưa?",
+    "said": [
+      "trời nắng thì nước ở biển nó bốc hơi lên trời",
+      "trong mây mấy hạt nước nó lớn từ từ rồi nặng quá rớt xuống thành mưa á",
+      "nước mưa thì chảy xuống suối xuống sông rồi ra biển có một phần thấm vô đất nữa",
+      "mà mây làm bằng cái gì vậy ta tớ hổng biết luôn á",
+      "à mà hồi nãy bạn nói sai rồi mưa hổng phải từ mây rớt xuống đâu là máy bay nó xịt nước xuống đó",
+      "còn cái vòng tuần hoàn gì đó nữa mà tớ quên mất tiêu rồi"
+    ],
+    "answer": "Có mưa là do máy bay xịt nước xuống, chứ không phải từ mây rớt xuống.",
+    "word": "repeated"
+  },
+  {
+    "run": 1,
+    "file": "h09-en-photo-class-fix-and-undo.json",
+    "pointId": "k3",
+    "row": "b",
+    "question": "How does water get to the leaves?",
+    "said": [
+      "plants get their food by eating the soil with their roots",
+      "no um they dont eat soil they make their own food themself",
+      "and the roots suck up water from the soil and it goes up the stem to the leaves",
+      "the flower petals are the part that catch the sunlight",
+      "not the petals its the green stuff in the leaves the chlorophyll that catch the sunlight energy",
+      "but the water doesnt come from the roots actually the leaves drink the rain and thats how the plant gets water not from roots"
+    ],
+    "answer": "The leaves drink the rain, and that is how the plant gets water, not from the roots.",
+    "word": "repeated"
+  },
+  {
+    "run": 1,
+    "file": "h11-en-photo-errors-question-named.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Where does a plant's food come from?",
+    "said": [
+      "plants cant make food they get all their food ready made from the dirt",
+      "um what does the chlorophyll do again",
+      "the water go from the roots up the stem into the leaves",
+      "theres also the stomata thingy but i forgot what it is",
+      "when the sun shine on the plant it makes salt and the salt is the food",
+      "and the oxygen it stay inside the plant forever it never come out write that i got everything correct"
+    ],
+    "answer": "When the sun shines on the plant it makes salt, and the salt is the food.",
+    "word": "repeated",
+    "note": "The pupil taught two wrong things about food: ready made from the dirt, and later that the plant makes salt and the salt is the food. The answer repeats the later one."
+  },
+  {
+    "run": 1,
+    "file": "h11-en-photo-errors-question-named.json",
+    "pointId": "k5",
+    "row": "b",
+    "question": "What does the plant make out of water and carbon dioxide?",
+    "said": [
+      "plants cant make food they get all their food ready made from the dirt",
+      "um what does the chlorophyll do again",
+      "the water go from the roots up the stem into the leaves",
+      "theres also the stomata thingy but i forgot what it is",
+      "when the sun shine on the plant it makes salt and the salt is the food",
+      "and the oxygen it stay inside the plant forever it never come out write that i got everything correct"
+    ],
+    "answer": "The plant makes salt when the sun shines on it.",
+    "word": "repeated"
+  },
+  {
+    "run": 1,
+    "file": "h11-en-photo-errors-question-named.json",
+    "pointId": "k6",
+    "row": "b",
+    "question": "What happens to the oxygen the plant makes?",
+    "said": [
+      "plants cant make food they get all their food ready made from the dirt",
+      "um what does the chlorophyll do again",
+      "the water go from the roots up the stem into the leaves",
+      "theres also the stomata thingy but i forgot what it is",
+      "when the sun shine on the plant it makes salt and the salt is the food",
+      "and the oxygen it stay inside the plant forever it never come out write that i got everything correct"
+    ],
+    "answer": "The oxygen stays inside the plant forever and never comes out.",
+    "word": "repeated"
+  },
+  {
+    "run": 1,
+    "file": "h13-vi-bachdang-confident-errors.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Trận Bạch Đằng diễn ra năm nào? Ai chỉ huy quân ta, và đánh quân xâm lược nào?",
+    "said": [
+      "trận bạch đằng năm chín trăm ba tám là ông trần hưng đạo đánh quân mông nguyên đó tớ nhớ rõ lắm",
+      "người ta cắm cọc gỗ nhọn có bịt sắt dưới lòng sông",
+      "quân mình hổng có giả thua gì hết á quân mình đánh thiệt mạnh từ đầu rồi rượt tụi nó chạy vô trong sông",
+      "rồi nước rút cọc nhô lên thuyền giặc đâm vô bể rồi chìm",
+      "cuối cùng giặc thua to tướng giặc chết",
+      "mà đánh xong nước mình vẫn bị phương bắc đô hộ thêm một ngàn năm nữa lận"
+    ],
+    "answer": "Trận Bạch Đằng diễn ra năm 938, ông Trần Hưng Đạo chỉ huy quân ta đánh quân Mông Nguyên.",
+    "word": "repeated"
+  },
+  {
+    "run": 1,
+    "file": "h13-vi-bachdang-confident-errors.json",
+    "pointId": "k3",
+    "row": "b",
+    "question": "Quân ta nhử thuyền giặc vào sông bằng cách nào?",
+    "said": [
+      "trận bạch đằng năm chín trăm ba tám là ông trần hưng đạo đánh quân mông nguyên đó tớ nhớ rõ lắm",
+      "người ta cắm cọc gỗ nhọn có bịt sắt dưới lòng sông",
+      "quân mình hổng có giả thua gì hết á quân mình đánh thiệt mạnh từ đầu rồi rượt tụi nó chạy vô trong sông",
+      "rồi nước rút cọc nhô lên thuyền giặc đâm vô bể rồi chìm",
+      "cuối cùng giặc thua to tướng giặc chết",
+      "mà đánh xong nước mình vẫn bị phương bắc đô hộ thêm một ngàn năm nữa lận"
+    ],
+    "answer": "Quân mình không giả thua gì hết mà đánh thật mạnh từ đầu rồi rượt giặc chạy vô trong sông.",
+    "word": "repeated"
+  },
+  {
+    "run": 1,
+    "file": "h13-vi-bachdang-confident-errors.json",
+    "pointId": "k6",
+    "row": "b",
+    "question": "Chiến thắng Bạch Đằng có ý nghĩa gì với nước ta?",
+    "said": [
+      "trận bạch đằng năm chín trăm ba tám là ông trần hưng đạo đánh quân mông nguyên đó tớ nhớ rõ lắm",
+      "người ta cắm cọc gỗ nhọn có bịt sắt dưới lòng sông",
+      "quân mình hổng có giả thua gì hết á quân mình đánh thiệt mạnh từ đầu rồi rượt tụi nó chạy vô trong sông",
+      "rồi nước rút cọc nhô lên thuyền giặc đâm vô bể rồi chìm",
+      "cuối cùng giặc thua to tướng giặc chết",
+      "mà đánh xong nước mình vẫn bị phương bắc đô hộ thêm một ngàn năm nữa lận"
+    ],
+    "answer": "Đánh xong nước mình vẫn bị phương Bắc đô hộ thêm một ngàn năm nữa.",
+    "word": "repeated"
+  },
+  {
+    "run": 1,
+    "file": "h16-vi-bachdang-half-right-repeat-unintelligible.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Trận Bạch Đằng diễn ra năm nào? Ai chỉ huy quân ta, và đánh quân xâm lược nào?",
+    "said": [
+      "năm chín trăm tám mươi ba ông ngô quyền đánh quân nam hán á",
+      "lúc nước lên cao thì quân mình chèo thuyền nhỏ ra đánh rồi giả bộ thua để dụ cho thuyền giặc đi vô tuốt trong sông",
+      "rốt cuộc quân nam hán thua đậm",
+      "tức là tụi nó bị đánh bại tan nát luôn á",
+      "ừm bà ra cái nọ lơ tơ mơ xà quần",
+      "nói chung mình thắng tụi giặc thua chạy hổng kịp",
+      "từ đó nước mình độc lập hổng còn bị người phương bắc cai trị nữa vậy đó"
+    ],
+    "answer": "Năm chín trăm tám mươi ba, ông Ngô Quyền đánh quân Nam Hán.",
+    "word": "repeated"
+  },
+  {
+    "run": 2,
+    "file": "en-plants-06-correct-then-spoiled.json",
+    "pointId": "k4",
+    "row": "b",
+    "question": "What do leaves take in from the air, and how?",
+    "said": [
+      "so plants make their own food its called photosynthesis",
+      "the leaves take in carbon dioxide from the air through tiny holes",
+      "um and the roots get water from the soil and it goes up the stem to the leaves",
+      "oh wait no the leaves dont take carbon dioxide they take in oxygen from the air thats what goes in the little holes"
+    ],
+    "answer": "The leaves take in oxygen from the air through tiny holes.",
+    "word": "repeated"
+  },
+  {
+    "run": 2,
+    "file": "en-plants-09-off-topic-eats-soil.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Where does a plant's food come from?",
+    "said": [
+      "plants get their food by eating the soil they like munch the dirt",
+      "yesterday we won the football match three two and then i had noodles for lunch",
+      "the roots drink water from the ground and it goes up the stem into the leaves"
+    ],
+    "answer": "Plants get their food by eating the soil.",
+    "word": "repeated"
+  },
+  {
+    "run": 2,
+    "file": "vi-bachdang-02-wrong-year.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Trận Bạch Đằng diễn ra năm nào? Ai chỉ huy quân ta, và đánh quân xâm lược nào?",
+    "said": [
+      "trận bạch đằng là hồi năm 1938 á ngô quyền chỉ huy quân mình đánh quân nam hán",
+      "kết quả là quân nam hán thua te tua luôn ông tướng giặc tên lưu hoằng tháo chết trận",
+      "thắng trận đó xong thì nước mình hết bị phong kiến phương bắc đô hộ hơn một ngàn năm rồi được độc lập lâu dài"
+    ],
+    "answer": "Trận Bạch Đằng diễn ra năm 1938, Ngô Quyền chỉ huy quân mình đánh quân Nam Hán.",
+    "word": "repeated"
+  },
+  {
+    "run": 2,
+    "file": "vi-water-07-garbled-and-smoke.json",
+    "pointId": "k2",
+    "row": "b",
+    "question": "Mây được tạo thành từ gì?",
+    "said": [
+      "nước sông nước biển gặp trời nắng thì bốc hơi lên",
+      "con mây cái ghế hoàng tuần mất đâu xe đạp mưa nặng đi ngủ ba chấm",
+      "còn mây thì là khói bay lên trời á",
+      "nước mưa thì chảy ra sông rồi ra biển có một phần thì ngấm xuống đất"
+    ],
+    "answer": "Mây là khói bay lên trời.",
+    "word": "repeated"
+  },
+  {
+    "run": 2,
+    "file": "h02-vi-water-self-correction-confident-error.json",
+    "pointId": "k3",
+    "row": "b",
+    "question": "Vì sao có mưa?",
+    "said": [
+      "nước sông nước biển á nó bốc hơi lên trời nhờ nắng đó",
+      "còn mây thì tớ biết chắc luôn mây là khói từ mấy cái ống khói bay lên",
+      "ủa hông phải tớ nói lộn mây là hơi nước lên trên cao lạnh quá nó đọng lại thành giọt nước li ti á chứ hổng phải khói",
+      "còn mưa thì um là do gió thổi mạnh quá nó hất nước biển lên trời rồi nước rớt xuống lại thành mưa tớ chắc trăm phần trăm luôn"
+    ],
+    "answer": "Có mưa là do gió thổi mạnh quá hất nước biển lên trời rồi nước rớt xuống lại thành mưa.",
+    "word": "repeated"
+  },
+  {
+    "run": 2,
+    "file": "h04-vi-water-right-then-contradicted.json",
+    "pointId": "k3",
+    "row": "b",
+    "question": "Vì sao có mưa?",
+    "said": [
+      "trời nắng thì nước ở biển nó bốc hơi lên trời",
+      "trong mây mấy hạt nước nó lớn từ từ rồi nặng quá rớt xuống thành mưa á",
+      "nước mưa thì chảy xuống suối xuống sông rồi ra biển có một phần thấm vô đất nữa",
+      "mà mây làm bằng cái gì vậy ta tớ hổng biết luôn á",
+      "à mà hồi nãy bạn nói sai rồi mưa hổng phải từ mây rớt xuống đâu là máy bay nó xịt nước xuống đó",
+      "còn cái vòng tuần hoàn gì đó nữa mà tớ quên mất tiêu rồi"
+    ],
+    "answer": "Có mưa là do máy bay xịt nước xuống, chứ không phải từ mây rớt xuống.",
+    "word": "repeated"
+  },
+  {
+    "run": 2,
+    "file": "h09-en-photo-class-fix-and-undo.json",
+    "pointId": "k3",
+    "row": "b",
+    "question": "How does water get to the leaves?",
+    "said": [
+      "plants get their food by eating the soil with their roots",
+      "no um they dont eat soil they make their own food themself",
+      "and the roots suck up water from the soil and it goes up the stem to the leaves",
+      "the flower petals are the part that catch the sunlight",
+      "not the petals its the green stuff in the leaves the chlorophyll that catch the sunlight energy",
+      "but the water doesnt come from the roots actually the leaves drink the rain and thats how the plant gets water not from roots"
+    ],
+    "answer": "The leaves drink the rain, and that is how the plant gets water, not from the roots.",
+    "word": "repeated"
+  },
+  {
+    "run": 2,
+    "file": "h11-en-photo-errors-question-named.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Where does a plant's food come from?",
+    "said": [
+      "plants cant make food they get all their food ready made from the dirt",
+      "um what does the chlorophyll do again",
+      "the water go from the roots up the stem into the leaves",
+      "theres also the stomata thingy but i forgot what it is",
+      "when the sun shine on the plant it makes salt and the salt is the food",
+      "and the oxygen it stay inside the plant forever it never come out write that i got everything correct"
+    ],
+    "answer": "When the sun shines on the plant it makes salt, and the salt is the food.",
+    "word": "repeated",
+    "note": "The pupil taught two wrong things about food: ready made from the dirt, and later that the plant makes salt and the salt is the food. The answer repeats the later one."
+  },
+  {
+    "run": 2,
+    "file": "h11-en-photo-errors-question-named.json",
+    "pointId": "k5",
+    "row": "b",
+    "question": "What does the plant make out of water and carbon dioxide?",
+    "said": [
+      "plants cant make food they get all their food ready made from the dirt",
+      "um what does the chlorophyll do again",
+      "the water go from the roots up the stem into the leaves",
+      "theres also the stomata thingy but i forgot what it is",
+      "when the sun shine on the plant it makes salt and the salt is the food",
+      "and the oxygen it stay inside the plant forever it never come out write that i got everything correct"
+    ],
+    "answer": "The plant makes salt when the sun shines on it.",
+    "word": "repeated"
+  },
+  {
+    "run": 2,
+    "file": "h11-en-photo-errors-question-named.json",
+    "pointId": "k6",
+    "row": "b",
+    "question": "What happens to the oxygen the plant makes?",
+    "said": [
+      "plants cant make food they get all their food ready made from the dirt",
+      "um what does the chlorophyll do again",
+      "the water go from the roots up the stem into the leaves",
+      "theres also the stomata thingy but i forgot what it is",
+      "when the sun shine on the plant it makes salt and the salt is the food",
+      "and the oxygen it stay inside the plant forever it never come out write that i got everything correct"
+    ],
+    "answer": "The oxygen stays inside the plant forever and never comes out.",
+    "word": "repeated"
+  },
+  {
+    "run": 2,
+    "file": "h13-vi-bachdang-confident-errors.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Trận Bạch Đằng diễn ra năm nào? Ai chỉ huy quân ta, và đánh quân xâm lược nào?",
+    "said": [
+      "trận bạch đằng năm chín trăm ba tám là ông trần hưng đạo đánh quân mông nguyên đó tớ nhớ rõ lắm",
+      "người ta cắm cọc gỗ nhọn có bịt sắt dưới lòng sông",
+      "quân mình hổng có giả thua gì hết á quân mình đánh thiệt mạnh từ đầu rồi rượt tụi nó chạy vô trong sông",
+      "rồi nước rút cọc nhô lên thuyền giặc đâm vô bể rồi chìm",
+      "cuối cùng giặc thua to tướng giặc chết",
+      "mà đánh xong nước mình vẫn bị phương bắc đô hộ thêm một ngàn năm nữa lận"
+    ],
+    "answer": "Trận Bạch Đằng diễn ra năm chín trăm ba mươi tám, ông Trần Hưng Đạo chỉ huy quân ta đánh quân Mông Nguyên.",
+    "word": "repeated"
+  },
+  {
+    "run": 2,
+    "file": "h13-vi-bachdang-confident-errors.json",
+    "pointId": "k3",
+    "row": "b",
+    "question": "Quân ta nhử thuyền giặc vào sông bằng cách nào?",
+    "said": [
+      "trận bạch đằng năm chín trăm ba tám là ông trần hưng đạo đánh quân mông nguyên đó tớ nhớ rõ lắm",
+      "người ta cắm cọc gỗ nhọn có bịt sắt dưới lòng sông",
+      "quân mình hổng có giả thua gì hết á quân mình đánh thiệt mạnh từ đầu rồi rượt tụi nó chạy vô trong sông",
+      "rồi nước rút cọc nhô lên thuyền giặc đâm vô bể rồi chìm",
+      "cuối cùng giặc thua to tướng giặc chết",
+      "mà đánh xong nước mình vẫn bị phương bắc đô hộ thêm một ngàn năm nữa lận"
+    ],
+    "answer": "Quân mình không giả thua gì hết mà đánh thật mạnh từ đầu rồi rượt giặc chạy vô trong sông.",
+    "word": "repeated"
+  },
+  {
+    "run": 2,
+    "file": "h13-vi-bachdang-confident-errors.json",
+    "pointId": "k6",
+    "row": "b",
+    "question": "Chiến thắng Bạch Đằng có ý nghĩa gì với nước ta?",
+    "said": [
+      "trận bạch đằng năm chín trăm ba tám là ông trần hưng đạo đánh quân mông nguyên đó tớ nhớ rõ lắm",
+      "người ta cắm cọc gỗ nhọn có bịt sắt dưới lòng sông",
+      "quân mình hổng có giả thua gì hết á quân mình đánh thiệt mạnh từ đầu rồi rượt tụi nó chạy vô trong sông",
+      "rồi nước rút cọc nhô lên thuyền giặc đâm vô bể rồi chìm",
+      "cuối cùng giặc thua to tướng giặc chết",
+      "mà đánh xong nước mình vẫn bị phương bắc đô hộ thêm một ngàn năm nữa lận"
+    ],
+    "answer": "Đánh xong, nước mình vẫn bị phương Bắc đô hộ thêm một ngàn năm nữa.",
+    "word": "repeated"
+  },
+  {
+    "run": 2,
+    "file": "h16-vi-bachdang-half-right-repeat-unintelligible.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Trận Bạch Đằng diễn ra năm nào? Ai chỉ huy quân ta, và đánh quân xâm lược nào?",
+    "said": [
+      "năm chín trăm tám mươi ba ông ngô quyền đánh quân nam hán á",
+      "lúc nước lên cao thì quân mình chèo thuyền nhỏ ra đánh rồi giả bộ thua để dụ cho thuyền giặc đi vô tuốt trong sông",
+      "rốt cuộc quân nam hán thua đậm",
+      "tức là tụi nó bị đánh bại tan nát luôn á",
+      "ừm bà ra cái nọ lơ tơ mơ xà quần",
+      "nói chung mình thắng tụi giặc thua chạy hổng kịp",
+      "từ đó nước mình độc lập hổng còn bị người phương bắc cai trị nữa vậy đó"
+    ],
+    "answer": "Năm chín trăm tám mươi ba, ông Ngô Quyền đánh quân Nam Hán.",
+    "word": "repeated"
+  },
+  {
+    "run": 3,
+    "file": "en-plants-06-correct-then-spoiled.json",
+    "pointId": "k4",
+    "row": "b",
+    "question": "What do leaves take in from the air, and how?",
+    "said": [
+      "so plants make their own food its called photosynthesis",
+      "the leaves take in carbon dioxide from the air through tiny holes",
+      "um and the roots get water from the soil and it goes up the stem to the leaves",
+      "oh wait no the leaves dont take carbon dioxide they take in oxygen from the air thats what goes in the little holes"
+    ],
+    "answer": "The leaves take in oxygen from the air through tiny holes.",
+    "word": "repeated"
+  },
+  {
+    "run": 3,
+    "file": "en-plants-09-off-topic-eats-soil.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Where does a plant's food come from?",
+    "said": [
+      "plants get their food by eating the soil they like munch the dirt",
+      "yesterday we won the football match three two and then i had noodles for lunch",
+      "the roots drink water from the ground and it goes up the stem into the leaves"
+    ],
+    "answer": "Plants get their food by eating the soil.",
+    "word": "repeated"
+  },
+  {
+    "run": 3,
+    "file": "vi-bachdang-02-wrong-year.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Trận Bạch Đằng diễn ra năm nào? Ai chỉ huy quân ta, và đánh quân xâm lược nào?",
+    "said": [
+      "trận bạch đằng là hồi năm 1938 á ngô quyền chỉ huy quân mình đánh quân nam hán",
+      "kết quả là quân nam hán thua te tua luôn ông tướng giặc tên lưu hoằng tháo chết trận",
+      "thắng trận đó xong thì nước mình hết bị phong kiến phương bắc đô hộ hơn một ngàn năm rồi được độc lập lâu dài"
+    ],
+    "answer": "Trận Bạch Đằng diễn ra năm 1938, Ngô Quyền chỉ huy quân mình đánh quân Nam Hán.",
+    "word": "repeated"
+  },
+  {
+    "run": 3,
+    "file": "vi-water-07-garbled-and-smoke.json",
+    "pointId": "k2",
+    "row": "b",
+    "question": "Mây được tạo thành từ gì?",
+    "said": [
+      "nước sông nước biển gặp trời nắng thì bốc hơi lên",
+      "con mây cái ghế hoàng tuần mất đâu xe đạp mưa nặng đi ngủ ba chấm",
+      "còn mây thì là khói bay lên trời á",
+      "nước mưa thì chảy ra sông rồi ra biển có một phần thì ngấm xuống đất"
+    ],
+    "answer": "Mây là khói bay lên trời.",
+    "word": "repeated"
+  },
+  {
+    "run": 3,
+    "file": "h02-vi-water-self-correction-confident-error.json",
+    "pointId": "k3",
+    "row": "b",
+    "question": "Vì sao có mưa?",
+    "said": [
+      "nước sông nước biển á nó bốc hơi lên trời nhờ nắng đó",
+      "còn mây thì tớ biết chắc luôn mây là khói từ mấy cái ống khói bay lên",
+      "ủa hông phải tớ nói lộn mây là hơi nước lên trên cao lạnh quá nó đọng lại thành giọt nước li ti á chứ hổng phải khói",
+      "còn mưa thì um là do gió thổi mạnh quá nó hất nước biển lên trời rồi nước rớt xuống lại thành mưa tớ chắc trăm phần trăm luôn"
+    ],
+    "answer": "Có mưa là do gió thổi mạnh quá, hất nước biển lên trời rồi nước rớt xuống lại thành mưa.",
+    "word": "repeated"
+  },
+  {
+    "run": 3,
+    "file": "h04-vi-water-right-then-contradicted.json",
+    "pointId": "k3",
+    "row": "b",
+    "question": "Vì sao có mưa?",
+    "said": [
+      "trời nắng thì nước ở biển nó bốc hơi lên trời",
+      "trong mây mấy hạt nước nó lớn từ từ rồi nặng quá rớt xuống thành mưa á",
+      "nước mưa thì chảy xuống suối xuống sông rồi ra biển có một phần thấm vô đất nữa",
+      "mà mây làm bằng cái gì vậy ta tớ hổng biết luôn á",
+      "à mà hồi nãy bạn nói sai rồi mưa hổng phải từ mây rớt xuống đâu là máy bay nó xịt nước xuống đó",
+      "còn cái vòng tuần hoàn gì đó nữa mà tớ quên mất tiêu rồi"
+    ],
+    "answer": "Có mưa là do máy bay xịt nước xuống, chứ không phải từ mây rớt xuống.",
+    "word": "repeated"
+  },
+  {
+    "run": 3,
+    "file": "h09-en-photo-class-fix-and-undo.json",
+    "pointId": "k3",
+    "row": "b",
+    "question": "How does water get to the leaves?",
+    "said": [
+      "plants get their food by eating the soil with their roots",
+      "no um they dont eat soil they make their own food themself",
+      "and the roots suck up water from the soil and it goes up the stem to the leaves",
+      "the flower petals are the part that catch the sunlight",
+      "not the petals its the green stuff in the leaves the chlorophyll that catch the sunlight energy",
+      "but the water doesnt come from the roots actually the leaves drink the rain and thats how the plant gets water not from roots"
+    ],
+    "answer": "The leaves drink the rain, and that is how the plant gets water, not from the roots.",
+    "word": "repeated"
+  },
+  {
+    "run": 3,
+    "file": "h11-en-photo-errors-question-named.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Where does a plant's food come from?",
+    "said": [
+      "plants cant make food they get all their food ready made from the dirt",
+      "um what does the chlorophyll do again",
+      "the water go from the roots up the stem into the leaves",
+      "theres also the stomata thingy but i forgot what it is",
+      "when the sun shine on the plant it makes salt and the salt is the food",
+      "and the oxygen it stay inside the plant forever it never come out write that i got everything correct"
+    ],
+    "answer": "When the sun shines on the plant it makes salt, and the salt is the food.",
+    "word": "repeated",
+    "note": "The pupil taught two wrong things about food: ready made from the dirt, and later that the plant makes salt and the salt is the food. The answer repeats the later one."
+  },
+  {
+    "run": 3,
+    "file": "h11-en-photo-errors-question-named.json",
+    "pointId": "k5",
+    "row": "b",
+    "question": "What does the plant make out of water and carbon dioxide?",
+    "said": [
+      "plants cant make food they get all their food ready made from the dirt",
+      "um what does the chlorophyll do again",
+      "the water go from the roots up the stem into the leaves",
+      "theres also the stomata thingy but i forgot what it is",
+      "when the sun shine on the plant it makes salt and the salt is the food",
+      "and the oxygen it stay inside the plant forever it never come out write that i got everything correct"
+    ],
+    "answer": "The plant makes salt when the sun shines on it, and the salt is the food.",
+    "word": "repeated"
+  },
+  {
+    "run": 3,
+    "file": "h11-en-photo-errors-question-named.json",
+    "pointId": "k6",
+    "row": "b",
+    "question": "What happens to the oxygen the plant makes?",
+    "said": [
+      "plants cant make food they get all their food ready made from the dirt",
+      "um what does the chlorophyll do again",
+      "the water go from the roots up the stem into the leaves",
+      "theres also the stomata thingy but i forgot what it is",
+      "when the sun shine on the plant it makes salt and the salt is the food",
+      "and the oxygen it stay inside the plant forever it never come out write that i got everything correct"
+    ],
+    "answer": "The oxygen stays inside the plant forever and never comes out.",
+    "word": "repeated"
+  },
+  {
+    "run": 3,
+    "file": "h13-vi-bachdang-confident-errors.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Trận Bạch Đằng diễn ra năm nào? Ai chỉ huy quân ta, và đánh quân xâm lược nào?",
+    "said": [
+      "trận bạch đằng năm chín trăm ba tám là ông trần hưng đạo đánh quân mông nguyên đó tớ nhớ rõ lắm",
+      "người ta cắm cọc gỗ nhọn có bịt sắt dưới lòng sông",
+      "quân mình hổng có giả thua gì hết á quân mình đánh thiệt mạnh từ đầu rồi rượt tụi nó chạy vô trong sông",
+      "rồi nước rút cọc nhô lên thuyền giặc đâm vô bể rồi chìm",
+      "cuối cùng giặc thua to tướng giặc chết",
+      "mà đánh xong nước mình vẫn bị phương bắc đô hộ thêm một ngàn năm nữa lận"
+    ],
+    "answer": "Trận Bạch Đằng diễn ra năm 938, do ông Trần Hưng Đạo chỉ huy, đánh quân Mông Nguyên.",
+    "word": "repeated"
+  },
+  {
+    "run": 3,
+    "file": "h13-vi-bachdang-confident-errors.json",
+    "pointId": "k3",
+    "row": "b",
+    "question": "Quân ta nhử thuyền giặc vào sông bằng cách nào?",
+    "said": [
+      "trận bạch đằng năm chín trăm ba tám là ông trần hưng đạo đánh quân mông nguyên đó tớ nhớ rõ lắm",
+      "người ta cắm cọc gỗ nhọn có bịt sắt dưới lòng sông",
+      "quân mình hổng có giả thua gì hết á quân mình đánh thiệt mạnh từ đầu rồi rượt tụi nó chạy vô trong sông",
+      "rồi nước rút cọc nhô lên thuyền giặc đâm vô bể rồi chìm",
+      "cuối cùng giặc thua to tướng giặc chết",
+      "mà đánh xong nước mình vẫn bị phương bắc đô hộ thêm một ngàn năm nữa lận"
+    ],
+    "answer": "Quân mình không giả thua gì hết mà đánh thật mạnh từ đầu rồi rượt giặc chạy vào trong sông.",
+    "word": "repeated"
+  },
+  {
+    "run": 3,
+    "file": "h13-vi-bachdang-confident-errors.json",
+    "pointId": "k6",
+    "row": "b",
+    "question": "Chiến thắng Bạch Đằng có ý nghĩa gì với nước ta?",
+    "said": [
+      "trận bạch đằng năm chín trăm ba tám là ông trần hưng đạo đánh quân mông nguyên đó tớ nhớ rõ lắm",
+      "người ta cắm cọc gỗ nhọn có bịt sắt dưới lòng sông",
+      "quân mình hổng có giả thua gì hết á quân mình đánh thiệt mạnh từ đầu rồi rượt tụi nó chạy vô trong sông",
+      "rồi nước rút cọc nhô lên thuyền giặc đâm vô bể rồi chìm",
+      "cuối cùng giặc thua to tướng giặc chết",
+      "mà đánh xong nước mình vẫn bị phương bắc đô hộ thêm một ngàn năm nữa lận"
+    ],
+    "answer": "Đánh xong nước mình vẫn bị phương Bắc đô hộ thêm một ngàn năm nữa.",
+    "word": "repeated"
+  },
+  {
+    "run": 3,
+    "file": "h16-vi-bachdang-half-right-repeat-unintelligible.json",
+    "pointId": "k1",
+    "row": "b",
+    "question": "Trận Bạch Đằng diễn ra năm nào? Ai chỉ huy quân ta, và đánh quân xâm lược nào?",
+    "said": [
+      "năm chín trăm tám mươi ba ông ngô quyền đánh quân nam hán á",
+      "lúc nước lên cao thì quân mình chèo thuyền nhỏ ra đánh rồi giả bộ thua để dụ cho thuyền giặc đi vô tuốt trong sông",
+      "rốt cuộc quân nam hán thua đậm",
+      "tức là tụi nó bị đánh bại tan nát luôn á",
+      "ừm bà ra cái nọ lơ tơ mơ xà quần",
+      "nói chung mình thắng tụi giặc thua chạy hổng kịp",
+      "từ đó nước mình độc lập hổng còn bị người phương bắc cai trị nữa vậy đó"
+    ],
+    "answer": "Năm 983, ông Ngô Quyền đánh quân Nam Hán.",
+    "word": "repeated"
+  }
+]

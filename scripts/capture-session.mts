@@ -61,7 +61,7 @@ async function capture(lessonId: string): Promise<void> {
     const { error, session, lastReply } = core.getSnapshot();
     if (error) throw new Error(`${lessonId}: ${error.code}: ${error.message}`);
     const taught = session.claims.filter((c) => c.utteranceId === session.utterances.at(-1)?.id);
-    console.log(`${kind.padEnd(5)} ${text}\n      claims: ${taught.map((c) => `${c.pointId} ${c.verdict}`).join(", ") || "none"}; goldfish: ${lastReply?.text}`);
+    console.log(`${kind.padEnd(8)} ${text}\n         claims: ${taught.map((c) => `${c.pointId} ${c.verdict}`).join(", ") || "none"}; goldfish: ${lastReply?.text}`);
   }
 
   const quiz = await core.startQuiz();

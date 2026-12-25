@@ -1,18 +1,19 @@
 "use client";
 // What the teacher's and the pupils' room screens share.
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { playBlips } from "@/lib/client/blips";
 import { Bowl, type PebbleTone } from "@/components/Bowl";
 import type { NotebookLine } from "@/components/Notebook";
 import { Bubble, ChalkLine, MicButton } from "@/components/TeachScreen";
 import type { AgoraStatus, AgoraTransport } from "@/lib/client/room/agora";
-import type { Pupil } from "@/lib/client/room/class-list";
+import { reteach, type Pupil } from "@/lib/client/room/class-list";
 import type { RoomTransport } from "@/lib/client/room/transport";
 import { reaction } from "@/lib/client/reaction";
 import type { Speech } from "@/lib/client/speech";
 import { beliefs as beliefsOf } from "@/lib/engine/claims";
 import { rt, type RoomStringKey } from "@/lib/i18n/room-strings";
 import { t, type StringKey } from "@/lib/i18n/strings";
-import type { Claim, Lang, Lesson, Mood, RoomMember, RoomState, RouteError } from "@/lib/types";
+import type { Claim, Lang, Lesson, Mood, QuizResult, QuizRow, RoomMember, RoomState, RouteError } from "@/lib/types";
 
 /** How this tab reaches the others: tabs of one browser, or Agora. */
 export type RoomLink = { kind: "tabs"; transport: RoomTransport } | { kind: "agora"; transport: AgoraTransport };
@@ -121,8 +122,16 @@ export function fishView(lang: Lang, lesson: Lesson, state: RoomState, revealed:
   } else if (state.lastReply) {
     line = state.lastReply.text;
   } else {
-    const next = session.attempt > 1 ? lesson.keyPoints.find((k) => !beliefs.has(k.id)) : undefined;
-    line = next ? t(lesson.lang, "fish.missing", { q: next.question }) : t(lesson.lang, "fish.greet");
+    // Teaching again, or the reply went with a removed line. Never taught comes first;
+    // what was wrong is said only after a quiz has marked it.
+    const again = session.attempt > 1;
+    const untaught = again || known > 0 ? lesson.keyPoints.find((k) => !beliefs.has(k.id)) : undefined;
+    const next = untaught ?? (again ? lesson.keyPoints.find((k) => beliefs.get(k.id)?.verdict === "wrong") : undefined);
+    line = next
+      ? t(lesson.lang, untaught ? "fish.missing" : "fish.fix", { q: next.question })
+      : known > 0
+        ? rt(lesson.lang, "fish.full")
+        : t(lesson.lang, "fish.greet");
   }
 
   if (held) mood = "thinking";
@@ -139,7 +148,11 @@ export function fishView(lang: Lang, lesson: Lesson, state: RoomState, revealed:
   const said = new Map(session.utterances.map((u, i) => [u.id, i]));
   const notebook: NotebookLine[] = [...beliefs.values()]
     .sort((a, b) => (said.get(b.utteranceId) ?? -1) - (said.get(a.utteranceId) ?? -1))
-    .map((c) => ({ id: c.pointId, text: c.fishBelieves, by: c.speakerName }));
+    .map((c) => ({
+      id: c.pointId,
+      text: c.fishBelieves,
+      by: (said.get(c.utteranceId) ?? 0) < (state.examined ?? 0) ? undefined : c.speakerName,
+    }));
   const label = known === 0 ? t(lang, "teach.knows.0") : t(lang, "teach.knows", { n: known, total });
   return { beliefs, known, total, marking, held, line, mood, pebbles, notebook, label };
 }
@@ -157,6 +170,67 @@ export function RoomFish({ view, problem }: { view: FishView; problem?: ReactNod
   );
 }
 
+/** The goldfish's voice, for new replies only. */
+export function useFishVoice(state: RoomState, lang: Lang): void {
+  const { lastReply: reply } = state;
+  const count = state.session.replies.length;
+  const before = useRef(count);
+  useEffect(() => {
+    const isNew = count > before.current;
+    before.current = count;
+    if (isNew && reply) playBlips(reply.text, reply.mood, lang);
+  }, [count, reply, lang]);
+}
+
+/** Keeps the newest sentence in view: when something is added (`version` changes) and when the board changes size. */
+export function useNewestInView(version: string) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Only the board scrolls, never the page: on a phone the teacher may be reading further down.
+    if (box.current) box.current.scrollTop = box.current.scrollHeight;
+  }, [version]);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => {
+      el.scrollTop = el.scrollHeight;
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return box;
+}
+
+/** A sentence on the teacher's board, with the way to take it off. Asks once: there is no undo. */
+export function RemovableLine({ lang, text, onRemove, children }: { lang: Lang; text: string; onRemove?: () => void; children: ReactNode }) {
+  const [asking, setAsking] = useState(false);
+  const question = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (asking) question.current?.scrollIntoView({ block: "nearest" }); // under the last line it would be out of view
+  }, [asking]);
+  return (
+    <div className="cv-line">
+      {children}
+      {onRemove && !asking && (
+        <button type="button" className="cv-line__off" aria-label={rt(lang, "line.remove.what", { text })} onClick={() => setAsking(true)}>
+          {rt(lang, "line.remove")}
+        </button>
+      )}
+      {onRemove && asking && (
+        <div className="cv-line__ask" role="group" aria-label={rt(lang, "line.remove.ask")} ref={question}>
+          <span>{rt(lang, "line.remove.ask")}</span>
+          <button type="button" className="cv-btn cv-btn--small" onClick={onRemove}>
+            {rt(lang, "line.remove")}
+          </button>
+          <button type="button" className="cv-btn cv-btn--small" autoFocus onClick={() => setAsking(false)}>
+            {rt(lang, "line.remove.no")}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** The chalkboard with everyone's words, newest at the bottom. */
 export function RoomBoard({
   lang,
@@ -166,6 +240,7 @@ export function RoomBoard({
   extra,
   count,
   emptyText,
+  onRemove,
   children,
 }: {
   lang: Lang;
@@ -178,22 +253,22 @@ export function RoomBoard({
   extra?: ReactNode;
   count: number;
   emptyText: string;
+  /** The teacher's screen only. */
+  onRemove?(utteranceId: string): void;
   /** The tray with the microphone. */
   children: ReactNode;
 }) {
   const { utterances, claims } = state.session;
-  const chalk = useRef<HTMLDivElement>(null);
   const lines = utterances.length + count;
-  useEffect(() => {
-    // Only the board scrolls, never the page: on a phone the teacher may be reading further down.
-    if (chalk.current) chalk.current.scrollTop = chalk.current.scrollHeight;
-  }, [lines, heard]);
+  const chalk = useNewestInView(`${lines} ${heard}`);
   return (
     <section className="cv-board" aria-label={rt(lang, "board.label")}>
       <div className="cv-chalk cv-hand" ref={chalk}>
         {lines === 0 && !heard && <p className="cv-chalk__empty">{emptyText}</p>}
-        {utterances.map((u) => (
-          <ChalkLine key={u.id} utterance={u} claims={claims} showName />
+        {utterances.map((u, i) => (
+          <RemovableLine key={u.id} lang={lang} text={u.text} onRemove={onRemove && (() => onRemove(u.id))}>
+            <ChalkLine utterance={u} claims={claims} showName={i >= (state.examined ?? 0)} />
+          </RemovableLine>
         ))}
         {extra}
         {heard && <p className="cv-chalk__line cv-chalk__line--heard">{heard}</p>}
@@ -296,14 +371,63 @@ export function hearingProblem(error: RouteError | null): StringKey | null {
   return error.code === "rate_limited" ? "teach.limit" : "teach.failed";
 }
 
-const NAMES_ON_PAPER = 6;
+/** The paper the class sees: a right answer names who taught it, a wrong one says "a classmate" (unless the teacher said it). */
+export function classPaper(lang: Lang, quiz: QuizResult, nameOf: (row: QuizRow) => string, teacherId?: string): QuizResult {
+  return {
+    ...quiz,
+    rows: quiz.rows.map((row) => ({
+      ...row,
+      speakerName: row.speakerId === null ? null : row.mark === "right" || row.speakerId === teacherId ? nameOf(row) : rt(lang, "one.someone"),
+    })),
+  };
+}
 
-/** "Taught by" on the paper: everyone who said something. */
-export function taughtBy(lang: Lang, state: RoomState): string {
-  const names = [...new Map(state.session.utterances.map((u) => [u.speakerId, u.speakerName])).values()];
-  const shown = names.slice(0, NAMES_ON_PAPER).join(", ");
-  const more = names.length - NAMES_ON_PAPER;
-  return more > 0 ? rt(lang, "quiz.more", { names: shown, n: more }) : shown;
+/** One device per pupil: the same paper on the teacher's screen and on every pupil's. */
+export function roomPaper(lang: Lang, state: RoomState, quiz: QuizResult): { quiz: QuizResult; taughtBy: string } {
+  const teacher = state.members.find((m) => m.role === "teacher");
+  const pupils = new Set(state.session.utterances.map((u) => u.speakerId));
+  if (teacher) pupils.delete(teacher.id);
+  return {
+    quiz: classPaper(lang, quiz, (row) => row.speakerName ?? "", teacher?.id),
+    // A number, not the names: with few speakers, a list of them would point at whoever was wrong.
+    taughtBy: pupils.size === 0 && teacher ? teacher.name : rt(lang, "one.taughtBy", { n: pupils.size }),
+  };
+}
+
+/** Closed by default: the only place that names who was wrong and who has not spoken. */
+export function TeacherOnly({
+  lang,
+  lesson,
+  quiz,
+  nameOf,
+  silent,
+}: {
+  lang: Lang;
+  lesson: Lesson;
+  quiz: QuizResult;
+  nameOf(row: QuizRow): string;
+  silent: (string | number)[];
+}) {
+  const { wrong } = reteach(quiz);
+  return (
+    <details className="cv-only">
+      <summary>
+        <b>{rt(lang, "teacher.title")}</b>
+        <span>{rt(lang, "teacher.line")}</span>
+      </summary>
+      <h3>{rt(lang, "teacher.wrong")}</h3>
+      {wrong.length === 0 && <p>{rt(lang, "teacher.wrong.none")}</p>}
+      <ul>
+        {wrong.map((row) => (
+          <li key={row.pointId}>
+            <b>{nameOf(row)}:</b> <q lang={lesson.lang}>{row.quote}</q>
+          </li>
+        ))}
+      </ul>
+      <h3>{silent.length > 0 ? rt(lang, "teacher.silent", { n: silent.length }) : rt(lang, "teacher.silent.none")}</h3>
+      <p>{silent.join(", ")}</p>
+    </details>
+  );
 }
 
 /** One row per pupil: how many of the goldfish's beliefs came from their words. */

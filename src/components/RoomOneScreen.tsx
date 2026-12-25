@@ -1,14 +1,23 @@
 "use client";
 // One computer at the front, no pupil devices. Built to be read from the back of
 // a classroom: the board, the goldfish and the class list all fit one screen.
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { isSampleClass, RoomClassSetup } from "@/components/RoomClassSetup";
 import { RoomOneResult } from "@/components/RoomOneResult";
-import { fishView, hearingProblem, pupilName, RoomFish, RoomTray } from "@/components/RoomParts";
+import {
+  fishView,
+  hearingProblem,
+  pupilName,
+  RemovableLine,
+  RoomFish,
+  RoomTray,
+  useFishVoice,
+  useNewestInView,
+} from "@/components/RoomParts";
 import { useRevealed } from "@/components/reveal";
 import { ChalkLine } from "@/components/TeachScreen";
 import { TopBar } from "@/components/TopBar";
-import { playBlips, useSound } from "@/lib/client/blips";
+import { useSound } from "@/lib/client/blips";
 import { pupilsOf, spokenIds, type ClassList } from "@/lib/client/room/class-list";
 import { useOneScreen } from "@/lib/client/room/one-screen";
 import type { OneScreenCore, OneScreenSnapshot } from "@/lib/client/room/one-screen-core";
@@ -53,19 +62,8 @@ function Teaching({ lesson, list, room, core }: { lesson: Lesson; list: ClassLis
   const active = activeId ? byId.get(activeId) : undefined;
   const taught = spokenIds(utterances);
 
-  // The goldfish's voice, for new replies only.
-  const reply = state.lastReply;
-  const spoken = useRef(reply);
-  useEffect(() => {
-    if (reply === spoken.current) return;
-    spoken.current = reply;
-    if (reply) playBlips(reply.text, reply.mood, lesson.lang);
-  }, [reply, lesson.lang]);
-
-  const chalk = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (chalk.current) chalk.current.scrollTop = chalk.current.scrollHeight;
-  }, [utterances.length, heard, room.missed]);
+  useFishVoice(state, lesson.lang);
+  const chalk = useNewestInView(`${utterances.length} ${heard} ${room.missed ?? ""}`);
 
   async function startQuiz() {
     setClosing(true);
@@ -97,11 +95,13 @@ function Teaching({ lesson, list, room, core }: { lesson: Lesson; list: ClassLis
               <p className="cv-chalk__empty">{rt(lang, "one.empty", { title: lesson.title })}</p>
             )}
             {utterances.map((u, i) => {
-              const by = i < room.examined ? undefined : byId.get(u.speakerId);
+              const by = i < (state.examined ?? 0) ? undefined : byId.get(u.speakerId);
               return (
                 <div key={u.id} className="cv-one__said">
                   {by && <span className="cv-chalk__who">{pupilName(lang, by)}</span>}
-                  <ChalkLine utterance={u} claims={claims} />
+                  <RemovableLine lang={lang} text={u.text} onRemove={busy ? undefined : () => core.removeLine(u.id)}>
+                    <ChalkLine utterance={u} claims={claims} />
+                  </RemovableLine>
                 </div>
               );
             })}

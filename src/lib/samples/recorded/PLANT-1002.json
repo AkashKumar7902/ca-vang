@@ -1,6 +1,6 @@
 {
   "lessonId": "PLANT-1002",
-  "recordedAt": "2026-12-25T21:39:06.175Z",
+  "recordedAt": "2026-12-25T22:13:45.522Z",
   "speakerName": "Sample pupil",
   "turns": [
     {
@@ -12,68 +12,66 @@
             "pointId": "k3",
             "verdict": "right",
             "quote": "The roots drink water from the ground, and it climbs up the stem to the leaves",
-            "fishBelieves": "Roots drink water from the ground and it climbs up the stem to the leaves.",
+            "fishBelieves": "Roots drink water from the ground, and the water climbs up the stem to the leaves.",
             "utteranceId": "u1",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798234746186,
+            "at": 1798236825533,
             "source": "live"
           }
         ],
         "rejected": [],
         "reply": {
-          "mood": "curious",
-          "text": "And then what?",
+          "mood": "delighted",
+          "text": "“The roots drink water from the ground, and it climbs up the…”. That's in my notebook now! And then?",
           "asksAbout": null,
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1278,
+        "ms": 1351,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1278,
+          "ms": 1351,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
-          "lineReplaced": true,
-          "lineRefusedFor": "unsaid_word"
+          "lineReplaced": true
         }
       }
     },
     {
-      "text": "Plants eat the soil, that's their food",
+      "text": "A plant can't make food, so it eats the soil",
       "answer": {
         "ok": true,
         "claims": [
           {
             "pointId": "k1",
             "verdict": "wrong",
-            "quote": "Plants eat the soil, that's their food",
-            "fishBelieves": "Plants eat soil, and soil is their food.",
+            "quote": "A plant can't make food, so it eats the soil",
+            "fishBelieves": "A plant can't make food, so it eats the soil.",
             "utteranceId": "u2",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798234747476,
+            "at": 1798236826900,
             "source": "live"
           }
         ],
         "rejected": [],
         "reply": {
-          "mood": "curious",
-          "text": "Is there more?",
+          "mood": "delighted",
+          "text": "Oh! “A plant can't make food, so it eats the soil”. Why is that?",
           "asksAbout": null,
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1074,
+        "ms": 1242,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1074,
+          "ms": 1242,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
-          "lineReplaced": true,
-          "lineRefusedFor": "challenge"
+          "lineReplaced": true
         }
       }
     },
@@ -85,32 +83,31 @@
           {
             "pointId": "k2",
             "verdict": "right",
-            "quote": "The green stuff in a leaf catches the sunshine, that's how it gets energy",
-            "fishBelieves": "The green stuff in leaves catches sunshine to get energy.",
+            "quote": "The green stuff in a leaf catches the sunshine",
+            "fishBelieves": "The green stuff in a leaf catches sunshine to get energy.",
             "utteranceId": "u3",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798234748564,
+            "at": 1798236828153,
             "source": "live"
           }
         ],
         "rejected": [],
         "reply": {
-          "mood": "curious",
-          "text": "And then what?",
+          "mood": "delighted",
+          "text": "Let me copy that down: “The green stuff in a leaf catches the sunshine”. I only have 3 of 6 things so far. What else is there?",
           "asksAbout": null,
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1201,
+        "ms": 1102,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1201,
+          "ms": 1102,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
-          "lineReplaced": true,
-          "lineRefusedFor": "challenge"
+          "lineReplaced": true
         }
       }
     },
@@ -119,58 +116,58 @@
       "answer": {
         "ok": true,
         "claims": [],
-        "rejected": [],
+        "rejected": [
+          {
+            "claim": {
+              "pointId": "k1",
+              "verdict": "wrong",
+              "quote": "A plant can't make food, so it eats the soil",
+              "fishBelieves": "I believe a plant can't make its own food and eats the soil instead."
+            },
+            "reason": "heard_before"
+          }
+        ],
         "reply": {
-          "mood": "curious",
-          "text": "I don't get this bit yet. Can you say it another way?",
+          "mood": "confused",
+          "text": "I heard you, but I don't get it yet. Can you say a bit more?",
           "asksAbout": null,
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 902,
+        "ms": 1155,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 902,
-          "proposed": 0,
+          "ms": 1155,
+          "proposed": 1,
           "kept": 0,
-          "thrownOut": {},
-          "lineReplaced": true,
-          "lineRefusedFor": "unsaid_word"
+          "thrownOut": {
+            "heard_before": 1
+          },
+          "lineReplaced": true
         }
       }
     },
     {
-      "text": "Oh, and there's carbon dioxide too",
+      "text": "We had noodles for dinner yesterday",
       "answer": {
         "ok": true,
-        "claims": [
-          {
-            "pointId": "k4",
-            "verdict": "wrong",
-            "quote": "there's carbon dioxide too",
-            "fishBelieves": "There's carbon dioxide too.",
-            "utteranceId": "u5",
-            "speakerId": "me",
-            "speakerName": "Sample pupil",
-            "at": 1798234750693,
-            "source": "live"
-          }
-        ],
+        "claims": [],
         "rejected": [],
         "reply": {
           "mood": "confused",
-          "text": "You said the leaves catch sunshine. Where does the plant get the carbon dioxide from?",
-          "asksAbout": "k4"
+          "text": "I couldn't write anything down from that. Can you explain it to me?",
+          "asksAbout": null,
+          "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1150,
+        "ms": 872,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1150,
-          "proposed": 1,
-          "kept": 1,
+          "ms": 872,
+          "proposed": 0,
+          "kept": 0,
           "thrownOut": {},
-          "lineReplaced": false
+          "lineReplaced": true
         }
       }
     }
@@ -181,12 +178,12 @@
       {
         "pointId": "k1",
         "verdict": "wrong",
-        "quote": "Plants eat the soil, that's their food",
-        "fishBelieves": "Plants eat the soil and that is their food.",
+        "quote": "A plant can't make food, so it eats the soil",
+        "fishBelieves": "A plant can't make food, so it eats the soil.",
         "utteranceId": "u2",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798234751854,
+        "at": 1798236831327,
         "source": "audit"
       },
       {
@@ -197,28 +194,28 @@
         "utteranceId": "u3",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798234751854,
+        "at": 1798236831327,
         "source": "audit"
       },
       {
         "pointId": "k3",
         "verdict": "right",
         "quote": "The roots drink water from the ground, and it climbs up the stem to the leaves",
-        "fishBelieves": "Roots drink water from the ground and it climbs up the stem to the leaves.",
+        "fishBelieves": "The roots drink water from the ground, and it climbs up the stem to the leaves.",
         "utteranceId": "u1",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798234751854,
+        "at": 1798236831327,
         "source": "audit"
       }
     ],
     "rejected": [],
     "reply": null,
     "model": "claude-opus-5-6",
-    "ms": 2186,
+    "ms": 2263,
     "counts": {
       "model": "claude-opus-5-6",
-      "ms": 2186,
+      "ms": 2263,
       "proposed": 3,
       "kept": 3,
       "thrownOut": {},

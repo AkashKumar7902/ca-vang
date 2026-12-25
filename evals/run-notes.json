@@ -1,0 +1,7 @@
+{
+  "about": "What the saved run files do not say themselves: which wording of the live prompt was in use. Taken from docs/NOTES.md, 'What has been checked'. A live run not listed here used the shipping prompt.",
+  "2026-12-25T182634-listen-live.json": { "group": "earlier", "note": "before one rule was added to the prompt; the rule came from this run's misses" },
+  "2026-12-25T201905-listen-live.json": { "group": "reverted", "note": "a wording that was tried and reverted" },
+  "2026-12-25T201947-listen-live-heldout.json": { "group": "reverted", "note": "a wording that was tried and reverted" },
+  "2026-12-25T202029-listen-live-heldout.json": { "group": "reverted", "note": "a wording that was tried and reverted" }
+}

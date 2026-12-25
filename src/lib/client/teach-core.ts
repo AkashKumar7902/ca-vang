@@ -277,9 +277,10 @@ export class TeachCore extends Store<TeachSnapshot> {
     return {
       lesson: this.lesson,
       ...words,
-      believed: [...this.deps.engine.beliefs(this.session).values()].map(({ pointId, verdict }) => ({
+      believed: [...this.deps.engine.beliefs(this.session).values()].map(({ pointId, verdict, utteranceId }) => ({
         pointId,
         verdict,
+        said: this.session.utterances.find((u) => u.id === utteranceId)?.text,
       })),
       mode,
       sentenceCount: this.session.utterances.length,

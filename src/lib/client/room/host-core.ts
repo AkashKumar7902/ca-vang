@@ -24,6 +24,8 @@ export interface HostSnapshot {
 export interface SavedHost {
   teach: SavedTeach;
   phase: RoomState["phase"];
+  examined?: number;
+  removed?: string[];
 }
 
 export class HostCore extends Store<HostSnapshot> {
@@ -32,6 +34,14 @@ export class HostCore extends Store<HostSnapshot> {
   private members: RoomMember[];
   private phase: RoomState["phase"] = "lobby";
   private rev = 0;
+  /**
+   * How many sentences, from the first, a quiz has already marked. The paper calls
+   * whoever was wrong "a classmate", so these go back on the board without names:
+   * all of them, because hiding only the wrong one would point at it.
+   */
+  private examined = 0;
+  /** Kept so that a sentence a pupil's device sends again does not come back. */
+  private removed: string[] = [];
 
   constructor(
     private readonly lesson: Lesson,
@@ -64,6 +74,8 @@ export class HostCore extends Store<HostSnapshot> {
     // From the clock, so a reloaded teacher's tab still outranks what guests hold.
     this.rev = Math.max(this.rev, this.deps.clock.now());
     this.phase = saved?.phase ?? "lobby";
+    this.examined = saved?.examined ?? 0;
+    this.removed = saved?.removed ?? [];
     this.teach.hydrate(saved?.teach ?? null);
     // The audit was cut off by a reload: go back to teaching.
     if (this.phase === "quiz" && !this.teach.getSnapshot().quiz) this.setPhase("teaching");
@@ -76,7 +88,7 @@ export class HostCore extends Store<HostSnapshot> {
   }
 
   save(): SavedHost {
-    return { teach: this.teach.save(), phase: this.phase };
+    return { teach: this.teach.save(), phase: this.phase, examined: this.examined, removed: this.removed };
   }
 
   /** Call when the network is up: guests already there get the state. */
@@ -156,6 +168,7 @@ export class HostCore extends Store<HostSnapshot> {
 
   teachAgain(): void {
     this.phase = "teaching";
+    this.examined = this.teach.getSnapshot().session.utterances.length;
     this.teach.teachAgain();
   }
 
@@ -163,8 +176,39 @@ export class HostCore extends Store<HostSnapshot> {
     this.teach.retry();
   }
 
+  /**
+   * The teacher takes a sentence off the board: it goes from the session, so no later
+   * reading or quiz can use it, and what the goldfish held only because of it goes too.
+   * There is no room message for this, so a pupil's device cannot ask for it.
+   */
+  removeLine(utteranceId: string): void {
+    if (this.phase !== "teaching") return;
+    const saved = this.teach.save();
+    const { utterances, claims } = saved.session;
+    // A long sentence is kept in parts, "x", "x.2", "x.3" (TeachCore.add): all of them go.
+    const whole = utteranceId.split(".")[0];
+    const stays = (id: string) => id.split(".")[0] !== whole;
+    const kept = utterances.filter((u) => stays(u.id));
+    if (kept.length === utterances.length) return;
+    this.examined = utterances.slice(0, this.examined).filter((u) => stays(u.id)).length;
+    this.removed = [...this.removed, whole];
+    // Starting again from the shortened session also ignores a call still out that carries the sentence.
+    this.teach.hydrate({
+      ...saved,
+      session: {
+        ...saved.session,
+        utterances: kept,
+        claims: claims.filter((c) => stays(c.utteranceId)),
+        replies: [], // they quote the board and count ideas, so an old one may now be untrue or repeat the removed words
+      },
+    });
+    this.teach.retry(); // the other words of that call, if any
+  }
+
   reset(): void {
     this.phase = "lobby";
+    this.examined = 0;
+    this.removed = [];
     this.speaking.clear();
     this.teach.reset();
   }
@@ -178,6 +222,7 @@ export class HostCore extends Store<HostSnapshot> {
     const added =
       open &&
       member !== undefined &&
+      !this.removed.includes(said.id) &&
       this.teach.add({ ...said, speakerName: member.name, text: said.text.trim().slice(0, MAX_TEXT) });
     // A repeat means the sender missed our state; an unknown sender must learn to say hello.
     if (!added) this.publish(true);
@@ -208,6 +253,8 @@ export class HostCore extends Store<HostSnapshot> {
           lastReply: teach.lastReply,
           quiz: teach.quiz,
           rev: this.rev,
+          examined: this.examined,
+          removed: this.removed,
         }
       : this.getSnapshot().state;
     this.set({

@@ -65,6 +65,7 @@ export type RejectReason =
   | "unknown_point" // pointId is not in the lesson
   | "quote_not_found" // quote is not a span of any utterance
   | "quote_too_short" // fewer than 2 words
+  | "heard_before" // live only: the quote is from a sentence an earlier call already read, not from a new one
   | "empty_belief"
   | "unsure_belief"; // the belief says the goldfish does not know, or asks: nothing was taught
 
@@ -77,11 +78,11 @@ export type Mood = "idle" | "listening" | "thinking" | "curious" | "confused" | 
 
 export interface FishReply {
   mood: "curious" | "confused" | "delighted" | "thinking";
-  /** At most about 22 words, lesson language, never explains the lesson. */
+  /** Written by code (engine/reply.ts), in the lesson's language. The only lesson words in it are the child's, quoted. */
   text: string;
-  /** Key point the question leads toward, or null. */
+  /** Always null: the goldfish's questions lead toward no idea. */
   asksAbout: string | null;
-  /** True when code refused the model's line and wrote this one (engine/mouth.ts). */
+  /** True: the line the model proposed is never used. */
   replaced?: boolean;
 }
 
@@ -198,6 +199,10 @@ export interface RoomState {
   quiz: QuizResult | null;
   /** Bumped by the teacher's tab on every change, so late or repeated messages can be ignored. */
   rev: number;
+  /** How many sentences, from the first, a quiz has already marked: screens show those without names. */
+  examined?: number;
+  /** Ids of sentences the teacher took off the board, so the pupil's device stops sending them. */
+  removed?: string[];
 }
 
 // ---- Route payloads ----
@@ -207,9 +212,10 @@ export interface ListenRequest {
   utterances: Utterance[]; // whole session so far, oldest first (the route caps length)
   /** Ids of utterances the model has not seen yet. */
   newUtteranceIds: string[];
-  believed: { pointId: string; verdict: "right" | "wrong" }[]; // what the goldfish believes now
+  /** What the goldfish believes now. `said` is the sentence that taught it: only code reads it, to tell a repeat from a change. */
+  believed: { pointId: string; verdict: "right" | "wrong"; said?: string }[];
   mode: "live" | "audit";
-  /** Sentences said in the whole session; a live call may carry fewer. Only picks the goldfish's stand-in line. */
+  /** Sentences said in the whole session; a live call may carry fewer. Only picks the goldfish's line. */
   sentenceCount?: number;
 }
 
@@ -264,7 +270,7 @@ export interface ListenCounts {
   kept: number;
   /** Only reasons that occurred. "repeated": a later good claim for the same idea took its place. */
   thrownOut: Partial<Record<RejectReason | "repeated", number>>;
-  /** False in audit mode, where the goldfish says nothing. */
+  /** True in every live answer: code writes the goldfish's line. False in audit mode, where it says nothing. */
   lineReplaced: boolean;
   /** The first reason, when the line was replaced. */
   lineRefusedFor?: LineRefusal;

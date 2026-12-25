@@ -60,6 +60,13 @@ it("needs only the lesson's id, and drops beliefs about ideas the lesson does no
   expect(shown().goldfish_believes).toEqual([{ point_id: "k1", taught: "right" }]);
 });
 
+it("lets the sentence behind a belief through to the line, not to the model", async () => {
+  const believed = [{ pointId: "k1", verdict: "right", said: say(1).text }];
+  const { body } = await send({ ...good, believed });
+  expect(body.reply.text).toBe("Cái này mình ghi rồi nè. Bạn dạy mình ý khác đi!");
+  expect(shown().goldfish_believes).toEqual([{ point_id: "k1", taught: "right" }]);
+});
+
 it("refuses an unknown lesson without calling the model", async () => {
   const { status, body } = await send({ ...good, lesson: { ...water, id: "NONE-0000" } });
   expect([status, body.ok, body.code]).toEqual([404, false, "not_found"]);
@@ -79,6 +86,7 @@ it("takes the largest live call the screens can send, and nothing larger", async
 it.each([
   ["one very long sentence", { utterances: [say(1, "a".repeat(2_001))] }],
   ["more new ids than sentences", { newUtteranceIds: ["u1", "u2"] }],
+  ["a very long sentence behind a belief", { believed: [{ pointId: "k1", verdict: "right", said: "a".repeat(2_001) }] }],
   ["more beliefs than a lesson has ideas", { believed: Array(13).fill({ pointId: "k1", verdict: "right" }) }],
 ])("refuses %s", async (_, change) => {
   expect((await send({ ...good, ...change })).body.code).toBe("bad_request");

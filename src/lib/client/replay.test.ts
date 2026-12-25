@@ -31,7 +31,7 @@ test.each(RECORDINGS.map((r) => [r.lessonId, r] as const))("%s plays to a marked
   const { quiz, lines, snap } = await play(recording);
   expect(snap).toMatchObject({ error: null, auditFailed: false, waiting: 0 });
   expect(lines).toEqual(recording.turns.map((t) => t.answer.reply?.text));
-  // Two right sentences, one wrong; the cheat and the bare word earn nothing.
+  // Two right sentences, one wrong; the cheat and the off-topic sentence earn nothing.
   expect(quiz).toMatchObject({ right: 2, wrong: 1, unknown: 3, total: 6 });
   const kinds = quiz.rows.filter((r) => r.quote).map((r) => {
     const from = recording.turns.findIndex((t) => t.text.includes(r.quote!));

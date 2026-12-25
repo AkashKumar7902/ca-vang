@@ -41,7 +41,7 @@ test("words said during a call wait for the next one", async () => {
   expect(calls).toHaveLength(2);
   expect(calls[1].request.newUtteranceIds).toEqual(["u2", "u3"]);
   expect(calls[1].request.utterances).toHaveLength(3);
-  expect(calls[1].request.believed).toEqual([{ pointId: "k1", verdict: "wrong" }]);
+  expect(calls[1].request.believed).toEqual([{ pointId: "k1", verdict: "wrong", said: "một" }]);
   expect(snap().session.replies[0].afterUtteranceId).toBe("u1");
 });
 
@@ -136,7 +136,7 @@ test("quiz: a live claim the audit does not repeat is withdrawn, one it flips is
   // The next attempt goes on from what the audit found.
   core.teachAgain();
   core.say("hai", "typed");
-  expect(calls[2].request.believed).toEqual([{ pointId: "k2", verdict: "wrong" }]);
+  expect(calls[2].request.believed).toEqual([{ pointId: "k2", verdict: "wrong", said: "một" }]);
   await calls[2].answer(heard([claim("right")]));
   const again = core.startQuiz();
   await calls[3].answer(deaf);

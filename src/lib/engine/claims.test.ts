@@ -27,6 +27,18 @@ describe("checkClaims", () => {
     expect(check(claim)).toEqual({ accepted: [], rejected: [{ claim, reason }] });
   });
 
+  it("in a live call takes only quotes from sentences not read before; the re-read takes all", () => {
+    const old = propose("k1", "bốc hơi lên");
+    const now = propose("k2", "nó thành mây");
+    const live = checkClaims(lesson, said, [old, now], "live", 99, ["u2"]);
+    expect(live.accepted.map((c) => c.pointId)).toEqual(["k2"]);
+    expect(live.rejected).toEqual([{ claim: old, reason: "heard_before" }]);
+    // The same words said again are new words.
+    const again = [...said, say("u3", "bốc hơi lên đó")];
+    expect(checkClaims(lesson, again, [old], "live", 99, ["u3"]).accepted).toHaveLength(1);
+    expect(checkClaims(lesson, said, [old, now], "audit", 99).accepted).toHaveLength(2);
+  });
+
   it("keeps the later of two good claims for a point, and a bad later one erases nothing", () => {
     const { accepted } = check(
       propose("k1", "nước ở sông"),

@@ -92,3 +92,53 @@ test("older states are ignored", () => {
   guest.receive({ t: "state", state: old });
   expect(guest.getSnapshot().state?.phase).toBe("teaching");
 });
+
+test("a removed line stays away: a call still out is ignored, a repeat is refused, other words are heard", async () => {
+  const { host, guest, calls, deps } = room();
+  host.startTeaching();
+  guest.say("đồ ngốc", "typed");
+  guest.say("nước bay hơi", "typed"); // waits for the first call
+  const [rude, good] = host.getSnapshot().state.session.utterances;
+  host.removeLine(rude.id);
+  expect(calls[1].request.utterances.map((u) => u.id)).toEqual([good.id]);
+  await calls[0].answer(heard([{ ...claim("wrong"), utteranceId: rude.id }]));
+  expect(host.getSnapshot().state.session.claims).toEqual([]);
+  await calls[1].answer(heard([{ ...claim("right"), utteranceId: good.id }]));
+  host.receive({ t: "say", utterance: rude });
+  expect(guest.getSnapshot().state?.session).toMatchObject({ utterances: [{ id: good.id }], claims: [{ verdict: "right" }] });
+  const again = new HostCore(lesson, teacher, deps);
+  again.begin(host.save(), () => {});
+  again.receive({ t: "hello", member: an });
+  again.receive({ t: "say", utterance: rude });
+  expect(again.getSnapshot().state.session.utterances).toHaveLength(1);
+});
+
+test("a pupil whose removed line was never confirmed stops sending it", () => {
+  const { host, guest } = room();
+  host.startTeaching();
+  guest.begin(() => {}); // cut off from the teacher
+  guest.say("đồ ngốc", "typed");
+  const [utterance] = guest.getSnapshot().unconfirmed;
+  const { state } = host.getSnapshot();
+  guest.receive({ t: "state", state: { ...state, rev: state.rev + 1, removed: [utterance.id] } });
+  expect(guest.getSnapshot().unconfirmed).toEqual([]);
+});
+
+test("the goldfish does not go on quoting the board as it was", async () => {
+  const { host, guest, calls } = room();
+  host.startTeaching();
+  guest.say("đồ ngốc", "typed");
+  await calls[0].answer({ ...heard(), reply: { mood: "curious", text: "«đồ ngốc». Rồi sao nữa bạn?", asksAbout: null } });
+  host.removeLine(host.getSnapshot().state.session.utterances[0].id);
+  expect(JSON.stringify(guest.getSnapshot().state)).not.toContain("ngốc");
+});
+
+test("every part of a long line goes with it", () => {
+  const { host } = room();
+  host.startTeaching();
+  host.say("nước bay hơi lên trời ".repeat(100), "voice");
+  const parts = host.getSnapshot().state.session.utterances;
+  expect(parts.length).toBeGreaterThan(1);
+  host.removeLine(parts[1].id);
+  expect(host.getSnapshot().state.session.utterances).toEqual([]);
+});

@@ -34,6 +34,8 @@ export interface RoomHost extends HostSnapshot, Connection {
   say(text: string, via: Utterance["via"]): void;
   interim(text: string): void;
   retry(): void;
+  /** Takes a sentence off the board, before the quiz. */
+  removeLine(utteranceId: string): void;
   startQuiz(): Promise<QuizResult>;
   finish(): void;
   teachAgain(): void;
@@ -74,6 +76,7 @@ export function useRoomHost(lesson: Lesson, transport: RoomTransport | null, tea
       say: (text: string, via: Utterance["via"]) => core.say(text, via),
       interim: (text: string) => core.interim(text),
       retry: () => core.retry(),
+      removeLine: (id: string) => core.removeLine(id),
       startQuiz: () => core.startQuiz(),
       finish: () => core.finish(),
       teachAgain: () => core.teachAgain(),

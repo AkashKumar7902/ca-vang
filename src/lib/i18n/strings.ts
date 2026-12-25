@@ -61,7 +61,7 @@ const vi = {
   "quiz.because.who": "Vì {who} nói:",
   "quiz.truth": "Bài học nói:",
   "quiz.idk": "Mình không biết. Chưa ai dạy mình câu này.",
-  "quiz.again": "Dạy lại {n} ý còn thiếu",
+  "quiz.again": `Dạy lại cho ${N}`,
   "quiz.done": "Xong",
   "quiz.sent": "Đã gửi kết quả cho giáo viên. Chỉ gửi chữ, không gửi âm thanh.",
   "quiz.notsent": "Chưa gửi được kết quả cho giáo viên.",
@@ -123,6 +123,7 @@ const vi = {
   "fish.allright": "Mình làm đúng hết rồi! Cảm ơn bạn đã dạy mình!",
   "fish.wrong": "Hu hu, mình bị sai {n} câu. Mình ghi y chang bạn dạy mà! Bạn coi lại giùm mình nha?",
   "fish.blank": "Mấy câu kia chưa ai dạy mình hết á. Bạn dạy mình thêm nha!",
+  "fish.recorded": "Buổi này là Bạn mẫu dạy mình đó. Bạn ấy dạy sao thì mình làm bài y vậy!",
   "fish.forgot": "Ủa… bài “{title}” mình quên mất {n} điều rồi. Não cá vàng mà! Bạn nhắc lại cho mình nha?",
   "try.label": "Câu mẫu để thử",
   "try.hint": "có câu đúng, câu sai, câu ăn gian",
@@ -227,7 +228,7 @@ const en: Record<StringKey, string> = {
   "quiz.because.who": "Because {who} said:",
   "quiz.truth": "The lesson says:",
   "quiz.idk": "I don't know. Nobody taught me this.",
-  "quiz.again": "Teach the {n} missing ideas again",
+  "quiz.again": "Teach it again",
   "quiz.done": "Done",
   "quiz.sent": "Result sent to the teacher. Text only, no audio.",
   "quiz.notsent": "The result could not be sent to the teacher.",
@@ -289,6 +290,7 @@ const en: Record<StringKey, string> = {
   "fish.allright": "I got them all right! Thank you for teaching me!",
   "fish.wrong": "Oh no, {n} marked wrong. But I wrote what you taught me! Will you look again?",
   "fish.blank": "Nobody taught me those ones yet. Teach me more!",
+  "fish.recorded": "The sample pupil taught me this one. I answered with just what I was told!",
   "fish.forgot": "Uh-oh… I've forgotten {n} of the things in “{title}”. Goldfish brain! Will you remind me?",
   "try.label": "Sentences to try",
   "try.hint": "some right, one wrong, one cheats",
@@ -357,17 +359,13 @@ export function ownWordsLabel(lang: Lang, label: OwnWords["label"]): string {
 export function remark(lang: Lang, quiz: QuizResult): string {
   const { right, wrong, unknown, total } = quiz;
   if (lang === "vi") {
-    let s = `${N} làm đúng ${right}/${total} câu.`;
-    if (wrong) s += ` ${wrong} câu sai vì được dạy sai.`;
-    if (unknown) s += ` ${unknown} câu chưa được dạy.`;
-    if (right === total) s += " Bạn dạy rất kĩ!";
-    return s;
+    const missed = [wrong && `${wrong} sai`, unknown && `${unknown} chưa ai dạy`].filter(Boolean).join(", ");
+    const score = `${N} làm đúng ${right}/${total} câu`;
+    return missed ? `${score}: ${missed}.` : `${score}. Bạn dạy rất kĩ!`;
   }
-  let s = `${N} got ${right} of ${total} right.`;
-  if (wrong) s += ` ${wrong} wrong because ${wrong === 1 ? "it was" : "they were"} taught wrong.`;
-  if (unknown) s += ` ${unknown} never taught.`;
-  if (right === total) s += " You taught it all.";
-  return s;
+  const missed = [wrong && `${wrong} wrong`, unknown && `${unknown} never taught`].filter(Boolean).join(", ");
+  const score = `${N} got ${right} of ${total} right`;
+  return missed ? `${score}: ${missed}.` : `${score}. You taught it all.`;
 }
 
 /** Vietnamese schools mark out of 10. A derived view of right/total, shown beside the count. */

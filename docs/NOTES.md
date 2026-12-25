@@ -46,6 +46,7 @@ Cá Vàng ("goldfish"; "não cá vàng" is the Vietnamese idiom for a forgetful 
 - The goldfish's own line (26 Dec, 02:35 IST): code (`src/lib/engine/mouth.ts`) refuses a line that uses a lesson word nobody in the session has said, asks more than one question or runs past 140 characters, and says a fixed line without lesson content instead; it compares words, so a hint in the child's own words or in a synonym still passes.
 - Over the 106 goldfish lines saved before the fence, it refuses 85 (72 for an unsaid lesson word, 38 for a second question, 0 for length; a line can have two reasons): `npx tsx scripts/check-mouth.mts`, no model call. In the two new eval runs it replaced 24 of 30 lines, so most of what the goldfish now says is a fixed line.
 - Live listening after this work, prompt unchanged, one run each: 82 of 84 (first set) and 91 of 96 (held-out set).
+- `npm run verify` (26 Dec, no key, no network): all 744 claims kept in the 15 saved runs quote their transcript; 8,592 forged quotes refused out of 8,592; the saved totals follow from the saved claims. On the shipping live prompt the saved first-set runs are 82 and 83 of 84; the 84 of 84 was made with the reverted wording. The one-prompt rival (`claude-opus-5-6`, 90 calls, about US$0.90, protocol written first): 0 of 85 "not taught" ideas answered with content and 0 of 14 "taught wrong" ideas corrected or softened, in each of three runs; Cá Vàng's saved Opus re-read has the same counts, 0 and 0. Both tables: `evals/README.md`.
 
 ## Not checked yet
 

@@ -173,7 +173,7 @@ export function TeachScreen({
     [teach.beliefs],
   );
 
-  // What the goldfish says: its last model reply, or a fixed line chosen by code.
+  // What the goldfish says: its answer to the last sentence (engine/reply.ts), or a fixed line. No model writes either.
   let line: string;
   let mood: Mood = teach.mood;
   if (teach.quizRunning) {
@@ -181,7 +181,8 @@ export function TeachScreen({
     mood = "thinking";
   } else if (quiz) {
     const felt = reaction(quiz);
-    line = t(lesson.lang, felt.key, { n: quiz.wrong });
+    // Whoever watches a recording taught nothing, so it is not thanked or asked to look again.
+    line = t(lesson.lang, recording ? "fish.recorded" : felt.key, { n: quiz.wrong });
     mood = felt.mood;
   } else if (teach.lastReply) {
     line = teach.lastReply.text;
@@ -299,7 +300,7 @@ export function TeachScreen({
                   )}
                   {!recording && left > 0 && (
                     <button type="button" className="cv-btn cv-btn--go" onClick={teach.teachAgain}>
-                      {t(lang, "quiz.again", { n: left })}
+                      {t(lang, "quiz.again")}
                     </button>
                   )}
                   <Link href="/" className="cv-btn">

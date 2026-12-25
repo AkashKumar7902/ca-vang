@@ -1,7 +1,7 @@
 "use client";
 // The teacher's screen of a live room: the only tab that calls the model.
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Notebook } from "@/components/Notebook";
 import { Paper } from "@/components/Paper";
 import { useRevealed } from "@/components/reveal";
@@ -11,15 +11,17 @@ import {
   NetStrip,
   RoomBoard,
   RoomFish,
+  roomPaper,
   RoomTray,
   talkingNames,
-  taughtBy,
+  TeacherOnly,
+  useFishVoice,
   useVoices,
   whoTaught,
   type RoomLink,
 } from "@/components/RoomParts";
 import { TopBar } from "@/components/TopBar";
-import { playBlips, useSound } from "@/lib/client/blips";
+import { useSound } from "@/lib/client/blips";
 import { useRoomHost } from "@/lib/client/room/host";
 import { useSpeech } from "@/lib/client/speech";
 import { rt } from "@/lib/i18n/room-strings";
@@ -92,13 +94,7 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
   // The goldfish's voice comes from this tab only: a class of phones blipping
   // together would be heard by every microphone. A reply restored after a
   // reload stays silent anyway, as the page has had no click yet.
-  const reply = state.lastReply;
-  const spoken = useRef(reply);
-  useEffect(() => {
-    if (reply === spoken.current) return;
-    spoken.current = reply;
-    if (reply) playBlips(reply.text, reply.mood, lesson.lang);
-  }, [reply, lesson.lang]);
+  useFishVoice(state, lesson.lang);
 
   async function startQuiz() {
     setClosing(true);
@@ -137,6 +133,7 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
     );
   }
 
+  const rows = whoTaught(state, view.beliefs);
   if (quiz) {
     const left = quiz.total - quiz.right;
     const done = phase === "done";
@@ -145,15 +142,25 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
         <TopBar title={lesson.title} />
         {net}
         <main className="cv-quiz">
-          <Paper
-            lang={lang}
-            lesson={lesson}
-            quiz={quiz}
-            taughtBy={taughtBy(lang, state)}
-            showWho
-            note={room.auditFailed ? t(lang, "quiz.audit.failed") : undefined}
-            revealed={revealed}
-          />
+          <div className="cv-one__paper">
+            <Paper
+              lang={lang}
+              lesson={lesson}
+              {...roomPaper(lang, state, quiz)}
+              showWho
+              note={room.auditFailed ? t(lang, "quiz.audit.failed") : undefined}
+              revealed={revealed}
+            />
+            {revealed && (
+              <TeacherOnly
+                lang={lang}
+                lesson={lesson}
+                quiz={quiz}
+                nameOf={(row) => row.speakerName ?? ""}
+                silent={rows.filter((r) => !r.spoke).map((r) => r.name)}
+              />
+            )}
+          </div>
           <div className="cv-quiz__side">
             <RoomFish view={view} />
             {revealed && (
@@ -172,7 +179,7 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
                   <>
                     {left > 0 && (
                       <button type="button" className="cv-btn cv-btn--go" onClick={room.teachAgain}>
-                        {t(lang, "quiz.again", { n: left })}
+                        {rt(lang, "again.fish")}
                       </button>
                     )}
                     <button type="button" className={`cv-btn ${left === 0 ? "cv-btn--go" : ""}`} onClick={room.finish}>
@@ -188,7 +195,6 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
     );
   }
 
-  const rows = whoTaught(state, view.beliefs);
   const busy = closing || view.marking;
   return (
     <div className="cv-page cv-room cv-room--teach cv-room--host">
@@ -206,6 +212,7 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
           talking={talkingNames(state.members, room.speakingIds, voices?.speakingIds)}
           heard={heard}
           count={0}
+          onRemove={busy ? undefined : room.removeLine}
         >
           <RoomTray
             lang={lang}

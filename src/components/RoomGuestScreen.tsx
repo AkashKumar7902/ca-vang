@@ -11,9 +11,9 @@ import {
   NetStrip,
   RoomBoard,
   RoomFish,
+  roomPaper,
   RoomTray,
   talkingNames,
-  taughtBy,
   useVoices,
   type RoomLink,
 } from "@/components/RoomParts";
@@ -147,8 +147,7 @@ export function RoomGuestScreen({ lesson, link, me }: { lesson: Lesson; link: Ro
           <Paper
             lang={lang}
             lesson={lesson}
-            quiz={state.quiz}
-            taughtBy={taughtBy(lang, state)}
+            {...roomPaper(lang, state, state.quiz)}
             showWho
             note={auditFailed ? t(lang, "quiz.audit.failed") : undefined}
             revealed={revealed}

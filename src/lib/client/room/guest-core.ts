@@ -53,7 +53,7 @@ export class GuestCore extends Store<GuestSnapshot> {
     if (msg.t === "speaking") return this.speaking.note(msg.memberId, msg.on);
     if (msg.t !== "state" || (this.state && msg.state.rev <= this.state.rev)) return;
     this.state = msg.state;
-    const heard = new Set(msg.state.session.utterances.map((u) => u.id));
+    const heard = new Set([...msg.state.session.utterances.map((u) => u.id), ...(msg.state.removed ?? [])]);
     this.unconfirmed = this.unconfirmed.filter((u) => !heard.has(u.id));
     this.publish();
     // The teacher's tab was reloaded, or lost us for a moment: introduce ourselves again.

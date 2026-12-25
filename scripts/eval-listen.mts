@@ -63,8 +63,6 @@ const misses: string[] = [];
 let points = 0;
 let hits = 0;
 let failed = 0;
-let lines = 0;
-let replaced = 0;
 for (const c of cases) {
   const request: ListenRequest = {
     lesson: {
@@ -97,12 +95,9 @@ for (const c of cases) {
   for (const m of wrongOnes) misses.push(`${c.file} ${m.id}: expected ${m.expected}, got ${m.got}`);
   console.log(`  ${c.file}: ${total - wrongOnes.length} of ${total}, ${res.ms} ms${res.rejected.length ? `, ${res.rejected.length} claim(s) rejected by code` : ""}`);
   results.push({ file: c.file, hits: total - wrongOnes.length, total, ms: res.ms, misses: wrongOnes, claims: res.claims, rejected: res.rejected, reply: res.reply, counts: res.counts });
-  if (res.reply) lines++;
-  if (res.counts?.lineReplaced) replaced++;
 }
 
 console.log(`Total: ${hits} of ${points} points${failed ? ` (${failed} case(s) not measured)` : ""}`);
-if (lines) console.log(`The goldfish's line was replaced by code in ${replaced} of ${lines} cases (src/lib/engine/mouth.ts)`);
 for (const m of misses) console.log(`  miss: ${m}`);
 
 // The time is in the name too, so a second run on the same day does not erase the first.

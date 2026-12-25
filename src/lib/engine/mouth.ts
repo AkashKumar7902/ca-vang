@@ -1,15 +1,12 @@
-// The fence on the goldfish's own mouth and notebook. The model writes a line; this
-// code lets it out only if it uses no lesson word that nobody has said yet and does
-// not hold the child's words up against them. A spoken line that fails is replaced by
-// one written here, which carries no lesson content; a notebook line that fails is
+// The fence on the goldfish's notebook. The model words what the goldfish now
+// believes; this code writes it down only if it uses no lesson word that nobody has
+// said yet and does not hint that something is missing or wrong. What fails is
 // replaced by the child's own words (see notebookLine).
 // It works on words: a hint built only from the child's own words, or from a
 // synonym the lesson does not use, still passes.
-import type { Lang, Lesson, LineRefusal } from "../types";
+// What the goldfish SAYS is never the model's: reply.ts writes it.
+import type { Lang, Lesson } from "../types";
 import { normalize, words } from "./text";
-
-export const MAX_LINE_CHARS = 140;
-export const MAX_QUOTE_CHARS = 60;
 
 /**
  * Words that carry no lesson content. When in doubt a word is NOT here, so the
@@ -79,79 +76,16 @@ export function unsaidWords(line: string, lesson: Lesson, said: Said): string[] 
   return [...new Set(contentWords(line, lesson.lang))].filter((w) => secret.has(form(w)) && !heard.has(form(w)));
 }
 
-/** Matched against the line in lower case, words one space apart, any punctuation as " , ". */
-const CHALLENGE: Record<Lang, { youSaid: RegExp; doubt: RegExp }> = {
-  vi: {
-    // Not "bạn kể tiếp đi", which asks for more.
-    youSaid: / (bạn|cậu) ((mới|vừa|đã|có|cũng) )*(nói|kể|dạy|giảng|bảo) (?!(tiếp|lại|thêm|cho|nghe|đi) )/,
-    // "mà" is "but" only at the edge of a clause: "cái mà bạn nói" is "what you said".
-    doubt: / (nhưng|ủa|khoan|vậy mà|sao (giờ |bây giờ )?lại|, mà|mà ,|sao (\S+ ){0,3}(bạn|cậu) (nói|kể|dạy|giảng|bảo)) /,
-  },
-  en: {
-    youSaid: / you (just |also |already )*(said|say|told|taught) /,
-    doubt: / (but|though|although|however|yet|wait|which one) /,
-  },
-};
-
 /**
- * "But you said plants eat dirt. How do they get their food then?" tells the child
- * that what they taught is wrong, in their own words, before the paper does.
- * Repeating the child without a "but" is fine: "You said ... How does it do that?"
+ * True when the text says nothing the earlier words did not: every word that carries
+ * something is among them, and it does not add a "not". One word alone is no repeat.
  */
-export function challenges(line: string, lang: Lang): boolean {
-  const flat = `, ${line} ,`
-    .toLowerCase()
-    .normalize("NFC")
-    .replace(/[^\p{L}\p{M}\p{N}\s'’]+/gu, " , ")
-    .replace(/\s+/g, " "); // a mark at each end too, so a line's first word opens a clause
-  const { youSaid, doubt } = CHALLENGE[lang];
-  return youSaid.test(flat) && doubt.test(flat);
-}
-
-/** Every reason to refuse the line; empty when it may be said. */
-export function refusals(line: string, lesson: Lesson, said: Said): LineRefusal[] {
-  const reasons: LineRefusal[] = [];
-  if (unsaidWords(line, lesson, said).length > 0) reasons.push("unsaid_word");
-  if ((line.match(/[?？]+/g) ?? []).length > 1) reasons.push("many_questions"); // "??" is one
-  if (line.length > MAX_LINE_CHARS) reasons.push("too_long");
-  if (challenges(line, lesson.lang)) reasons.push("challenge");
-  return reasons;
-}
-
-const CODE_LINES: Record<Lang, { more: string; else: string; again: string; quote: (q: string) => string; full: string }> = {
-  vi: {
-    more: "Rồi sao nữa bạn?",
-    else: "Còn gì nữa không bạn?",
-    again: "Mình chưa hiểu chỗ này. Bạn nói lại cách khác được không?",
-    quote: (q) => `Bạn nói «${q}». Rồi sao nữa?`,
-    full: "Mình ghi hết vô vở rồi nè!",
-  },
-  en: {
-    more: "And then what?",
-    else: "Is there more?",
-    again: "I don't get this bit yet. Can you say it another way?",
-    quote: (q) => `You said “${q}”. And then?`,
-    full: "It's all in my notebook now!",
-  },
-};
-
-export interface LineContext {
-  /** Sentences said so far in the session; picks the line, so a session replays the same. */
-  sentences: number;
-  newest: string;
-  /** Every idea of the lesson is in the notebook, right or wrong. */
-  allHeld: boolean;
-}
-
-export function codeLine(lang: Lang, { sentences, newest, allHeld }: LineContext): string {
-  const lines = CODE_LINES[lang];
-  if (allHeld) return lines.full;
-  const quote = newest.replace(/^[\s\p{P}]+|[\s\p{P}]+$/gu, "");
-  // A question mark inside would make two questions of one line.
-  const quotable = quote !== "" && quote.length <= MAX_QUOTE_CHARS && !/[?？]/.test(quote);
-  // When there is nothing to quote, `more` stands in: it is not next to itself in the turn order.
-  const turn = [lines.more, lines.else, quotable ? lines.quote(quote) : lines.more, lines.again];
-  return turn[Math.max(0, sentences - 1) % turn.length];
+export function repeats(text: string, earlier: string, lang: Lang): boolean {
+  const flat = (t: string) => ` ${normalize(t)} `;
+  if (ADDED[lang].test(flat(text)) && !ADDED[lang].test(flat(earlier))) return false;
+  const known = new Set(words(earlier).map((w) => sameForm(w, lang)));
+  const said = new Set(contentWords(text, lang).map((w) => sameForm(w, lang)));
+  return said.size > 1 && [...said].every((w) => known.has(w));
 }
 
 // Longer openers first. "Mình hiểu rồi" is a sentence of its own, not an opener.
@@ -171,14 +105,13 @@ export function plainBelief(line: string): string {
 }
 
 /**
- * Northern particles in the model's Vietnamese, in their southern form. "thế" is
+ * Northern particles in a belief the model worded, in their southern form. "thế" is
  * changed only where it stands for "vậy": not in "thế giới", "như thế", "thay thế".
  */
 export function southern(line: string): string {
   return line
     .normalize("NFC")
     .replace(/(?<![\p{L}\p{M}])(n)hé(?![\p{L}\p{M}])/giu, "$1ha")
-    .replace(/(?<![\p{L}\p{M}])nhỉ(?=\s*[?？])/giu, "ta") // wondering: "đi đâu ta?"
     .replace(/(?<![\p{L}\p{M}])nhỉ(?![\p{L}\p{M}])/giu, "ha")
     .replace(/(?<=(?:^|[.,!?…:;])\s*)(t)hế(?= (?!(?:giới|gian|kỷ|kỉ|hệ|nào|lực|trận|năng|mạnh|chiến|vận|cờ|đứng)(?![\p{L}\p{M}])))/giu, (_, t) => (t === "T" ? "Vậy" : "vậy"))
     .replace(/(?<=(?<![\p{L}\p{M}])(?:sao|gì|đâu|nào|ai) )thế(?=\s*(?:$|\p{P}|hả|bạn))/giu, "vậy");

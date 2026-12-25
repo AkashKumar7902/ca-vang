@@ -75,18 +75,18 @@ test("sentences a quiz has marked are counted, so the board can show them withou
   const quiz = core.startQuiz();
   await calls[1].answer(heard([claim("wrong", "audit")]));
   await quiz;
-  expect(core.getSnapshot().examined).toBe(0);
+  expect(core.getSnapshot().state.examined).toBe(0);
   core.teachAgain();
   core.tap("seat-2");
   core.say("rồi mưa xuống", "typed");
-  expect(core.getSnapshot()).toMatchObject({ examined: 1, state: { phase: "teaching", session: { utterances: { length: 2 } } } });
+  expect(core.getSnapshot()).toMatchObject({ state: { examined: 1, phase: "teaching", session: { utterances: { length: 2 } } } });
   const saved = core.save();
   core.stop();
   const again = new OneScreenCore(twoPoints, deps);
   again.begin(saved);
-  expect(again.getSnapshot().examined).toBe(1);
+  expect(again.getSnapshot().state.examined).toBe(1);
   again.reset();
-  expect(again.getSnapshot().examined).toBe(0);
+  expect(again.getSnapshot().state.examined).toBe(0);
 });
 
 test("quiz, re-teach list, reload and restart", async () => {
@@ -107,4 +107,29 @@ test("quiz, re-teach list, reload and restart", async () => {
   expect(again.getSnapshot().state.members).toHaveLength(3);
   again.reset();
   expect(again.getSnapshot()).toMatchObject({ list: null, state: { phase: "lobby", quiz: null } });
+});
+
+test("a line taken off the board is not re-read, earns nothing, and what hung on it is dropped", async () => {
+  const { core, calls, said } = classroom(twoPoints);
+  core.tap("seat-1");
+  core.say("nước bay hơi", "typed");
+  const { utterances } = core.getSnapshot().state.session;
+  await calls[0].answer(heard([{ ...claim("right"), utteranceId: utterances[0].id }]));
+  core.tap("seat-2");
+  core.say("mây là khói", "typed");
+  const wrongTap = core.getSnapshot().state.session.utterances[1].id;
+  await calls[1].answer(heard([{ ...claim("wrong", "live", "k2"), utteranceId: wrongTap }]));
+  core.removeLine(wrongTap);
+  const { session } = core.getSnapshot().state;
+  expect(said()).toEqual([["seat-1", "nước bay hơi"]]);
+  expect(session.claims.map((c) => c.pointId)).toEqual(["k1"]);
+  expect(spokenIds(session.utterances).has("seat-2")).toBe(false);
+  const quiz = core.startQuiz();
+  expect(JSON.stringify(calls[2].request)).not.toContain("khói");
+  core.removeLine(utterances[0].id); // too late: the paper is being marked
+  await calls[2].answer(heard([{ ...claim("right", "audit"), utteranceId: utterances[0].id }]));
+  expect((await quiz).rows.map((r) => r.mark)).toEqual(["right", "unknown"]);
+  core.teachAgain();
+  core.removeLine(utterances[0].id);
+  expect(core.getSnapshot().state).toMatchObject({ examined: 0, session: { utterances: [], claims: [] } });
 });

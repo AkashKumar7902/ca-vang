@@ -28,8 +28,11 @@ export const ListenSchema = z
       )
       .min(1),
     newUtteranceIds: z.array(id),
-    // One per idea, and a lesson has at most 12.
-    believed: z.array(z.object({ pointId: id, verdict: z.enum(["right", "wrong"]) })).max(12),
+    // One per idea, and a lesson has at most 12. `said` tells code a repeat from a change
+    // (engine/reply.ts); the model never sees it.
+    believed: z
+      .array(z.object({ pointId: id, verdict: z.enum(["right", "wrong"]), said: z.string().max(MAX_UTTERANCE_CHARS).optional() }))
+      .max(12),
     mode: z.enum(["live", "audit"]),
     sentenceCount: z.number().int().min(1).max(100_000).optional(),
   })

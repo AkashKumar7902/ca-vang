@@ -6,6 +6,7 @@ import { ClassLink } from "@/components/MakeScreen";
 import { TopBar } from "@/components/TopBar";
 import { getBoard, isRouteError } from "@/lib/client/api";
 import { boardToCsv } from "@/lib/engine/board";
+import { classComments, pupilComment } from "@/lib/engine/comment";
 import { normalize } from "@/lib/engine/text";
 import { markWord, ownWordsLabel, t } from "@/lib/i18n/strings";
 import { tt } from "@/lib/i18n/teacher-strings";
@@ -102,6 +103,38 @@ function ReteachRow({ board, pointId, place }: { board: ClassBoard; pointId: str
   );
 }
 
+const ALL = "all";
+
+function selectAll(box: HTMLTextAreaElement | null) {
+  box?.focus(); // also scrolls the box into view from a row far down
+  box?.select();
+}
+
+/** Comments go to this device's clipboard and nowhere else; nothing is kept. */
+function useCommentCopy(board: ClassBoard, lang: Lang) {
+  // Which control was pressed last: a pupil's report id, or ALL.
+  const [last, setLast] = useState<{ what: string; lang: Lang; ok: boolean } | null>(null);
+  const textFor = (what: string) => {
+    if (what === ALL) return classComments(lang, board);
+    const pupil = board.students.find((s) => s.reportId === what);
+    return pupil ? pupilComment(lang, board.lesson, pupil) : "";
+  };
+  async function copy(what: string) {
+    try {
+      await navigator.clipboard.writeText(textFor(what));
+      setLast({ what, lang, ok: true });
+    } catch {
+      setLast({ what, lang, ok: false }); // plain-http pages have no clipboard
+    }
+  }
+  return {
+    copy,
+    copied: (what: string) => last?.ok === true && last.what === what && last.lang === lang,
+    ok: last?.ok === true,
+    byHand: last && !last.ok ? textFor(last.what) : null,
+  };
+}
+
 function Grid({ board }: { board: ClassBoard }) {
   const [lang] = useLang();
   const points = board.lesson.keyPoints;
@@ -110,6 +143,7 @@ function Grid({ board }: { board: ClassBoard }) {
   const many = (mark: Mark) => cells.filter((m) => m === mark).length;
   const quiet: Mark = many("right") >= many("unknown") ? "right" : "unknown";
   const cell = (mark: Mark) => `cv-bd__mark cv-bd__mark--${mark} ${mark === quiet ? "cv-bd__mark--quiet" : ""}`;
+  const comments = useCommentCopy(board, lang);
 
   return (
     <section className="cv-paper cv-bd__grid" aria-labelledby="cv-grid">
@@ -121,6 +155,21 @@ function Grid({ board }: { board: ClassBoard }) {
           </span>
         ))}
       </p>
+      <div className="cv-bd__comments">
+        <p>{tt(lang, "bd.cm.note")}</p>
+        <button type="button" className="cv-btn cv-btn--paper cv-btn--small" onClick={() => void comments.copy(ALL)}>
+          {tt(lang, comments.copied(ALL) ? "bd.cm.copied" : "bd.cm.all")}
+        </button>
+        <span className="cv-sr" role="status">
+          {comments.ok ? tt(lang, "bd.cm.copied") : ""}
+        </span>
+        {comments.byHand !== null && (
+          <div className="cv-bd__byhand">
+            <p role="alert">{tt(lang, "bd.cm.failed")}</p>
+            <textarea key={comments.byHand} ref={selectAll} readOnly rows={4} value={comments.byHand} />
+          </div>
+        )}
+      </div>
       <div className="cv-bd__scroll" tabIndex={0} role="region" aria-labelledby="cv-grid">
         <table>
           <thead>
@@ -137,15 +186,27 @@ function Grid({ board }: { board: ClassBoard }) {
             {board.students.map((s) => (
               <tr key={s.reportId}>
                 <th scope="row">
-                  <span className="cv-bd__name">
-                    {s.name}{" "}
-                    <b>
-                      {s.right}/{s.total}
-                    </b>
-                  </span>
-                  {(s.ownWords === "read_aloud" || s.ownWords === "partly_read") && (
-                    <span className={`cv-bd__own cv-bd__own--${s.ownWords}`}>{ownWordsLabel(lang, s.ownWords)}</span>
-                  )}
+                  <div className="cv-bd__who">
+                    <div>
+                      <span className="cv-bd__name">
+                        {s.name}{" "}
+                        <b>
+                          {s.right}/{s.total}
+                        </b>
+                      </span>
+                      {(s.ownWords === "read_aloud" || s.ownWords === "partly_read") && (
+                        <span className={`cv-bd__own cv-bd__own--${s.ownWords}`}>{ownWordsLabel(lang, s.ownWords)}</span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      className="cv-bd__copy"
+                      aria-label={tt(lang, comments.copied(s.reportId) ? "bd.cm.copied" : "bd.cm.copy.for", { name: s.name })}
+                      onClick={() => void comments.copy(s.reportId)}
+                    >
+                      {tt(lang, comments.copied(s.reportId) ? "bd.cm.copied" : "bd.cm.copy")}
+                    </button>
+                  </div>
                 </th>
                 {points.map((p) => (
                   <td key={p.id}>

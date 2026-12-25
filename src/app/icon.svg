@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The Cá Vàng goldfish (components/Bowl.tsx), simplified and facing right, on the chalkboard. -->
+  <rect width="32" height="32" rx="7" fill="#1d3b34"/>
+  <path d="M12 16C8 13 6 8 2 7c1.5 5 1.5 13 0 18 4-1 6-6 10-9z" fill="#ffa63d"/>
+  <path d="M13 10c1-6 9-7 11-1z" fill="#f0771a"/>
+  <ellipse cx="19.5" cy="16.5" rx="11" ry="8.5" fill="#ff8a1f"/>
+  <path d="M17 18c-3 1-5 4-3 7 3 0 5-3 3-7z" fill="#ffc062"/>
+  <circle cx="24" cy="14" r="3.4" fill="#fff"/>
+  <circle cx="24.6" cy="14.2" r="1.9" fill="#1b1b2f"/>
+</svg>

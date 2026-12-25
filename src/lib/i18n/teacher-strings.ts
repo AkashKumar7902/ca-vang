@@ -1,6 +1,7 @@
 import type { Lang, RouteError } from "@/lib/types";
 
-// Words only the two teacher screens use (/make and /board). Same rules as
+// Words only the two teacher screens use (/make and /board), and the pupil comments
+// the board copies (engine/comment.ts). Same rules as
 // strings.ts; Vietnamese addresses the teacher as "thầy cô".
 
 const vi = {
@@ -70,6 +71,19 @@ const vi = {
   "bd.key.wrong": "dạy sai",
   "bd.key.unknown": "chưa nhắc tới",
   "bd.empty.share": "Gửi đường dẫn này cho lớp. Em nào dạy xong sẽ hiện ở đây.",
+
+  "bd.cm.note": "Ghép từ bài chấm của Cá Vàng. Thầy cô sửa trước khi dùng.",
+  "bd.cm.copy": "Chép nhận xét",
+  "bd.cm.copy.for": "Chép nhận xét: {name}",
+  "bd.cm.all": "Chép tất cả",
+  "bd.cm.copied": "Đã chép",
+  "bd.cm.failed": "Không chép được. Thầy cô bôi đen đoạn dưới đây để chép.",
+
+  "cm.own": "Tự giảng được {a}/{total} ý bằng lời của mình.",
+  "cm.right": "Tự giảng được {a}/{total} ý.",
+  "cm.read": "Phần lớn đọc lại theo sách.",
+  "cm.wrong": "Cần xem lại: {ideas}.",
+  "cm.unknown": "Chưa nhắc tới: {ideas}.",
 };
 
 export type TeacherKey = keyof typeof vi;
@@ -141,6 +155,19 @@ const en: Record<TeacherKey, string> = {
   "bd.key.wrong": "taught it wrong",
   "bd.key.unknown": "never mentioned it",
   "bd.empty.share": "Send this link to the class. Each pupil appears here after teaching.",
+
+  "bd.cm.note": "Assembled from the goldfish's marked paper. Edit before use.",
+  "bd.cm.copy": "Copy comment",
+  "bd.cm.copy.for": "Copy comment: {name}",
+  "bd.cm.all": "Copy all",
+  "bd.cm.copied": "Copied",
+  "bd.cm.failed": "Could not copy. Select the text below and copy it by hand.",
+
+  "cm.own": "Taught {a}/{total} ideas right, in own words.",
+  "cm.right": "Taught {a}/{total} ideas right.",
+  "cm.read": "Mostly read aloud from the page.",
+  "cm.wrong": "To look at again: {ideas}.",
+  "cm.unknown": "Not mentioned yet: {ideas}.",
 };
 
 const TABLE: Record<Lang, Record<TeacherKey, string>> = { vi, en };

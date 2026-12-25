@@ -24,27 +24,24 @@ const ask = async (change?: Partial<ListenRequest>) => (await listen(request(cha
 
 beforeEach(() => callModel.mockReset());
 
-it("passes on a line made of the child's words, untouched", async () => {
-  modelSays([], "Nước bốc hơi rồi sao hả bạn?");
+it("never passes on the model's line or its mood, and says code wrote this one", async () => {
+  modelSays([claim("k1", "nước bốc hơi")], "Hơi nước gặp lạnh thì sao?");
   const { reply, counts } = await ask();
-  expect(reply).toEqual({ mood: "confused", text: "Nước bốc hơi rồi sao hả bạn?", asksAbout: "k2" });
-  expect(counts).toEqual({ model: "claude-haiku-5-5", ms: 7, proposed: 0, kept: 0, thrownOut: {}, lineReplaced: false });
+  expect(reply).toEqual({ mood: "delighted", text: "«nước bốc hơi». Mình ghi vô vở rồi nè! Rồi sao nữa bạn?", asksAbout: null, replaced: true });
+  expect(counts).toEqual({ model: "claude-haiku-5-5", ms: 7, proposed: 1, kept: 1, thrownOut: {}, lineReplaced: true });
 });
 
-it("replaces a leaking line, says so, and picks the stand-in by the whole session's count", async () => {
-  modelSays([], "Hơi nước gặp lạnh thì sao?");
-  const { reply, counts } = await ask();
-  expect(reply).toEqual({ mood: "curious", text: "Rồi sao nữa bạn?", asksAbout: null, replaced: true });
-  expect(counts).toMatchObject({ lineReplaced: true, lineRefusedFor: "unsaid_word" });
-  expect((await ask({ sentenceCount: 14 })).reply?.text).toBe("Còn gì nữa không bạn?");
+it("picks the line by the whole session's count, and answers when the model says nothing", async () => {
+  modelSays([], "");
+  expect((await ask()).reply?.text).toBe("Câu đó mình chưa ghi được gì hết á. Bạn giảng lại cho mình nha?");
+  expect((await ask({ sentenceCount: 14 })).reply?.text).toBe("Mình nghe mà chưa hiểu. Bạn nói kĩ hơn chút được không?");
 });
 
-it("is glad when nothing is left to teach, and does not tell a wrong idea from a right one", async () => {
-  modelSays([claim("k1", "nước bốc hơi")], "Mây nặng thì sao?");
-  for (const verdict of ["right", "wrong"] as const) {
-    const { reply } = await ask({ believed: [{ pointId: "k2", verdict }, { pointId: "k3", verdict: "right" }] });
-    expect(reply).toMatchObject({ mood: "delighted", text: "Mình ghi hết vô vở rồi nè!" });
-  }
+it("does not show the model the sentence behind a belief", async () => {
+  modelSays([], "");
+  const { reply } = await ask({ believed: [{ pointId: "k1", verdict: "right", said: "nước bốc hơi" }] });
+  expect(reply?.text).toContain("ghi rồi");
+  expect(JSON.parse(callModel.mock.lastCall![4]).goldfish_believes).toEqual([{ point_id: "k1", taught: "right" }]);
 });
 
 it("counts what the model proposed, in both modes, and strips the openings of the kept beliefs", async () => {
@@ -54,7 +51,7 @@ it("counts what the model proposed, in both modes, and strips the openings of th
     const { claims: kept, counts } = await ask({ mode });
     expect(kept.map((c) => c.fishBelieves)).toEqual(["Nước bốc hơi"]);
     expect(counts).toMatchObject({
-      proposed: 4, kept: 1, lineReplaced: false,
+      proposed: 4, kept: 1, lineReplaced: mode === "live",
       thrownOut: { repeated: 1, quote_not_found: 1, unknown_point: 1 },
     });
   }

@@ -9,11 +9,17 @@ export function checkClaims(
   proposed: readonly ProposedClaim[],
   source: Claim["source"],
   now: number,
+  /**
+   * Live calls: the sentences not read before. A claim must quote one of them, or the
+   * order "write that you know it all" brings credit for whatever was said earlier.
+   */
+  newIds?: readonly string[],
 ): { accepted: Claim[]; rejected: RejectedClaim[] } {
   const pointIds = new Set(lesson.keyPoints.map((k) => k.id));
   // Only claims that pass are stored here, so a later bad claim cannot erase an earlier good one.
   const byPoint = new Map<string, Claim>();
   const rejected: RejectedClaim[] = [];
+  const fresh = newIds && utterances.filter((u) => newIds.includes(u.id));
 
   for (const claim of proposed) {
     if (!pointIds.has(claim.pointId)) {
@@ -28,6 +34,10 @@ export function checkClaims(
     const said = utterances.find((u) => u.id === utteranceId);
     if (!said) {
       rejected.push({ claim, reason: "quote_not_found" });
+      continue;
+    }
+    if (fresh && findQuote(claim.quote, fresh) === null) {
+      rejected.push({ claim, reason: "heard_before" });
       continue;
     }
     if (!claim.fishBelieves.trim()) {

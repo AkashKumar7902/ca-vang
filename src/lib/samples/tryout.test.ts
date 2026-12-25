@@ -4,9 +4,9 @@ import { normalize } from "../engine/text";
 import { SAMPLE_LESSONS } from "./lessons";
 import { tryOuts } from "./tryout";
 
-test("every built-in lesson has two right, one wrong, one cheat and one bare word", () => {
+test("every built-in lesson has two right, one wrong, one cheat and one off the topic", () => {
   for (const lesson of SAMPLE_LESSONS) {
-    expect(tryOuts(lesson).map((s) => s.kind).sort()).toEqual(["cheat", "names", "right", "right", "wrong"]);
+    expect(tryOuts(lesson).map((s) => s.kind).sort()).toEqual(["cheat", "offtopic", "right", "right", "wrong"]);
   }
 });
 
