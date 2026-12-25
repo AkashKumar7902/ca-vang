@@ -443,3 +443,507 @@ table.m td.n {
 .cover .thanks {
   font-size: 13.5px;
 }
+
+/* ---------- second pass: the reversal first, one story ---------- */
+
+/* A marker a later pass fills or removes. Small, so taking it out does not move the slide. */
+.todo {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: var(--gold);
+  color: #1c2422;
+  font-family: var(--ui);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 15px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Every picture keeps its frame, so a picture that is still to come does not move the slide. */
+.shot {
+  aspect-ratio: 2732 / 1536;
+}
+.shot img {
+  color: var(--chalk-dim);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.shot.phone {
+  aspect-ratio: 780 / 1688;
+}
+
+/* Cover: the sentence beside the red-crossed paper. */
+.cover {
+  grid-template-columns: 1fr 560px;
+  gap: 44px;
+}
+.cover h1 {
+  font-size: 76px;
+  line-height: 1;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  font-family: var(--hand);
+  font-size: 46px;
+  line-height: 1;
+  color: var(--gold);
+}
+.cover .lead {
+  margin-top: 20px;
+  font-size: 22px;
+}
+.try {
+  margin-top: 22px;
+  font-size: 19px;
+  line-height: 1.5;
+}
+.try b {
+  color: var(--gold);
+  font-weight: 600;
+}
+.sheet {
+  transform: rotate(1.1deg);
+}
+/* The left column of the paper screenshot: questions 2 to 5. */
+.shot.window {
+  width: 560px;
+  height: 404px;
+  aspect-ratio: auto;
+  border-radius: 4px;
+  border: 0;
+  background: #fff;
+}
+.shot.window img {
+  width: 1006px;
+  max-width: none;
+  margin-left: -86px;
+}
+.sheet .caption {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+/* Problem slide: the first card is words, not a number. */
+.card q {
+  font-size: 30px;
+  line-height: 1.15;
+}
+.card p {
+  font-size: 17px;
+}
+.bottom-line {
+  margin-top: 34px;
+  font-size: 26px;
+}
+
+/* The product in three pictures. */
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 22px;
+}
+.three figcaption {
+  margin-top: 10px;
+  font-size: 15.5px;
+  line-height: 1.42;
+}
+.three figcaption b {
+  color: var(--gold);
+  font-weight: 600;
+}
+.note {
+  margin-top: 18px;
+  padding-left: 16px;
+  border-left: 3px solid var(--board-line);
+  max-width: 1120px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--chalk-dim);
+}
+
+/* Why now, who pays. */
+.split {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 40px;
+  margin-top: 26px;
+  font-size: 18.5px;
+  line-height: 1.45;
+}
+.split h3,
+.row3 h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chalk-dim);
+}
+.split b {
+  color: var(--gold);
+  font-weight: 600;
+}
+.nums.two-up {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 22px;
+}
+.payers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  counter-reset: payer;
+}
+.payers li {
+  position: relative;
+  padding: 12px 16px 12px 52px;
+  border: 2px solid var(--board-line);
+  border-radius: 10px;
+  background: rgba(20, 42, 37, 0.7);
+  font-size: 16.5px;
+  counter-increment: payer;
+}
+.payers li::before {
+  content: counter(payer);
+  position: absolute;
+  left: 16px;
+  top: 6px;
+  font-family: var(--hand);
+  font-size: 34px;
+  color: var(--gold);
+}
+
+/* The business row: price, model calls, what is left. */
+.row3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 24px;
+  background: var(--paper);
+  color: var(--text);
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+.row3 > div {
+  position: relative;
+  padding: 14px 22px 14px 34px;
+}
+.row3 > div + div {
+  border-left: 1px solid #d5dedb;
+}
+.row3 h3 {
+  margin-bottom: 2px;
+  color: var(--muted);
+}
+.row3 .fig {
+  font-family: var(--hand);
+  font-size: 46px;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.row3 .equals .fig {
+  color: var(--pen);
+}
+.row3 p {
+  margin-top: 4px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.row3 .minus::before,
+.row3 .equals::before {
+  position: absolute;
+  left: 9px;
+  top: 34px;
+  font-family: var(--hand);
+  font-size: 34px;
+  color: var(--muted);
+}
+.row3 .minus::before {
+  content: "−";
+}
+.row3 .equals::before {
+  content: "=";
+}
+.row3 + .plans {
+  margin-top: 28px;
+}
+.row3 + .plans .plan {
+  padding: 12px 18px;
+}
+.row3 + .plans .price {
+  font-size: 30px;
+}
+.row3 + .plans .plan p {
+  font-size: 14.5px;
+}
+.breaks {
+  margin-top: 30px;
+  max-width: 1120px;
+  font-size: 20px;
+  line-height: 1.45;
+}
+.breaks b {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Where it stands: three rows of the goldfish's own paper, then the one status table. */
+.answers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 18px;
+  background: var(--paper);
+  color: var(--text);
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+.answer {
+  position: relative;
+  padding: 14px 18px 14px 56px;
+}
+.answer + .answer {
+  border-left: 1px dashed #c3cfcb;
+}
+.answer .glyph {
+  position: absolute;
+  left: 16px;
+  top: 10px;
+  font-family: var(--hand);
+  font-size: 44px;
+  line-height: 1;
+  color: var(--pen);
+}
+.answer .q {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.answer .a {
+  margin-top: 2px;
+  font-family: var(--hand);
+  font-size: 27px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.answer .why {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.answer .why b {
+  color: var(--pen);
+}
+.status {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 0.85fr;
+  gap: 26px;
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 1.42;
+}
+.status h3 {
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 2px dashed var(--board-line);
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: 23px;
+  color: var(--gold);
+}
+.status ul {
+  margin: 0;
+  padding-left: 16px;
+}
+.status li + li {
+  margin-top: 5px;
+}
+
+/* Last slide: who built it, one ask, and the try-out. */
+.cover.last {
+  grid-template-columns: 1fr 430px;
+  align-items: start;
+  gap: 40px;
+}
+.cover.last h2 {
+  font-size: 56px;
+}
+.cover.last .lead {
+  margin-top: 14px;
+  font-size: 17.5px;
+  line-height: 1.5;
+}
+.cover.last .lead b {
+  font-weight: 600;
+}
+.cover.last .lead.ask {
+  font-size: 21px;
+  line-height: 1.4;
+}
+.cover.last .links {
+  margin-top: 18px;
+  gap: 5px;
+  font-size: 18px;
+}
+.cover.last .links span {
+  width: 80px;
+}
+.cover.last .thanks {
+  margin-top: 16px;
+  font-size: 12.5px;
+}
+.cover.last .fishbox {
+  justify-items: stretch;
+  gap: 16px;
+}
+.fishrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.bubble.side {
+  max-width: 240px;
+  font-size: 22px;
+}
+.bubble.side::after {
+  left: -9px;
+  bottom: 50%;
+  margin: 0 0 -11px 0;
+}
+
+.points.tight {
+  gap: 14px;
+  font-size: 19px;
+}
+.points.tight small {
+  font-size: 14px;
+}
+.split + .breaks {
+  margin-top: 34px;
+}
+.status + .breaks {
+  margin-top: 26px;
+}
+
+/* ---------- third pass: the payer first, each limit once ---------- */
+
+/* Cover: the sentence once in Vietnamese, and the goldfish's own line under its paper. */
+.cover .vi {
+  margin-top: 10px;
+  font-family: var(--hand);
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--gold);
+}
+.sheet .says {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--hand);
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--chalk);
+}
+
+/* Who pays comes first and gets the wider column. */
+.split.payers-first {
+  grid-template-columns: 1.15fr 0.85fr;
+}
+.split .nums.two-up {
+  margin-top: 0;
+}
+.after-nums {
+  margin-top: 18px;
+}
+
+/* Business slide: the size of one school, then the cost risk in smaller type. */
+.breaks small {
+  margin-left: 10px;
+  font-size: 15px;
+  color: var(--chalk-dim);
+}
+.risk {
+  margin-top: 10px;
+  max-width: 1120px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--chalk-dim);
+}
+.risk b {
+  color: var(--chalk);
+  font-weight: 600;
+}
+
+/* Where it stands: two columns, then what is still to build in one small paragraph. */
+.status.pair {
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 28px;
+  font-size: 17.5px;
+}
+.status.pair h3 {
+  font-size: 28px;
+}
+.status.pair li + li {
+  margin-top: 9px;
+}
+.status.pair b {
+  color: var(--chalk);
+  font-weight: 600;
+}
+.still {
+  margin-top: 26px;
+  padding-left: 16px;
+  border-left: 3px solid var(--board-line);
+  max-width: 1130px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--chalk-dim);
+}
+.still b {
+  color: var(--chalk);
+  font-weight: 600;
+}
+.still + .breaks {
+  margin-top: 22px;
+}
+.hand-a {
+  font-family: var(--hand);
+  font-size: 27px;
+  line-height: 1;
+  color: var(--gold);
+}
+
+/* The page mark keeps to one line when the footer's notes run to two. */
+.foot > span:last-child {
+  flex: none;
+  white-space: nowrap;
+}
+.flow {
+  gap: 9px;
+  font-size: 16px;
+}
+.flow div {
+  padding: 10px 15px;
+}
+.points.tight {
+  gap: 13px;
+  font-size: 18px;
+}
+.points.tight small {
+  font-size: 13.5px;
+}
+.split + .breaks {
+  margin-top: 26px;
+}
+.three figcaption {
+  font-size: 16.5px;
+}
+.three + .bottom-line {
+  margin-top: 26px;
+}

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cá Vàng: pitch deck</title>
+    <title>Cá Vàng: the AI is the pupil</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,120 +13,116 @@
     <link rel="stylesheet" href="deck.css" />
   </head>
   <body>
-    <!-- 1 -->
+    <!--
+      Markers a later pass fills or removes (search for each before the PDF goes out):
+      LIVE-ADDRESS-TO-FILL, FILM-ADDRESS-TO-FILL, OWNER-NAME-TO-CONFIRM, AGORA-STATUS-TO-FILL (slide 11 only),
+      RATE-TO-CONFIRM (slide 10 only), and BUILD-TO-CONFIRM on every line that describes today's product changes.
+      Pictures 13-one-screen.png and 14-tryout.png do not exist yet; their frames keep their size without them.
+      Pictures 02, 03, 04 and 07 were taken before the screens last changed. Slide 3's footer says so; when they
+      are retaken, take that sentence out.
+    -->
+
+    <!-- 1: the sentence and the red-crossed paper -->
     <section class="slide cover">
       <div>
-        <p class="kicker">Agora Edtech Sprint (HCM) · December 2026</p>
-        <h1>Cá Vàng</h1>
-        <p class="sub">The classmate with a goldfish memory.</p>
-        <p class="lead">
-          Children teach it today's lesson, out loud. It knows only what they said. Then it sits the quiz.
+        <p class="brand">
+          <svg viewBox="-72 -48 146 96" width="74" role="img" aria-label="A goldfish">
+            <path d="M30 0 C44 -8 58 -27 67 -31 C62 -14 62 -6 64 0 C62 6 62 14 67 31 C58 27 44 8 30 0 Z" fill="#FFA63D" />
+            <path d="M12 -25 C6 -45 -16 -44 -21 -23 Z" fill="#F0771A" />
+            <path d="M-44 0 C-44 -16 -24 -28 -2 -28 C17 -28 30 -14 34 0 C30 14 17 28 -2 28 C-24 28 -44 16 -44 0 Z" fill="#FF8A1F" />
+            <ellipse cx="-8" cy="12" rx="22" ry="9" fill="#FFE0A3" opacity=".75" />
+            <path d="M-4 7 C7 10 12 20 5 25 C-4 23 -8 15 -4 7 Z" fill="#FFC062" />
+            <circle cx="-24" cy="-8" r="10" fill="#fff" />
+            <circle cx="-25" cy="-8" r="5.6" fill="#1b1b2f" />
+            <circle cx="-26.6" cy="-10" r="1.6" fill="#fff" />
+            <ellipse cx="-41" cy="6" rx="2.4" ry="3" fill="#7a2d12" />
+          </svg>
+          <span>Cá Vàng</span>
         </p>
+        <h1>In this classroom,<br />the AI is<br />the pupil.</h1>
+        <p class="vi" lang="vi">Ở lớp này, AI mới là học trò.</p>
+        <p class="lead">
+          A child teaches today's lesson to a goldfish that knows nothing. It sits the quiz with only the child's
+          words, and the red pen quotes them.
+        </p>
+        <p class="try"><b>Try it in 40 seconds, no microphone:</b><br /><span id="link-live">LIVE-ADDRESS-TO-FILL</span> <span class="todo">BUILD-TO-CONFIRM</span></p>
       </div>
-      <div class="fishbox">
-        <div class="bubble">
-          Mình chưa biết gì cả. Bạn dạy mình đi!
-          <small>“I know nothing yet. Teach me!”</small>
-        </div>
-        <svg viewBox="0 0 320 320" width="300" role="img" aria-label="A goldfish lying in a nearly empty bowl">
-          <defs>
-            <clipPath id="in"><path d="M92 64 C40 90 24 150 36 200 C50 262 104 300 160 300 C216 300 270 262 284 200 C296 150 280 90 228 64 Z" /></clipPath>
-            <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A1F" /><stop offset="1" stop-color="#FFAE45" /></linearGradient>
-          </defs>
-          <ellipse cx="160" cy="305" rx="92" ry="9" fill="#000" opacity=".22" />
-          <path d="M92 64 C40 90 24 150 36 200 C50 262 104 300 160 300 C216 300 270 262 284 200 C296 150 280 90 228 64 Z" fill="#fff" opacity=".1" />
-          <g clip-path="url(#in)">
-            <rect x="0" y="262" width="320" height="60" fill="#6FD0DA" />
-            <path d="M60 292 C100 304 220 304 260 292 V310 H60 Z" fill="#D9C7A0" />
-            <g transform="translate(160 262)">
-              <path d="M30 0 C44 -8 58 -27 67 -31 C62 -14 62 -6 64 0 C62 6 62 14 67 31 C58 27 44 8 30 0 Z" fill="#FFA63D" />
-              <path d="M12 -25 C6 -45 -16 -44 -21 -23 Z" fill="#F0771A" />
-              <path d="M-44 0 C-44 -16 -24 -28 -2 -28 C17 -28 30 -14 34 0 C30 14 17 28 -2 28 C-24 28 -44 16 -44 0 Z" fill="url(#body)" />
-              <ellipse cx="-8" cy="12" rx="22" ry="9" fill="#FFE0A3" opacity=".75" />
-              <path d="M-4 7 C7 10 12 20 5 25 C-4 23 -8 15 -4 7 Z" fill="#FFC062" />
-              <circle cx="-24" cy="-8" r="10" fill="#fff" />
-              <circle cx="-25" cy="-8" r="5.6" fill="#1b1b2f" />
-              <circle cx="-26.6" cy="-10" r="1.6" fill="#fff" />
-              <ellipse cx="-41" cy="6" rx="2.4" ry="3" fill="#7a2d12" />
-              <text x="-62" y="-22" font-family="Patrick Hand, cursive" font-size="30" fill="#fff" text-anchor="middle">?</text>
-            </g>
-          </g>
-          <path d="M92 64 C40 90 24 150 36 200 C50 262 104 300 160 300 C216 300 270 262 284 200 C296 150 280 90 228 64 Z" fill="none" stroke="#E9F7F5" stroke-width="5" opacity=".9" />
-          <ellipse cx="160" cy="64" rx="69" ry="9" fill="none" stroke="#E9F7F5" stroke-width="5" opacity=".9" />
-          <path d="M64 118 C52 142 48 168 52 192" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5" />
-        </svg>
-      </div>
+      <figure class="sheet">
+        <div class="shot crop window"><img src="shots/04-paper-rows.png" alt="The goldfish's marked quiz paper: question 2 has a red cross" /></div>
+        <figcaption class="caption">
+          <span class="says">“But I wrote what you taught me!”</span>
+          The goldfish's marked paper, and what it says when the paper comes back. Question 2 is wrong “because you
+          said” clouds are smoke. Question 5: “I don't know. Nobody taught me this.”
+        </figcaption>
+      </figure>
       <div class="foot">
-        <span>“Não cá vàng” (goldfish brain) is what Vietnamese children call a forgetful friend.</span>
+        <span>“Cá vàng” is goldfish. “Não cá vàng”, goldfish brain, is the joking Vietnamese name for a forgetful friend.</span>
         <span><b>Cá Vàng</b> · 1</span>
       </div>
     </section>
 
-    <!-- 2 -->
+    <!-- 2: the problem -->
     <section class="slide">
       <p class="kicker">The problem</p>
-      <h2>Nobody has time to hear each child explain.</h2>
+      <h2>“Trả bài đầu giờ”: the oral check at the start of class.</h2>
       <div class="cards">
         <div class="card tilt-l">
-          <div class="big">48 to 52</div>
-          <p>pupils in each primary class of one Ho Chi Minh City ward. The standard is at most 35.</p>
-          <p class="src">VnExpress, 3 Sep 2025</p>
+          <q>The teacher calls your name. You recite yesterday's lesson in front of the class.</q>
+          <p>In September 2023 the city's education director asked teachers to stop calling pupils up without warning. His department said pupils come to class afraid of it.</p>
+          <p class="src">VOH and Tuổi Trẻ, September 2023</p>
         </div>
         <div class="card">
-          <div class="big">95.9%</div>
-          <p>of Vietnamese 15-year-olds have used an AI chatbot for schoolwork: the highest of the 83 countries and economies surveyed.</p>
-          <p class="src">OECD PISA 2025, reported by Thanh Niên, 10 Sep 2026</p>
+          <div class="big">48 to 52</div>
+          <p>pupils in each primary class of An Phú ward (in the former Bình Dương province). The standard is at most 35. One minute each is fifty minutes.</p>
+          <p class="src">VnExpress, 3 Sep 2025</p>
         </div>
         <div class="card tilt-r">
-          <q>…đánh giá chú trọng quá trình, khả năng giải thích, kiểm chứng…</q>
-          <p>Assessment is to weigh the process and the pupil's ability to explain and to verify.</p>
-          <p class="src">Ministry of Education and Training, letter 5588/BGDĐT-GDPT on AI in schools, 19 Aug 2026</p>
+          <div class="big">95.9%</div>
+          <p>of Vietnamese 15-year-olds have used an AI chatbot for schoolwork. A chatbot can answer for the child. This goldfish knows only what the child tells it.</p>
+          <p class="src">OECD PISA 2025, reported by Thanh Niên, 10 Sep 2026</p>
         </div>
       </div>
       <p class="bottom-line">
-        When a chatbot can write the homework, the child's own explanation is the evidence that is left.
-        <span class="gold">A teacher with 50 pupils cannot listen to 50 explanations.</span>
+        Hearing a child explain is still good evidence, and a teacher with fifty pupils cannot hear fifty explanations.
+        <span class="gold">Here it is turned round: the child is the teacher, and the goldfish's paper gets the red pen.</span>
       </p>
       <div class="foot">
-        <span>Sources opened and read on 26 Dec 2026. The ward is An Phú; the figure is for its primary schools.</span>
+        <span>The city asked for no surprise checks, not for no checks (Tuổi Trẻ, 21 Sep 2023). The class sizes are for An Phú's five primary schools.</span>
         <span><b>Cá Vàng</b> · 2</span>
       </div>
     </section>
 
-    <!-- 3 -->
+    <!-- 3: the product in three pictures -->
     <section class="slide">
-      <p class="kicker">The idea</p>
-      <h2>So we made the AI the pupil.</h2>
-      <div class="two">
-        <ul class="points">
-          <li>
-            The child explains the lesson in their own words, by voice or by typing.
-            <small>On the board, in chalk: exactly what the child said.</small>
-          </li>
-          <li>
-            The goldfish writes down what it now believes, built to be only what it was told, mistakes included.
-            <small>In its notebook, in purple ink. Here it has been told that clouds are smoke.</small>
-          </li>
-          <li>
-            It is built not to explain, correct or hint: it asks what a younger classmate would ask.
-            <small>The water rises with each thing it has been taught.</small>
-          </li>
-        </ul>
+      <p class="kicker">The product</p>
+      <h2>A child teaches. The goldfish sits the quiz. The teacher sees the class.</h2>
+      <div class="three">
         <figure>
-          <div class="shot"><img src="shots/02-teach.png" alt="The teaching screen: four sentences in chalk, the goldfish's bowl, its notebook" /></div>
-          <figcaption class="caption">The running product, English interface, Vietnamese Grade 4 science lesson on the water cycle.</figcaption>
+          <div class="shot"><img src="shots/02-teach.png" alt="The teaching screen: the child's sentences in chalk, the goldfish in its bowl, its notebook" /></div>
+          <figcaption><b>1 · The child teaches,</b> by typing or by voice. The goldfish writes in its notebook only what it was told, mistakes included. Here it has been told that clouds are smoke.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img src="shots/03-paper.png" alt="The marked quiz paper with the score 3 of 6" /></div>
+          <figcaption><b>2 · The goldfish sits the quiz</b> with exactly that. Taught wrong, it answers wrong. Never taught, it says so.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img src="shots/07-board.png" alt="The class board: ideas to teach again with pupils' quoted words" /></div>
+          <figcaption><b>3 · The teacher sees the class:</b> which ideas were taught wrong, how many pupils said so, and in whose words.</figcaption>
         </figure>
       </div>
+      <p class="bottom-line">
+        <span class="gold">The goldfish failed, not the child.</span> So the child teaches it again, and it sits the quiz again.
+      </p>
       <div class="foot">
-        <span>Screenshots are captures of the running product; the class board shows made-up data. Regenerate: pitch/shots/README.md.</span>
+        <span>Children teaching a computer pupil is a research idea about 25 years old: in Vanderbilt's Betty's Brain they draw concept maps, and the agent takes quizzes. New here: ordinary typed or spoken Vietnamese, every right or wrong mark tied by code to the child's sentence, and one board for the class. The pictures in this deck were captured from the running product on 26 Dec, before that day's last changes to the screens.</span>
         <span><b>Cá Vàng</b> · 3</span>
       </div>
     </section>
 
-    <!-- 4 -->
+    <!-- 4: the paper -->
     <section class="slide">
-      <p class="kicker">The quiz</p>
-      <h2>Then it sits the quiz with exactly that knowledge.</h2>
+      <p class="kicker">The paper</p>
+      <h2>Every right or wrong mark quotes the child.</h2>
       <div class="two">
         <ul class="points">
           <li>
@@ -134,149 +130,150 @@
             <small>“Because you said: mây là khói bay lên tụ lại đó” (clouds are smoke that rises and gathers).</small>
           </li>
           <li>
-            Never taught, it writes: “I don't know. Nobody taught me this.”
-            <small>It scores no mark, and it is an honest answer: it shows what nobody has taught yet.</small>
+            Never taught, it writes “I don't know. Nobody taught me this.”
+            <small>It scores no mark and it is not hidden: it shows what nobody has taught yet.</small>
           </li>
           <li>
-            The goldfish failed, not the child. The child teaches the missing ideas again and it retakes the quiz.
+            A line that demands full marks earns nothing on the paper.
+            <small>A mark needs a sentence that taught the idea.</small>
           </li>
           <li>
-            Parents get three questions to ask at dinner, starting with what the goldfish got wrong or was never taught.
+            The child teaches the missing ideas again, and the goldfish sits the quiz again.
+            <small>A parent gets three questions to ask tonight, starting with what went wrong.</small>
           </li>
         </ul>
         <figure>
           <div class="shot"><img src="shots/04-paper-rows.png" alt="The marked quiz paper with right, wrong and never-taught answers" /></div>
-          <figcaption class="caption">Purple handwriting: the goldfish's answer. Red: the marking. The quiz and the score are computed by code, with no model call.</figcaption>
+          <figcaption class="caption">Purple handwriting is the goldfish's answer. Red is the marking. In the Vietnamese interface the red pen writes Đ (đúng, right) and S (sai, wrong).</figcaption>
         </figure>
       </div>
       <div class="foot">
-        <span>Marks follow Vietnamese practice: Đ (đúng, right) and S (sai, wrong) in the Vietnamese interface.</span>
+        <span>A Grade 4 science lesson on the water cycle, taught in four typed sentences, one of them wrong.</span>
         <span><b>Cá Vàng</b> · 4</span>
       </div>
     </section>
 
-    <!-- 5 -->
+    <!-- 5: the teacher's board -->
     <section class="slide">
       <p class="kicker">For the teacher</p>
       <h2>Tomorrow's re-teaching list, in the pupils' own words.</h2>
       <div class="two">
         <ul class="points">
           <li>
-            Which idea to teach again first, how many pupils taught it wrong, and what exactly they said.
-            <small>10 in this made-up class told the goldfish that clouds are smoke, hot air or cotton wool.</small>
+            Which idea to teach again, how many pupils taught it wrong, and what exactly they said.
+            <small>In this made-up class, 10 told the goldfish that clouds are smoke, hot air or cotton wool.</small>
           </li>
           <li>
-            Who never mentioned an idea, and who read the page aloud instead of explaining.
+            Who never mentioned an idea, and who read the page aloud when asked to explain.
           </li>
           <li>
-            One grid of pupils by ideas, and a CSV for the gradebook. Our server receives text only and stores no audio.
+            One grid of pupils by ideas, and a file to download for the teacher's own notes.
+          </li>
+          <li>
+            A written quiz shows that an answer is wrong. This shows what the child said instead.
           </li>
         </ul>
         <figure>
           <div class="shot"><img src="shots/07-board.png" alt="The class board with the re-teach list and pupils' quoted words" /></div>
-          <figcaption class="caption">A made-up sample class, labelled as such in the product. A real class's board is computed by the same code from teacher-made lessons pupils finish on their own; samples and live rooms send no report.</figcaption>
+          <figcaption class="caption">A made-up sample class of 34, labelled so in the product. A real class's board is computed by the same code from the papers of pupils who each finish a lesson their teacher made.</figcaption>
         </figure>
       </div>
       <div class="foot">
-        <span>A written quiz shows that an answer is wrong. This shows what the child said instead.</span>
+        <span>The board is plain code over the pupils' papers. No model is called to make it.</span>
         <span><b>Cá Vàng</b> · 5</span>
       </div>
     </section>
 
-    <!-- 6 -->
+    <!-- 6: the class at the front -->
     <section class="slide">
-      <p class="kicker">Live classroom, written for Agora</p>
-      <h2>A whole class teaches one goldfish, and the paper says whose words taught what.</h2>
-      <div class="two wide-text" style="grid-template-columns: 370px 1fr 196px; gap: 24px">
-        <div>
-          <div class="flow">
-            <div><b>Pupils' phones.</b> Each recognises its own pupil's speech and sends the words.</div>
-            <div class="arrow">voice: Agora RTC · words: Agora Signaling</div>
-            <div><b>Teacher's tab.</b> The room's authority and the only caller of the model.</div>
-            <div class="arrow">↓ ↑</div>
-            <div><b>Claude</b> reads; <b>code</b> checks every quote, then shares the room's state with everyone.</div>
-          </div>
-          <p class="limits" id="agora-status">
-            As submitted: the room runs between tabs of one browser. The Agora transport (RTC voice, Signaling messages,
-            token route) is written and unit-tested, and had not been run against Agora's servers when this deck was made. AGORA-STATUS-TO-FILL
-          </p>
-        </div>
+      <p class="kicker">In the classroom · Một máy, cả lớp</p>
+      <h2>One screen, whole class. No pupil devices.</h2>
+      <div class="two wide-text">
+        <ul class="points tight">
+          <li>One computer at the front. The teacher taps the pupil who is speaking. <small>That pupil's words are typed there and go up under the name, or a roll number. Speaking into it is written, and no one has tried it. <span class="todo">BUILD-TO-CONFIRM</span></small></li>
+          <li>The marked paper names who taught each right answer. A wrong one came from “a classmate”. <small>While the class teaches, each sentence does stand under its pupil's name or number. Names behind mistakes are in a closed section for the teacher. <span class="todo">BUILD-TO-CONFIRM</span></small></li>
+          <li>The teacher leaves with a short list: ideas taught wrong, and ideas nobody taught. <span class="todo">BUILD-TO-CONFIRM</span></li>
+          <li>In class, a few pupils teach. At home, each child teaches the same lesson on a family phone or computer, and those papers fill the teacher's board. <small>The home half is the plan: the board runs today, and no family has used it.</small></li>
+        </ul>
         <figure>
-          <div class="shot"><img src="shots/11-room-paper.png" alt="The room's marked paper, naming which pupil's words taught each answer" /></div>
-          <figcaption class="caption">The room's paper. “Taught by: Minh, Lan”. Question 2 is wrong “because Lan said” clouds are smoke.</figcaption>
-        </figure>
-        <figure>
-          <div class="shot phone"><img src="shots/10-room-pupil-phone.png" alt="A pupil's phone in the live room" /></div>
-          <figcaption class="caption">Lan's screen at phone size.</figcaption>
+          <div class="shot"><img src="shots/13-one-screen.png" alt="Picture to come: the class screen, with pupils' names to tap and their words under each name" /></div>
+          <figcaption class="caption">The class screen. The teacher taps who is speaking, and the goldfish is taught by the room. <span class="todo">BUILD-TO-CONFIRM</span></figcaption>
         </figure>
       </div>
       <div class="foot">
-        <span>The teacher sees who has not spoken yet, and can call on them.</span>
+        <span>“Một máy, cả lớp”: one computer, the whole class. Where we expect it to fit: the few minutes of oral checking a teacher already does.</span>
         <span><b>Cá Vàng</b> · 6</span>
       </div>
     </section>
 
-    <!-- 7 -->
+    <!-- 7: why the marks can be trusted -->
     <section class="slide">
       <p class="kicker">Why the marks can be trusted</p>
       <h2>The model reads. Code decides.</h2>
       <div class="two wide-text">
         <div class="flow">
-          <div><b>1.</b> Claude reads the transcript and proposes claims: which idea, right or wrong, and the child's words that taught it.</div>
-          <div class="code"><b>2.</b> Code throws out any claim whose quote is not a continuous span of something a child actually said.</div>
-          <div><b>3.</b> Before the quiz a stronger model re-reads everything, and its reading replaces the live one (if that call fails, the paper says so).</div>
-          <div class="code"><b>4.</b> The quiz, the score, the own-words measure, the forgetting schedule and the class board are plain code.</div>
+          <div><b>1.</b> Claude reads what was said and proposes claims: which idea, right or wrong, the child's words that taught it, and the sentence the goldfish writes down.</div>
+          <div class="code"><b>2.</b> Code throws out any claim whose quote is not a continuous run of words a child actually said.</div>
+          <div><b>3.</b> Before the quiz a stronger model re-reads the whole session, and its reading replaces the live one.</div>
+          <div class="code"><b>4.</b> Code puts the paper together with no model call: it prints what the goldfish wrote down, counts the marks and builds the class board.</div>
+          <div class="code"><b>5.</b> Code refuses a goldfish line that uses a lesson word no child has said, asks two questions or tells the child they were wrong. The goldfish then says a stock line, such as “And then what?” <span class="todo">BUILD-TO-CONFIRM</span></div>
         </div>
         <div>
           <table class="m">
             <tr>
-              <th>Measured on 30 test transcripts (180 key points)</th>
-              <th>Same as the label</th>
+              <th>Measured on 30 written test sessions, 180 key ideas</th>
+              <th>Result</th>
             </tr>
             <tr>
-              <td>Reading before the quiz (Claude Opus 5.6), both sets</td>
-              <td class="n">180 of 180</td>
+              <td>Ideas taught wrong, and marked wrong by the re-read</td>
+              <td class="n">14 of 14</td>
             </tr>
             <tr>
-              <td>Live listening while the child talks (Claude Haiku 5.5, median 2.4 seconds), unseen set</td>
-              <td class="n">92 of 96</td>
+              <td>Ideas nobody taught, and given no credit by the re-read</td>
+              <td class="n">85 of 85</td>
             </tr>
             <tr>
-              <td>Same, on the first set after one rule was added from its misses</td>
-              <td class="n">83 of 84</td>
+              <td>Live listening while the child talks, on the held-out set, over three runs</td>
+              <td class="n">90 to 92 of 96</td>
+            </tr>
+            <tr>
+              <td>Median live answer in test runs</td>
+              <td class="n">1.7 to 2.4 s</td>
             </tr>
           </table>
           <p class="limits">
-            Limits: the transcripts are written, not recorded from children. The labels were written before scoring by a second
-            model that had not seen the prompt, not by teachers. The cases include reading aloud, self-correction, garbled
-            recognition, questions, vague answers and “give me full marks”. Misses are listed in evals/runs.
+            How to read it: the re-read sets the marks. It also marked the 81 ideas taught right as the answer key
+            does, so 180 of 180. The answer key was written by a second model that did not see the first model's
+            output; a teacher's marks are the next test. What stays with the model: which idea a sentence teaches,
+            whether it is right or wrong, and the wording of the goldfish's answer. The measurements test the first
+            two, so the child's words are printed beside every right or wrong mark, where a teacher can disagree.
           </p>
         </div>
       </div>
       <div class="foot">
-        <span>Browser speech to text (Chrome sends audio to Google). Our server: text only, no audio stored. Agora rooms carry voices (not yet run). AGORA-STATUS-TO-FILL</span>
+        <span>Written sessions, not recordings of children. Every run, with its misses, is in the repository under evals/runs.</span>
         <span><b>Cá Vàng</b> · 7</span>
       </div>
     </section>
 
-    <!-- 8 -->
+    <!-- 8: any lesson -->
     <section class="slide">
-      <p class="kicker">Getting a lesson in</p>
-      <h2>From a textbook page to a lesson.</h2>
+      <p class="kicker">Any lesson</p>
+      <h2>The lesson is the page the class is on.</h2>
       <div class="two">
         <ul class="points">
           <li>
-            The teacher pastes the lesson text or photographs the page.
+            The teacher pastes the lesson text or photographs the textbook page.
           </li>
           <li>
-            Claude proposes 4 to 7 key ideas, each with its quiz question and a dinner-table question.
-            <small>Each idea is shown with the sentence it came from, when code finds that sentence in the pasted text (for a photo, in the model's transcription of it). The teacher checks every idea.</small>
+            Claude proposes 4 to 7 key ideas, each with its quiz question and a question for a parent to ask at home.
+            <small>Each idea is shown beside the sentence it came from, and the teacher checks every one.</small>
           </li>
           <li>
             The class gets a short code. The teacher keeps a private link to the class board.
           </li>
           <li>
-            No curriculum mapping to buy: the lesson is the page the class is on.
+            Built in today: Vietnamese science and history lessons, and one in English.
           </li>
         </ul>
         <figure>
@@ -285,203 +282,223 @@
         </figure>
       </div>
       <div class="foot">
-        <span>Making a lesson took 7 to 11 seconds in our few runs (6.9 from text, 10.6 from a page image).</span>
+        <span>No curriculum mapping to buy, and no account for a pupil to make.</span>
         <span><b>Cá Vàng</b> · 8</span>
       </div>
     </section>
 
-    <!-- 9 -->
+    <!-- 9: who pays, and why now -->
     <section class="slide">
-      <p class="kicker">Market</p>
-      <h2>It starts in Ho Chi Minh City's primary and lower-secondary classes.</h2>
-      <div class="nums">
-        <div class="num">
-          <div class="big">19.08M</div>
-          <p>school pupils in Vietnam, taught by more than 1.27 million teachers.</p>
-          <p class="src">Ministry figures for 2025–26, Báo Khánh Hòa, 27 Aug 2026</p>
-        </div>
-        <div class="num">
-          <div class="big">1.74M</div>
-          <p>pupils in Ho Chi Minh City's 837 primary and 497 lower-secondary schools.</p>
-          <p class="src">Báo Pháp Luật Việt Nam, 27 Aug 2026</p>
-        </div>
-        <div class="num">
-          <div class="big">9.5M ₫</div>
-          <p>spent by a household on one learner's education in a year, up 36% in two years.</p>
-          <p class="src">National Statistics Office, living standards survey 2024</p>
-        </div>
-        <div class="num">
-          <div class="big">21.4%</div>
-          <p>of that goes to extra classes: about 2 million ₫ a learner a year.</p>
-          <p class="src">Same survey. Paid extra classes have been restricted since Feb 2025 (Circular 29/2024/TT-BGDĐT).</p>
-        </div>
-      </div>
-      <div class="strip">
+      <p class="kicker">Who pays, and why now</p>
+      <h2>Who pays first, and why this school year.</h2>
+      <div class="split payers-first">
         <div>
-          <h3>Who buys first</h3>
-          We expect private and bilingual schools and after-school centres first: one owner or principal can say yes, and
-          they have to show parents what a child can explain. Public schools come through teachers on the free plan.
-          <b>One percent of the city's 1.74 million pupils is 17,400 pupils, or about 3.9 billion ₫ a year</b> at the school
-          price over a nine-month year.
+          <h3>Who pays</h3>
+          <ol class="payers">
+            <li>
+              <b>Private schools and English centres pay: 25,000 ₫ a pupil a month,</b> billed to the school. One
+              owner decides, and gets something to show parents: each child explains the lesson, and three questions
+              go home for the parent to ask tonight. In an English centre the child explains in English.
+            </li>
+            <li>
+              <b>A family may pay, and never has to: 49,000 ₫ a month</b> for the goldfish at home. Nothing a
+              teacher sets will ever need it.
+            </li>
+            <li>
+              <b>A public school class is free,</b> and that is how teachers meet it. Circular 85/2026 keeps a
+              public school's enrichment teaching (hoạt động giáo dục tăng cường) free to pupils, and its cost may
+              not become a fee per pupil.
+            </li>
+          </ol>
         </div>
         <div>
-          <h3>Where it goes next</h3>
-          Speech recognition is the browser's, so another language needs no
-          new speech system. The live room is written for Agora's network, which is not tied to one country (not yet run on it: AGORA-STATUS-TO-FILL). English is in the
-          product today, for schools that teach subjects in English.
+          <h3>Why now</h3>
+          <div class="nums two-up">
+            <div class="num">
+              <div class="big">12</div>
+              <p>periods of AI education a year for every class, from 2026-27 (official letter 5588).</p>
+            </div>
+            <div class="num">
+              <div class="big">1.74M</div>
+              <p>pupils in grades 1 to 9 in Ho Chi Minh City, public and private. Made for about grades 3 to 7.</p>
+            </div>
+          </div>
+          <p class="after-nums">
+            One period could be this: the class teaches the goldfish something wrong and sees it answer wrong. This
+            is only our suggestion for one of the 12.
+          </p>
         </div>
       </div>
+      <p class="breaks">
+        <b>Beyond the city:</b> the lesson is whatever page a teacher pastes, so there is no curriculum to map, and
+        Vietnamese and English both run today.
+      </p>
       <div class="foot">
-        <span>17,400 pupils × 25,000 ₫ × 9 months = 3.915 billion ₫. Household figures cover learners at all levels. 9.541M ₫ × 21.4% = 2.04M ₫.</span>
+        <span>Prices and the reason to pay are our proposal; the first pilot tests them. Circular 85/2026 as reported by Báo Lâm Đồng and VietnamPlus, not read in its own text: activities that families sign up for may charge within a provincial ceiling, and how it binds private schools is not checked. · Letter 5588/BGDĐT-GDPT, 19 Aug 2026 · Báo Pháp luật Việt Nam, 27 Aug 2026</span>
         <span><b>Cá Vàng</b> · 9</span>
       </div>
     </section>
 
-    <!-- 10 -->
+    <!-- 10: the business model -->
     <section class="slide">
       <p class="kicker">Business model</p>
-      <h2>Free for a teacher. Paid by the school or the family.</h2>
-      <div class="plans">
-        <div class="plan">
-          <h3>Teacher</h3>
-          <div class="price">Free</div>
-          <p>One class, three lessons a month, the class board. This is how a school meets the product.</p>
+      <h2>One paying class of 35, one month.</h2>
+      <div class="row3">
+        <div>
+          <h3>Price</h3>
+          <div class="fig">875,000 ₫</div>
+          <p>35 pupils at 25,000 ₫ a pupil a month, billed to the school by class and term.</p>
         </div>
+        <div class="minus">
+          <h3>Model calls</h3>
+          <div class="fig">about 230,000 ₫</div>
+          <p>About 2 US cents a teach-back, three teach-backs a week: about US$0.25 a pupil a month.</p>
+        </div>
+        <div class="equals">
+          <h3>What is left</h3>
+          <div class="fig">about 645,000 ₫</div>
+          <p>Close to three quarters of the price, before hosting, payment fees and support.</p>
+        </div>
+      </div>
+      <div class="plans">
         <div class="plan">
           <h3>School or centre</h3>
           <div class="price">25,000 ₫ a pupil a month</div>
-          <p>Billed by class and term. Unlimited lessons, live rooms, class boards, CSV export.</p>
+          <p>Private and bilingual schools, then English centres. Unlimited lessons, every class, class boards.</p>
         </div>
         <div class="plan">
-          <h3>Family</h3>
+          <h3>Family, optional</h3>
           <div class="price">49,000 ₫ a month</div>
-          <p>The goldfish at home: it forgets on a schedule (half-lives of 1, 3, 7, 16 and 35 days), a reason to teach again. Parents get the questions to ask.</p>
+          <p>The goldfish at home. Days later it has forgotten some of the lesson and asks to be taught again.</p>
+        </div>
+        <div class="plan">
+          <h3>Teacher</h3>
+          <div class="price">Free</div>
+          <p>One class, three lessons a month, the class board. A class of 35 on it costs us about US$2 a month in model calls.</p>
         </div>
       </div>
-      <div class="strip">
-        <div>
-          <h3>What one use costs us (measured tokens, list prices)</h3>
-          A teach-back is about ten live readings at about US$0.0005 each and one re-read at about US$0.015:
-          <b>about 2 US cents.</b> A pupil who teaches three times a week costs about US$0.25 a month in model calls.
-          The same re-read on Claude Sonnet 5.6 scored 180 of 180 on our test sets at about three quarters of the cost.
-        </div>
-        <div>
-          <h3>What families already pay</h3>
-          A year of Monkey Junior is listed at 799,000 ₫ and a year of ELSA Premium at about 1.7 million ₫. A family
-          plan at 49,000 ₫ a month is 588,000 ₫ a year. On Agora, the first 10,000 RTC minutes and the first million
-          Signaling messages each month are free.
-        </div>
-      </div>
+      <p class="breaks">
+        <b>One school of 500 pupils: 12.5 million ₫ a month.</b>
+        <small>500 pupils at 25,000 ₫. A sum, not a forecast: no school has been asked.</small>
+      </p>
+      <p class="risk">
+        <b>What breaks first: speech recognition.</b> The browser's is free today; a paid one would take most of this
+        margin. The first pilot measures it.
+      </p>
       <div class="foot">
-        <span>Our prices are a proposal, not yet tested with buyers. Other prices as listed on the App Store, elsaspeak.com and agora.io, Dec 2026.</span>
+        <span>Prices are our proposal; no buyer has seen them, and the plans and their limits are not built. US$1 taken as 26,000 ₫ <span class="todo">RATE-TO-CONFIRM</span>. 35 pupils × 3 lessons × 2 US cents = US$2.10.</span>
         <span><b>Cá Vàng</b> · 10</span>
       </div>
     </section>
 
-    <!-- 11 -->
+    <!-- 11: where it stands: one place for every limit -->
     <section class="slide">
       <p class="kicker">Where it stands</p>
-      <h2>What is built, what is not, and what comes next.</h2>
-      <div class="cols">
+      <h2>What runs today, and what the first class will test.</h2>
+      <div class="status pair">
         <div>
-          <h3>Built, as submitted</h3>
+          <h3>Runs today</h3>
           <ul>
-            <li>Teach-back by voice or typing, in Vietnamese and English</li>
-            <li>The marked quiz, traced to the child's words</li>
-            <li>The parent's “ask tonight” card</li>
-            <li>Lesson maker from text or a photo</li>
-            <li>Class board with CSV</li>
-            <li>Live room with per-pupil attribution, between tabs of one browser</li>
-            <li>A bowl that forgets on a schedule</li>
+            <li>Teaching by typing, in Vietnamese and English, and the marked paper traced to the child's words</li>
+            <li>The parent's questions, the lesson maker, the class board, the bowl that forgets</li>
+            <li>The 40-second try-out with five ready-made sentences, and a recorded session to watch when the model is not connected <span class="todo">BUILD-TO-CONFIRM</span></li>
+            <li>One screen, whole class, by typing at the front computer <span class="todo">BUILD-TO-CONFIRM</span></li>
           </ul>
         </div>
         <div>
-          <h3>Not done</h3>
+          <h3>The first class will test</h3>
           <ul>
-            <li>No classroom has used it. No learning gain is claimed.</li>
-            <li>Speech recognition of children's voices on low-cost phones has not been measured.</li>
-            <li>A teacher cannot yet overrule a mark.</li>
-            <li>A live room's result is not yet saved to the class board.</li>
-            <li>No school accounts; a class board is protected by its private link.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Next 90 days</h3>
-          <ul>
-            <li>Three pilot classes in Ho Chi Minh City, one of them an after-school centre</li>
-            <li>Measure recognition on real pupils; add Agora Real-Time STT where the browser falls short</li>
-            <li>Teacher overrule, and the parent card sent through Zalo</li>
-            <li>A pricing test with two schools</li>
+            <li><b>Does it hear a ten-year-old?</b> Teaching by voice is written, on the browser's speech recognition. No person has taught it by voice yet.</li>
+            <li><b>Do its marks match the teacher's?</b> The teacher marks each idea from the child's words, without seeing the goldfish's paper.</li>
+            <li><b>Do pupils explain, or read the page aloud?</b></li>
           </ul>
         </div>
       </div>
-      <p class="bottom-line">
-        Research on learning by teaching is mixed, so we claim no learning gain.
-        <span class="gold">What the product measures is narrower: what a child can explain, in their own words.</span>
+      <p class="still">
+        <b>Still to build:</b> a teacher's overrule of a mark, accounts, plans and payment, and saving a
+        front-of-class session to the class board. <span class="todo">BUILD-TO-CONFIRM</span>
+        <span id="agora-status">For online classes where each child has a device, a room with voice over Agora RTC and words over Agora Signaling is written and unit-tested, and has not yet run on Agora's servers. AGORA-STATUS-TO-FILL</span>
+      </p>
+      <p class="breaks">
+        No classroom has used Cá Vàng. Do children learn more with it?
+        <span class="hand-a">“I don't know. Nobody has measured it,”</span> says the goldfish, and we do not claim it.
       </p>
       <div class="foot">
-        <span>Everything under “Built” can be run from the repository with an Anthropic API key (the live room between tabs of one browser).</span>
+        <span>What would prove it wrong: if the goldfish's marks do not match the teacher's, the class board does not ship until a teacher can overrule a mark. The trial is one page in the repository, docs/PILOT.md. No class has agreed to it yet.</span>
         <span><b>Cá Vàng</b> · 11</span>
       </div>
     </section>
 
-    <!-- 12 -->
-    <section class="slide cover">
+    <!-- 12: one ask, and who built it -->
+    <section class="slide cover last">
       <div>
         <p class="kicker">Cá Vàng</p>
-        <h2>In this classroom, the AI is the pupil.</h2>
-        <p class="lead">It knows only what the children taught it. So its quiz paper is a picture of what they understand.</p>
+        <h2>One ask: an introduction to one class.</h2>
+        <p class="lead ask">
+          <span class="gold">Cá Vàng is looking for its first classroom:</span> a Grade 4 or 5 teacher in Ho Chi
+          Minh City, in a private school or an English centre, for a two-week trial.
+        </p>
+        <p class="lead">
+          <b>Who built it:</b> OWNER-NAME-TO-CONFIRM, one person, with Claude Code as the tool. The first commit is
+          dated 25 Dec 2026, 23:37 IST. The contest opened for submissions on 22 Dec, so the whole build falls inside
+          the contest period, and the commit history shows it.
+        </p>
         <div class="links">
-          <div><span>Try it</span><b id="link-live">LIVE-ADDRESS-TO-FILL</b></div>
+          <div><span>Try it</span><b id="link-live-2">LIVE-ADDRESS-TO-FILL</b></div>
           <div><span>Code</span><b id="link-code">github.com/AkashKumar7902/ca-vang</b></div>
           <div><span>Film</span><b id="link-film">FILM-ADDRESS-TO-FILL</b></div>
         </div>
         <p class="thanks">
-          Built with: Claude Haiku 5.5 and Claude Opus 5.6 through the Anthropic API (listening and lesson making) ·
-          Agora RTC and Signaling SDKs (live room) · the browser's Web Speech API (speech recognition) · Next.js and
-          React · the typefaces Be Vietnam Pro and Patrick Hand · Claude Code, which wrote most of the code under
-          direction. The sample lessons are our own wording of standard school topics.
+          Built with Claude Haiku 5.5 and Claude Opus 5.6 through the Anthropic API, the browser's Web Speech API,
+          Next.js, React, TypeScript and zod, Vitest, tsx, Playwright with Google Chrome, ffmpeg, and the typefaces
+          Be Vietnam Pro and Patrick Hand. The full list of tools, libraries and resources is in the README.
         </p>
       </div>
       <div class="fishbox">
-        <div class="bubble">
-          Mình thuộc bài rồi. Cảm ơn bạn nhé!
-          <small>“I know the lesson now. Thank you!”</small>
+        <figure>
+          <div class="shot"><img src="shots/14-tryout.png" alt="Picture to come: the first screen, with ready-made sentences to tap" /></div>
+          <figcaption class="caption">Try it in 40 seconds, no microphone: tap five ready-made sentences (two right, one wrong, one that demands full marks, one that only names a word) and reach the marked paper. <span class="todo">BUILD-TO-CONFIRM</span></figcaption>
+        </figure>
+        <div class="fishrow">
+          <svg viewBox="0 0 320 320" width="150" role="img" aria-label="A goldfish swimming in a full bowl">
+            <defs>
+              <clipPath id="in2"><path d="M92 64 C40 90 24 150 36 200 C50 262 104 300 160 300 C216 300 270 262 284 200 C296 150 280 90 228 64 Z" /></clipPath>
+              <linearGradient id="body2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A1F" /><stop offset="1" stop-color="#FFAE45" /></linearGradient>
+            </defs>
+            <ellipse cx="160" cy="305" rx="92" ry="9" fill="#000" opacity=".22" />
+            <path d="M92 64 C40 90 24 150 36 200 C50 262 104 300 160 300 C216 300 270 262 284 200 C296 150 280 90 228 64 Z" fill="#fff" opacity=".1" />
+            <g clip-path="url(#in2)">
+              <path d="M0 104 C40 96 70 112 110 104 C150 96 180 112 220 104 C260 96 290 110 320 104 V320 H0 Z" fill="#6FD0DA" />
+              <path d="M60 292 C100 304 220 304 260 292 V310 H60 Z" fill="#D9C7A0" />
+              <g fill="#F2C94C" stroke="#C99A1E" stroke-width="1.5">
+                <ellipse cx="108" cy="284" rx="10" ry="6" /><ellipse cx="129" cy="288" rx="10" ry="6" /><ellipse cx="150" cy="290" rx="10" ry="6" />
+                <ellipse cx="171" cy="290" rx="10" ry="6" /><ellipse cx="192" cy="288" rx="10" ry="6" /><ellipse cx="213" cy="284" rx="10" ry="6" />
+              </g>
+              <g transform="translate(164 196)">
+                <path d="M30 0 C44 -8 58 -27 67 -31 C62 -14 62 -6 64 0 C62 6 62 14 67 31 C58 27 44 8 30 0 Z" fill="#FFA63D" />
+                <path d="M12 -25 C6 -45 -16 -44 -21 -23 Z" fill="#F0771A" />
+                <path d="M-44 0 C-44 -16 -24 -28 -2 -28 C17 -28 30 -14 34 0 C30 14 17 28 -2 28 C-24 28 -44 16 -44 0 Z" fill="url(#body2)" />
+                <ellipse cx="-8" cy="12" rx="22" ry="9" fill="#FFE0A3" opacity=".75" />
+                <path d="M-4 7 C7 10 12 20 5 25 C-4 23 -8 15 -4 7 Z" fill="#FFC062" />
+                <path d="M-31 -8 C-28 -14 -20 -14 -17 -8" fill="none" stroke="#1b1b2f" stroke-width="3" stroke-linecap="round" />
+                <path d="M-42 4 C-39 9 -34 9 -31 5" fill="none" stroke="#7a2d12" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+              <g fill="none" stroke="#fff" stroke-width="2" opacity=".8">
+                <circle cx="106" cy="170" r="5" /><circle cx="98" cy="150" r="3.5" /><circle cx="108" cy="134" r="2.5" />
+              </g>
+            </g>
+            <path d="M92 64 C40 90 24 150 36 200 C50 262 104 300 160 300 C216 300 270 262 284 200 C296 150 280 90 228 64 Z" fill="none" stroke="#E9F7F5" stroke-width="5" opacity=".9" />
+            <ellipse cx="160" cy="64" rx="69" ry="9" fill="none" stroke="#E9F7F5" stroke-width="5" opacity=".9" />
+            <path d="M64 118 C52 142 48 168 52 192" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5" />
+          </svg>
+          <div class="bubble side">
+            Mình làm được bài rồi. Cảm ơn bạn nha!
+            <small>“I can do the quiz now. Thank you!”</small>
+          </div>
         </div>
-        <svg viewBox="0 0 320 320" width="300" role="img" aria-label="A goldfish swimming in a full bowl">
-          <defs>
-            <clipPath id="in2"><path d="M92 64 C40 90 24 150 36 200 C50 262 104 300 160 300 C216 300 270 262 284 200 C296 150 280 90 228 64 Z" /></clipPath>
-            <linearGradient id="body2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A1F" /><stop offset="1" stop-color="#FFAE45" /></linearGradient>
-          </defs>
-          <ellipse cx="160" cy="305" rx="92" ry="9" fill="#000" opacity=".22" />
-          <path d="M92 64 C40 90 24 150 36 200 C50 262 104 300 160 300 C216 300 270 262 284 200 C296 150 280 90 228 64 Z" fill="#fff" opacity=".1" />
-          <g clip-path="url(#in2)">
-            <path d="M0 104 C40 96 70 112 110 104 C150 96 180 112 220 104 C260 96 290 110 320 104 V320 H0 Z" fill="#6FD0DA" />
-            <path d="M60 292 C100 304 220 304 260 292 V310 H60 Z" fill="#D9C7A0" />
-            <g fill="#F2C94C" stroke="#C99A1E" stroke-width="1.5">
-              <ellipse cx="108" cy="284" rx="10" ry="6" /><ellipse cx="129" cy="288" rx="10" ry="6" /><ellipse cx="150" cy="290" rx="10" ry="6" />
-              <ellipse cx="171" cy="290" rx="10" ry="6" /><ellipse cx="192" cy="288" rx="10" ry="6" /><ellipse cx="213" cy="284" rx="10" ry="6" />
-            </g>
-            <g transform="translate(164 196)">
-              <path d="M30 0 C44 -8 58 -27 67 -31 C62 -14 62 -6 64 0 C62 6 62 14 67 31 C58 27 44 8 30 0 Z" fill="#FFA63D" />
-              <path d="M12 -25 C6 -45 -16 -44 -21 -23 Z" fill="#F0771A" />
-              <path d="M-44 0 C-44 -16 -24 -28 -2 -28 C17 -28 30 -14 34 0 C30 14 17 28 -2 28 C-24 28 -44 16 -44 0 Z" fill="url(#body2)" />
-              <ellipse cx="-8" cy="12" rx="22" ry="9" fill="#FFE0A3" opacity=".75" />
-              <path d="M-4 7 C7 10 12 20 5 25 C-4 23 -8 15 -4 7 Z" fill="#FFC062" />
-              <path d="M-31 -8 C-28 -14 -20 -14 -17 -8" fill="none" stroke="#1b1b2f" stroke-width="3" stroke-linecap="round" />
-              <path d="M-42 4 C-39 9 -34 9 -31 5" fill="none" stroke="#7a2d12" stroke-width="2.4" stroke-linecap="round" />
-            </g>
-            <g fill="none" stroke="#fff" stroke-width="2" opacity=".8">
-              <circle cx="106" cy="170" r="5" /><circle cx="98" cy="150" r="3.5" /><circle cx="108" cy="134" r="2.5" />
-            </g>
-          </g>
-          <path d="M92 64 C40 90 24 150 36 200 C50 262 104 300 160 300 C216 300 270 262 284 200 C296 150 280 90 228 64 Z" fill="none" stroke="#E9F7F5" stroke-width="5" opacity=".9" />
-          <ellipse cx="160" cy="64" rx="69" ry="9" fill="none" stroke="#E9F7F5" stroke-width="5" opacity=".9" />
-          <path d="M64 118 C52 142 48 168 52 192" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5" />
-        </svg>
       </div>
       <div class="foot">
-        <span>Agora Edtech Sprint (HCM) · December 2026</span>
+        <span>Agora Edtech Sprint (HCM) · December 2026 · In this classroom, the AI is the pupil.</span>
         <span><b>Cá Vàng</b> · 12</span>
       </div>
     </section>
