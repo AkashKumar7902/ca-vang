@@ -44,6 +44,9 @@ next-env.d.ts
 /.data/
 /pitch/.preview/
 
+# screenshots taken by scripts/look
+/.look/
+
 # the demo film: large, rebuilt by scripts/film
 /film/*
 !/film/README.md

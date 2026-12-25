@@ -1,5 +1,5 @@
 // What a live room needs from a network. Drivers: broadcast.ts (tabs of one
-// browser), agora.ts (written by the coordinator).
+// browser), agora.ts (words and room messages over Agora Signaling, voice over Agora RTC).
 //
 // Rules for a driver:
 // - Making one touches no browser API, so it can be made while rendering:

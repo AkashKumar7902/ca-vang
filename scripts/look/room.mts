@@ -2,9 +2,11 @@
 // three tabs of ONE browser profile (that is all BroadcastChannel can link).
 //   npx tsx scripts/look/room.mts [--base http://localhost:3457] [--out dir] [--lang vi] [--no-model]
 // Makes real model calls: about 5 live ones and two quizzes. --no-model stops
-// before anyone speaks. For looking at the screens, not a test.
+// before anyone speaks. For looking at the screens, not a test. Without --out the
+// pictures go to .look/room/, which git ignores.
 import { chromium, type Page } from "playwright-core";
 import { mkdirSync } from "node:fs";
+import path from "node:path";
 
 const args = process.argv.slice(2);
 const flag = (name: string, fallback: string) => {
@@ -12,7 +14,7 @@ const flag = (name: string, fallback: string) => {
   return i >= 0 ? args[i + 1] : fallback;
 };
 const base = flag("--base", "http://localhost:3457");
-const out = flag("--out", "/tmp/claude-1000/s/277562476799/scratchpad/shots-room");
+const out = flag("--out", path.resolve(import.meta.dirname, "../../.look/room"));
 const lang = flag("--lang", "vi");
 const lesson = `${base}/room/NUOC-1001`;
 mkdirSync(out, { recursive: true });
@@ -123,7 +125,7 @@ try {
     await shoot("one");
     await say(lan, "mây là khói bay lên");
     await say(minh, "mấy hạt nước trong mây to lên nặng quá thì rớt xuống thành mưa");
-    await say(lan, "mưa xong nước chảy ra sông ra biển với ngấm xuống đất nữa");
+    await say(lan, "nước mưa thì chảy ra sông ra biển á còn một ít thì thấm xuống đất");
     await teacher.waitForTimeout(800);
     await shoot("four");
 

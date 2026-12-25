@@ -2,7 +2,7 @@
 // the child: a line is chosen here from what just happened to the notebook, and the
 // only lesson words in it are the child's own, quoted.
 import type { Claim, FishReply, Lang, ListenRequest } from "../types";
-import { repeats } from "./mouth";
+import { repeats } from "./repeats";
 import { takesBack } from "./takeback";
 import { normalize } from "./text";
 

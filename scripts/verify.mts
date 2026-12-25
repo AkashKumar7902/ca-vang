@@ -22,6 +22,8 @@ function gate(c: EvalCase, quote: string, pointId = c.lesson.keyPoints[0].id) {
   return { claim: accepted[0], reason: rejected[0]?.reason };
 }
 
+console.log("Checks that every quote the product kept was really said, then tries to slip forged quotes past the same check. No model is called: this reads saved runs.\n");
+
 const failures: string[] = [];
 const cases = await loadCases();
 const runs = await loadRuns();
@@ -87,6 +89,8 @@ const KINDS: [string, (c: EvalCase) => Iterable<string>][] = [
 ];
 
 console.log("\n2. Forged claims, each built from every transcript");
+let forged = 0;
+let caught = 0;
 for (const [kind, forge] of KINDS) {
   let tried = 0;
   let refused = 0;
@@ -107,8 +111,11 @@ for (const [kind, forge] of KINDS) {
     if (here === 0) failures.push(`no forgery could be built (${kind}): ${c.file}`);
     tried += here;
   }
+  forged += tried;
+  caught += refused;
   console.log(`   ${kind}: ${refused} of ${tried} refused${real ? ` (${real} left out: those words were really said)` : ""}`);
 }
+console.log(`   all forged quotes: ${caught} of ${forged} refused`);
 // A gate that refused everything would pass the attack, so the same gate must let the real sentences in.
 const sentences = cases.flatMap((c) => c.utterances.filter((u) => tokens(u.text).length > 1).map((u) => ({ c, u })));
 const letIn = sentences.filter(({ c, u }) => gate(c, u.text).claim);
@@ -142,6 +149,7 @@ const line = (run: Run) => {
 };
 
 console.log("\n3. Saved results: key ideas where the product's mark equals the label. Printed as saved, not measured now.");
+console.log(`   "${SETS.cases}": the transcripts used while the prompt was being written. "${SETS.heldout}": transcripts written apart from the prompt, so the fairer test.`);
 console.log("\nRe-read before the quiz (claude-opus-5-6 ships; the others were tried)");
 for (const run of runs.filter((r) => r.route === "listen-audit")) console.log(line(run));
 

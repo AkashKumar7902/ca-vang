@@ -53,7 +53,7 @@ const cases = await Promise.all(
     }
   }),
 );
-if (!hasKey()) stop("ANTHROPIC_API_KEY is not set. Run this through scripts/with-key.sh.");
+if (!hasKey()) stop("No model key. Put the line ANTHROPIC_API_KEY=... in .env.local at the top of the repository, then run this through scripts/with-key.sh (or set CAVANG_KEYFILE to a file that holds that line).");
 
 const config = args.model ? withModel(MODEL_CONFIG[route], args.model) : MODEL_CONFIG[route];
 console.log(`${route} on ${config.model}: ${cases.length} case(s), one model call each`);

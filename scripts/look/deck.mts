@@ -1,7 +1,8 @@
-// Renders the pitch deck: one PNG per slide for checking, and the PDF.
+// Renders the pitch deck: one PNG per slide for checking, and the PDF, with a copy in public/
+// so that the site serves the deck at /deck.pdf.
 //   npx tsx scripts/look/deck.mts [--png-only] [--preview DIR]
 import { chromium } from "playwright-core";
-import { mkdirSync } from "node:fs";
+import { copyFileSync, mkdirSync, statSync } from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "../../pitch");
@@ -37,6 +38,9 @@ for (const [i, slide] of slides.entries()) {
 if (!process.argv.includes("--png-only")) {
   const pdf = path.join(root, "ca-vang-deck.pdf");
   await page.pdf({ path: pdf, width: "1280px", height: "720px", printBackground: true, margin: { top: "0", right: "0", bottom: "0", left: "0" } });
-  console.log(pdf);
+  const served = path.join(root, "../public/deck.pdf");
+  mkdirSync(path.dirname(served), { recursive: true });
+  copyFileSync(pdf, served);
+  console.log(`${pdf}\n${served}: ${(statSync(served).size / 1e6).toFixed(1)} MB`);
 }
 await browser.close();

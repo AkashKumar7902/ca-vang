@@ -6,7 +6,7 @@ Do the listening prompts mark what a child said the way a person would? Each cas
     scripts/with-key.sh npx tsx scripts/eval-listen.mts --route listen-audit
     scripts/with-key.sh npx tsx scripts/eval-listen.mts --route listen-live --model claude-sonnet-5-6
 
-**Every case is one paid model call.** The script refuses to start when there are no cases, when a case is malformed, or when there is no key.
+**Every case is one paid model call.** The script refuses to start when there are no cases, when a case is malformed, or when there is no key. `scripts/with-key.sh` reads the key from `.env.local` at the top of the repository, or from the file named in `CAVANG_KEYFILE`.
 
 ## A case: `evals/cases/<name>.json`
 
@@ -40,7 +40,7 @@ Write the cases **without reading `src/lib/model/prompts.ts`**, or they only tes
 
 ## What is measured
 
-The whole transcript goes in one call, all of it new, and claims pass the same quote check as in the app. A point counts when the checked verdict equals the expected one; a claim thrown out by the quote check therefore counts as `none`. The live route in the app hears a session in several calls, which this does not reproduce. The goldfish's reply is saved in the run but not marked; the run says how many lines code replaced (`src/lib/engine/mouth.ts`). `npx tsx scripts/check-mouth.mts` puts the lines saved before that check existed through it, with no model call.
+The whole transcript goes in one call, all of it new, and claims pass the same quote check as in the app. A point counts when the checked verdict equals the expected one; a claim thrown out by the quote check therefore counts as `none`. The live route in the app hears a session in several calls, which this does not reproduce. The goldfish's reply is saved in the run but not marked: code writes it (`src/lib/engine/reply.ts`), and `npx tsx scripts/check-mouth.mts` plays the saved transcripts through that code with no model call. Older runs still hold lines the model wrote; nothing uses them.
 
 Each run is written to `evals/runs/<date and time>-<route>.json` with the model, misses, claims and rejected claims. Cases whose call failed are listed as "not measured" and left out of the total, and the script then exits with 1.
 

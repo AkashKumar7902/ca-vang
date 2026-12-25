@@ -1,9 +1,10 @@
 // Drives the local app in the machine's own Chrome and saves screenshots.
 //   npx tsx scripts/look/teacher.mts <scenario> [--phone] [--base http://localhost:3457] [--out dir]
 // A scenario is a function in scripts/look/teacher-scenarios.mts. Used for looking at
-// every screen after a change, not for tests.
+// every screen after a change, not for tests. Without --out they go to .look/, which git ignores.
 import { chromium, type Page } from "playwright-core";
 import { mkdirSync } from "node:fs";
+import path from "node:path";
 import { scenarios } from "./teacher-scenarios.mts";
 
 const args = process.argv.slice(2);
@@ -14,7 +15,7 @@ const flag = (name: string, fallback: string) => {
 const name = args[0];
 const phone = args.includes("--phone");
 const base = flag("--base", "http://localhost:3457");
-const out = flag("--out", "/tmp/claude-1000/s/277562476799/scratchpad/shots");
+const out = flag("--out", path.resolve(import.meta.dirname, "../../.look"));
 const lang = flag("--lang", "vi");
 
 if (!name || !scenarios[name]) {

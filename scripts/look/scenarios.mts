@@ -52,7 +52,7 @@ export const scenarios: Record<string, (stage: Stage) => Promise<void>> = {
     await heard(page, 2);
     await say(page, "mấy hạt nước trong mây nó to lên nặng quá thì rớt xuống thành mưa");
     await heard(page, 3);
-    await say(page, "mưa xong nước chảy ra sông ra biển với ngấm xuống đất nữa");
+    await say(page, "nước mưa thì chảy ra sông ra biển á còn một ít thì thấm xuống đất");
     await heard(page, 4);
     await shot("four");
     await page.click(".cv-btn--quiz");

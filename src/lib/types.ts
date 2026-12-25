@@ -1,6 +1,6 @@
 // Shared data shapes. This file is the contract between the engine (pure code),
-// the model routes, the browser logic and the screens. Change it only through
-// the person coordinating the build.
+// the model routes, the browser logic and the screens: a change here
+// reaches all four.
 
 export type Lang = "vi" | "en";
 
@@ -260,13 +260,6 @@ export interface Health {
 
 // ---- How a reading was checked by code (for a "how this paper was marked" panel) ----
 
-/** Why code refused the goldfish's own line. */
-export type LineRefusal =
-  | "unsaid_word" // a word of the lesson that nobody has said yet
-  | "many_questions"
-  | "too_long"
-  | "challenge"; // turns the child's own words against them: "But you said ..."
-
 export interface ListenCounts {
   model: string;
   ms: number;
@@ -277,6 +270,4 @@ export interface ListenCounts {
   thrownOut: Partial<Record<RejectReason | "repeated", number>>;
   /** True in every live answer: code writes the goldfish's line. False in audit mode, where it says nothing. */
   lineReplaced: boolean;
-  /** The first reason, when the line was replaced. */
-  lineRefusedFor?: LineRefusal;
 }

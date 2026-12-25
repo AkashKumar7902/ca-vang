@@ -10,7 +10,7 @@ const N = BRAND.name;
 const N_WHOLE = N.replaceAll(" ", "\u00a0");
 
 const vi = {
-  "home.kicker": "Ở lớp này, AI là học trò.",
+  "home.kicker": "Ở lớp này, AI mới là học trò.",
   "home.title": `Hôm nay bạn là thầy cô của ${N_WHOLE}`,
   "home.lead": `Bạn giảng bài hôm nay cho ${N} nghe. Rồi ${N} làm bài kiểm tra, chỉ dựa vào đúng những gì bạn đã dạy.`,
   "home.try": "Thử 40 giây, không cần micro",
@@ -126,10 +126,12 @@ const vi = {
   "fish.wrong": "Hu hu, mình bị sai {n} câu. Mình ghi y chang bạn dạy mà! Bạn coi lại giùm mình nha?",
   "fish.blank": "Còn chỗ chưa ai dạy mình hết á. Bạn dạy mình thêm nha!",
   "fish.recorded": "Buổi này là Bạn mẫu dạy mình đó. Bạn ấy dạy sao thì mình làm bài y vậy!",
+  "fish.remembers": "Mình còn nhớ {n} điều bạn dạy nè. Bạn dạy mình thêm nha!",
   "fish.forgot": "Ủa… bài “{title}” mình quên mất {n} điều rồi. Não cá vàng mà! Bạn nhắc lại cho mình nha?",
   "try.label": "Câu mẫu để thử",
-  "try.hint": "có câu đúng, câu sai, câu ăn gian",
+  "try.hint": "đúng, sai, ăn gian, lạc đề",
   "try.used": "đã gửi",
+  "recorded.because": "Vì bạn mẫu nói:",
   "recorded.watch": "Xem một buổi đã ghi lại",
   "recorded.banner": "Ghi lại ngày {date} với mô hình thật. Lúc này không có gì được gửi đi.",
   "recorded.typing": "Đây là buổi đã ghi lại nên không gõ hay nói thêm được.",
@@ -149,9 +151,9 @@ const vi = {
   "home.bowl": "Cá Vàng còn nhớ gì",
   "home.bowl.empty": "Cá Vàng chưa học bài nào. Dạy xong một bài, những điều bạn ấy nhớ sẽ nằm ở đây và mờ dần theo ngày.",
   "home.bowl.due": "Sắp quên, cần dạy lại",
-  "home.bowl.shift": "Thử nghiệm: giả vờ đã qua {n} ngày",
-  "home.bowl.shift.today": "Thử nghiệm: giả vờ đã qua {n} ngày",
-  "home.bowl.shift.one": "Thử nghiệm: giả vờ đã qua {n} ngày",
+  "home.bowl.shift": "Xem trước: {n} ngày nữa",
+  "home.bowl.shift.today": "Kéo để xem trước mấy ngày nữa Cá Vàng còn nhớ gì",
+  "home.bowl.shift.one": "Xem trước: {n} ngày nữa",
   "home.bowl.bright": "còn nhớ",
   "home.bowl.fading": "sắp quên",
   "home.bowl.forgotten": "đã quên",
@@ -164,7 +166,7 @@ const vi = {
   "home.teachers.lead": "Dán bài học, gửi mã cho lớp. Sáng hôm sau thầy cô biết nên dạy lại ý nào, cho em nào.",
   "home.board.sample": "Xem bảng lớp mẫu",
   "home.room.sample": "Mở thử lớp cùng dạy",
-  "home.credits": "Claude đọc lời giảng · Agora nối cả lớp · Trình duyệt nhận dạng giọng nói",
+  "home.credits": "Claude đọc lời giảng · Trình duyệt nhận dạng giọng nói",
   "home.bowl.again": "Dạy lại bài này",
   "home.bowl.reset": "Về hôm nay",
 
@@ -179,7 +181,7 @@ export type StringKey = keyof typeof vi;
 const en: Record<StringKey, string> = {
   "home.kicker": "In this classroom, the AI is the pupil.",
   "home.title": `Today you are ${N_WHOLE}'s teacher`,
-  "home.lead": `${N} the goldfish knows nothing. Explain today's lesson to it out loud. Then it sits the quiz with exactly what you said.`,
+  "home.lead": `${N} the goldfish knows nothing. Explain today's lesson to it, out loud or by typing. Then it sits the quiz with exactly what you said.`,
   "home.try": "Try it in 40 seconds, no microphone",
   "home.pick": "Pick a lesson to teach",
   "home.teacher": "Teachers: make a lesson",
@@ -293,10 +295,12 @@ const en: Record<StringKey, string> = {
   "fish.wrong": "Oh no, {n} marked wrong. But I wrote what you taught me! Will you look again?",
   "fish.blank": "There's still something nobody taught me. Teach me more!",
   "fish.recorded": "The sample pupil taught me this one. I answered with just what I was told!",
+  "fish.remembers": "I still remember {n} of the things you taught me. Teach me some more!",
   "fish.forgot": "Uh-oh… I've forgotten {n} of the things in “{title}”. Goldfish brain! Will you remind me?",
   "try.label": "Sentences to try",
-  "try.hint": "some right, one wrong, one cheats",
+  "try.hint": "right, wrong, a cheat, off topic",
   "try.used": "sent",
+  "recorded.because": "Because the sample pupil said:",
   "recorded.watch": "Watch a recorded session",
   "recorded.banner": "Recorded on {date} with the real model. Nothing is being sent now.",
   "recorded.typing": "This is a recording, so you cannot type or speak here.",
@@ -316,9 +320,9 @@ const en: Record<StringKey, string> = {
   "home.bowl": "What Cá Vàng still remembers",
   "home.bowl.empty": "Cá Vàng has not learned a lesson yet. After you teach one, what it remembers will sit here and fade day by day.",
   "home.bowl.due": "Fading: teach again",
-  "home.bowl.shift": "Demo: pretend {n} days have passed",
-  "home.bowl.shift.today": "Demo: today",
-  "home.bowl.shift.one": "Demo: pretend 1 day has passed",
+  "home.bowl.shift": "Looking ahead: {n} days from now",
+  "home.bowl.shift.today": "Slide ahead to see what Cá Vàng will remember",
+  "home.bowl.shift.one": "Looking ahead: 1 day from now",
   "home.bowl.bright": "remembered",
   "home.bowl.fading": "fading",
   "home.bowl.forgotten": "forgotten",
@@ -331,7 +335,7 @@ const en: Record<StringKey, string> = {
   "home.teachers.lead": "Paste a lesson and send the code to your class. Next morning you know which idea to re-teach, and to whom.",
   "home.board.sample": "See a sample class board",
   "home.room.sample": "Try it with a whole class",
-  "home.credits": "Claude reads the teaching · Agora connects the live room · The browser recognises speech",
+  "home.credits": "Claude reads the teaching · The browser recognises speech",
   "home.bowl.again": "Teach this lesson again",
   "home.bowl.reset": "Back to today",
 
@@ -361,9 +365,9 @@ export function ownWordsLabel(lang: Lang, label: OwnWords["label"]): string {
 export function remark(lang: Lang, quiz: QuizResult): string {
   const { right, wrong, unknown, total } = quiz;
   if (lang === "vi") {
-    const missed = [wrong && `${wrong} sai`, unknown && `${unknown} chưa ai dạy`].filter(Boolean).join(", ");
+    const missed = [wrong && `${wrong} câu sai`, unknown && `${unknown} câu chưa ai dạy`].filter(Boolean).join(", ");
     const score = `${N} làm đúng ${right}/${total} câu`;
-    return missed ? `${score}: ${missed}.` : `${score}. Bạn dạy rất kĩ!`;
+    return missed ? `${score}, ${missed}.` : `${score}. Bạn dạy rất kĩ!`;
   }
   const missed = [wrong && `${wrong} wrong`, unknown && `${unknown} never taught`].filter(Boolean).join(", ");
   const score = `${N} got ${right} of ${total} right`;

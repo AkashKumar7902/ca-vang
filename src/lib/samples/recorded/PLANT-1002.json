@@ -1,6 +1,6 @@
 {
   "lessonId": "PLANT-1002",
-  "recordedAt": "2026-12-25T22:38:41.756Z",
+  "recordedAt": "2026-12-25T23:22:46.130Z",
   "speakerName": "Sample pupil",
   "turns": [
     {
@@ -12,11 +12,11 @@
             "pointId": "k3",
             "verdict": "right",
             "quote": "The roots drink water from the ground, and it climbs up the stem to the leaves",
-            "fishBelieves": "Roots drink water from the ground and it climbs up the stem to the leaves.",
+            "fishBelieves": "Roots drink water from the ground, and it climbs up the stem to the leaves.",
             "utteranceId": "u1",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798238321765,
+            "at": 1798240966142,
             "source": "live"
           }
         ],
@@ -28,10 +28,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1314,
+        "ms": 1091,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1314,
+          "ms": 1091,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
@@ -52,7 +52,7 @@
             "utteranceId": "u2",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798238323090,
+            "at": 1798240967249,
             "source": "live"
           }
         ],
@@ -64,10 +64,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1392,
+        "ms": 1128,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1392,
+          "ms": 1128,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
@@ -88,7 +88,7 @@
             "utteranceId": "u3",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798238324492,
+            "at": 1798240968404,
             "source": "live"
           }
         ],
@@ -100,10 +100,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1332,
+        "ms": 1287,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1332,
+          "ms": 1287,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
@@ -122,7 +122,7 @@
               "pointId": "k1",
               "verdict": "wrong",
               "quote": "A plant can't make food, so it eats the soil",
-              "fishBelieves": "I believe a plant cannot make food, so it eats the soil."
+              "fishBelieves": "I believe a plant can't make its own food, so it eats the soil."
             },
             "reason": "heard_before"
           }
@@ -134,10 +134,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1406,
+        "ms": 1195,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1406,
+          "ms": 1195,
           "proposed": 1,
           "kept": 0,
           "thrownOut": {
@@ -160,10 +160,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1096,
+        "ms": 1107,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1096,
+          "ms": 1107,
           "proposed": 0,
           "kept": 0,
           "thrownOut": {},
@@ -183,18 +183,18 @@
         "utteranceId": "u2",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798238328370,
+        "at": 1798240972053,
         "source": "audit"
       },
       {
         "pointId": "k2",
         "verdict": "right",
         "quote": "The green stuff in a leaf catches the sunshine, that's how it gets energy",
-        "fishBelieves": "The green stuff in a leaf catches the sunshine, and that is how it gets energy.",
+        "fishBelieves": "The green stuff in a leaf catches the sunshine, and that's how it gets energy.",
         "utteranceId": "u3",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798238328370,
+        "at": 1798240972053,
         "source": "audit"
       },
       {
@@ -205,17 +205,17 @@
         "utteranceId": "u1",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798238328370,
+        "at": 1798240972053,
         "source": "audit"
       }
     ],
     "rejected": [],
     "reply": null,
     "model": "claude-opus-5-6",
-    "ms": 2648,
+    "ms": 2161,
     "counts": {
       "model": "claude-opus-5-6",
-      "ms": 2648,
+      "ms": 2161,
       "proposed": 3,
       "kept": 3,
       "thrownOut": {},

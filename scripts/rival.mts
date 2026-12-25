@@ -42,7 +42,7 @@ function fill(prompt: string, c: EvalCase): string {
 }
 
 async function run() {
-  if (!hasKey()) throw new Error("ANTHROPIC_API_KEY is not set. Run this through scripts/with-key.sh.");
+  if (!hasKey()) throw new Error("No model key. Put the line ANTHROPIC_API_KEY=... in .env.local at the top of the repository, then run this through scripts/with-key.sh (or set CAVANG_KEYFILE to a file that holds that line).");
   const prompt = await readFile(path.join(evals, "rival", "prompt.txt"), "utf8");
   const cases = await loadCases();
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 120_000 });

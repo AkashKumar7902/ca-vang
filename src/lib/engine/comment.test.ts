@@ -21,20 +21,20 @@ const en = (p: ClassBoard["students"][number]) => pupilComment("en", lesson, p);
 describe("pupilComment", () => {
   it("has all three parts when there is something in each", () => {
     const p = pupil(["right", "wrong", "unknown"]);
-    expect(vi(p)).toBe("Giảng đúng 1/3 ý bằng lời của mình. Cần xem lại: ngưng tụ. Chưa nhắc tới: mưa.");
+    expect(vi(p)).toBe("Giảng đúng 1/3 ý, bằng lời của mình. Cần xem lại: ngưng tụ. Chưa nhắc tới: mưa.");
     expect(en(p)).toBe("Taught 1/3 ideas right, in own words. To look at again: ngưng tụ. Not mentioned yet: mưa.");
   });
 
   it("is one sentence when every idea was taught right", () => {
     const p = pupil(["right", "right", "right"]);
-    expect(vi(p)).toBe("Giảng đúng 3/3 ý bằng lời của mình.");
+    expect(vi(p)).toBe("Giảng đúng 3/3 ý, bằng lời của mình.");
     expect(en(p)).toBe("Taught 3/3 ideas right, in own words.");
   });
 
   it("leaves out the part about ideas never mentioned, or taught wrong, when there are none", () => {
-    expect(vi(pupil(["right", "wrong", "right"]))).toBe("Giảng đúng 2/3 ý bằng lời của mình. Cần xem lại: ngưng tụ.");
+    expect(vi(pupil(["right", "wrong", "right"]))).toBe("Giảng đúng 2/3 ý, bằng lời của mình. Cần xem lại: ngưng tụ.");
     expect(vi(pupil(["right", "unknown", "unknown"]))).toBe(
-      "Giảng đúng 1/3 ý bằng lời của mình. Chưa nhắc tới: ngưng tụ; mưa.",
+      "Giảng đúng 1/3 ý, bằng lời của mình. Chưa nhắc tới: ngưng tụ; mưa.",
     );
   });
 
@@ -78,9 +78,9 @@ describe("classComments", () => {
       reteachOrder: [],
     };
     expect(classComments("vi", board).split("\n")).toEqual([
-      "Lan\tGiảng đúng 3/3 ý bằng lời của mình.",
+      "Lan\tGiảng đúng 3/3 ý, bằng lời của mình.",
       "'=1+1\tChưa nhắc tới: bay hơi; ngưng tụ; mưa.",
-      "'\"Tí\" bé nè\tGiảng đúng 3/3 ý bằng lời của mình.",
+      "'\"Tí\" bé nè\tGiảng đúng 3/3 ý, bằng lời của mình.",
     ]);
   });
 });

@@ -23,6 +23,7 @@ export function Paper({
   taughtBy,
   ownWords,
   showWho,
+  because,
   note,
   revealed,
 }: {
@@ -33,6 +34,8 @@ export function Paper({
   ownWords?: OwnWords["label"];
   /** Live rooms: name the child whose words taught each answer. */
   showWho?: boolean;
+  /** In place of "Because you said:", when the reader is not the one who taught. */
+  because?: string;
   note?: string;
   /** The score has been inked. */
   revealed: boolean;
@@ -92,7 +95,7 @@ export function Paper({
                       {" · "}
                       {showWho && row.speakerName
                         ? t(lang, "quiz.because.who", { who: row.speakerName })
-                        : t(lang, "quiz.because")}{" "}
+                        : (because ?? t(lang, "quiz.because"))}{" "}
                       <q>{row.quote}</q>
                     </>
                   )}

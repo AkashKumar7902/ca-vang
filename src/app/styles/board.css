@@ -139,9 +139,19 @@
   margin: 4px 0 10px;
   font-size: 14px;
 }
+/* A shadow at an edge says there is more that way; the paper laid over it scrolls along and hides it at the end. */
 .cv-bd__scroll {
   position: relative; /* keeps the words for screen readers inside this box */
   overflow-x: auto;
+  background:
+    linear-gradient(90deg, transparent, var(--paper) 70%) 100% 0 / 48px 100% no-repeat local,
+    linear-gradient(270deg, rgba(28, 36, 34, 0.2), transparent) 100% 0 / 14px 100% no-repeat scroll;
+}
+.cv-bd__swipe {
+  display: none;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--muted);
 }
 .cv-bd__scroll:focus-visible {
   outline: 3px solid var(--text);
@@ -276,6 +286,11 @@
   color: var(--chalk);
 }
 
+@media (max-width: 560px) {
+  .cv-bd__swipe {
+    display: block;
+  }
+}
 @media (max-width: 860px) {
   .cv-bd {
     padding: 0 12px 32px;

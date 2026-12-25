@@ -1088,7 +1088,7 @@ p {
   }
   .cv-teach {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: max-content minmax(min-content, 1fr); /* on a short phone the page scrolls rather than the board vanish */
     gap: 12px;
     padding: 0 12px 10px;
   }
@@ -1158,10 +1158,23 @@ p {
     padding: 8px 12px;
     min-height: 0;
   }
+  /* Its words and its button are long: kept low, so that the child's sentence below shows whole. */
+  .cv-bubble--problem {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .cv-side .cv-bubble__go {
+    width: 100%;
+    margin-top: 6px;
+    padding: 0 6px;
+    font-size: 12.5px;
+  }
   .cv-board {
     border-width: 6px;
   }
   .cv-chalk {
+    flex: 1 1 0px;
+    min-height: 74px; /* two whole lines */
     padding: 12px 14px 4px;
     font-size: 21px;
   }

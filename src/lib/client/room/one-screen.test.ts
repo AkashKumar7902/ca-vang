@@ -16,12 +16,25 @@ function classroom(of = lesson) {
 
 test("pasted lists: numbers go, long names shorten, namesakes stay apart", () => {
   expect(parseNames("1. Nguyễn Thị Phương Nghi\r\n\n2)\tTrần Gia Minh\t12/03/2016\n3 Lê Gia Minh\nLan\n Lan ")).toEqual([
-    "Phương Nghi",
+    "Nghi",
     "T. Gia Minh",
     "L. Gia Minh",
     "Lan (1)",
     "Lan (2)",
   ]);
+  // The given name alone, unless two pupils share it.
+  expect(parseNames("Nguyễn Thị An\nTrần Văn Bảo\nLê Gia Bảo\nPhạm Thị Lan\nLan\nGia Minh")).toEqual([
+    "An",
+    "Văn Bảo",
+    "Gia Bảo",
+    "Thị Lan",
+    "Lan",
+    "Gia Minh",
+  ]);
+  // The list is kept as shown and read again next time.
+  const shown = parseNames("Nguyễn Thị Lan\nNgô Thị Lan\nTrần Gia Minh\nLê Gia Minh\nMai\nMai\nLê Văn An");
+  expect(shown).toEqual(["N. Thị Lan (1)", "N. Thị Lan (2)", "T. Gia Minh", "L. Gia Minh", "Mai (1)", "Mai (2)", "An"]);
+  expect(parseNames(shown.join("\n"))).toEqual(shown);
   expect(isClassList({ kind: "numbers", size: 50 })).toBe(true);
   expect(isClassList({ kind: "numbers", size: 0 })).toBe(false);
   expect(isClassList({ kind: "names", names: [] })).toBe(false);

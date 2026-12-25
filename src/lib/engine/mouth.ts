@@ -60,7 +60,7 @@ const SAME_WORD: Record<string, string> = {
 };
 
 /** One form for words that differ only by dialect (vi) or by their ending (en): "make", "makes", "making". */
-function sameForm(word: string, lang: Lang): string {
+export function sameForm(word: string, lang: Lang): string {
   if (lang === "vi") return SAME_WORD[word] ?? word;
   return word.endsWith("ss") ? word : word.replace(/(?<=.{3})(?:ing|es|ed|e|s)$/, "");
 }
@@ -76,43 +76,6 @@ type Said = readonly { text: string }[];
 export function unsaidWords(line: string, lang: Lang, said: Said): string[] {
   const heard = new Set(said.flatMap((u) => words(u.text)).map((w) => sameForm(w, lang)));
   return [...new Set(contentWords(line, lang))].filter((w) => !heard.has(sameForm(w, lang)));
-}
-
-/** "không khí" (air) holds no "not". A "not" at the very end ("ăn đất đâu", "là khói không") is about its whole clause. */
-const NOT: Record<Lang, RegExp> = {
-  vi: / (?:không(?! khí )|hông|hong|hổng|hỏng|chẳng|chả|chưa|đâu)(?= )/,
-  en: / (?:not|\p{L}*n t|dont|doesnt|isnt|arent|cant|wont|didnt|cannot|no|never|nobody|nothing|without)(?= )/u,
-};
-const CLAUSE_END: Record<Lang, RegExp> = {
-  vi: /[,;:.!?…\n]+|\s(?:mà|nhưng|chứ)(?=\s)/iu,
-  en: /[,;:.!?…\n]+|\s(?:but|because)(?=\s)/iu,
-};
-
-/** The words that a "not" is about: those after it in its clause. */
-function deniedWords(text: string, lang: Lang): Set<string> {
-  return new Set(
-    text.split(CLAUSE_END[lang]).flatMap((clause) => {
-      const said = ` ${normalize(clause)} `;
-      const not = NOT[lang].exec(said);
-      if (!not) return [];
-      const after = contentForms(said.slice(not.index + not[0].length), lang);
-      return after.length > 0 ? after : contentForms(said, lang);
-    }),
-  );
-}
-
-/**
- * True when the text says nothing the earlier words did not: every word that carries
- * something is among them, and what one of the two denies the other does not state.
- * One word alone is no repeat.
- */
-export function repeats(text: string, earlier: string, lang: Lang): boolean {
-  const flat = (t: string) => ` ${normalize(t)} `;
-  if (ADDED[lang].test(flat(text)) && !ADDED[lang].test(flat(earlier))) return false;
-  const known = new Set(words(earlier).map((w) => sameForm(w, lang)));
-  const said = new Set(contentForms(text, lang));
-  const [deniedNow, deniedBefore] = [deniedWords(text, lang), deniedWords(earlier, lang)];
-  return said.size > 1 && [...said].every((w) => known.has(w) && deniedNow.has(w) === deniedBefore.has(w));
 }
 
 // Longer openers first. "Mình hiểu rồi" is a sentence of its own, not an opener.
@@ -149,7 +112,7 @@ const UNSURE: Record<Lang, RegExp> = {
   vi: / (không|hông|hong|hổng|chưa|chẳng|chả|đâu)( (có|ai|được|hề|nghe|bạn))* (biết|rõ|hiểu|chắc|nhớ|nói|kể|dạy|nhắc) | (mình|tôi) (chỉ|mới)( (chỉ|mới))* biết /,
   en: / ((do|does|did|have|has|is|am|are|was)( not|n ?t| n ?t)|cannot|can ?t|never|nobody|no one|not)( (has|have|yet|really|quite|even|been))* (know|understand|remember|sure|certain|clear|say|said|tell|told|teach|taught|mention|mentioned) | (unsure|unclear|no idea|(all|only) (that )?(i|we) (really )?know) /,
 };
-const ADDED: Record<Lang, RegExp> = {
+export const ADDED: Record<Lang, RegExp> = {
   vi: / (không|hông|hong|hổng|chẳng|chả|chưa|chứ|thay vì|giờ|có lẽ|hình như|chắc là|bạn (ấy )?(nói|kể|dạy|giảng|bảo)) /,
   en: / (not|\p{L}*n t|dont|doesnt|isnt|arent|cant|wont|didnt|cannot|no|never|nobody|nothing|without|instead|rather|now|anymore|maybe|perhaps|probably|might|the child|you (said|told|taught)) /u,
 };

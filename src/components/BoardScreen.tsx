@@ -170,6 +170,7 @@ function Grid({ board }: { board: ClassBoard }) {
           </div>
         )}
       </div>
+      <p className="cv-bd__swipe">{tt(lang, "bd.swipe", { n: points.length })}</p>
       <div className="cv-bd__scroll" tabIndex={0} role="region" aria-labelledby="cv-grid">
         <table>
           <thead>

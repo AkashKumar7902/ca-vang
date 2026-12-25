@@ -60,6 +60,10 @@ describe("fishReply", () => {
     const text = "Cái này mình ghi rồi nè. Bạn dạy mình ý khác đi!";
     expect(reply("nước bốc hơi nè", [kept("k1", "nước bốc hơi")], { believed })).toMatchObject({ mood: "curious", text });
     expect(reply(smoke, [], { believed }).text).toBe(text);
+    // "Not X they Y" with no comma: Y stands in the notebook, so saying it again is a repeat.
+    const drops = [holds("k2", "clouds are not smoke they are tiny drops of water")];
+    expect(reply("clouds are tiny drops of water", [], { believed: drops, lang: "en" }).text).toBe("I already have that one. Teach me a different bit!");
+    expect(reply("clouds are smoke", [], { believed: drops, lang: "en" }).text).toContain("couldn't write anything down");
     // Nor is the opposite of a denial a repeat, should the model stay silent about it.
     expect(reply("nước có bốc hơi á", [], { believed: [holds("k1", "nước hổng có bốc hơi", "wrong")] }).text).toContain("chưa ghi được");
     // The same sentence read the other way is not a change the child made.

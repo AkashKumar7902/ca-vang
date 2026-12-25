@@ -12,8 +12,10 @@ const words = (name: string) => name.split(" ");
 
 /**
  * One name per line, as pasted from a school's list: roll numbers in front and
- * empty lines go. "Nguyễn Thị Phương Nghi" becomes "Phương Nghi", or "N. Phương Nghi"
- * when the class has another Phương Nghi; if that is not enough, a number is added.
+ * empty lines go. A name of three words or more is cut to what a teacher calls out, the
+ * last word: "Nguyễn Văn Bảo" becomes "Bảo", "Văn Bảo" when the class has another Bảo, and
+ * "N. Văn Bảo" when it has another Văn Bảo; if that is not enough, a number is added.
+ * What it returns can be parsed again and stays the same.
  */
 export function parseNames(text: string): string[] {
   const full = text
@@ -23,15 +25,20 @@ export function parseNames(text: string): string[] {
       (line.split("\t").find((cell) => /\p{L}/u.test(cell)) ?? "")
         .replace(/^\s*\d+\s*[.):,-]?\s*/, "")
         .replace(/\s+/g, " ")
+        .replace(/ \(\d+\)\s*$/, "") // a number this function added
         .trim()
         .slice(0, MAX_NAME),
     )
     .filter(Boolean);
-  const short = full.map((name) => words(name).slice(-2).join(" "));
-  const count = (list: string[], name: string) => list.filter((n) => n === name).length;
-  const shown = full.map((name, i) =>
-    count(short, short[i]) > 1 && words(name).length > 2 ? `${name[0].toUpperCase()}. ${short[i]}` : short[i],
-  );
+  const last = (name: string, n: number) => words(name).slice(-n).join(" ");
+  const same = (a: string, b: string) => a.normalize("NFC").toLowerCase() === b.normalize("NFC").toLowerCase();
+  const count = (list: string[], name: string) => list.filter((n) => same(n, name)).length;
+  const shared = (name: string, n: number) => full.filter((other) => same(last(other, n), last(name, n))).length > 1;
+  const shown = full.map((name) => {
+    if (words(name).length < 3) return name;
+    if (!shared(name, 1)) return last(name, 1);
+    return shared(name, 2) ? `${name[0].toUpperCase()}. ${last(name, 2)}` : last(name, 2);
+  });
   return shown.map((name, i) => (count(shown, name) > 1 ? `${name} (${count(shown.slice(0, i + 1), name)})` : name));
 }
 

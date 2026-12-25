@@ -80,22 +80,25 @@ function Remembered() {
   );
 }
 
-/** The goldfish on the first screen: new to everything, or back with a lesson it has lost. */
+/** The goldfish on the first screen: what it says and the water in its bowl fit what it still remembers. */
 function HeroFish() {
   const [lang] = useLang();
   const bowl = useBowl();
   const forgotten = bowl.due.filter((m) => bowl.stateOf(m) === "forgotten");
   const lessonId = forgotten[0]?.lessonId;
+  const known = bowl.memories.length - forgotten.length;
   const line = lessonId
     ? t(lang, "fish.forgot", {
         title: sampleLesson(lessonId)?.title ?? lessonId,
         n: forgotten.filter((m) => m.lessonId === lessonId).length,
       })
-    : t(lang, "fish.greet");
+    : known > 0
+      ? t(lang, "fish.remembers", { n: known })
+      : t(lang, "fish.greet");
   return (
     <div className="cv-fishbox cv-hero__fish">
       <Bubble>{line}</Bubble>
-      <Bowl mood={lessonId ? "sleepy" : "curious"} known={0} total={6} label={lessonId ? line : t(lang, "teach.knows.0")} />
+      <Bowl mood={lessonId ? "sleepy" : "curious"} known={known} total={Math.max(6, bowl.memories.length)} label={bowl.memories.length > 0 ? line : t(lang, "teach.knows.0")} />
     </div>
   );
 }

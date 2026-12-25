@@ -287,7 +287,7 @@ export function TeachScreen({
             quiz={quiz}
             taughtBy={studentName}
             ownWords={own.label}
-            showWho={Boolean(recording)}
+            because={recording && t(lang, "recorded.because")}
             note={teach.auditFailed ? t(lang, "quiz.audit.failed") : undefined}
             revealed={revealed}
           />
