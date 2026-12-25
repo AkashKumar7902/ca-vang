@@ -28,29 +28,38 @@ Cá Vàng ("goldfish"; "não cá vàng" is the Vietnamese idiom for a forgetful 
 - Live room: the teacher's tab is the authority and the only caller of the model. Between tabs of one browser it runs over BroadcastChannel (labelled as a trial). Between devices it runs over Agora (voice over RTC, messages over Signaling); see `docs/AGORA.md`.
 - Lanes and file ownership: `docs/CONTRACT.md`.
 
-## What has been checked, and how
+## What has been checked, and how (as of 26 Dec 2026, 01:00 IST)
 
-- 26 Dec 00:00: the full loop ran in a driven Chrome against the real model: name, four typed Vietnamese sentences (one wrong: "mây là khói"), quiz, marked paper 3 of 6 with the wrong answer traced to the child's words. Driver: `npx tsx scripts/look/drive.mts teach`.
-- Listening, working set (`evals/cases`, 14 cases, 84 points; labels written by a helper who had not seen the prompt): pre-quiz re-read 84 of 84; live listener 79 of 84, then 83 of 84 after one added rule. That rule was written after seeing the misses, so this set no longer measures the live listener cleanly.
-- Listening, held-out set (`evals/heldout`, 16 cases, 96 points; written after the rule, by a helper who saw neither the prompt nor the first set): pre-quiz re-read 96 of 96; live listener 92 of 96. Misses: `evals/runs/`.
-- Limits of those numbers: the labels are a model's careful reading, not a teacher's; the transcripts are written, not recorded from children; 30 cases.
-- Unit tests: `npx vitest run` (fast, no network).
+- `npx vitest run`: 141 passed in 21 files. `npx tsc --noEmit -p .` and `npx eslint src scripts` clean. `next build` last passed on 25 Dec, before the storage change; not re-run since.
+- One session in driven Chrome against the real model (26 Dec, `npx tsx scripts/look/deck-shots.mts teach`): four typed sentences, one wrong; paper 3 of 6, the wrong answer quoted, two "never taught". Same on a phone-size screen, and a three-tab live room (teacher, Minh, Lan) whose paper says "Because Lan said".
+- Listening, on written transcripts labelled by a second model that had not seen the prompt:
+  - Re-read before the quiz, Claude Opus 5.6: 84 of 84 (first set, 14 cases) and 96 of 96 (held-out set, 16 cases).
+  - Live, Claude Haiku 5.5: 92 of 96 on the held-out set. On the first set 79 of 84, then 83 of 84 after one rule was added from its own misses, so that figure is not a clean measure.
+  - Other models on the re-read, both sets: Claude Sonnet 5.6 180 of 180 at about three quarters of the cost; Claude Haiku 5.5 with thinking 179 of 180 at about a fifteenth.
+  - Median time per call in those runs: live 1.8 to 2.4 s; re-read 2.6 to 3.5 s.
+- Lesson maker: two paid photo calls (a blank page is refused; a rendered page gave 6 ideas, all with a source sentence, in 10.6 s) and one from pasted text during the screenshot run.
+- A 400-utterance re-read was sent once: answered in 2.9 s.
+- Web Speech in headless Chrome with a fake microphone returns `no-speech` (two tries). Speech cannot be filmed on this machine without a person and a microphone.
+- Sources opened and read by Fable on 26 Dec for the deck's figures: VnExpress 3/9/2025 (An Phú ward, classes of 48 to 52); Thanh Niên 10/9/2026 (PISA 2025, 95.9%, 83 countries and economies); Ministry letter 5588/BGDĐT-GDPT as reproduced on hoatieu.vn (the sentence on assessment); Báo Khánh Hòa 27/8/2026 (19.08 million pupils, 1.27 million teachers); Báo Pháp Luật Việt Nam 27/8/2026 (HCMC school and pupil counts; 963,175 + 777,029 = 1,740,204); National Statistics Office press release on the 2024 living standards survey (9.5 million ₫ per learner, +36.3% on 2022, 21.4% on extra classes); agora.io/en/pricing (10,000 RTC minutes and 1 million Signaling messages free a month; Real-Time STT US$16.99 per 1,000 minutes). Prices of Monkey Junior (799,000 ₫ a year, App Store) and ELSA Premium (1,716,000 ₫ on its site, 1,749,000 ₫ on the App Store) came through a search summary, not the pages themselves.
 
 ## Not checked yet
 
-- A real microphone. Everything so far was typed. Web Speech in Vietnamese has not been heard by this app.
-- Anything against Agora's servers: there are no Agora credentials yet.
-- A deployed copy. Vercel login is needed first.
-- A phone in a hand. Phone layouts were looked at in a 390 px wide browser window only.
-- A Vietnamese speaker reading the interface text.
+- **Nothing has run against Agora's servers.** 24 tests run with the SDKs replaced by stand-ins. Needs the App ID and certificate.
+- **Nothing has run against Vercel or Vercel Blob.** `src/lib/server/store-blob.ts` is tested against an in-memory stand-in only; `scripts/check-blob.mts` is the first thing to run after connecting a store.
+- No person has taught the goldfish by voice in this build. No Vietnamese speaker has read the interface text or the children's sentences.
+- The hydration warning seen once in the dev overlay on the teach screen has not been reproduced or explained.
+- Whether Circular 19/2026 changed the rule on extra classes for primary pupils: not confirmed, so the deck only says extra classes "have been restricted since Feb 2025".
+- The film does not exist yet; its pipeline is being built (`docs/FILM.md` is the script).
 
-## Asks for Akash
+## Asks for Akash (morning of 26 Dec)
 
-1. `vercel login` (run `! vercel login` in the Claude Code prompt), so the app can go live.
-2. An Agora account: App ID and App Certificate (console steps in `docs/AGORA.md`).
-3. Confirm you have joined the hackathon on Devpost. You submit the form and upload the video.
-4. For the film: record the voice yourself, or approve a synthetic one.
-5. Whether the repository should be made public or shared with the judges.
+1. **`! vercel login`** in this Claude Code prompt. Until then there is no live link. The plan after that is `docs/DEPLOY.md`: link the project, create a private Blob store, set the key, deploy, run the checklist. Creating the Blob store adds a storage resource to your Vercel account; say if you would rather not.
+2. **Agora**: create a project in the Agora console with "Secured mode: App ID + Token", and put the two values in `~/.config/agora-sprint/agora.env` as `AGORA_APP_ID=...` and `AGORA_APP_CERTIFICATE=...` (not in chat). The contest carries Agora's name; a live room that has really run over Agora is worth more than anything else left to do.
+3. **Rotate the Anthropic key** after the contest (it was pasted into a chat), and set a monthly spend limit on it in the Console now. Spend so far is about US$2.
+4. **The repository** is private. Judges must be able to open it: make it public before submitting, or tell me who to invite. Its first commit (`6f35f20`, the create-next-app scaffold) carries your git identity with a gmail address; say if you want that rewritten before it goes public.
+5. **Devpost**: confirm you have joined the hackathon. The form text is in `docs/SUBMISSION.md`; you send it and upload the film (YouTube, unlisted).
+6. **Optional, 2 minutes, worth it**: on the live link, record your screen while you tap "Tap and teach" on the photosynthesis lesson and say two sentences. It is the one thing the film cannot show without a person: the microphone working.
+7. Optional: read `docs/FILM.md`'s narration aloud into a recording, if you want a voice on the film. Captions carry it otherwise.
 
 ## Money spent on the model key
 
