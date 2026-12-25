@@ -67,6 +67,28 @@ test("a sentence belongs to whoever was tapped when it began", () => {
   expect(spokenIds(core.getSnapshot().state.session.utterances).size).toBe(2);
 });
 
+test("sentences a quiz has marked are counted, so the board can show them without names", async () => {
+  const { core, calls, deps } = classroom(twoPoints);
+  core.tap("seat-1");
+  core.say("nước bay hơi", "typed");
+  await calls[0].answer(heard([claim("wrong")]));
+  const quiz = core.startQuiz();
+  await calls[1].answer(heard([claim("wrong", "audit")]));
+  await quiz;
+  expect(core.getSnapshot().examined).toBe(0);
+  core.teachAgain();
+  core.tap("seat-2");
+  core.say("rồi mưa xuống", "typed");
+  expect(core.getSnapshot()).toMatchObject({ examined: 1, state: { phase: "teaching", session: { utterances: { length: 2 } } } });
+  const saved = core.save();
+  core.stop();
+  const again = new OneScreenCore(twoPoints, deps);
+  again.begin(saved);
+  expect(again.getSnapshot().examined).toBe(1);
+  again.reset();
+  expect(again.getSnapshot().examined).toBe(0);
+});
+
 test("quiz, re-teach list, reload and restart", async () => {
   const { core, calls, deps } = classroom(twoPoints);
   core.tap("seat-1");

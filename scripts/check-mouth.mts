@@ -21,7 +21,7 @@ interface Result {
   counts?: ListenCounts;
 }
 
-const reasons: Record<LineRefusal, number> = { unsaid_word: 0, many_questions: 0, too_long: 0 };
+const reasons: Record<LineRefusal, number> = { unsaid_word: 0, many_questions: 0, too_long: 0, challenge: 0 };
 const blamed = new Map<string, number>();
 const refused: { file: string; line: string; why: string; instead: string }[] = [];
 let lines = 0;

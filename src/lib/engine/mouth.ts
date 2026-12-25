@@ -1,6 +1,7 @@
 // The fence on the goldfish's own mouth. The model writes a line; this code
-// lets it out only if it uses no lesson word that nobody has said yet. A line
-// that fails is replaced by one written here, which carries no lesson content.
+// lets it out only if it uses no lesson word that nobody has said yet and does not
+// hold the child's words up against them. A line that fails is replaced by one
+// written here, which carries no lesson content.
 // It works on words: a hint built only from the child's own words, or from a
 // synonym the lesson does not use, still passes.
 import type { Lang, Lesson, LineRefusal } from "../types";
@@ -64,12 +65,42 @@ export function unsaidWords(line: string, lesson: Lesson, said: Said): string[] 
   return [...new Set(contentWords(line, lesson.lang))].filter((w) => secret.has(w) && !heard.has(w));
 }
 
+/** Matched against the line in lower case, words one space apart, any punctuation as " , ". */
+const CHALLENGE: Record<Lang, { youSaid: RegExp; doubt: RegExp }> = {
+  vi: {
+    // Not "bạn kể tiếp đi", which asks for more.
+    youSaid: / (bạn|cậu) ((mới|vừa|đã|có|cũng) )*(nói|kể|dạy|giảng|bảo) (?!(tiếp|lại|thêm|cho|nghe|đi) )/,
+    // "mà" is "but" only at the edge of a clause: "cái mà bạn nói" is "what you said".
+    doubt: / (nhưng|ủa|khoan|vậy mà|sao (giờ |bây giờ )?lại|, mà|mà ,|sao (\S+ ){0,3}(bạn|cậu) (nói|kể|dạy|giảng|bảo)) /,
+  },
+  en: {
+    youSaid: / you (just |also |already )*(said|say|told|taught) /,
+    doubt: / (but|though|although|however|yet|wait|which one) /,
+  },
+};
+
+/**
+ * "But you said plants eat dirt. How do they get their food then?" tells the child
+ * that what they taught is wrong, in their own words, before the paper does.
+ * Repeating the child without a "but" is fine: "You said ... How does it do that?"
+ */
+export function challenges(line: string, lang: Lang): boolean {
+  const flat = `, ${line} ,`
+    .toLowerCase()
+    .normalize("NFC")
+    .replace(/[^\p{L}\p{M}\p{N}\s'’]+/gu, " , ")
+    .replace(/\s+/g, " "); // a mark at each end too, so a line's first word opens a clause
+  const { youSaid, doubt } = CHALLENGE[lang];
+  return youSaid.test(flat) && doubt.test(flat);
+}
+
 /** Every reason to refuse the line; empty when it may be said. */
 export function refusals(line: string, lesson: Lesson, said: Said): LineRefusal[] {
   const reasons: LineRefusal[] = [];
   if (unsaidWords(line, lesson, said).length > 0) reasons.push("unsaid_word");
   if ((line.match(/[?？]+/g) ?? []).length > 1) reasons.push("many_questions"); // "??" is one
   if (line.length > MAX_LINE_CHARS) reasons.push("too_long");
+  if (challenges(line, lesson.lang)) reasons.push("challenge");
   return reasons;
 }
 

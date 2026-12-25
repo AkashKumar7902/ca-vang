@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SAMPLE_LESSONS } from "../samples/lessons";
-import { codeLine, MAX_LINE_CHARS, plainBelief, refusals, unsaidWords } from "./mouth";
+import { challenges, codeLine, MAX_LINE_CHARS, plainBelief, refusals, unsaidWords } from "./mouth";
 
 const water = SAMPLE_LESSONS.find((l) => l.id === "NUOC-1001")!;
 const plants = SAMPLE_LESSONS.find((l) => l.id === "PLANT-1002")!;
@@ -41,6 +41,35 @@ describe("refusals", () => {
     expect(refusals("a".repeat(MAX_LINE_CHARS), water, [])).toEqual([]);
     expect(refusals("a".repeat(MAX_LINE_CHARS + 1), water, [])).toEqual(["too_long"]);
   });
+});
+
+describe("challenges", () => {
+  it("refuses the line that told a child the taught belief was wrong", () => {
+    const heard = said("plants get their food by eating dirt", "my dog is called Biscuit and he likes to run");
+    const line = "Biscuit sounds fun! But you said plants eat dirt. How do they get their food then?";
+    expect(refusals(line, plants, heard)).toEqual(["challenge"]);
+  });
+
+  // Lines the model really wrote in evals/runs, and close variants.
+  it.each([
+    ["en", "You said plants eat the soil for food. But then what do the roots do with the water they drink?"],
+    ["en", "Wait, you said the leaves drink the rain, then the roots suck it up?"],
+    ["vi", "Ủa, vậy hồi nãy bạn nói ông Ngô Quyền chết trong trận, sao giờ lại nói tướng giặc chết vậy?"],
+    ["vi", "Nhưng hồi nãy bạn nói mây là khói, vậy mưa ở đâu ra?"],
+    ["vi", "Mà bạn mới nói mây là khói, khói đâu có ướt?"],
+    ["vi", "Bạn nói mây là khói mà, sao có mưa được?"],
+    ["vi", "Sao hồi nãy bạn nói mây là khói vậy?"],
+  ] as const)("%s refuses: %s", (lang, line) => expect(challenges(line, lang)).toBe(true));
+
+  it.each([
+    ["en", "You said the sun makes the plant's food. How does the sunlight get into the leaves to do that?"],
+    ["en", "Oh! Plants make food. But how does the sun help the plant make it?"],
+    ["en", "You said “plants eat dirt”. And then?"],
+    ["vi", "Hồi nãy bạn nói lúc nước lên thì sao ta?"],
+    ["vi", "Cái mà bạn nói là sao vậy?"],
+    ["vi", "Ủa, vậy mây ở đâu ra vậy? Bạn kể tiếp cho mình nghe với!"],
+    ["vi", "Bạn nói «mây là khói». Rồi sao nữa?"],
+  ] as const)("%s allows: %s", (lang, line) => expect(challenges(line, lang)).toBe(false));
 });
 
 describe("codeLine", () => {

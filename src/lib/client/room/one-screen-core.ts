@@ -23,11 +23,18 @@ export interface OneScreenSnapshot extends HostSnapshot {
   asking: boolean;
   /** The last spoken sentence that was dropped because nobody was tapped. */
   missed: string | null;
+  /**
+   * How many sentences, from the first, a quiz has already marked. The paper calls
+   * whoever was wrong "a classmate", so these go back on the board without names:
+   * all of them, because hiding only the wrong one would point at it.
+   */
+  examined: number;
 }
 
 export interface SavedOneScreen {
   host: SavedHost;
   list: ClassList | null;
+  examined?: number;
 }
 
 export class OneScreenCore extends Store<OneScreenSnapshot> {
@@ -36,18 +43,20 @@ export class OneScreenCore extends Store<OneScreenSnapshot> {
   private activeId: string | null = null;
   private asking = false;
   private missed: string | null = null;
+  private examined = 0;
   /** Whose unfinished sentence is running; undefined when none is. */
   private owner: string | null | undefined = undefined;
 
   constructor(lesson: Lesson, deps: TeachDeps) {
     const host = new HostCore(lesson, TEACHER, deps);
-    super({ ...host.getSnapshot(), list: null, activeId: null, asking: false, missed: null });
+    super({ ...host.getSnapshot(), list: null, activeId: null, asking: false, missed: null, examined: 0 });
     this.host = host;
     host.subscribe(() => this.publish());
   }
 
   begin(saved: SavedOneScreen | null): void {
     this.list = saved?.list ?? null;
+    this.examined = saved?.examined ?? 0;
     this.host.begin(this.list ? (saved?.host ?? null) : null, () => {});
     if (this.list) this.host.seat(seatsOf(this.list));
   }
@@ -57,7 +66,7 @@ export class OneScreenCore extends Store<OneScreenSnapshot> {
   }
 
   save(): SavedOneScreen {
-    return { host: this.host.save(), list: this.list };
+    return { host: this.host.save(), list: this.list, examined: this.examined };
   }
 
   start(list: ClassList): void {
@@ -110,12 +119,16 @@ export class OneScreenCore extends Store<OneScreenSnapshot> {
 
   finish = (): void => this.host.finish();
 
-  teachAgain = (): void => this.host.teachAgain();
+  teachAgain = (): void => {
+    this.examined = this.host.getSnapshot().state.session.utterances.length;
+    this.host.teachAgain();
+  };
 
   /** Back to the class list, with nothing taught. */
   reset(): void {
     this.release();
     this.list = null;
+    this.examined = 0;
     this.host.reset();
   }
 
@@ -127,7 +140,7 @@ export class OneScreenCore extends Store<OneScreenSnapshot> {
   }
 
   private publish(): void {
-    const { list, activeId, asking, missed } = this;
-    this.set({ ...this.host.getSnapshot(), list, activeId, asking, missed });
+    const { list, activeId, asking, missed, examined } = this;
+    this.set({ ...this.host.getSnapshot(), list, activeId, asking, missed, examined });
   }
 }

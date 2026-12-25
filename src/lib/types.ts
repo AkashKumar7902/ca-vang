@@ -252,7 +252,8 @@ export interface Health {
 export type LineRefusal =
   | "unsaid_word" // a word of the lesson that nobody has said yet
   | "many_questions"
-  | "too_long";
+  | "too_long"
+  | "challenge"; // turns the child's own words against them: "But you said ..."
 
 export interface ListenCounts {
   model: string;

@@ -96,11 +96,11 @@ function Teaching({ lesson, list, room, core }: { lesson: Lesson; list: ClassLis
             {utterances.length === 0 && !heard && !room.missed && (
               <p className="cv-chalk__empty">{rt(lang, "one.empty", { title: lesson.title })}</p>
             )}
-            {utterances.map((u) => {
-              const by = byId.get(u.speakerId);
+            {utterances.map((u, i) => {
+              const by = i < room.examined ? undefined : byId.get(u.speakerId);
               return (
                 <div key={u.id} className="cv-one__said">
-                  <span className="cv-chalk__who">{by && pupilName(lang, by)}</span>
+                  {by && <span className="cv-chalk__who">{pupilName(lang, by)}</span>}
                   <ChalkLine utterance={u} claims={claims} />
                 </div>
               );

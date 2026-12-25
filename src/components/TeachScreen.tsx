@@ -306,7 +306,8 @@ export function TeachScreen({
                     {t(lang, "quiz.home")}
                   </Link>
                 </div>
-                <ParentCard lang={lang} lesson={lesson} quiz={quiz} childName={studentName} />
+                {/* The pupil of a recording is made up: there is no parent to tell. */}
+                {!recording && <ParentCard lang={lang} lesson={lesson} quiz={quiz} childName={studentName} />}
               </>
             )}
           </div>
