@@ -514,7 +514,9 @@ async function wholeClass(shot: Take) {
   const { page } = shot;
   // The development server builds a page at its first visit; nobody should wait for that in the film.
   await page.goto(`${base}/board/NUOC-1001?key=sample`);
-  await page.waitForSelector(".cv-bd");
+  await page.waitForSelector(".cv-bd__first");
+  // The film outlines this name beside these words as the session's own, so they must not be there before it.
+  shot.expect(!(await ideasOnBoard(page)).some((i) => i.said.some((s) => saidBy(s, "Bảo Anh", SAY.s2))), "the sample board has Bảo Anh with the typed words before the session");
   await page.goto(`${base}/room/NUOC-1001?key=sample&mode=one`);
   await page.waitForSelector(".cv-list");
   await sleep(1000);
@@ -557,9 +559,51 @@ async function wholeClass(shot: Take) {
   shot.mark("q2.moving");
   await frame(page, { show: [`${TALL}:nth-child(2)`], scale: 1.78, y: 0.6 }, 700);
   shot.mark("q2.there");
-  await sleep(3000);
+  await sleep(2300);
   shot.mark("class.end");
   await toBoard(shot, "Bảo Anh", SAY.s2);
+}
+
+interface Said { quote: string; names: string[] }
+
+/** The ideas under "Re-teach first", with the quotes that are open to see. */
+const ideasOnBoard = (page: Page): Promise<{ text: string; said: Said[] }[]> =>
+  page.$$eval(".cv-bd__first ol > li", (all) =>
+    all.map((li) => ({
+      text: (li as HTMLElement).innerText.replace(/\s+/g, " "),
+      said: [...li.querySelectorAll(".cv-bd__said > ul > li")].map((s) => ({
+        quote: s.querySelector("q")!.textContent!,
+        names: s.querySelector("span")!.textContent!.trim().split(", "),
+      })),
+    })),
+  );
+
+const saidBy = (s: Said, name: string, sentence: string) => plain(sentence).includes(plain(s.quote).trim()) && s.names.includes(name);
+
+/** The film's own outline, in the colour of its "Cut", round a quote on the board and round one of the names beside it. */
+async function outline(page: Page, line: string, name: string) {
+  await page.evaluate(
+    ({ line, name }) => {
+      const li = document.querySelector(line)!;
+      const texts = document.createTreeWalker(li.querySelector("span")!, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      while (texts.nextNode()) {
+        const at = texts.currentNode.textContent!.indexOf(name);
+        if (at < 0) continue;
+        range.setStart(texts.currentNode, at);
+        range.setEnd(texts.currentNode, at + name.length);
+      }
+      const boxes = [li.querySelector("q")!.getBoundingClientRect(), range.getBoundingClientRect()];
+      if (boxes.some((b) => b.width === 0)) throw new Error(`nothing to outline for ${name}`);
+      for (const b of boxes) {
+        const ring = document.createElement("div");
+        ring.style.cssText = `position:fixed;left:${b.left - 5}px;top:${b.top - 3}px;width:${b.width + 10}px;height:${b.height + 6}px;border:3px solid #ff8a1f;border-radius:10px;z-index:2147483646;pointer-events:none`;
+        document.documentElement.append(ring);
+        ring.animate([{ opacity: 0 }, { opacity: 1 }], 200);
+      }
+    },
+    { line, name },
+  );
 }
 
 /** The teacher's tap on the result, then the board it opens: it must carry this session. */
@@ -578,16 +622,8 @@ async function toBoard(shot: Take, name: string, sentence: string) {
   shot.seen["the board's head"] = head;
   shot.expect(/\b34 pupils\b/.test(head), `the caption says 34 pupils: ${head}`);
   // The idea that has this pupil's sentence, among the quotes that are open to see.
-  const ideas = await page.$$eval(".cv-bd__first ol > li", (all) =>
-    all.map((li) => ({
-      text: (li as HTMLElement).innerText.replace(/\s+/g, " "),
-      said: [...li.querySelectorAll(".cv-bd__said > ul > li")].map((s) => ({
-        quote: s.querySelector("q")!.textContent!,
-        names: s.querySelector("span")!.textContent!.split(", "),
-      })),
-    })),
-  );
-  const at = ideas.findIndex((i) => i.said.some((s) => plain(sentence).includes(plain(s.quote).trim()) && s.names.includes(name)));
+  const ideas = await ideasOnBoard(page);
+  const at = ideas.findIndex((i) => i.said.some((s) => saidBy(s, name, sentence)));
   shot.expect(at >= 0, `the board does not show ${name} with the words "${sentence}"`);
   shot.seen["the idea about clouds"] = ideas[at].text;
   shot.expect(/tạo thành mây/.test(ideas[at].text) && /\d+ taught it wrong/.test(ideas[at].text), `not the idea about clouds, or no count: ${ideas[at].text}`);
@@ -595,7 +631,7 @@ async function toBoard(shot: Take, name: string, sentence: string) {
   await sleep(700);
   await frame(page, { show: [".cv-bd__head > div:first-child"], scale: 1.5, x: 0.06, y: 0.1 });
   shot.mark("label.there");
-  await sleep(2300);
+  await sleep(1600); // the caption needs its time before the next one
   const idea = `.cv-bd__first ol > li:nth-child(${at + 1})`;
   shot.mark("idea.moving");
   await frame(page, { show: [idea], scale: 1.14 });
@@ -603,7 +639,11 @@ async function toBoard(shot: Take, name: string, sentence: string) {
   await sleep(2100); // the idea and its count, then the sentences and the names
   await frame(page, { show: [`${idea} .cv-bd__said`], scale: 2 });
   shot.mark("said.there");
-  await sleep(2750);
+  await sleep(850);
+  const line = ideas[at].said.findIndex((s) => saidBy(s, name, sentence)) + 1;
+  await outline(page, `${idea} .cv-bd__said > ul > li:nth-child(${line})`, name);
+  shot.mark("outline.there");
+  await sleep(4200);
   shot.mark("board.end");
   await sleep(200);
 }

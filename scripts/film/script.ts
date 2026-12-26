@@ -55,6 +55,8 @@ export const STANDING = {
   opening: "From the session that follows.",
   typed: "Typed for this recording. It is made to be taught aloud.",
   one: "Typed at one computer for this recording.",
+  /** On the board, whose own label leaves the picture when the frame moves in on the names. */
+  board: "Typed at one computer for this recording. All the pupils are made up.",
 };
 
 const WAIT = "Cut: the wait for the quiz";
@@ -83,7 +85,7 @@ export const SOLO: Shot[] = [
     section: "solo",
     from: ["start"],
     to: ["s1.typing"],
-    captions: [{ at: ["start"], text: "How it got there. The pupil's job: teach a goldfish that knows nothing." }],
+    captions: [{ at: ["start"], text: "How it got there. The child's job: teach a goldfish that knows nothing." }],
   },
   {
     id: "3b",
@@ -203,19 +205,21 @@ const ON_THE_BOARD: Shot[] = [
     section: "class",
     from: ["class.end"],
     to: ["idea.moving"],
-    standing: STANDING.one,
-    captions: [{ at: ["board.there", -0.3], text: "One tap, and the session is on the teacher's board. All 34 pupils are made up." }],
+    standing: STANDING.board,
+    captions: [{ at: ["board.there", -0.3], text: "One tap adds this session to the teacher's board: a made-up class of 34." }],
   },
   {
     id: "6b",
     section: "class",
     from: ["idea.moving"],
     to: ["board.end"],
-    standing: STANDING.one,
+    standing: STANDING.board,
     captions: [
+      { at: ["idea.there", -0.4], text: "Which idea to teach again tomorrow, and the wrong sentences in the pupils' own words." },
       {
-        at: ["idea.there", -0.4],
-        text: "Only the teacher sees names here: which idea to teach again tomorrow, and the wrong sentences in the pupils' own words.",
+        at: ["outline.there"],
+        after: 4.3,
+        text: "Outlined: Bảo Anh's sentence, typed a moment ago. Only the teacher sees names here.",
       },
     ],
   },
@@ -312,7 +316,7 @@ export const NARRATION: [shot: string, words: string][] = [
   ["4a", "Three out of six. …"],
   ["5a", "So you teach it again. …"],
   ["7a", "In a classroom there is one computer at the front, and no phones. …"],
-  ["7d", "One tap, and the session is on the teacher's board. …"],
+  ["7d", "One tap adds this session to the teacher's board. …"],
   ["8", "Cá Vàng. I am looking for its first classroom, in Ho Chi Minh City."],
 ];
 
