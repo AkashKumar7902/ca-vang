@@ -33,7 +33,7 @@ Nothing was recognised. Chrome reported speech for all four sentences, but no te
 | The roots take in water from the soil, and it goes up the stem to the leaves. | (nothing) |
 | The plant breathes out oxygen, and people breathe it in. | (nothing) |
 
-Three other English voices of `espeak-ng` gave the same on the third sentence. In one such try the sound Chrome uploaded was looked at, and it was a clean copy of the sentence. As a control, the sound check recordings that come with Linux ("Front center", "Rear left", "Side right") were played through the same button: "front" was recognised and sent, and nothing after it. So English recognition answers on this path, but not to this voice.
+Three other English voices of `espeak-ng` gave the same on the third sentence. In one try of that sentence with the first voice, the sound Chrome uploaded was looked at, and it was a clean copy of the sentence. As a control, the sound check recordings that come with Linux ("Front center", "Rear left", "Side right") were played through the same button: "front" was recognised and sent, and nothing after it. So English recognition answers on this path, but not to this voice.
 
 ## Attempts
 
