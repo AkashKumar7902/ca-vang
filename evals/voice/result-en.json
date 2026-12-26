@@ -1,0 +1,161 @@
+{
+  "note": "A machine voice, not a person.",
+  "at": "2026-12-26T01:05:18.371Z",
+  "lesson": "PLANT-1002",
+  "voice": "espeak-ng -v en-us -s 140",
+  "chrome": "134.0.6998.165",
+  "sessions": 4,
+  "spoken": [
+    {
+      "said": "Plants make their own food.",
+      "heard": [],
+      "goldfish": "",
+      "events": [
+        {
+          "session": 1,
+          "ms": 0,
+          "what": "start() en-US"
+        },
+        {
+          "session": 1,
+          "ms": 214,
+          "what": "audiostart"
+        },
+        {
+          "session": 1,
+          "ms": 1165,
+          "what": "speechstart"
+        },
+        {
+          "session": 1,
+          "ms": 6824,
+          "what": "speechend"
+        },
+        {
+          "session": 1,
+          "ms": 6824,
+          "what": "audioend"
+        },
+        {
+          "session": 1,
+          "ms": 6875,
+          "what": "end"
+        }
+      ]
+    },
+    {
+      "said": "The green part of the leaf catches energy from sunlight.",
+      "heard": [],
+      "goldfish": "",
+      "events": [
+        {
+          "session": 2,
+          "ms": 0,
+          "what": "start() en-US"
+        },
+        {
+          "session": 2,
+          "ms": 168,
+          "what": "audiostart"
+        },
+        {
+          "session": 2,
+          "ms": 1118,
+          "what": "speechstart"
+        },
+        {
+          "session": 2,
+          "ms": 8248,
+          "what": "speechend"
+        },
+        {
+          "session": 2,
+          "ms": 8248,
+          "what": "audioend"
+        },
+        {
+          "session": 2,
+          "ms": 8289,
+          "what": "end"
+        }
+      ]
+    },
+    {
+      "said": "The roots take in water from the soil, and it goes up the stem to the leaves.",
+      "heard": [],
+      "goldfish": "",
+      "events": [
+        {
+          "session": 3,
+          "ms": 0,
+          "what": "start() en-US"
+        },
+        {
+          "session": 3,
+          "ms": 164,
+          "what": "audiostart"
+        },
+        {
+          "session": 3,
+          "ms": 1115,
+          "what": "speechstart"
+        },
+        {
+          "session": 3,
+          "ms": 9814,
+          "what": "speechend"
+        },
+        {
+          "session": 3,
+          "ms": 9814,
+          "what": "audioend"
+        },
+        {
+          "session": 3,
+          "ms": 9857,
+          "what": "end"
+        }
+      ]
+    },
+    {
+      "said": "The plant breathes out oxygen, and people breathe it in.",
+      "heard": [],
+      "goldfish": "",
+      "events": [
+        {
+          "session": 4,
+          "ms": 0,
+          "what": "start() en-US"
+        },
+        {
+          "session": 4,
+          "ms": 169,
+          "what": "audiostart"
+        },
+        {
+          "session": 4,
+          "ms": 1119,
+          "what": "speechstart"
+        },
+        {
+          "session": 4,
+          "ms": 8762,
+          "what": "speechend"
+        },
+        {
+          "session": 4,
+          "ms": 8762,
+          "what": "audioend"
+        },
+        {
+          "session": 4,
+          "ms": 8806,
+          "what": "end"
+        }
+      ]
+    }
+  ],
+  "spokenPaper": null,
+  "typed": [],
+  "typedPaper": null
+}

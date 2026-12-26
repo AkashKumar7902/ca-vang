@@ -1,0 +1,220 @@
+{
+  "note": "A machine voice, not a person.",
+  "at": "2026-12-26T01:04:26.281Z",
+  "lesson": "NUOC-1001",
+  "voice": "espeak-ng -v vi -s 130",
+  "chrome": "134.0.6998.165",
+  "sessions": 4,
+  "spoken": [
+    {
+      "said": "nước ở sông ở biển á trời nắng nóng thì nó bay hơi lên trời",
+      "heard": [
+        "Nếu ở đồng ở biển á trời nắng thì nó bay hơi lên trời"
+      ],
+      "goldfish": "«nếu ở đồng ở biển á trời nắng thì nó bay hơi lên trời». Mình ghi vô vở rồi nè! Rồi sao nữa bạn?",
+      "events": [
+        {
+          "session": 1,
+          "ms": 0,
+          "what": "start() vi-VN"
+        },
+        {
+          "session": 1,
+          "ms": 212,
+          "what": "audiostart"
+        },
+        {
+          "session": 1,
+          "ms": 1164,
+          "what": "speechstart"
+        },
+        {
+          "session": 1,
+          "ms": 9420,
+          "what": "speechend"
+        },
+        {
+          "session": 1,
+          "ms": 9420,
+          "what": "audioend"
+        },
+        {
+          "session": 1,
+          "ms": 9485,
+          "what": "final: Nếu ở đồng ở biển á trời nắng thì nó bay hơi lên trời"
+        },
+        {
+          "session": 1,
+          "ms": 9488,
+          "what": "end"
+        }
+      ]
+    },
+    {
+      "said": "mấy hạt nước trong mây nó to lên nặng quá thì rớt xuống thành mưa",
+      "heard": [
+        "mấy bạn nước Chăm Mai lúa lên nặng quá thì nó xuống thành như"
+      ],
+      "goldfish": "Mình nghe mà chưa biết ghi gì vô vở. Bạn kể thêm về bài hôm nay nha?",
+      "events": [
+        {
+          "session": 2,
+          "ms": 0,
+          "what": "start() vi-VN"
+        },
+        {
+          "session": 2,
+          "ms": 165,
+          "what": "audiostart"
+        },
+        {
+          "session": 2,
+          "ms": 1116,
+          "what": "speechstart"
+        },
+        {
+          "session": 2,
+          "ms": 9564,
+          "what": "speechend"
+        },
+        {
+          "session": 2,
+          "ms": 9565,
+          "what": "audioend"
+        },
+        {
+          "session": 2,
+          "ms": 9643,
+          "what": "final: mấy bạn nước Chăm Mai lúa lên nặng quá thì nó xuống thành như"
+        },
+        {
+          "session": 2,
+          "ms": 9643,
+          "what": "end"
+        }
+      ]
+    },
+    {
+      "said": "nước mưa thì chảy ra sông ra biển á còn một ít thì thấm xuống đất",
+      "heard": [
+        "www"
+      ],
+      "goldfish": "Câu đó mình chưa ghi được gì hết á. Bạn dạy mình về bài hôm nay đi!",
+      "events": [
+        {
+          "session": 3,
+          "ms": 0,
+          "what": "start() vi-VN"
+        },
+        {
+          "session": 3,
+          "ms": 170,
+          "what": "audiostart"
+        },
+        {
+          "session": 3,
+          "ms": 1120,
+          "what": "speechstart"
+        },
+        {
+          "session": 3,
+          "ms": 9531,
+          "what": "speechend"
+        },
+        {
+          "session": 3,
+          "ms": 9531,
+          "what": "audioend"
+        },
+        {
+          "session": 3,
+          "ms": 9648,
+          "what": "final: www"
+        },
+        {
+          "session": 3,
+          "ms": 9649,
+          "what": "end"
+        }
+      ]
+    },
+    {
+      "said": "rồi mây là khói bay lên tụ lại đó",
+      "heard": [
+        "ngồi đây là tối nay lên chùa lại có"
+      ],
+      "goldfish": "Mình nghe mà chưa biết ghi gì vô vở. Bạn kể thêm về bài hôm nay nha?",
+      "events": [
+        {
+          "session": 4,
+          "ms": 0,
+          "what": "start() vi-VN"
+        },
+        {
+          "session": 4,
+          "ms": 163,
+          "what": "audiostart"
+        },
+        {
+          "session": 4,
+          "ms": 1113,
+          "what": "speechstart"
+        },
+        {
+          "session": 4,
+          "ms": 6969,
+          "what": "final: ngồi đây là tối nay lên chùa lại có"
+        },
+        {
+          "session": 4,
+          "ms": 7681,
+          "what": "speechend"
+        },
+        {
+          "session": 4,
+          "ms": 7681,
+          "what": "audioend"
+        },
+        {
+          "session": 4,
+          "ms": 7725,
+          "what": "end"
+        }
+      ]
+    }
+  ],
+  "spokenPaper": [
+    "✓ Q1. Nước ở sông, hồ, biển làm sao lên được trời? Khi trời nắng, nước ở biển bay hơi lên trời. Right · Because you said: ở biển á trời nắng thì nó bay hơi lên trời",
+    "? Q2. Mây được tạo thành từ gì? Mình không biết. Chưa ai dạy mình câu này. Never taught",
+    "✓ Q3. Vì sao có mưa? Lên nặng quá thì nó xuống. Right · Because you said: lên nặng quá thì nó xuống",
+    "? Q4. Mưa rơi xuống rồi thì nước mưa đi đâu? Mình không biết. Chưa ai dạy mình câu này. Never taught",
+    "? Q5. Vì sao gọi là “vòng tuần hoàn” của nước? Mình không biết. Chưa ai dạy mình câu này. Never taught",
+    "? Q6. Mưa nhiều như vậy thì nước trên Trái Đất có nhiều thêm không? Nước có bị mất đi không? Mình không biết. Chưa ai dạy mình câu này. Never taught"
+  ],
+  "typed": [
+    {
+      "said": "nước ở sông ở biển á trời nắng nóng thì nó bay hơi lên trời",
+      "goldfish": "«nước ở sông ở biển á trời nắng nóng thì nó bay hơi lên trời». Mình ghi vô vở rồi nè! Rồi sao nữa bạn?"
+    },
+    {
+      "said": "mấy hạt nước trong mây nó to lên nặng quá thì rớt xuống thành mưa",
+      "goldfish": "Ồ! «mấy hạt nước trong mây nó to lên nặng quá thì rớt xuống…». Sao vậy hả bạn?"
+    },
+    {
+      "said": "nước mưa thì chảy ra sông ra biển á còn một ít thì thấm xuống đất",
+      "goldfish": "Mình chép lại nha: «nước mưa thì chảy ra sông ra biển á còn một ít thì thấm…». Mình mới ghi được 3/6 ý à. Còn gì nữa không bạn?"
+    },
+    {
+      "said": "rồi mây là khói bay lên tụ lại đó",
+      "goldfish": "Ồ! «mây là khói bay lên tụ lại đó». Sao vậy hả bạn?"
+    }
+  ],
+  "typedPaper": [
+    "✓ Q1. Nước ở sông, hồ, biển làm sao lên được trời? Nước ở sông ở biển á trời nắng nóng thì nó bay hơi lên trời. Right · Because you said: nước ở sông ở biển á trời nắng nóng thì nó bay hơi lên trời",
+    "✗ Q2. Mây được tạo thành từ gì? Mây là khói bay lên rồi tụ lại. Wrong · Because you said: mây là khói bay lên tụ lại đó The lesson says: Hơi nước lên cao gặp lạnh thì ngưng tụ thành những hạt nước rất nhỏ, tạo thành mây.",
+    "✓ Q3. Vì sao có mưa? Mấy hạt nước trong mây to lên, nặng quá thì rớt xuống thành mưa. Right · Because you said: mấy hạt nước trong mây nó to lên nặng quá thì rớt xuống thành mưa",
+    "✓ Q4. Mưa rơi xuống rồi thì nước mưa đi đâu? Nước mưa chảy ra sông, ra biển, còn một ít thì thấm xuống đất. Right · Because you said: nước mưa thì chảy ra sông ra biển á còn một ít thì thấm xuống đất",
+    "? Q5. Vì sao gọi là “vòng tuần hoàn” của nước? Mình không biết. Chưa ai dạy mình câu này. Never taught",
+    "? Q6. Mưa nhiều như vậy thì nước trên Trái Đất có nhiều thêm không? Nước có bị mất đi không? Mình không biết. Chưa ai dạy mình câu này. Never taught"
+  ]
+}
