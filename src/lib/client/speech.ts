@@ -11,6 +11,8 @@
 //            "unsupported" (no API, or not this language), or null.
 // start      call it from a click, so the browser may ask for the microphone.
 // stop       returns a promise that resolves after the last words reached onFinal.
+// missed     true when a turn at the microphone ended and no words came of it (speech-loop.ts).
+// forget     call it when the person types, or the talk is over: `missed` turns false.
 // onInterim  gets the whole unfinished phrase each time, "" when it is finished.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Lang } from "@/lib/types";
@@ -20,7 +22,7 @@ import { realClock } from "./timers";
 export type { SpeechError } from "./speech-loop";
 
 const LOCALE: Record<Lang, string> = { vi: "vi-VN", en: "en-US" };
-const OFF: SpeechSnapshot = { listening: false, error: null };
+const OFF: SpeechSnapshot = { listening: false, error: null, missed: false };
 
 type RecognitionConstructor = new () => Recognition;
 
@@ -41,6 +43,8 @@ export interface Speech {
   start(): void;
   stop(): Promise<void>;
   error: SpeechError | null;
+  missed: boolean;
+  forget(): void;
 }
 
 export function useSpeech(options: {
@@ -89,9 +93,10 @@ export function useSpeech(options: {
 
   const start = useCallback(() => {
     if (loop.current) loop.current.start();
-    else setSnapshot({ listening: false, error: "unsupported" });
+    else setSnapshot({ ...OFF, error: "unsupported" });
   }, []);
   const stop = useCallback(() => loop.current?.stop() ?? Promise.resolve(), []);
+  const forget = useCallback(() => loop.current?.forget(), []);
 
-  return { supported, listening: snapshot.listening, start, stop, error: snapshot.error };
+  return { supported, ...snapshot, start, stop, forget };
 }

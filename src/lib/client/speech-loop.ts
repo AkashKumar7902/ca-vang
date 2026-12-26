@@ -25,6 +25,7 @@ export interface Recognition {
   continuous: boolean;
   interimResults: boolean;
   maxAlternatives: number;
+  onspeechstart: (() => void) | null;
   onresult: ((event: RecognitionResultEvent) => void) | null;
   onerror: ((event: { error: string; message?: string }) => void) | null;
   onend: (() => void) | null;
@@ -37,6 +38,12 @@ export interface SpeechSnapshot {
   /** The mic is meant to be on. Stays true through the short gaps between browser sessions. */
   listening: boolean;
   error: SpeechError | null;
+  /**
+   * The last thing said gave no text at all: the microphone was turned off without one word, or
+   * the browser heard speech and ended without words while it stays on. Not raised for silence
+   * while it is on, nor beside an error. Lasts until the next start(), the next words or forget().
+   */
+  missed: boolean;
 }
 
 const RESTART_MS = 250;
@@ -50,6 +57,11 @@ export class SpeechLoop extends Store<SpeechSnapshot> {
   private wanted = false;
   private error: SpeechError | null = null;
   private current: Recognition | null = null;
+  private missed = false;
+  /** Words arrived since the last start(). */
+  private gotWords = false;
+  /** Counts start(): a session that ends after the next press says nothing about that press. */
+  private turn = 0;
   private failures = 0;
   private restartTimer: unknown = null;
   private stopTimer: unknown = null;
@@ -60,13 +72,16 @@ export class SpeechLoop extends Store<SpeechSnapshot> {
     private readonly on: { interim(text: string): void; final(text: string): void },
     private readonly clock: Clock,
   ) {
-    super({ listening: false, error: null });
+    super({ listening: false, error: null, missed: false });
   }
 
   start(): void {
     if (this.wanted) return;
     this.wanted = true;
     this.error = null;
+    this.missed = false;
+    this.gotWords = false;
+    this.turn += 1;
     this.failures = 0;
     this.publish();
     // Still stopping: its end event sees `wanted` and opens the next session.
@@ -75,10 +90,12 @@ export class SpeechLoop extends Store<SpeechSnapshot> {
 
   /** Resolves once the last words have been delivered. */
   stop(): Promise<void> {
+    const wasOn = this.wanted;
     this.wanted = false;
     this.clearRestart();
-    this.publish();
     const session = this.current;
+    if (!session && wasOn && !this.gotWords) this.missed = true; // stopped between two browser sessions
+    this.publish();
     if (!session) return Promise.resolve();
     return new Promise((resolve) => {
       this.stopWaiters.push(resolve);
@@ -92,13 +109,20 @@ export class SpeechLoop extends Store<SpeechSnapshot> {
     });
   }
 
+  /** The person has gone on, by typing for example: `missed` is old news. */
+  forget(): void {
+    if (!this.missed) return;
+    this.missed = false;
+    this.publish();
+  }
+
   dispose(): void {
     this.wanted = false;
     this.clearRestart();
     const session = this.current;
     this.current = null;
     if (session) {
-      session.onresult = session.onerror = session.onend = null;
+      detach(session);
       session.abort();
     }
     this.releaseStop();
@@ -110,6 +134,18 @@ export class SpeechLoop extends Store<SpeechSnapshot> {
     let delivered = -1; // index of the last final passed on; browsers may repeat one
     let interim = "";
     let failed = false;
+    let spoken = false; // the browser says somebody spoke
+    let words = false;
+    const turn = this.turn;
+    const heardWords = () => {
+      words = true;
+      this.missed = false;
+      if (turn === this.turn) this.gotWords = true;
+    };
+
+    session.onspeechstart = () => {
+      spoken = true;
+    };
 
     session.onresult = (event) => {
       interim = "";
@@ -119,14 +155,17 @@ export class SpeechLoop extends Store<SpeechSnapshot> {
         if (!result.isFinal) interim += text;
         else if (i > delivered) {
           delivered = i;
-          if (text.trim()) this.on.final(text.trim());
+          if (text.trim()) {
+            heardWords();
+            this.on.final(text.trim());
+          }
         }
       }
+      if (interim.trim()) heardWords();
       this.failures = 0;
-      if (this.error) {
-        this.error = null;
-        this.publish();
-      }
+      this.error = null;
+      const { error, missed } = this.getSnapshot();
+      if (error !== null || missed !== this.missed) this.publish();
       this.on.interim(interim.trim());
     };
 
@@ -147,12 +186,16 @@ export class SpeechLoop extends Store<SpeechSnapshot> {
     };
 
     session.onend = () => {
-      session.onresult = session.onerror = session.onend = null;
+      detach(session);
       this.current = null;
       // The browser ended without finalising words the child already saw: keep them.
       if (interim.trim()) {
         this.on.final(interim.trim());
         this.on.interim("");
+      }
+      if (turn === this.turn && !words && (this.wanted ? spoken : !this.gotWords || spoken)) {
+        this.missed = true;
+        this.publish();
       }
       this.releaseStop();
       if (!this.wanted) return;
@@ -167,7 +210,7 @@ export class SpeechLoop extends Store<SpeechSnapshot> {
       session.start();
     } catch {
       this.current = null;
-      session.onresult = session.onerror = session.onend = null;
+      detach(session);
       this.failures += 1;
       this.reopenLater();
     }
@@ -200,6 +243,10 @@ export class SpeechLoop extends Store<SpeechSnapshot> {
   }
 
   private publish(): void {
-    this.set({ listening: this.wanted, error: this.error });
+    this.set({ listening: this.wanted, error: this.error, missed: this.missed && !this.error });
   }
+}
+
+function detach(session: Recognition): void {
+  session.onspeechstart = session.onresult = session.onerror = session.onend = null;
 }

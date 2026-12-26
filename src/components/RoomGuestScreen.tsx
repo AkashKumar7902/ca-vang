@@ -96,10 +96,10 @@ export function RoomGuestScreen({ lesson, link, me }: { lesson: Lesson; link: Ro
 
   // The teacher has closed the talk: stop listening. The last words still get through while the paper is marked.
   const teaching = state?.phase === "teaching";
-  const { stop } = speech;
+  const { stop, forget } = speech;
   useEffect(() => {
-    if (!teaching) void stop();
-  }, [teaching, stop]);
+    if (!teaching) void stop().then(forget);
+  }, [teaching, stop, forget]);
 
   const net = (
     <NetStrip lang={lang} link={link} voices={voices} joinError={room.joinError}>
@@ -174,6 +174,7 @@ export function RoomGuestScreen({ lesson, link, me }: { lesson: Lesson; link: Ro
           emptyText={t(lang, "teach.empty", { title: lesson.title })}
           talking={talkingNames(state.members, room.speakingIds, voices?.speakingIds)}
           heard={heard}
+          missed={speech.missed && !view.marking}
           count={room.unconfirmed.length}
           extra={room.unconfirmed.map((u) => (
             <UnsentLine key={u.id} lang={lang} utterance={u} />

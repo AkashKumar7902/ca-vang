@@ -15,6 +15,7 @@ import {
   RoomTray,
   talkingNames,
   TeacherOnly,
+  useFishPaperVoice,
   useFishVoice,
   useVoices,
   whoTaught,
@@ -95,10 +96,12 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
   // together would be heard by every microphone. A reply restored after a
   // reload stays silent anyway, as the page has had no click yet.
   useFishVoice(state, lesson.lang);
+  useFishPaperVoice(state, view, revealed, lesson.lang);
 
   async function startQuiz() {
     setClosing(true);
     await speech.stop(); // the last words arrive while stopping
+    speech.forget();
     setHeard("");
     await room.startQuiz();
     setClosing(false);
@@ -212,6 +215,7 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
           emptyText={rt(lang, "board.empty")}
           talking={talkingNames(state.members, room.speakingIds, voices?.speakingIds)}
           heard={heard}
+          missed={speech.missed && !busy}
           count={0}
           onRemove={busy ? undefined : room.removeLine}
         >

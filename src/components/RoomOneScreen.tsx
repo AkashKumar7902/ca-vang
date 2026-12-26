@@ -11,12 +11,13 @@ import {
   RemovableLine,
   RoomFish,
   RoomTray,
+  useFishPaperVoice,
   useFishVoice,
   useNewestInView,
 } from "@/components/RoomParts";
 import { RoomToBoard } from "@/components/RoomToBoard";
 import { useRevealed } from "@/components/reveal";
-import { ChalkLine } from "@/components/TeachScreen";
+import { ChalkLine, MissedLine } from "@/components/TeachScreen";
 import { TopBar } from "@/components/TopBar";
 import { useSound } from "@/lib/client/blips";
 import { pupilsOf, spokenIds, type ClassList } from "@/lib/client/room/class-list";
@@ -30,11 +31,13 @@ import { useLang } from "@/lib/i18n/useLang";
 import type { Lesson } from "@/lib/types";
 
 export function RoomOneScreen({ lesson, teacherKey, choosePath }: { lesson: Lesson; teacherKey: string; choosePath: string }) {
+  const [lang] = useLang();
   const [room, core] = useOneScreen(lesson);
   const { list, state } = room;
   const [saving, save] = useBoardSave(lesson, teacherKey, state.session);
   // Here, not in the result screen, so that going back to the paper does not hide the result again.
   const revealed = useRevealed(state.quiz);
+  useFishPaperVoice(state, fishView(lang, lesson, state, revealed), revealed, lesson.lang);
   if (!list || state.phase === "lobby") {
     return <RoomClassSetup lesson={lesson} choosePath={choosePath} onStart={(given) => core.start(given)} />;
   }
@@ -71,11 +74,12 @@ function Teaching({ lesson, list, room, core }: { lesson: Lesson; list: ClassLis
   const spoken = spokenIds(utterances);
 
   useFishVoice(state, lesson.lang);
-  const chalk = useNewestInView(`${utterances.length} ${heard} ${room.missed ?? ""}`);
+  const chalk = useNewestInView(`${utterances.length} ${heard} ${room.missed ?? ""} ${speech.missed}`);
 
   async function startQuiz() {
     setClosing(true);
     await speech.stop(); // the last words arrive while stopping
+    speech.forget();
     setHeard("");
     await core.startQuiz(); // the paper replaces this screen
   }
@@ -99,7 +103,7 @@ function Teaching({ lesson, list, room, core }: { lesson: Lesson; list: ClassLis
             {active ? rt(lang, "one.now", { name: pupilName(lang, active) }) : rt(lang, "one.tap")}
           </h1>
           <div className="cv-chalk cv-hand" ref={chalk}>
-            {utterances.length === 0 && !heard && !room.missed && (
+            {utterances.length === 0 && !heard && !room.missed && !speech.missed && (
               <p className="cv-chalk__empty">{rt(lang, "one.empty", { title: lesson.title })}</p>
             )}
             {utterances.map((u, i) => {
@@ -114,6 +118,7 @@ function Teaching({ lesson, list, room, core }: { lesson: Lesson; list: ClassLis
               );
             })}
             {heard && <p className="cv-chalk__line cv-chalk__line--heard">{heard}</p>}
+            {speech.missed && !busy && <MissedLine lang={lang} />}
             {room.missed && !heard && <p className="cv-one__missed">{rt(lang, "one.missed", { text: room.missed })}</p>}
           </div>
           {claims.length > 0 && <p className="cv-board__key">{t(lang, "teach.heard")}</p>}

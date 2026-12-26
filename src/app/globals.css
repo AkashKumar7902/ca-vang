@@ -487,6 +487,13 @@ p {
 .cv-chalk__line--heard {
   color: var(--chalk-dim);
 }
+/* Where the words would have been. */
+.cv-chalk__missed {
+  font-family: var(--ui);
+  font-size: 17px;
+  line-height: 1.4;
+  color: #ffd9a8;
+}
 .cv-chalk__who {
   color: #ffd9a8;
 }

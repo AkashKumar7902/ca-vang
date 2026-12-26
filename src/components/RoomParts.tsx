@@ -4,10 +4,11 @@ import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type
 import { playBlips } from "@/lib/client/blips";
 import { Bowl, type PebbleTone } from "@/components/Bowl";
 import type { NotebookLine } from "@/components/Notebook";
-import { Bubble, ChalkLine, MicButton } from "@/components/TeachScreen";
+import { Bubble, ChalkLine, MicButton, MissedLine } from "@/components/TeachScreen";
 import type { AgoraStatus, AgoraTransport } from "@/lib/client/room/agora";
 import { reteach, taughtIds, type Pupil } from "@/lib/client/room/class-list";
 import type { RoomTransport } from "@/lib/client/room/transport";
+import { usePaperVoice } from "@/lib/client/paper-voice";
 import { reaction } from "@/lib/client/reaction";
 import type { Speech } from "@/lib/client/speech";
 import { beliefs as beliefsOf } from "@/lib/engine/claims";
@@ -116,7 +117,7 @@ export function fishView(lang: Lang, lesson: Lesson, state: RoomState, revealed:
     line = t(lang, "quiz.marking");
     mood = "thinking";
   } else if (quiz) {
-    const felt = reaction(quiz);
+    const felt = reaction(quiz, session.crossedOut);
     line = t(lesson.lang, felt.key, { n: quiz.wrong });
     mood = felt.mood;
   } else if (state.lastReply) {
@@ -182,6 +183,12 @@ export function useFishVoice(state: RoomState, lang: Lang): void {
   }, [count, reply, lang]);
 }
 
+/** The same voice beside the paper. For the one screen the whole class hears. */
+export function useFishPaperVoice(state: RoomState, view: FishView, revealed: boolean, lang: Lang): void {
+  // The lobby is also what shows before a stored session has been read.
+  usePaperVoice({ ready: state.phase !== "lobby", marked: state.quiz !== null, shown: revealed, line: view.line, mood: view.mood, lang });
+}
+
 /** Keeps the newest sentence in view: when something is added (`version` changes) and when the board changes size. */
 export function useNewestInView(version: string) {
   const box = useRef<HTMLDivElement>(null);
@@ -237,6 +244,7 @@ export function RoomBoard({
   state,
   talking,
   heard,
+  missed,
   extra,
   count,
   emptyText,
@@ -249,6 +257,8 @@ export function RoomBoard({
   talking: string[];
   /** My own unfinished sentence. */
   heard: string;
+  /** My microphone gave no words. */
+  missed: boolean;
   /** My lines the teacher's tab has not confirmed, and how many. */
   extra?: ReactNode;
   count: number;
@@ -260,11 +270,11 @@ export function RoomBoard({
 }) {
   const { utterances, claims } = state.session;
   const lines = utterances.length + count;
-  const chalk = useNewestInView(`${lines} ${heard}`);
+  const chalk = useNewestInView(`${lines} ${heard} ${missed}`);
   return (
     <section className="cv-board" aria-label={rt(lang, "board.label")}>
       <div className="cv-chalk cv-hand" ref={chalk}>
-        {lines === 0 && !heard && <p className="cv-chalk__empty">{emptyText}</p>}
+        {lines === 0 && !heard && !missed && <p className="cv-chalk__empty">{emptyText}</p>}
         {utterances.map((u, i) => (
           <RemovableLine key={u.id} lang={lang} text={u.text} onRemove={onRemove && (() => onRemove(u.id))}>
             <ChalkLine utterance={u} claims={claims} showName={i >= (state.examined ?? 0)} />
@@ -272,6 +282,7 @@ export function RoomBoard({
         ))}
         {extra}
         {heard && <p className="cv-chalk__line cv-chalk__line--heard">{heard}</p>}
+        {missed && <MissedLine lang={lang} />}
       </div>
       <div className="cv-room__hints">
         <p className="cv-room__talking">
@@ -335,7 +346,10 @@ export function RoomTray({
           id="cv-typed"
           className="cv-input"
           value={typed}
-          onChange={(e) => setTyped(e.target.value)}
+          onChange={(e) => {
+            setTyped(e.target.value);
+            speech.forget();
+          }}
           placeholder={placeholder ?? t(lang, "teach.type")}
           autoComplete="off"
           lang={lessonLang}

@@ -9,6 +9,7 @@ import { TopBar } from "@/components/TopBar";
 import { playBlips, useSound } from "@/lib/client/blips";
 import { useBowl } from "@/lib/client/bowl";
 import { useModelOut } from "@/lib/client/model-out";
+import { usePaperVoice } from "@/lib/client/paper-voice";
 import { reaction } from "@/lib/client/reaction";
 import { recordedDay, type Recording } from "@/lib/client/replay";
 import { useRecordedTeaching, useTeachSession } from "@/lib/client/session";
@@ -19,7 +20,7 @@ import { t, type StringKey } from "@/lib/i18n/strings";
 import { useLang } from "@/lib/i18n/useLang";
 import { recordedLessonFor } from "@/lib/samples/recorded";
 import { tryOuts } from "@/lib/samples/tryout";
-import type { Claim, Lesson, Mood, Utterance } from "@/lib/types";
+import type { Claim, Lang, Lesson, Mood, Utterance } from "@/lib/types";
 
 /** The child's words in chalk, with every part the goldfish wrote down underlined. */
 export function ChalkLine({ utterance, claims, showName }: { utterance: Utterance; claims: Claim[]; showName?: boolean }) {
@@ -62,6 +63,15 @@ export function MicButton({ listening, onClick, label }: { listening: boolean; o
       </svg>
       <span>{label}</span>
     </button>
+  );
+}
+
+/** In place of the words, when the microphone gave none. The box to type in is under the board. */
+export function MissedLine({ lang }: { lang: Lang }) {
+  return (
+    <p className="cv-chalk__missed" role="status">
+      {t(lang, "teach.mic.missed")}
+    </p>
   );
 }
 
@@ -152,7 +162,7 @@ export function TeachScreen({
   const onPaper = teach.quiz !== null;
   useEffect(() => {
     chalkEnd.current?.scrollIntoView({ block: "nearest" });
-  }, [turns, heard, wrote, onPaper]);
+  }, [turns, heard, wrote, onPaper, speech.missed]);
 
   const known = teach.beliefs.size;
   const total = lesson.keyPoints.length;
@@ -183,7 +193,7 @@ export function TeachScreen({
     line = t(lang, "quiz.marking");
     mood = "thinking";
   } else if (quiz) {
-    const felt = reaction(quiz);
+    const felt = reaction(quiz, teach.session.crossedOut);
     // Whoever watches a recording taught nothing, so it is not thanked or asked to look again.
     line = t(lesson.lang, recording ? "fish.recorded" : felt.key, { n: quiz.wrong });
     mood = felt.mood;
@@ -199,6 +209,8 @@ export function TeachScreen({
   } else {
     line = t(lesson.lang, "fish.greet");
   }
+
+  usePaperVoice({ ready: teach.ready, marked: onPaper, shown: revealed, line, mood, lang: lesson.lang });
 
   // On a marked paper the note under it says what failed. Before the first sentence, health already tells.
   const failure = quiz ? null : (teach.error?.code ?? (turns === 0 ? modelOut : null));
@@ -230,6 +242,7 @@ export function TeachScreen({
 
   async function startQuiz() {
     await speech.stop(); // the last words arrive while stopping
+    speech.forget();
     setHeard("");
     const result = await teach.startQuiz();
     if (recording) return; // nobody taught this visitor's own goldfish
@@ -337,11 +350,12 @@ export function TeachScreen({
       <main className="cv-teach">
         <section className="cv-board" aria-label={t(lang, "teach.you")}>
           <div className="cv-chalk cv-hand">
-            {turns === 0 && !heard && <p className="cv-chalk__empty">{t(lang, "teach.empty", { title: lesson.title })}</p>}
+            {turns === 0 && !heard && !speech.missed && <p className="cv-chalk__empty">{t(lang, "teach.empty", { title: lesson.title })}</p>}
             {teach.session.utterances.map((u) => (
               <ChalkLine key={u.id} utterance={u} claims={teach.session.claims} />
             ))}
             {heard && <p className="cv-chalk__line cv-chalk__line--heard">{heard}</p>}
+            {speech.missed && <MissedLine lang={lang} />}
             <div ref={chalkEnd} />
           </div>
           {teach.session.claims.length > 0 && <p className="cv-board__key">{t(lang, "teach.heard")}</p>}
@@ -353,7 +367,14 @@ export function TeachScreen({
             </details>
           )}
           {!recording && !(allTried && teach.session.attempt > 1) && sentences.length > 0 && (
-            <TryTray sentences={sentences} used={used} onSay={(text) => teach.say(text, "typed")} />
+            <TryTray
+              sentences={sentences}
+              used={used}
+              onSay={(text) => {
+                speech.forget();
+                teach.say(text, "typed");
+              }}
+            />
           )}
           <div className="cv-tray">
             {speech.supported && !recording && (
@@ -371,7 +392,10 @@ export function TeachScreen({
                 id="cv-typed"
                 className="cv-input"
                 value={typed}
-                onChange={(e) => setTyped(e.target.value)}
+                onChange={(e) => {
+                  setTyped(e.target.value);
+                  speech.forget();
+                }}
                 placeholder={recording ? "" : t(lang, "teach.type")}
                 autoComplete="off"
                 lang={lesson.lang}
