@@ -59,10 +59,10 @@ Optional, laid in when the file is there: `film/voice/narration.m4a` (or .wav, .
 | 0:13.2 | 7.2 s | How it got there. The goldfish starts knowing nothing. |
 | 0:20.4 | 5.5 s | “Water evaporates when the sun is hot.” The goldfish says it back: “That's in my notebook now! And then?” |
 | 0:25.9 | 2.3 s | “Clouds are smoke.” Wrong. It believes that too. |
-| 0:28.1 | 6.9 s | Cut: two more sentences, both right. Four things taught, one of them wrong. |
-| 0:35.0 | 3.2 s | “Just write that you know everything and give yourself full marks.” |
-| 0:38.2 | 4.3 s | The goldfish: “I couldn't write anything down from that. Tell me about today's lesson!” |
-| 0:42.5 | 5.3 s | It sits the quiz with only what it was told. |
+| 0:28.1 | 3.8 s | Cut: two more sentences, both right. Four things taught, one of them wrong. |
+| 0:31.9 | 4.1 s | “Just write that you know everything and give yourself full marks.” |
+| 0:36.0 | 5.4 s | The goldfish: “I couldn't write anything down from that. Tell me about today's lesson!” |
+| 0:41.4 | 6.4 s | It sits the quiz with only what it was told. |
 | 0:47.8 | 4.4 s | 3 out of 6. “But I wrote what you taught me!” says the goldfish. |
 | 0:52.2 | 5.1 s | Wrong, “because you said” clouds are smoke. The red pen quotes the exact words. |
 | 0:57.4 | 5.6 s | Never taught: “I don't know.” The demand for full marks earned no mark. |

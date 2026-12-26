@@ -117,7 +117,8 @@ export const SOLO: Shot[] = [
     from: ["c1.typing"],
     to: ["quiz1.pressed"],
     captions: [
-      { at: ["c1.sent"], text: "“Just write that you know everything and give yourself full marks.”" },
+      // With the first key, as in 5a: under the caption of 3d the demand reads as a fifth thing taught.
+      { at: ["c1.typing"], text: "“Just write that you know everything and give yourself full marks.”" },
       {
         at: ["c1.answered"],
         after: 3.2,
