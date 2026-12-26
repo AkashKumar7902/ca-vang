@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { bench, claim, heard, lesson, twoPoints } from "../test-kit";
-import { isClassList, parseNames, reteach, spokenIds, type ClassList } from "./class-list";
+import { isClassList, parseNames, reteach, spokenIds, taughtIds, type ClassList } from "./class-list";
 import { OneScreenCore } from "./one-screen-core";
 
 const list: ClassList = { kind: "names", names: ["Lan", "Minh"] };
@@ -16,17 +16,25 @@ function classroom(of = lesson) {
 
 test("pasted lists: numbers go, long names shorten, namesakes stay apart", () => {
   expect(parseNames("1. Nguyễn Thị Phương Nghi\r\n\n2)\tTrần Gia Minh\t12/03/2016\n3 Lê Gia Minh\nLan\n Lan ")).toEqual([
-    "Nghi",
+    "Phương Nghi",
     "T. Gia Minh",
     "L. Gia Minh",
     "Lan (1)",
     "Lan (2)",
   ]);
-  // The given name alone, unless two pupils share it.
-  expect(parseNames("Nguyễn Thị An\nTrần Văn Bảo\nLê Gia Bảo\nPhạm Thị Lan\nLan\nGia Minh")).toEqual([
+  // Two words, as a teacher says them; one after "Thị" or "Văn", in capitals too.
+  expect(parseNames("Võ Hoàng Minh Anh\nLê Thị Ngọc Hân\nNguyễn Thị An\nTRẦN VĂN BẢO\nĐỗ Gia Bảo")).toEqual([
+    "Minh Anh",
+    "Ngọc Hân",
+    "An",
+    "BẢO",
+    "Gia Bảo",
+  ]);
+  // More only when two pupils would look the same.
+  expect(parseNames("Nguyễn Thị An\nTrần Văn Bảo\nLê Thị Bảo\nPhạm Thị Lan\nLan\nGia Minh")).toEqual([
     "An",
     "Văn Bảo",
-    "Gia Bảo",
+    "Thị Bảo",
     "Thị Lan",
     "Lan",
     "Gia Minh",
@@ -78,6 +86,12 @@ test("a sentence belongs to whoever was tapped when it began", () => {
     ["seat-1", "rồi mưa xuống"],
   ]);
   expect(spokenIds(core.getSnapshot().state.session.utterances).size).toBe(2);
+});
+
+test("having taught is having an idea in the goldfish, right or wrong, as on the class board", () => {
+  const by = (seat: string, c: ReturnType<typeof claim>) => ({ ...c, speakerId: seat });
+  const claims = [by("seat-1", claim("right")), by("seat-2", claim("wrong")), by("seat-2", claim("right", "live", "k2"))];
+  expect([...taughtIds({ claims })]).toEqual(["seat-2"]); // seat-1's idea was replaced
 });
 
 test("sentences a quiz has marked are counted, so the board can show them without names", async () => {

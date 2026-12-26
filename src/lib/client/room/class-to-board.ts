@@ -12,7 +12,7 @@ import { readJson, writeStored } from "../storage";
 export interface TaughtSession {
   lesson: Lesson;
   session: Session;
-  /** Seat id to the name or roll number on the screen. */
+  /** Seat id to the name on the list, or the roll number in the lesson's language. */
   nameOf(speakerId: string): string;
   madeUpNames: boolean;
 }

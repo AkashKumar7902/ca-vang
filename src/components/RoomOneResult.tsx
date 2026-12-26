@@ -8,7 +8,7 @@ import { Paper } from "@/components/Paper";
 import { isSampleClass } from "@/components/RoomClassSetup";
 import { classPaper, fishView, pupilName, RoomFish, TeacherOnly } from "@/components/RoomParts";
 import { TopBar } from "@/components/TopBar";
-import { pupilsOf, reteach, spokenIds, type ClassList } from "@/lib/client/room/class-list";
+import { pupilsOf, reteach, spokenIds, taughtIds, type ClassList } from "@/lib/client/room/class-list";
 import type { OneScreenCore, OneScreenSnapshot } from "@/lib/client/room/one-screen-core";
 import { rt } from "@/lib/i18n/room-strings";
 import { t } from "@/lib/i18n/strings";
@@ -95,7 +95,7 @@ export function RoomOneResult({
               return by ? (by.name ?? rt(lang, "one.number.who", { n: by.seat })) : rt(lang, "one.someone");
             })}
             // A number, not the names: with few speakers, a list of them would point at whoever was wrong.
-            taughtBy={rt(lang, "one.taughtBy", { n: spoken.size })}
+            taughtBy={rt(lang, "one.taughtBy", { n: taughtIds(session).size })}
             showWho
             note={room.auditFailed ? t(lang, "quiz.audit.failed") : undefined}
             revealed={revealed}

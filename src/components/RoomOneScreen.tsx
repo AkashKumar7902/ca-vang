@@ -68,7 +68,7 @@ function Teaching({ lesson, list, room, core }: { lesson: Lesson; list: ClassLis
   const pupils = pupilsOf(list);
   const byId = new Map(pupils.map((p) => [p.id, p]));
   const active = activeId ? byId.get(activeId) : undefined;
-  const taught = spokenIds(utterances);
+  const spoken = spokenIds(utterances);
 
   useFishVoice(state, lesson.lang);
   const chalk = useNewestInView(`${utterances.length} ${heard} ${room.missed ?? ""}`);
@@ -144,7 +144,7 @@ function Teaching({ lesson, list, room, core }: { lesson: Lesson; list: ClassLis
             }
           />
           <div className="cv-one__foot">
-            <p className="cv-one__count">{rt(lang, "one.count", { n: taught.size, total: pupils.length })}</p>
+            <p className="cv-one__count">{rt(lang, "one.count", { n: spoken.size, total: pupils.length })}</p>
             <button type="button" className="cv-btn cv-btn--go cv-btn--quiz" disabled={view.known === 0 || busy} onClick={() => void startQuiz()}>
               {t(lang, view.known === 0 ? "teach.quiz.wait" : "room.quiz")}
             </button>
@@ -162,8 +162,8 @@ function Teaching({ lesson, list, room, core }: { lesson: Lesson; list: ClassLis
             <li key={p.id}>
               <button type="button" className="cv-chip" aria-pressed={p.id === activeId} disabled={busy} onClick={() => tap(p.id)}>
                 <span data-long={(p.name?.length ?? 0) > 16 || undefined}>{p.name ?? p.seat}</span>
-                {taught.has(p.id) && (
-                  <svg className="cv-chip__tick" viewBox="0 0 12 12" role="img" aria-label={rt(lang, "one.taught")}>
+                {spoken.has(p.id) && (
+                  <svg className="cv-chip__tick" viewBox="0 0 12 12" role="img" aria-label={rt(lang, "one.spoke")}>
                     <path d="M2 6.5 5 9.5 10 3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                   </svg>
                 )}

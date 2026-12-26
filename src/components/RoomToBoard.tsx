@@ -36,7 +36,8 @@ export function RoomToBoard({
   // The goldfish learnt nothing from anyone: there is no pupil to put on a board.
   if (!state.quiz || state.quiz.right + state.quiz.wrong === 0) return null;
   const board = `/board/${encodeURIComponent(lesson.id)}?key=${encodeURIComponent(teacherKey)}`;
-  const pupils = new Map(pupilsOf(list).map((p) => [p.id, pupilName(lang, p)]));
+  // The lesson's language, not the screen's: one pupil must not be stored as "Số 3" and "Number 3".
+  const pupils = new Map(pupilsOf(list).map((p) => [p.id, pupilName(lesson.lang, p)]));
   const taught: TaughtSession = {
     lesson,
     session: state.session,

@@ -1,6 +1,7 @@
 // The class in one-screen mode: names or roll numbers, kept in this browser only.
 // The engine and the server see seats ("#12"), never a name; screens look the name up.
-import type { QuizResult, QuizRow, RoomMember, Utterance } from "@/lib/types";
+import { beliefs } from "../../engine/claims";
+import type { QuizResult, QuizRow, RoomMember, Session, Utterance } from "@/lib/types";
 
 export type ClassList = { kind: "names"; names: string[] } | { kind: "numbers"; size: number };
 
@@ -12,9 +13,10 @@ const words = (name: string) => name.split(" ");
 
 /**
  * One name per line, as pasted from a school's list: roll numbers in front and
- * empty lines go. A name of three words or more is cut to what a teacher calls out, the
- * last word: "Nguyễn Văn Bảo" becomes "Bảo", "Văn Bảo" when the class has another Bảo, and
- * "N. Văn Bảo" when it has another Văn Bảo; if that is not enough, a number is added.
+ * empty lines go. A name of three words or more is cut to what a teacher calls out, the last
+ * two words: "Võ Hoàng Minh Anh" becomes "Minh Anh". After the marker "Thị" or "Văn" it is the
+ * last word alone: "Nguyễn Văn Bảo" becomes "Bảo", or "Văn Bảo" when the class has another Bảo.
+ * When two still look the same: "N. Văn Bảo", and if that is not enough, a number is added.
  * What it returns can be parsed again and stays the same.
  */
 export function parseNames(text: string): string[] {
@@ -33,11 +35,14 @@ export function parseNames(text: string): string[] {
   const last = (name: string, n: number) => words(name).slice(-n).join(" ");
   const same = (a: string, b: string) => a.normalize("NFC").toLowerCase() === b.normalize("NFC").toLowerCase();
   const count = (list: string[], name: string) => list.filter((n) => same(n, name)).length;
-  const shared = (name: string, n: number) => full.filter((other) => same(last(other, n), last(name, n))).length > 1;
+  const marked = (name: string) => ["thị", "văn"].some((m) => same(words(name).at(-2) ?? "", m));
+  const called = (name: string) => last(name, marked(name) ? 1 : 2);
+  const shared = (name: string, cut: (name: string) => string) => full.filter((other) => same(cut(other), cut(name))).length > 1;
   const shown = full.map((name) => {
     if (words(name).length < 3) return name;
-    if (!shared(name, 1)) return last(name, 1);
-    return shared(name, 2) ? `${name[0].toUpperCase()}. ${last(name, 2)}` : last(name, 2);
+    if (!shared(name, called)) return called(name);
+    const two = (n: string) => last(n, 2);
+    return shared(name, two) ? `${name[0].toUpperCase()}. ${two(name)}` : two(name);
   });
   return shown.map((name, i) => (count(shown, name) > 1 ? `${name} (${count(shown.slice(0, i + 1), name)})` : name));
 }
@@ -66,8 +71,12 @@ export function pupilsOf(list: ClassList): Pupil[] {
 export const seatsOf = (list: ClassList): RoomMember[] =>
   pupilsOf(list).map(({ id, seat }) => ({ id, name: `#${seat}`, role: "student" }));
 
-/** Ids of everyone who has said at least one sentence. */
+/** Ids of everyone who has had a turn: said at least one sentence, on the subject or not. */
 export const spokenIds = (utterances: readonly Utterance[]): Set<string> => new Set(utterances.map((u) => u.speakerId));
+
+/** Ids of everyone the goldfish has an idea from, right or wrong: the pupils the class board gets. */
+export const taughtIds = (session: Pick<Session, "claims">): Set<string> =>
+  new Set([...beliefs(session).values()].map((c) => c.speakerId));
 
 /** What to teach again: ideas taught wrong first, then ideas nobody taught, each in lesson order. */
 export function reteach(quiz: QuizResult): { wrong: QuizRow[]; missing: QuizRow[] } {
