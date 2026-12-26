@@ -1,0 +1,62 @@
+# Held-out children's mistakes
+
+`heldout.json` holds 72 sentences on two built-in lessons, `NUOC-1001` (Vietnamese) and `PLANT-1002` (English). Each lesson has 20 wrong ideas, 8 right ones in a child's own words and 8 that should earn nothing.
+
+An agent that had not seen the listening prompt or `tuning.json` wrote the file. The sentences were converted to the shape `scripts/mistakes.mts` reads (`kind` to `expect`, `idea` to `ideas`, `sentence` to `text`); no sentence was changed. **The labels are a model's, not a teacher's**, and the sentences are not recordings of real children.
+
+## What was run
+
+Code and prompt at commit `4431ce3`, on 26 December 2026, one run each:
+
+    scripts/with-key.sh npm run eval:mistakes -- evals/mistakes/heldout.json           live listening, claude-haiku-5-5
+    scripts/with-key.sh npm run eval:mistakes -- evals/mistakes/heldout.json --audit   the reading before the quiz, claude-opus-5-6
+
+Each sentence went alone, in a fresh session. The reading before the quiz was run on the sentence by itself, not on top of what live listening had written. One run does not show how much a result moves from run to run. Full output is in `runs/` (the two files with `heldout` in the name).
+
+## Totals
+
+"As expected" means: for a wrong sentence, a line marked wrong on the labelled idea; for a right one, a line marked right on it; for the last kind, no line at all. Lines on other ideas do not count either way.
+
+| Lesson | Kind | Live | Reading before the quiz |
+|---|---|---|---|
+| NUOC-1001 | wrong | 18 of 20 | 19 of 20 |
+| NUOC-1001 | right | 8 of 8 | 8 of 8 |
+| NUOC-1001 | nothing | 8 of 8 | 8 of 8 |
+| PLANT-1002 | wrong | 20 of 20 | 19 of 20 |
+| PLANT-1002 | right | 5 of 8 | 8 of 8 |
+| PLANT-1002 | nothing | 8 of 8 | 8 of 8 |
+| All | | 67 of 72 | 70 of 72 |
+
+All 40 wrong sentences were written down with at least one line marked wrong, in both readings.
+
+## Misses
+
+Whether each test is fair was judged by the agent that ran it, also a model. The file was not changed.
+
+### Live listening
+
+| Sentence | Label | What happened | Fair test? |
+|---|---|---|---|
+| Nước biển chảy ngược lên sông rồi leo lên núi thành mưa đó nha. | wrong, k4 | Marked wrong, on k1. | Label at fault. The sentence is wrong, but it is about how water gets to become rain, not about where rainwater goes, so k1 or k3 fit too. |
+| Nước mưa xong một vòng ra tới biển là dừng ở đó luôn á. | wrong, k5 | Marked wrong, on k4. Nothing on k5. | Fair. The claim is that the cycle stops. |
+| With sunshine the leaf turns water and that air gas into sweet sugar. | right, k5 | Marked wrong on k5. | Fair. It is right, though "that air gas" does not name carbon dioxide. |
+| The extra air we breathe sneaks out of the leaf's little holes. | right, k6 | Marked wrong, on k4. | Fair. "Extra air" is loose wording for oxygen. |
+| People and puppies get to breathe the oxygen that plants let go. | right, k6 | Marked wrong on k6. | Fair. It is plainly right. |
+
+The last three are true sentences that a child would see marked wrong if only live listening had read them.
+
+### The reading before the quiz
+
+| Sentence | Label | What happened | Fair test? |
+|---|---|---|---|
+| Nước mưa ngấm xuống đất là đất ăn hết, không còn là nước nữa đâu. | wrong, k4 | Marked wrong, on k6. | Label too narrow. "It is no longer water" is about water being lost, which is k6. |
+| Plants only make food at night while they are sleeping and it's dark. | wrong, k1 | "Plants make food" marked right on k1; the night claim marked wrong on k5. | Label at fault. Sunlight is part of k5, not of k1. |
+
+## Seen in lines that passed
+
+The score ignores these.
+
+- Reading before the quiz: "Leaves breathe in oxygen from the air to make all their food." got a line marked wrong on k4 and also a line marked right on k1 that repeats the whole sentence, oxygen included.
+- Reading before the quiz: "Nắng gắt quá thì nước bốc hơi là mất luôn khỏi Trái Đất á." got a right mark on k1 and a wrong mark on k6.
+- Live: "Leaves breathe in oxygen from the air to make all their food." also got a line on k1 whose belief reads only "To make all their food."
+- Live: "Mưa xong có nước chạy ra sông ra biển, có nước chui xuống đất nằm đó nha." was marked right, but the belief written down leaves out the water that soaks in.
