@@ -643,11 +643,11 @@ async function wholeClass(shot: Take) {
   shot.mark("q1.moving");
   await frame(page, { show: [`${TALL}:nth-child(1)`], scale: 1.78, y: 0.12 });
   shot.mark("q1.there");
-  await sleep(1800);
+  await sleep(1550);
   shot.mark("q2.moving");
   await frame(page, { show: [`${TALL}:nth-child(2)`], scale: 1.78, y: 0.6 }, 700);
   shot.mark("q2.there");
-  await sleep(1700);
+  await sleep(1500);
   shot.mark("class.end");
   await toBoard(shot, "Bảo Anh", SAY.s2);
 }
@@ -674,6 +674,8 @@ async function toBoard(shot: Take, name: string, sentence: string) {
   const { page } = shot;
   const link = ".cv-quiz__side .cv-toboard a";
   shot.expect((await page.innerText(link)).trim() === "See it on the sample board", "the result has no way to the sample board");
+  const note = await page.innerText(".cv-quiz__side .cv-toboard");
+  shot.expect(note.includes("The board names pupils: not for the class screen."), `the caption repeats a line that is not beside the button: ${note}`);
   await frame(page, { show: [".cv-quiz__side .cv-actions", ".cv-quiz__side .cv-toboard"], scale: 1.5, x: 0.9 });
   await press(page, link, () => shot.mark("board.pressed"));
   await page.waitForSelector(".cv-bd__first");
@@ -706,10 +708,10 @@ async function toBoard(shot: Take, name: string, sentence: string) {
   shot.mark("idea.moving");
   await frame(page, { show: [idea], scale: 1.14 });
   shot.mark("idea.there");
-  await sleep(2800); // the idea and its count, then the sentences and the names
+  await sleep(4300); // the order of the ideas and their counts, then the sentences and the names
   await frame(page, { show: [`${idea} .cv-bd__said`], scale: 2.2 });
   shot.mark("said.there");
-  await sleep(4850);
+  await sleep(5600);
   shot.mark("board.end");
   await sleep(200);
 }

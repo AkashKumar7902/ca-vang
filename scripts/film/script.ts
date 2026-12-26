@@ -218,7 +218,7 @@ export const SOLO: Shot[] = [
     id: "5c",
     section: "solo",
     from: ["quiz2.marked", LAST_STROKES],
-    to: ["solo.end"],
+    to: ["solo.end", -0.3],
     corner: { text: WAIT, seconds: 1.2 },
     captions: [
       { at: ["quiz2.marked", LAST_STROKES], text: "" },
@@ -248,20 +248,24 @@ const ON_THE_BOARD: Shot[] = [
     from: ["class.end"],
     to: ["idea.moving"],
     standing: STANDING.class,
-    captions: [{ at: ["board.there", -0.3], text: "One tap adds this session to the teacher's board: “2 pupils, 2 sentences, 1 of them wrong.”" }],
+    captions: [{ at: ["board.there", -0.3], text: "One tap shows this session on the sample board: “2 pupils, 2 sentences, 1 of them wrong.”" }],
   },
   {
     id: "6b",
     section: "class",
     from: ["idea.moving"],
-    to: ["board.end"],
+    to: ["board.end", -0.3],
     standing: STANDING.class,
     captions: [
-      { at: ["idea.there", -0.4], text: "Which idea to teach again tomorrow, and the wrong sentences in the pupils' own words." },
+      {
+        // The board's own order (src/lib/engine/board.ts): wrong twice, never mentioned once. Unsaid, 8 above 10 looks like a fault.
+        at: ["idea.there", -0.4],
+        text: "What to teach again first: taught wrong counts double, never mentioned counts once. Beside it, the pupils' own words.",
+      },
       {
         at: ["said.there", -0.3],
-        after: 4.3,
-        text: "Tagged “just taught”: Bảo Anh's sentence, typed a moment ago. Only the teacher sees names here.",
+        after: 5.45,
+        text: "Tagged “just taught”: Bảo Anh's sentence, typed a moment ago. This board names pupils: not for the class screen.",
       },
     ],
   },
@@ -324,7 +328,7 @@ export const MAKE: Shot[] = [
     id: "8b",
     section: "make",
     from: ["cards.there"],
-    to: ["make.end"],
+    to: ["make.end", -0.6],
     corner: { text: "Cut: the wait for the lesson", seconds: 1.4 },
     captions: [{ at: ["cards.there"], text: ANY_LESSON }],
   },
@@ -387,7 +391,7 @@ export const NARRATION: [shot: string, words: string][] = [
   ["4d", "And a card for a parent: …"],
   ["5a", "So you teach it again. …"],
   ["7a", "In a classroom there is one computer at the front, and no phones. …"],
-  ["7d", "One tap adds this session to the teacher's board. …"],
+  ["7d", "One tap shows this session on the sample board. …"],
   ["8a", "Any lesson works. …"],
   ["9", "Cá Vàng. I am looking for its first classroom, in Ho Chi Minh City."],
 ];

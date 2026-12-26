@@ -17,9 +17,9 @@ The build lowers the goldfish's tones and the bed under the voice, in both files
 ## The film
 
 - **Two files, the same pictures and the same tones.** Nobody on this machine can listen: the levels were measured, not heard. Listen to both, choose one, and upload that one.
-  - `film/ca-vang-film.mp4`: the tones alone, silence between them. Measured: mean -33.7 dB, loudest peak -9.1 dB; silences of 1.5 s or more under -50 dB: 0:03.6 for 20.1 s, 0:26.4 for 2.5 s, 0:30.2 for 9.2 s, 0:41.9 for 9.5 s, 0:54.5 for 20.5 s, 1:17.1 for 5.0 s, 1:23.2 for 7.2 s, 1:33.1 for 3.2 s, 1:37.8 for 2.3 s, 1:43.3 for 30.7 s.
+  - `film/ca-vang-film.mp4`: the tones alone, silence between them. Measured: mean -33.8 dB, loudest peak -9.1 dB; silences of 1.5 s or more under -50 dB: 0:03.6 for 20.1 s, 0:26.4 for 2.5 s, 0:30.2 for 9.2 s, 0:41.9 for 9.5 s, 0:54.5 for 20.5 s, 1:17.1 for 5.0 s, 1:23.2 for 7.1 s, 1:33.0 for 3.3 s, 1:37.7 for 2.4 s, 1:43.2 for 31.7 s.
   - `film/ca-vang-film-music.mp4`: the same with a quiet bed under it. The bed is made by the build itself (`scripts/film/sound.ts`): slow soft notes of D major pentatonic, about -30 dB mean, lower under the tones and under a voice, faded in and out. No recording and no third-party audio is in it. Measured: mean -29.4 dB, loudest peak -8.4 dB; silences of 1.5 s or more under -50 dB: none.
-- 2:13.9 (133.9 s), 1920x1080, 30 frames a second, H.264, one AAC stream
+- 2:14.8 (134.8 s), 1920x1080, 30 frames a second, H.264, one AAC stream
 - Recorded on the running product on 26 December 2026; built on 26 December 2026
 - Address on the end card: **none yet: build again with `--address https://…` before publishing**
 - Narration: none. Voice take: none.
@@ -27,7 +27,7 @@ The build lowers the goldfish's tones and the bed under the voice, in both files
 
 ## Commands
 
-Everything again: records three sections (solo 125 s, class 42 s, make 14 s), tries each up to three times, then builds. Five to eight minutes when every first try is good, and about 10 listening, 3 quiz re-read, 1 lesson calls to the model:
+Everything again: records three sections (solo 125 s, class 45 s, make 14 s), tries each up to three times, then builds. Five to eight minutes when every first try is good, and about 10 listening, 3 quiz re-read, 1 lesson calls to the model:
 
 ```
 nice -n 15 npx tsx scripts/film/record.mts --build --address https://ADDRESS
@@ -63,17 +63,17 @@ Optional, laid in when the file is there: `film/voice/narration.m4a` (or .wav, .
 | 5a | 1:09.5 | 2.6 s |
 | 5a, the answer | 1:12.1 | 6.0 s |
 | 5b | 1:18.1 | 2.6 s |
-| 5c | 1:20.7 | 4.7 s |
-| 7a | 1:25.4 | 2.8 s |
-| 7a, the answer | 1:28.2 | 3.9 s |
-| 7b | 1:32.1 | 6.6 s |
+| 5c | 1:20.7 | 4.4 s |
+| 7a | 1:25.1 | 2.8 s |
+| 7a, the answer | 1:27.9 | 4.1 s |
+| 7b | 1:32.0 | 6.7 s |
 | 7b, the paper | 1:38.7 | 1.6 s |
-| 7c | 1:40.3 | 5.2 s |
-| 7d | 1:45.5 | 6.2 s |
-| 6b | 1:51.7 | 9.5 s |
-| 8a | 2:01.2 | 2.1 s |
-| 8b | 2:03.3 | 4.6 s |
-| 9 | 2:07.9 | 6.0 s |
+| 7c | 1:40.3 | 4.7 s |
+| 7d | 1:45.0 | 6.2 s |
+| 6b | 1:51.2 | 11.5 s |
+| 8a | 2:02.7 | 2.1 s |
+| 8b | 2:04.8 | 4.0 s |
+| 9 | 2:08.8 | 6.0 s |
 
 | Caption starts | Stays | Words |
 |---|---|---|
@@ -93,15 +93,15 @@ Optional, laid in when the file is there: `film/voice/narration.m4a` (or .wav, .
 | 1:11.0 | 4.3 s | Teach it again: “Not smoke. Water vapour meets the cold and turns into tiny droplets.” |
 | 1:15.3 | 2.8 s | The goldfish: “Oh, I'll change my notebook.” |
 | 1:18.1 | 2.6 s | Cut: two more sentences. |
-| 1:21.6 | 3.8 s | 6 out of 6. The paper changed because the teaching did. |
-| 1:25.4 | 6.7 s | How a class does it: one computer at the front, no pupil devices. The teacher taps who is speaking. |
-| 1:32.1 | 6.6 s | Their words go up under their names. |
-| 1:40.9 | 6.4 s | The paper names who taught each right answer. For the wrong one it says only “a classmate”. |
-| 1:47.2 | 5.0 s | One tap adds this session to the teacher's board: “2 pupils, 2 sentences, 1 of them wrong.” |
-| 1:52.2 | 4.3 s | Which idea to teach again tomorrow, and the wrong sentences in the pupils' own words. |
-| 1:56.5 | 4.7 s | Tagged “just taught”: Bảo Anh's sentence, typed a moment ago. Only the teacher sees names here. |
-| 2:01.2 | 2.1 s | Any lesson: a teacher pastes a page, |
-| 2:03.3 | 4.6 s | Any lesson: a teacher pastes a page, and the goldfish has tomorrow's quiz. |
+| 1:21.6 | 3.5 s | 6 out of 6. The paper changed because the teaching did. |
+| 1:25.1 | 6.9 s | How a class does it: one computer at the front, no pupil devices. The teacher taps who is speaking. |
+| 1:32.0 | 6.7 s | Their words go up under their names. |
+| 1:40.8 | 6.0 s | The paper names who taught each right answer. For the wrong one it says only “a classmate”. |
+| 1:46.8 | 5.0 s | One tap shows this session on the sample board: “2 pupils, 2 sentences, 1 of them wrong.” |
+| 1:51.7 | 5.5 s | What to teach again first: taught wrong counts double, never mentioned counts once. Beside it, the pupils' own words. |
+| 1:57.2 | 5.5 s | Tagged “just taught”: Bảo Anh's sentence, typed a moment ago. This board names pupils: not for the class screen. |
+| 2:02.7 | 2.1 s | Any lesson: a teacher pastes a page, |
+| 2:04.8 | 4.0 s | Any lesson: a teacher pastes a page, and the goldfish has tomorrow's quiz. |
 
 For the narration, each paragraph starts with the first caption of its shot:
 
@@ -114,10 +114,10 @@ For the narration, each paragraph starts with the first caption of its shot:
 - 0:51.2 “Three out of six. …”
 - 1:05.0 “And a card for a parent: …”
 - 1:11.0 “So you teach it again. …”
-- 1:25.4 “In a classroom there is one computer at the front, and no phones. …”
-- 1:47.2 “One tap adds this session to the teacher's board. …”
-- 2:01.2 “Any lesson works. …”
-- 2:07.9 “Cá Vàng. I am looking for its first classroom, in Ho Chi Minh City.”
+- 1:25.1 “In a classroom there is one computer at the front, and no phones. …”
+- 1:46.8 “One tap shows this session on the sample board. …”
+- 2:02.7 “Any lesson works. …”
+- 2:08.8 “Cá Vàng. I am looking for its first classroom, in Ho Chi Minh City.”
 
 ## Every attempt
 
@@ -126,11 +126,11 @@ A take is kept only if it is the one the captions describe; `record.mts` checks 
 | Section | Attempts | Thrown away | Good, replaced by a later one | The take in the film (UTC) |
 |---|---|---|---|---|
 | solo | 9 | 2 | 6 | 2026-12-26T01:45:33.548Z |
-| class | 9 | 0 | 8 | 2026-12-26T01:46:19.330Z |
+| class | 10 | 0 | 9 | 2026-12-26T02:06:12.895Z |
 | make | 2 | 0 | 1 | 2026-12-26T01:46:36.406Z |
 | board | 3 | 0 | 3 | none: the board is now the end of the class take |
 
-Model calls in all of them: 82 listening, 24 quiz re-read, 2 lesson.
+Model calls in all of them: 84 listening, 25 quiz re-read, 2 lesson.
 
 - Thrown away, 2026-12-25T23:18:22.465Z, solo, after r1.typing: page.waitForFunction: Timeout 40000ms exceeded.
 - Thrown away, 2026-12-25T23:19:27.810Z, solo, after s3.sent: no answer to: "mấy hạt nước trong mây nó to lên nặng quá thì rớt xuống thành mưa"
@@ -152,10 +152,10 @@ What the goldfish and the papers said in the takes that are in the film:
 - solo, paper 6/6: 6/6: right, right, right, right, right, right
 - solo, beside the second paper: Mình làm đúng hết rồi! Cảm ơn bạn đã dạy mình!
 - class, s1: «nước ở sông ở biển á trời nắng nóng thì nó bay hơi lên trời». Mình ghi vô vở rồi nè! Rồi sao nữa bạn?
-- class, s2: Ồ! «mây là khói bay lên tụ lại đó». Sao vậy hả bạn?
+- class, s2: Ồ! «mây là khói bay lên tụ lại». Sao vậy hả bạn?
 - class, paper 1/6: 1/6: right, wrong, unknown, unknown, unknown, unknown
 - class, beside the class paper: Hu hu, mình bị sai 1 câu. Mình ghi y chang bạn dạy mà! Bạn coi lại giùm mình nha?
-- class, question 1: ✓ Q1. Nước ở sông, hồ, biển làm sao lên được trời? Nước ở sông, ở biển khi trời nắng nóng thì bay hơi lên trời. Right · Because Gia Minh said: nước ở sông ở biển á trời nắng nóng thì nó bay hơi lên trời
+- class, question 1: ✓ Q1. Nước ở sông, hồ, biển làm sao lên được trời? Khi trời nắng nóng, nước ở sông, ở biển bay hơi lên trời. Right · Because Gia Minh said: nước ở sông ở biển á trời nắng nóng thì nó bay hơi lên trời
 - class, question 2: ✗ Q2. Mây được tạo thành từ gì? Mây là khói bay lên rồi tụ lại. Wrong · Because a classmate said: mây là khói bay lên tụ lại đó The lesson says: Hơi nước lên cao gặp lạnh thì ngưng tụ thành những hạt nước rất nhỏ, tạo thành mây.
 - class, the board's label: Sample class (made-up) + the session just taught (kept in this tab only)
 - class, the board's head: Class board · 34 pupils have taught
