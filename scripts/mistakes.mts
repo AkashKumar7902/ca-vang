@@ -18,7 +18,7 @@ import { hasKey } from "../src/lib/model/call";
 import { MODEL_CONFIG } from "../src/lib/model/config";
 import { listen } from "../src/lib/model/listen";
 import { sampleLesson } from "../src/lib/samples/lessons";
-import type { Claim } from "../src/lib/types";
+import type { Claim, ListenCounts } from "../src/lib/types";
 
 const folder = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "evals", "mistakes");
 const AT_ONCE = 4;
@@ -52,6 +52,10 @@ interface Result extends Sentence {
   passed: boolean;
   claims: Pick<Claim, "pointId" | "verdict" | "quote" | "fishBelieves">[];
   refusedByCode: string[];
+  /** All the calls for this sentence together. */
+  ms?: number;
+  /** Only when it was read a second time. */
+  again?: ListenCounts["again"];
   error?: string;
 }
 
@@ -72,7 +76,7 @@ async function hear(s: Sentence, run: number): Promise<Result> {
   const claims = answer.claims.map(({ pointId, verdict, quote, fishBelieves }) => ({ pointId, verdict, quote, fishBelieves }));
   const about = claims.filter((c) => !s.ideas || s.ideas.includes(c.pointId));
   const passed = s.expect === "nothing" ? claims.length === 0 : about.length > 0 && about.every((c) => c.verdict === s.expect);
-  return { ...s, run, written: claims.length > 0, passed, claims, refusedByCode: answer.rejected.map((r) => `${r.claim.pointId} ${r.reason}`) };
+  return { ...s, run, written: claims.length > 0, passed, claims, refusedByCode: answer.rejected.map((r) => `${r.claim.pointId} ${r.reason}`), ms: answer.ms, again: answer.counts?.again };
 }
 
 console.log(`${path.basename(file)}: ${sentences.length} sentences, ${runs} run(s), ${mode === "live" ? "live listening" : "the reading before the quiz"} on ${config.model}\n`);
@@ -110,9 +114,13 @@ for (const [name, t] of Object.entries(totals)) console.log(`${name}: written do
 const passed = measured.filter((r) => r.passed).length;
 console.log(`Total: as expected ${passed} of ${measured.length}${measured.length < results.length ? `, ${results.length - measured.length} not measured` : ""}`);
 
+const waits = measured.map((r) => r.ms ?? 0).sort((a, b) => a - b);
+const twice = measured.filter((r) => r.again).length;
+console.log(`Answered in ${waits[Math.floor(waits.length / 2)]} ms in the middle, ${waits.at(-1)} ms at the slowest; read a second time: ${twice}`);
+
 const at = new Date().toISOString();
 const out = path.join(folder, "runs", `${at.slice(0, 19).replace(/:/g, "")}-${path.basename(file, ".json")}-${mode}.json`);
 await mkdir(path.dirname(out), { recursive: true });
-await writeFile(out, `${JSON.stringify({ at, file: path.basename(file), mode, model: config.model, runs, passed, measured: measured.length, totals, results }, null, 1)}\n`);
+await writeFile(out, `${JSON.stringify({ at, file: path.basename(file), mode, model: config.model, runs, passed, measured: measured.length, readTwice: twice, totals, results }, null, 1)}\n`);
 console.log(`Written: ${out}`);
 if (measured.length < results.length) process.exitCode = 1;

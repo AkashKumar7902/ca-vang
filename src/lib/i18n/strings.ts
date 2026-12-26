@@ -127,6 +127,7 @@ const vi = {
   "room.teacher": "Thầy cô",
 
   "fish.greet": "Mình là cá vàng thiệt nè, nên bài này mình chưa biết gì hết. Bạn dạy mình đi!",
+  "fish.thinks": "Để mình nghĩ coi…",
   "fish.missing": "Mình vẫn chưa trả lời được câu này: “{q}” Bạn dạy mình câu đó nha!",
   "fish.fix": "Câu này mình bị chấm sai nè: “{q}” Bạn dạy lại giùm mình nha!",
   "fish.allright": "Mình làm đúng hết rồi! Cảm ơn bạn đã dạy mình!",
@@ -307,6 +308,7 @@ const en: Record<StringKey, string> = {
   "room.teacher": "Teacher",
 
   "fish.greet": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+  "fish.thinks": "Let me think…",
   "fish.missing": "I still can't answer this one: “{q}” Will you teach me?",
   "fish.fix": "This one was marked wrong: “{q}” Will you teach it to me again?",
   "fish.allright": "I got them all right! Thank you for teaching me!",

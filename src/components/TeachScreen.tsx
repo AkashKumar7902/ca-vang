@@ -8,6 +8,7 @@ import { useRevealed } from "@/components/reveal";
 import { TopBar } from "@/components/TopBar";
 import { playBlips, useSound } from "@/lib/client/blips";
 import { useBowl } from "@/lib/client/bowl";
+import { THINKS_AFTER_MS, useLasting } from "@/lib/client/lasting";
 import { useModelOut } from "@/lib/client/model-out";
 import { usePaperVoice } from "@/lib/client/paper-voice";
 import { reaction } from "@/lib/client/reaction";
@@ -75,8 +76,11 @@ export function MissedLine({ lang }: { lang: Lang }) {
   );
 }
 
-/** `held`: takes its place on the page but is neither seen nor read out yet. */
-export function Bubble({ children, tone, held }: { children: ReactNode; tone?: "plain" | "problem"; held?: boolean }) {
+/**
+ * `held`: takes its place on the page but is neither seen nor read out yet.
+ * `thought`: shown in place of what the goldfish said last, which keeps its place, so nothing on the page moves.
+ */
+export function Bubble({ children, tone, held, thought }: { children: ReactNode; tone?: "plain" | "problem"; held?: boolean; thought?: string }) {
   if (held) {
     return (
       <div className="cv-bubble cv-hand cv-bubble--held" aria-hidden="true">
@@ -85,9 +89,16 @@ export function Bubble({ children, tone, held }: { children: ReactNode; tone?: "
     );
   }
   return (
-    <div className={`cv-bubble cv-hand ${tone === "problem" ? "cv-bubble--problem" : ""}`} role="status" aria-live="polite">
-      {children}
-    </div>
+    <>
+      {thought && (
+        <p className="cv-thought cv-hand" role="status">
+          {thought}
+        </p>
+      )}
+      <div className={`cv-bubble cv-hand ${tone === "problem" ? "cv-bubble--problem" : ""}`} role="status" aria-live="polite">
+        {children}
+      </div>
+    </>
   );
 }
 
@@ -250,13 +261,14 @@ export function TeachScreen({
     if (!lesson.sample) void teach.sendReport();
   }
 
+  const thinks = useLasting(teach.mood === "thinking" && !teach.quizRunning && !quiz, THINKS_AFTER_MS, line);
   const held = Boolean(quiz) && !revealed;
   if (held) mood = "thinking";
 
   const label = known === 0 ? t(lang, "teach.knows.0") : t(lang, "teach.knows", { n: known, total });
   const fish = (
     <div className="cv-fishbox">
-      <Bubble tone={problem ? "problem" : "plain"} held={held}>
+      <Bubble tone={problem ? "problem" : "plain"} held={held} thought={thinks ? t(lesson.lang, "fish.thinks") : undefined}>
         {problem ? (
           <>
             {t(lang, problem)}{" "}

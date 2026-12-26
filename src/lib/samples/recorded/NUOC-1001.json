@@ -1,6 +1,6 @@
 {
   "lessonId": "NUOC-1001",
-  "recordedAt": "2026-12-25T23:22:36.837Z",
+  "recordedAt": "2026-12-26T07:30:16.514Z",
   "speakerName": "Bạn mẫu",
   "turns": [
     {
@@ -12,11 +12,11 @@
             "pointId": "k1",
             "verdict": "right",
             "quote": "nước ở sông ở biển nó bay hơi lên trời, càng nóng càng bay lẹ",
-            "fishBelieves": "Nước ở sông, ở biển bay hơi lên trời, trời càng nóng thì bay hơi càng nhanh.",
+            "fishBelieves": "Nước ở sông và biển bay hơi lên trời.",
             "utteranceId": "u1",
             "speakerId": "me",
             "speakerName": "Bạn mẫu",
-            "at": 1798240956930,
+            "at": 1798270216553,
             "source": "live"
           }
         ],
@@ -28,13 +28,15 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1484,
+        "ms": 2083,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1484,
-          "proposed": 1,
+          "ms": 2083,
+          "proposed": 2,
           "kept": 1,
-          "thrownOut": {},
+          "thrownOut": {
+            "repeated": 1
+          },
           "lineReplaced": true
         }
       }
@@ -52,7 +54,7 @@
             "utteranceId": "u2",
             "speakerId": "me",
             "speakerName": "Bạn mẫu",
-            "at": 1798240958477,
+            "at": 1798270218669,
             "source": "live"
           }
         ],
@@ -64,10 +66,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1195,
+        "ms": 1887,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1195,
+          "ms": 1887,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
@@ -84,11 +86,11 @@
             "pointId": "k4",
             "verdict": "right",
             "quote": "Nước mưa thì chảy ra sông ra biển nè, còn một ít thấm xuống đất",
-            "fishBelieves": "Nước mưa chảy ra sông, ra biển, còn một ít thấm xuống đất.",
+            "fishBelieves": "Nước mưa chảy ra sông ra biển, còn một ít thấm xuống đất.",
             "utteranceId": "u3",
             "speakerId": "me",
             "speakerName": "Bạn mẫu",
-            "at": 1798240959711,
+            "at": 1798270220577,
             "source": "live"
           }
         ],
@@ -100,10 +102,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1237,
+        "ms": 1318,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1237,
+          "ms": 1318,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
@@ -116,17 +118,7 @@
       "answer": {
         "ok": true,
         "claims": [],
-        "rejected": [
-          {
-            "claim": {
-              "pointId": "k2",
-              "verdict": "wrong",
-              "quote": "Còn mây là khói đó, khói bay lên cao rồi tụ lại thành mây",
-              "fishBelieves": "Mình nghĩ mây là khói bay lên cao rồi tụ lại thành mây."
-            },
-            "reason": "heard_before"
-          }
-        ],
+        "rejected": [],
         "reply": {
           "mood": "confused",
           "text": "Mình nghe mà chưa biết ghi gì vô vở. Bạn kể thêm về bài hôm nay nha?",
@@ -134,15 +126,13 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1316,
+        "ms": 835,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1316,
-          "proposed": 1,
+          "ms": 835,
+          "proposed": 0,
           "kept": 0,
-          "thrownOut": {
-            "heard_before": 1
-          },
+          "thrownOut": {},
           "lineReplaced": true
         }
       }
@@ -160,10 +150,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1040,
+        "ms": 993,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1040,
+          "ms": 993,
           "proposed": 0,
           "kept": 0,
           "thrownOut": {},
@@ -178,12 +168,12 @@
       {
         "pointId": "k1",
         "verdict": "right",
-        "quote": "nước ở sông ở biển nó bay hơi lên trời, càng nóng càng bay lẹ",
-        "fishBelieves": "Nước ở sông, ở biển bay hơi lên trời, trời càng nóng thì bay hơi càng nhanh.",
+        "quote": "Trời nắng á, nước ở sông ở biển nó bay hơi lên trời, càng nóng càng bay lẹ",
+        "fishBelieves": "Trời nắng thì nước ở sông, ở biển bay hơi lên trời, càng nóng càng bay nhanh.",
         "utteranceId": "u1",
         "speakerId": "me",
         "speakerName": "Bạn mẫu",
-        "at": 1798240963379,
+        "at": 1798270223778,
         "source": "audit"
       },
       {
@@ -194,7 +184,7 @@
         "utteranceId": "u2",
         "speakerId": "me",
         "speakerName": "Bạn mẫu",
-        "at": 1798240963379,
+        "at": 1798270223778,
         "source": "audit"
       },
       {
@@ -205,17 +195,17 @@
         "utteranceId": "u3",
         "speakerId": "me",
         "speakerName": "Bạn mẫu",
-        "at": 1798240963379,
+        "at": 1798270223778,
         "source": "audit"
       }
     ],
     "rejected": [],
     "reply": null,
     "model": "claude-opus-5-6",
-    "ms": 2741,
+    "ms": 2823,
     "counts": {
       "model": "claude-opus-5-6",
-      "ms": 2741,
+      "ms": 2823,
       "proposed": 3,
       "kept": 3,
       "thrownOut": {},

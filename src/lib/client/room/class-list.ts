@@ -1,7 +1,7 @@
 // The class in one-screen mode: names or roll numbers, kept in this browser only.
 // The engine and the server see seats ("#12"), never a name; screens look the name up.
 import { beliefs } from "../../engine/claims";
-import type { QuizResult, QuizRow, RoomMember, Session, Utterance } from "@/lib/types";
+import type { CrossedOut, QuizResult, QuizRow, RoomMember, Session, Utterance } from "@/lib/types";
 
 export type ClassList = { kind: "names"; names: string[] } | { kind: "numbers"; size: number };
 
@@ -78,10 +78,17 @@ export const spokenIds = (utterances: readonly Utterance[]): Set<string> => new 
 export const taughtIds = (session: Pick<Session, "claims">): Set<string> =>
   new Set([...beliefs(session).values()].map((c) => c.speakerId));
 
-/** What to teach again: ideas taught wrong first, then ideas nobody taught, each in lesson order. */
-export function reteach(quiz: QuizResult): { wrong: QuizRow[]; missing: QuizRow[] } {
+/** What to teach again: ideas taught wrong first, then ideas whose line was crossed out, then ideas nobody taught, each in lesson order. */
+export function reteach(
+  quiz: QuizResult,
+  crossedOut: readonly CrossedOut[] = [],
+): { wrong: QuizRow[]; crossed: { row: QuizRow; lines: CrossedOut[] }[]; missing: QuizRow[] } {
+  const blank = quiz.rows
+    .filter((r) => r.mark === "unknown")
+    .map((row) => ({ row, lines: crossedOut.filter((c) => c.pointId === row.pointId) }));
   return {
     wrong: quiz.rows.filter((r) => r.mark === "wrong"),
-    missing: quiz.rows.filter((r) => r.mark === "unknown"),
+    crossed: blank.filter((b) => b.lines.length > 0),
+    missing: blank.filter((b) => b.lines.length === 0).map((b) => b.row),
   };
 }

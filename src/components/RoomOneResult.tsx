@@ -13,7 +13,7 @@ import type { OneScreenCore, OneScreenSnapshot } from "@/lib/client/room/one-scr
 import { rt } from "@/lib/i18n/room-strings";
 import { t } from "@/lib/i18n/strings";
 import { useLang } from "@/lib/i18n/useLang";
-import type { Lang, Lesson, QuizResult, QuizRow } from "@/lib/types";
+import type { CrossedOut, Lang, Lesson, QuizResult, QuizRow } from "@/lib/types";
 
 export function RoomOneResult({
   lesson,
@@ -63,7 +63,7 @@ export function RoomOneResult({
       <div className="cv-page cv-room cv-one">
         <TopBar title={title} />
         <main className="cv-again">
-          <Reteach lang={lang} lesson={lesson} quiz={quiz} onBoard={onBoard} />
+          <Reteach lang={lang} lesson={lesson} quiz={quiz} crossedOut={session.crossedOut} onBoard={onBoard} />
           {toBoard}
           {teacher}
           <div className="cv-again__go">
@@ -132,16 +132,31 @@ export function RoomOneResult({
   );
 }
 
-/** Pure code from the paper: ideas taught wrong first, then ideas nobody taught. */
-function Reteach({ lang, lesson, quiz, onBoard }: { lang: Lang; lesson: Lesson; quiz: QuizResult; onBoard: boolean }) {
+/** Pure code from the paper: ideas taught wrong first, then lines crossed out, then ideas nobody taught. */
+function Reteach({
+  lang,
+  lesson,
+  quiz,
+  crossedOut,
+  onBoard,
+}: {
+  lang: Lang;
+  lesson: Lesson;
+  quiz: QuizResult;
+  crossedOut?: CrossedOut[];
+  onBoard: boolean;
+}) {
   const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
-  const { wrong, missing } = reteach(quiz);
+  const { wrong, crossed, missing } = reteach(quiz, crossedOut);
+  const some = wrong.length + crossed.length + missing.length > 0;
 
   async function copy() {
     const lines = [
       `${rt(lang, "again.title")}: ${lesson.title}`,
       ...(wrong.length ? ["", rt(lang, "again.wrong")] : []),
       ...wrong.flatMap((r) => [`• ${r.truth}`, `  ${rt(lang, "again.said")} “${r.quote}”`]),
+      ...(crossed.length ? ["", t(lang, "quiz.crossed")] : []),
+      ...crossed.flatMap(({ row, lines }) => [`• ${row.truth}`, ...lines.map((c) => `  “${c.quote}”`)]),
       ...(missing.length ? ["", rt(lang, "again.missing")] : []),
       ...missing.map((r) => `• ${r.truth}`),
     ];
@@ -156,7 +171,7 @@ function Reteach({ lang, lesson, quiz, onBoard }: { lang: Lang; lesson: Lesson; 
   return (
     <article className="cv-again__sheet">
       <h1>{rt(lang, "again.title")}</h1>
-      {wrong.length + missing.length === 0 && <p>{rt(lang, "again.none")}</p>}
+      {!some && <p>{rt(lang, "again.none")}</p>}
       {wrong.length > 0 && (
         <section>
           <h2>{rt(lang, "again.wrong")}</h2>
@@ -172,10 +187,30 @@ function Reteach({ lang, lesson, quiz, onBoard }: { lang: Lang; lesson: Lesson; 
           </ol>
         </section>
       )}
+      {crossed.length > 0 && (
+        <section>
+          <h2>{t(lang, "quiz.crossed")}</h2>
+          <ol lang={lesson.lang} start={wrong.length + 1}>
+            {crossed.map(({ row, lines }) => (
+              <li key={row.pointId}>
+                <p className="cv-again__idea">{row.truth}</p>
+                {lines.map((c) => (
+                  <p key={c.utteranceId} lang={lang}>
+                    <q className="cv-again__crossed" lang={lesson.lang}>
+                      {c.quote}
+                    </q>{" "}
+                    {t(lang, c.takenBack ? "quiz.crossed.told" : "quiz.crossed.why")}
+                  </p>
+                ))}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       {missing.length > 0 && (
         <section>
           <h2>{rt(lang, "again.missing")}</h2>
-          <ol lang={lesson.lang} start={wrong.length + 1}>
+          <ol lang={lesson.lang} start={wrong.length + crossed.length + 1}>
             {missing.map((row) => (
               <li key={row.pointId}>
                 <p className="cv-again__idea">{row.truth}</p>
@@ -187,9 +222,9 @@ function Reteach({ lang, lesson, quiz, onBoard }: { lang: Lang; lesson: Lesson; 
       <footer>
         <p>
           {!onBoard && <b>{rt(lang, lesson.sample ? "again.sample" : "again.unsaved")}</b>}{" "}
-          {wrong.length + missing.length > 0 && rt(lang, "again.keep")}
+          {some && rt(lang, "again.keep")}
         </p>
-        {wrong.length + missing.length > 0 && (
+        {some && (
           <button type="button" className="cv-btn cv-btn--paper cv-btn--small" onClick={copy}>
             {copied === "yes" ? t(lang, "make.copied") : rt(lang, "again.copy")}
           </button>

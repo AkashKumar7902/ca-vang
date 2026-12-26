@@ -143,6 +143,10 @@ test("quiz, re-teach list, reload and restart", async () => {
   await calls[1].answer(heard([claim("wrong", "audit")]));
   const { wrong, missing } = reteach(await quiz);
   expect([wrong.map((r) => r.pointId), missing.map((r) => r.pointId)]).toEqual([["k1"], ["k2"]]);
+  // A blank whose line was crossed out was taught by somebody, so it stands apart.
+  const line = { pointId: "k2", quote: "mây là bông gòn", utteranceId: "u2" };
+  const { crossed, missing: untaught } = reteach(await quiz, [line, { ...line, pointId: "k1" }]);
+  expect([crossed.map((c) => [c.row.pointId, c.lines]), untaught]).toEqual([[["k2", [line]]], []]);
   core.finish();
   const saved = core.save();
   core.stop();

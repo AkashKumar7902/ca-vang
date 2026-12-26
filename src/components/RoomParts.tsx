@@ -6,6 +6,7 @@ import { Bowl, type PebbleTone } from "@/components/Bowl";
 import type { NotebookLine } from "@/components/Notebook";
 import { Bubble, ChalkLine, MicButton, MissedLine } from "@/components/TeachScreen";
 import type { AgoraStatus, AgoraTransport } from "@/lib/client/room/agora";
+import { THINKS_AFTER_MS, useLasting } from "@/lib/client/lasting";
 import { reteach, taughtIds, type Pupil } from "@/lib/client/room/class-list";
 import type { RoomTransport } from "@/lib/client/room/transport";
 import { usePaperVoice } from "@/lib/client/paper-voice";
@@ -155,16 +156,20 @@ export function fishView(lang: Lang, lesson: Lesson, state: RoomState, revealed:
       by: (said.get(c.utteranceId) ?? 0) < (state.examined ?? 0) ? undefined : c.speakerName,
     }));
   const label = known === 0 ? t(lang, "teach.knows.0") : t(lang, "teach.knows", { n: known, total });
-  return { beliefs, known, total, marking, held, line, mood, pebbles, notebook, label };
+  const thought = t(lesson.lang, "fish.thinks");
+  return { beliefs, known, total, marking, held, line, thought, mood, pebbles, notebook, label };
 }
 
 export type FishView = ReturnType<typeof fishView>;
 
 /** Purple handwriting is the goldfish speaking; anything the app says about it (`problem`, marking) is plain text. */
 export function RoomFish({ view, problem }: { view: FishView; problem?: ReactNode }) {
+  const thinks = useLasting(view.mood === "thinking" && !view.marking && !view.held, THINKS_AFTER_MS, view.line);
   return (
     <div className="cv-fishbox">
-      <Bubble tone={problem || view.marking ? "problem" : "plain"} held={view.held}>{problem ?? view.line}</Bubble>
+      <Bubble tone={problem || view.marking ? "problem" : "plain"} held={view.held} thought={thinks ? view.thought : undefined}>
+        {problem ?? view.line}
+      </Bubble>
       <Bowl mood={view.mood} known={view.known} total={view.total} pebbles={view.pebbles} label={view.label} />
       <p className="cv-knows">{view.label}</p>
     </div>

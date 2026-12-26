@@ -6,7 +6,7 @@ Do the listening prompts mark what a child said the way a person would? Each cas
     scripts/with-key.sh npx tsx scripts/eval-listen.mts --route listen-audit
     scripts/with-key.sh npx tsx scripts/eval-listen.mts --route listen-live --model claude-sonnet-5-6
 
-**Every case is one paid model call; on the live route it can be two or three, as in the app.** The script refuses to start when there are no cases, when a case is malformed, or when there is no key. `scripts/with-key.sh` reads the key from `.env.local` at the top of the repository, or from the file named in `CAVANG_KEYFILE`.
+**Every case is one paid model call; on the live route it can be two or three, as in the app.** The answer says when a sentence was read twice (`counts.again`). The script refuses to start when there are no cases, when a case is malformed, or when there is no key. `scripts/with-key.sh` reads the key from `.env.local` at the top of the repository, or from the file named in `CAVANG_KEYFILE`.
 
 ## A case: `evals/cases/<name>.json`
 
@@ -55,20 +55,47 @@ Does the goldfish write down whatever a child claims about the lesson, however c
 
 `evals/mistakes/tuning.json` holds 73 sentences on two lessons: 42 wrong ideas, 15 right ones in odd words, 16 that must earn nothing. Results go to `evals/mistakes/runs`. **This set was in use while the prompt was being changed, so its result is not a fair test.** It says that these sentences work, not how a new one will do. One label was widened after a run: "a plant is like a baby, it just drinks milk from the ground" may be filed under food or under water.
 
-| 26 Dec 2026 | Before the change | After it | As it stands: the listener names what is wrong before it marks |
-|---|---|---|---|
-| Tuning set, live | 116 of 146 (2 runs) | 219 of 219 (3 runs) | 219 of 219 (3 runs) |
-| Tuning set, re-read | 71 of 73 (file not kept) | 73 of 73 | its prompt did not change; not run again |
-| Held-out mistakes, live | not run | **67 of 72** | 71 and 70 of 72, after its misses were read |
-| Held-out mistakes, re-read | not run | **70 of 72** | its prompt did not change; not run again |
-| First set, live | 83 and 82 of 84 | 82 and 84 of 84 | 83 and 84 of 84 |
-| Held-out set, live | 92, 90 and 91 of 96 | 92, 96 and 91 of 96 | 91, 90 and 92 of 96 |
-| First set, re-read | 84 of 84 | 84 of 84 | its prompt did not change; not run again |
-| Held-out set, re-read | 96 of 96 | 96 of 96 | its prompt did not change; not run again |
+| 26 Dec 2026 | Before the change | After it | Then the listener names what is wrong before it marks | As it stands: the same prompt, a second reading only for what was really missed |
+|---|---|---|---|---|
+| Tuning set, live | 116 of 146 (2 runs) | 219 of 219 (3 runs) | 219 of 219 (3 runs) | 219 of 219 (3 runs) |
+| Tuning set, re-read | 71 of 73 (file not kept) | 73 of 73 | not run again | not run again |
+| Held-out mistakes, live | not run | **67 of 72** | 71 and 70 of 72, after its misses were read | 140 of 144 (2 runs) |
+| Held-out mistakes, re-read | not run | **70 of 72** | not run again | not run again |
+| First set, live | 83 and 82 of 84 | 82 and 84 of 84 | 83 and 84 of 84 | 82 and 83 of 84 |
+| Held-out set, live | 92, 90 and 91 of 96 | 92, 96 and 91 of 96 | 91, 90 and 92 of 96 | 93, 92 and 93 of 96 |
+| First set, re-read | 84 of 84 | 84 of 84 | not run again | not run again |
+| Held-out set, re-read | 96 of 96 | 96 of 96 | not run again | not run again |
 
-The held-out mistakes are 72 sentences written by an agent that had seen neither the prompt nor the tuning set: [mistakes/README.md](mistakes/README.md). The figures in bold are the only fair test of the two; the last column was measured after a rule was changed because of them.
+"Not run again": the prompt of the re-read did not change after the second column. In the last column every one of the 206 wrong sentences sent (126 of the tuning set, 80 held out) was written down, and all 206 were marked wrong. Three of them, two sentences, stand under another idea than their label, and one right sentence was marked wrong in one run of the two.
+
+The held-out mistakes are 72 sentences written by an agent that had seen neither the prompt nor the tuning set: [mistakes/README.md](mistakes/README.md). The figures in bold are the only fair test of the two; the columns to the right of them were measured after a rule was changed because of them.
 
 The first set and the held-out set were also run on wordings tried in between, and those runs were read before the wording was settled. Their files are not kept. So the held-out set is no longer untouched by the live prompt.
+
+## The wait after a sentence: `scripts/wait.mts`
+
+How long does a child wait, and what is on the screen meanwhile? The script types each sentence into the running app, in Chrome, one after the answer to the last.
+
+    npx tsx scripts/wait.mts                            the 40 sentences of evals/wait/sentences.json
+    npx tsx scripts/wait.mts evals/wait/remarks.json    16 remarks that are often read twice
+
+**The second reading.** When the live listener's own sorting says that a new sentence tells something about the lesson and no notebook line came of it, the same model reads it once more, with thinking. Until 26 December this also happened when the sentence did get a line and a later sentence of the same call, on the same idea, took its place ("clouds are cotton", then "no, clouds are drops"). Nothing had been missed there. In one run over the 30 transcripts, looked at sentence by sentence, all 10 second readings were of that kind. Now it does not happen then.
+
+| 26 Dec 2026 | Middle | Nine in ten within | Slowest | Read twice |
+|---|---|---|---|---|
+| In the app, 40 sentences one at a time, before the change | 1.4 s | 1.8 s | 2.6 s | 0 of 40 |
+| The same after it | 1.4 s | 1.8 s | 2.6 s | 0 of 40 |
+| In the app, 16 remarks chosen because they are often read twice, after it | 1.6 s | 4.7 s | 5.3 s | 10 of 16 |
+| Two sentences on one idea in one call, 6 pairs twice, before | 5.9 s | | 8.3 s | 12 of 12 |
+| The same after it | 1.4 s | | 1.9 s | 0 of 12 |
+
+The pairs went through the listening function, not the app, with a script that is not kept; before and after they gave the same ideas with the same marks. In the app two sentences share a call when one is said while the goldfish is still answering, or right after another at the microphone. No person has been timed.
+
+**The ceiling.** A second reading is given up 8 seconds after the first one began (`LIVE_CEILING_MS`). The goldfish then says that it could write nothing down, and the re-read before the quiz still hears the sentence. No reading in these runs reached the ceiling. It was tried with a ceiling of 0.3 s on one real call, and in unit tests.
+
+**On the screen.** The goldfish looks up at once. If there is no answer after 0.9 s, a thought stands in place of its last words: "Để mình nghĩ coi…" or "Let me think…". Code writes it. The box stays open for the next sentence.
+
+**What the second reading is worth.** On the tuning set, the held-out mistakes and the transcripts it did not happen once in the last runs. Of 60 more mistakes, made up for this and sent once each, one needed it and was written down because of it; two were missed by both. It also writes down true remarks that no key idea is about, and marks them wrong: "mây màu trắng á" (clouds are white) got a wrong mark on the idea about clouds. The first reading does this too ("leaves are green"). The child is right there and the live mark is not. Tried once by hand on four sentences, the re-read before the quiz left "mây màu trắng á" out, and it wrote down "the rain is the plant's soup", which both live readings had missed that time.
 
 ## Check it without a key: `npm run verify`
 

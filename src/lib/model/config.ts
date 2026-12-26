@@ -12,10 +12,16 @@ export interface ModelConfig {
   timeoutMs: number;
 }
 
+/**
+ * The longest a child waits because a sentence is being read once more, counted from the first reading.
+ * Then the goldfish says it could write nothing down; the re-read before the quiz still hears the sentence.
+ */
+export const LIVE_CEILING_MS = 8_000;
+
 export const MODEL_CONFIG: Record<ModelRoute, ModelConfig> = {
   "listen-live": { model: "claude-haiku-5-5", effort: "low", thinkingOff: true, maxTokens: 1500, timeoutMs: 20_000 },
   // The same model, given time to think: only for a sentence the first reading found to be about the lesson and wrote nothing down for.
-  "listen-again": { model: "claude-haiku-5-5", effort: "low", maxTokens: 4000, timeoutMs: 20_000 },
+  "listen-again": { model: "claude-haiku-5-5", effort: "low", maxTokens: 4000, timeoutMs: LIVE_CEILING_MS },
   // Room to think over a long transcript; a cut-off answer would fail the whole audit. Billed by use, not by this cap.
   "listen-audit": { model: "claude-opus-5-6", effort: "low", maxTokens: 8000, timeoutMs: 45_000 },
   lesson: { model: "claude-opus-5-6", effort: "medium", maxTokens: 6000, timeoutMs: 90_000 },

@@ -439,6 +439,9 @@
   max-width: 100%;
   font-size: clamp(22px, 1.95vw, 40px);
 }
+.cv-one .cv-thought {
+  font-size: clamp(22px, 1.95vw, 40px);
+}
 .cv-one .cv-bubble--problem {
   font-size: clamp(16px, 1.3vw, 26px);
 }
@@ -637,6 +640,9 @@
 }
 .cv-again__sheet q {
   font-style: italic;
+}
+.cv-again__sheet .cv-again__crossed {
+  text-decoration: line-through;
 }
 .cv-again__sheet footer {
   display: flex;

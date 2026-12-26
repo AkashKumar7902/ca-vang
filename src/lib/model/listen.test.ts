@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { lesson, say } from "../engine/fixtures";
 import { sampleLesson } from "../samples/lessons";
 import type { ListenRequest, ListenResponse } from "../types";
+import { LIVE_CEILING_MS } from "./config";
 import { listen } from "./listen";
 
 const callModel = vi.hoisted(() => vi.fn());
@@ -136,6 +137,30 @@ describe("a sentence about the lesson that left no line", () => {
     callModel.mockResolvedValueOnce(heard([])).mockResolvedValueOnce({ ok: false, code: "model_failed", message: "" });
     expect((await ask(cotton)).claims).toEqual([]);
     expect(callModel).toHaveBeenCalledTimes(4);
+  });
+
+  it("is given up at the ceiling: the answer is the line for nothing written down, and the wait is counted", async () => {
+    let now = 0;
+    const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
+    callModel.mockImplementationOnce(async () => ((now = 2_000), heard([])));
+    callModel.mockImplementationOnce(async (...args) => ((now += args[5]), { ok: false, code: "model_failed", message: "" }));
+    const { claims, reply, counts } = await ask(cotton);
+    expect(callModel.mock.lastCall![5]).toBe(LIVE_CEILING_MS - 2_000);
+    expect([claims, reply?.mood, counts?.again]).toEqual([[], "confused", { ms: LIVE_CEILING_MS - 2_000, tooLate: true }]);
+    // The first reading alone took nearly all of it: no second one is begun.
+    callModel.mockClear();
+    callModel.mockImplementationOnce(async () => ((now += LIVE_CEILING_MS - 500), heard([])));
+    expect((await ask(cotton)).counts).not.toHaveProperty("again");
+    expect(callModel).toHaveBeenCalledTimes(1);
+    clock.mockRestore();
+  });
+
+  it("is not read again when its line gave way to a later sentence on the same idea", async () => {
+    const entry = (id: string, quote: string, verdict: string) => ({ id, kind: "states", about: "mây", claims: [claim("k2", quote, verdict)] });
+    callModel.mockResolvedValueOnce({ ok: true, ms: 5, output: { heard: [entry("u1", "mây là bông gòn", "taught_wrong"), entry("u2", "hơi nước lạnh thành mây", "taught_right")] } });
+    const both = { utterances: [say("u1", "mây là bông gòn"), say("u2", "hơi nước lạnh thành mây")], newUtteranceIds: ["u1", "u2"] };
+    expect((await ask(both)).claims.map((c) => [c.utteranceId, c.verdict])).toEqual([["u2", "right"]]);
+    expect(callModel).toHaveBeenCalledTimes(1);
   });
 
   it("is not read again when it is no statement about the lesson, says again what is held, or the caller may not", async () => {

@@ -1,0 +1,53 @@
+{
+ "about": "True remarks about something in the lesson that no key idea is about, and one odd mistake. Chosen because most of them were read twice when they were sent to the function alone. Each is a session of its own.",
+ "sessions": [
+  {"lesson": "NUOC-1001", "say": [
+    {"kind": "remark", "text": "nước biển mặn chát luôn"}
+  ]},
+  {"lesson": "NUOC-1001", "say": [
+    {"kind": "remark", "text": "mây màu trắng á"}
+  ]},
+  {"lesson": "NUOC-1001", "say": [
+    {"kind": "remark", "text": "cầu vồng có bảy màu mọc sau mưa"}
+  ]},
+  {"lesson": "NUOC-1001", "say": [
+    {"kind": "remark", "text": "sương buổi sáng đọng trên lá"}
+  ]},
+  {"lesson": "NUOC-1001", "say": [
+    {"kind": "remark", "text": "mùa mưa thì mưa hoài"}
+  ]},
+  {"lesson": "NUOC-1001", "say": [
+    {"kind": "remark", "text": "mây che mặt trời nên mát"}
+  ]},
+  {"lesson": "PLANT-1002", "say": [
+    {"kind": "remark", "text": "trees are really tall"}
+  ]},
+  {"lesson": "PLANT-1002", "say": [
+    {"kind": "remark", "text": "the stem is long and thin"}
+  ]},
+  {"lesson": "PLANT-1002", "say": [
+    {"kind": "remark", "text": "plants need love"}
+  ]},
+  {"lesson": "PLANT-1002", "say": [
+    {"kind": "remark", "text": "plants grow slowly"}
+  ]},
+  {"lesson": "PLANT-1002", "say": [
+    {"kind": "remark", "text": "water is wet and plants like it"}
+  ]},
+  {"lesson": "PLANT-1002", "say": [
+    {"kind": "remark", "text": "leaves are flat like paper"}
+  ]},
+  {"lesson": "PLANT-1002", "say": [
+    {"kind": "remark", "text": "oxygen is invisible"}
+  ]},
+  {"lesson": "PLANT-1002", "say": [
+    {"kind": "remark", "text": "cactuses live in the desert"}
+  ]},
+  {"lesson": "PLANT-1002", "say": [
+    {"kind": "remark", "text": "plants are alive"}
+  ]},
+  {"lesson": "PLANT-1002", "say": [
+    {"kind": "remark", "text": "the rain is the plant's soup"}
+  ]}
+ ]
+}

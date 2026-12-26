@@ -1,6 +1,6 @@
 {
   "lessonId": "PLANT-1002",
-  "recordedAt": "2026-12-25T23:22:46.130Z",
+  "recordedAt": "2026-12-26T07:30:26.606Z",
   "speakerName": "Sample pupil",
   "turns": [
     {
@@ -12,11 +12,11 @@
             "pointId": "k3",
             "verdict": "right",
             "quote": "The roots drink water from the ground, and it climbs up the stem to the leaves",
-            "fishBelieves": "Roots drink water from the ground, and it climbs up the stem to the leaves.",
+            "fishBelieves": "The roots drink water from the ground and it climbs up the stem to the leaves.",
             "utteranceId": "u1",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798240966142,
+            "at": 1798270226612,
             "source": "live"
           }
         ],
@@ -28,10 +28,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1091,
+        "ms": 1724,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1091,
+          "ms": 1724,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
@@ -52,7 +52,7 @@
             "utteranceId": "u2",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798240967249,
+            "at": 1798270228345,
             "source": "live"
           }
         ],
@@ -64,10 +64,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1128,
+        "ms": 1231,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1128,
+          "ms": 1231,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
@@ -83,12 +83,12 @@
           {
             "pointId": "k2",
             "verdict": "right",
-            "quote": "The green stuff in a leaf catches the sunshine",
-            "fishBelieves": "The green stuff in a leaf catches sunshine for energy.",
+            "quote": "The green stuff in a leaf catches the sunshine, that's how it gets energy",
+            "fishBelieves": "The green stuff in a leaf catches sunshine to get energy.",
             "utteranceId": "u3",
             "speakerId": "me",
             "speakerName": "Sample pupil",
-            "at": 1798240968404,
+            "at": 1798270229590,
             "source": "live"
           }
         ],
@@ -100,10 +100,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1287,
+        "ms": 1315,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1287,
+          "ms": 1315,
           "proposed": 1,
           "kept": 1,
           "thrownOut": {},
@@ -116,17 +116,7 @@
       "answer": {
         "ok": true,
         "claims": [],
-        "rejected": [
-          {
-            "claim": {
-              "pointId": "k1",
-              "verdict": "wrong",
-              "quote": "A plant can't make food, so it eats the soil",
-              "fishBelieves": "I believe a plant can't make its own food, so it eats the soil."
-            },
-            "reason": "heard_before"
-          }
-        ],
+        "rejected": [],
         "reply": {
           "mood": "confused",
           "text": "I heard you, but I don't know what to write down. Can you tell me more about today's lesson?",
@@ -134,15 +124,13 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1195,
+        "ms": 1460,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1195,
-          "proposed": 1,
+          "ms": 1460,
+          "proposed": 0,
           "kept": 0,
-          "thrownOut": {
-            "heard_before": 1
-          },
+          "thrownOut": {},
           "lineReplaced": true
         }
       }
@@ -160,10 +148,10 @@
           "replaced": true
         },
         "model": "claude-haiku-5-5",
-        "ms": 1107,
+        "ms": 1405,
         "counts": {
           "model": "claude-haiku-5-5",
-          "ms": 1107,
+          "ms": 1405,
           "proposed": 0,
           "kept": 0,
           "thrownOut": {},
@@ -183,18 +171,18 @@
         "utteranceId": "u2",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798240972053,
+        "at": 1798270233809,
         "source": "audit"
       },
       {
         "pointId": "k2",
         "verdict": "right",
         "quote": "The green stuff in a leaf catches the sunshine, that's how it gets energy",
-        "fishBelieves": "The green stuff in a leaf catches the sunshine, and that's how it gets energy.",
+        "fishBelieves": "The green stuff in a leaf catches the sunshine, and that is how it gets energy.",
         "utteranceId": "u3",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798240972053,
+        "at": 1798270233809,
         "source": "audit"
       },
       {
@@ -205,17 +193,17 @@
         "utteranceId": "u1",
         "speakerId": "me",
         "speakerName": "Sample pupil",
-        "at": 1798240972053,
+        "at": 1798270233809,
         "source": "audit"
       }
     ],
     "rejected": [],
     "reply": null,
     "model": "claude-opus-5-6",
-    "ms": 2161,
+    "ms": 2320,
     "counts": {
       "model": "claude-opus-5-6",
-      "ms": 2161,
+      "ms": 2320,
       "proposed": 3,
       "kept": 3,
       "thrownOut": {},

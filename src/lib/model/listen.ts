@@ -8,9 +8,9 @@ import { ownView } from "../engine/own-view";
 import { repeats } from "../engine/repeats";
 import { fishReply, takenBack } from "../engine/reply";
 import { onlyTakesBack } from "../engine/takeback";
-import type { Claim, KeyPoint, ListenCounts, ListenRequest, ListenResponse, ProposedClaim, RejectedClaim, RouteError } from "../types";
+import type { Claim, KeyPoint, ListenCounts, ListenRequest, ListenResponse, ProposedClaim, RejectedClaim, RouteError, Utterance } from "../types";
 import { callModel } from "./call";
-import { MODEL_CONFIG, type ModelConfig } from "./config";
+import { LIVE_CEILING_MS, MODEL_CONFIG, type ModelConfig } from "./config";
 import { auditPrompt, livePrompt } from "./prompts";
 
 const point_id = z.string();
@@ -57,6 +57,9 @@ function count(
   };
 }
 
+/** With less than this left under the ceiling a second reading would only add to the wait. */
+const WORTH_READING_MS = 1_500;
+
 export async function listen(
   req: ListenRequest,
   now: number,
@@ -78,8 +81,9 @@ export async function listen(
     return { ok: true, claims: accepted, rejected, reply: null, model: config.model, ms: res.ms, counts };
   }
 
+  const started = performance.now();
   const unheard = new Set(req.newUtteranceIds);
-  const read = (points: KeyPoint[], route: "listen-live" | "listen-again" = "listen-live") => {
+  const read = (points: KeyPoint[], route: "listen-live" | "listen-again" = "listen-live", withinMs?: number) => {
     const input = {
       lesson: shown(points, ({ id, question, text }) => ({ id, question, text })),
       goldfish_believes: req.believed
@@ -90,7 +94,7 @@ export async function listen(
         return { id: u.id, text: u.text, new: unheard.has(u.id), ...(own && { own_view: own }) };
       }),
     };
-    return callModel(route, route === "listen-live" ? config : MODEL_CONFIG[route], LiveOutput, livePrompt(BRAND.name, lesson.lang), JSON.stringify(input));
+    return callModel(route, route === "listen-live" ? config : MODEL_CONFIG[route], LiveOutput, livePrompt(BRAND.name, lesson.lang), JSON.stringify(input), withinMs);
   };
   const check = (output: z.infer<typeof LiveOutput>) =>
     checkClaims(lesson, utterances, joinHalves(fromModel(claimsIn(output)), utterances.filter((u) => unheard.has(u.id)).map((u) => u.text)), "live", now, req.newUtteranceIds);
@@ -118,16 +122,23 @@ export async function listen(
   }
   // The goldfish believes anything it is told about the lesson. So a new sentence that says
   // something about it, by the model's own sorting, and left no line is read once more with time
-  // to think. Not one that only says again what is held, or only takes it back: there silence is right.
+  // to think. Not one whose line gave way to a later sentence on the same idea, one that only says
+  // again what is held, or one that only takes it back: there nothing was missed.
+  const gaveWay = (u: Utterance, claims: ProposedClaim[]) =>
+    checkClaims(lesson, [u], claims, "live", now).accepted.some((c) => accepted.some((a) => a.pointId === c.pointId));
   const silent = res.output.heard
     .filter((h) => h.kind === "states" && h.about.trim() !== "" && !accepted.some((c) => c.utteranceId === h.id))
-    .flatMap((h) => utterances.filter((u) => u.id === h.id && unheard.has(u.id)))
+    .flatMap((h) => utterances.filter((u) => u.id === h.id && unheard.has(u.id) && !gaveWay(u, fromModel(h.claims))))
     .filter((u) => !onlyTakesBack(u.text, lesson.lang) && !req.believed.some((b) => b.said !== undefined && repeats(u.text, b.said, lesson.lang)));
   let late: Claim[] = [];
-  if (silent.length > 0 && (await mayReadAgain())) {
-    const again = await read(lesson.keyPoints, "listen-again");
+  let secondReading: ListenCounts["again"];
+  const left = LIVE_CEILING_MS - (performance.now() - started);
+  if (silent.length > 0 && left >= WORTH_READING_MS && (await mayReadAgain())) {
+    const from = performance.now();
+    const again = await read(lesson.keyPoints, "listen-again", left);
+    secondReading = { ms: Math.round(performance.now() - from), tooLate: !again.ok && performance.now() - from >= left };
+    ms += again.ok ? again.ms : secondReading.ms;
     if (again.ok) {
-      ms += again.ms;
       late = check(again.output).accepted.filter(
         (c) => silent.some((u) => u.id === c.utteranceId) && !accepted.some((a) => a.pointId === c.pointId),
       );
@@ -138,7 +149,7 @@ export async function listen(
   const moved = doubts.filter(({ idea }) => accepted.some((c) => c.pointId === idea.id)).map((d) => d.claim);
   accepted = accepted.filter((c) => !moved.includes(c));
 
-  const counts = count(config, ms, claimsIn(res.output).length + late.length, accepted, rejected, true);
+  const counts = { ...count(config, ms, claimsIn(res.output).length + late.length, accepted, rejected, true), ...(secondReading && { again: secondReading }) };
   const withdrawn = takenBack(req, accepted).map((b) => b.pointId);
   return {
     ok: true,

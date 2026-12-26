@@ -330,6 +330,8 @@ export interface ListenCounts {
   kept: number;
   /** Only reasons that occurred. "repeated": a later good claim for the same idea took its place. */
   thrownOut: Partial<Record<RejectReason | "repeated", number>>;
+  /** Only when a sentence that left no line was read once more: how long that took, and whether it was given up at the ceiling. */
+  again?: { ms: number; tooLate: boolean };
   /** True in every live answer: code writes the goldfish's line. False in audit mode, where it says nothing. */
   lineReplaced: boolean;
 }

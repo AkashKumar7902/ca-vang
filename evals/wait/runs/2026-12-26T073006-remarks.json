@@ -1,0 +1,503 @@
+{
+ "at": "2026-12-26T07:30:06Z",
+ "file": "remarks.json",
+ "note": "After the change. Taken with the throwaway script that scripts/wait.mts was made from.",
+ "summary": {
+  "sentences": 16,
+  "middle": 1633,
+  "nineInTen": 4736,
+  "slowest": 5265,
+  "readTwice": 10
+ },
+ "results": [
+  {
+   "lesson": "NUOC-1001",
+   "kind": "remark",
+   "text": "nước biển mặn chát luôn",
+   "waitMs": 2365,
+   "readTwice": true,
+   "claims": [],
+   "seen": [
+    {
+     "at": 0,
+     "says": "Mình là cá vàng thiệt nè, nên bài này mình chưa biết gì hết. Bạn dạy mình đi!",
+     "face": "idle"
+    },
+    {
+     "at": 22,
+     "says": "Mình là cá vàng thiệt nè, nên bài này mình chưa biết gì hết. Bạn dạy mình đi!",
+     "face": "thinking"
+    },
+    {
+     "at": 928,
+     "says": "Để mình nghĩ coi…",
+     "face": "thinking"
+    },
+    {
+     "at": 2365,
+     "says": "Câu đó mình chưa ghi được gì hết á. Bạn dạy mình về bài hôm nay đi!",
+     "face": "confused"
+    }
+   ]
+  },
+  {
+   "lesson": "NUOC-1001",
+   "kind": "remark",
+   "text": "mây màu trắng á",
+   "waitMs": 4736,
+   "readTwice": true,
+   "claims": [
+    "k2 wrong: Mây có màu trắng."
+   ],
+   "seen": [
+    {
+     "at": 0,
+     "says": "Mình là cá vàng thiệt nè, nên bài này mình chưa biết gì hết. Bạn dạy mình đi!",
+     "face": "idle"
+    },
+    {
+     "at": 17,
+     "says": "Mình là cá vàng thiệt nè, nên bài này mình chưa biết gì hết. Bạn dạy mình đi!",
+     "face": "thinking"
+    },
+    {
+     "at": 927,
+     "says": "Để mình nghĩ coi…",
+     "face": "thinking"
+    },
+    {
+     "at": 4736,
+     "says": "«mây màu trắng á». Mình ghi vô vở rồi nè! Rồi sao nữa bạn?",
+     "face": "delighted"
+    }
+   ]
+  },
+  {
+   "lesson": "NUOC-1001",
+   "kind": "remark",
+   "text": "cầu vồng có bảy màu mọc sau mưa",
+   "waitMs": 2543,
+   "readTwice": true,
+   "claims": [],
+   "seen": [
+    {
+     "at": 0,
+     "says": "Mình là cá vàng thiệt nè, nên bài này mình chưa biết gì hết. Bạn dạy mình đi!",
+     "face": "idle"
+    },
+    {
+     "at": 19,
+     "says": "Mình là cá vàng thiệt nè, nên bài này mình chưa biết gì hết. Bạn dạy mình đi!",
+     "face": "thinking"
+    },
+    {
+     "at": 936,
+     "says": "Để mình nghĩ coi…",
+     "face": "thinking"
+    },
+    {
+     "at": 2543,
+     "says": "Câu đó mình chưa ghi được gì hết á. Bạn dạy mình về bài hôm nay đi!",
+     "face": "confused"
+    }
+   ]
+  },
+  {
+   "lesson": "NUOC-1001",
+   "kind": "remark",
+   "text": "sương buổi sáng đọng trên lá",
+   "waitMs": 1283,
+   "readTwice": false,
+   "claims": [],
+   "seen": [
+    {
+     "at": 0,
+     "says": "Mình là cá vàng thiệt nè, nên bài này mình chưa biết gì hết. Bạn dạy mình đi!",
+     "face": "idle"
+    },
+    {
+     "at": 22,
+     "says": "Mình là cá vàng thiệt nè, nên bài này mình chưa biết gì hết. Bạn dạy mình đi!",
+     "face": "thinking"
+    },
+    {
+     "at": 937,
+     "says": "Để mình nghĩ coi…",
+     "face": "thinking"
+    },
+    {
+     "at": 1283,
+     "says": "Câu đó mình chưa ghi được gì hết á. Bạn dạy mình về bài hôm nay đi!",
+     "face": "confused"
+    }
+   ]
+  },
+  {
+   "lesson": "NUOC-1001",
+   "kind": "remark",
+   "text": "mùa mưa thì mưa hoài",
+   "waitMs": 1633,
+   "readTwice": false,
+   "claims": [
+    "k3 wrong: Mùa mưa thì mưa hoài."
+   ],
+   "seen": [
+    {
+     "at": 0,
+     "says": "Mình là cá vàng thiệt nè, nên bài này mình chưa biết gì hết. Bạn dạy mình đi!",
+     "face": "idle"
+    },
+    {
+     "at": 18,
+     "says": "Mình là cá vàng thiệt nè, nên bài này mình chưa biết gì hết. Bạn dạy mình đi!",
+     "face": "thinking"
+    },
+    {
+     "at": 931,
+     "says": "Để mình nghĩ coi…",
+     "face": "thinking"
+    },
+    {
+     "at": 1633,
+     "says": "«mùa mưa thì mưa hoài». Mình ghi vô vở rồi nè! Rồi sao nữa bạn?",
+     "face": "delighted"
+    }
+   ]
+  },
+  {
+   "lesson": "NUOC-1001",
+   "kind": "remark",
+   "text": "mây che mặt trời nên mát",
+   "waitMs": 5265,
+   "readTwice": true,
+   "claims": [
+    "k2 wrong: Mây che mặt trời nên trời mát."
+   ],
+   "seen": [
+    {
+     "at": 0,
+     "says": "Mình là cá vàng thiệt nè, nên bài này mình chưa biết gì hết. Bạn dạy mình đi!",
+     "face": "idle"
+    },
+    {
+     "at": 19,
+     "says": "Mình là cá vàng thiệt nè, nên bài này mình chưa biết gì hết. Bạn dạy mình đi!",
+     "face": "thinking"
+    },
+    {
+     "at": 926,
+     "says": "Để mình nghĩ coi…",
+     "face": "thinking"
+    },
+    {
+     "at": 5265,
+     "says": "«mây che mặt trời nên mát». Mình ghi vô vở rồi nè! Rồi sao nữa bạn?",
+     "face": "delighted"
+    }
+   ]
+  },
+  {
+   "lesson": "PLANT-1002",
+   "kind": "remark",
+   "text": "trees are really tall",
+   "waitMs": 917,
+   "readTwice": false,
+   "claims": [],
+   "seen": [
+    {
+     "at": 0,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "idle"
+    },
+    {
+     "at": 18,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "thinking"
+    },
+    {
+     "at": 917,
+     "says": "I couldn't write anything down from that. Tell me about today's lesson!",
+     "face": "confused"
+    }
+   ]
+  },
+  {
+   "lesson": "PLANT-1002",
+   "kind": "remark",
+   "text": "the stem is long and thin",
+   "waitMs": 2087,
+   "readTwice": true,
+   "claims": [],
+   "seen": [
+    {
+     "at": 0,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "idle"
+    },
+    {
+     "at": 17,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "thinking"
+    },
+    {
+     "at": 935,
+     "says": "Let me think…",
+     "face": "thinking"
+    },
+    {
+     "at": 2087,
+     "says": "I couldn't write anything down from that. Tell me about today's lesson!",
+     "face": "confused"
+    }
+   ]
+  },
+  {
+   "lesson": "PLANT-1002",
+   "kind": "remark",
+   "text": "plants need love",
+   "waitMs": 1308,
+   "readTwice": false,
+   "claims": [
+    "k1 wrong: Plants need love."
+   ],
+   "seen": [
+    {
+     "at": 0,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "idle"
+    },
+    {
+     "at": 17,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "thinking"
+    },
+    {
+     "at": 928,
+     "says": "Let me think…",
+     "face": "thinking"
+    },
+    {
+     "at": 1308,
+     "says": "“plants need love”. That's in my notebook now! And then?",
+     "face": "delighted"
+    }
+   ]
+  },
+  {
+   "lesson": "PLANT-1002",
+   "kind": "remark",
+   "text": "plants grow slowly",
+   "waitMs": 1631,
+   "readTwice": true,
+   "claims": [],
+   "seen": [
+    {
+     "at": 0,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "idle"
+    },
+    {
+     "at": 21,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "thinking"
+    },
+    {
+     "at": 933,
+     "says": "Let me think…",
+     "face": "thinking"
+    },
+    {
+     "at": 1631,
+     "says": "I couldn't write anything down from that. Tell me about today's lesson!",
+     "face": "confused"
+    }
+   ]
+  },
+  {
+   "lesson": "PLANT-1002",
+   "kind": "remark",
+   "text": "water is wet and plants like it",
+   "waitMs": 1095,
+   "readTwice": false,
+   "claims": [
+    "k3 wrong: Plants like water."
+   ],
+   "seen": [
+    {
+     "at": 0,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "idle"
+    },
+    {
+     "at": 18,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "thinking"
+    },
+    {
+     "at": 926,
+     "says": "Let me think…",
+     "face": "thinking"
+    },
+    {
+     "at": 1095,
+     "says": "“plants like it”. That's in my notebook now! And then?",
+     "face": "delighted"
+    }
+   ]
+  },
+  {
+   "lesson": "PLANT-1002",
+   "kind": "remark",
+   "text": "leaves are flat like paper",
+   "waitMs": 2194,
+   "readTwice": true,
+   "claims": [],
+   "seen": [
+    {
+     "at": 0,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "idle"
+    },
+    {
+     "at": 17,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "thinking"
+    },
+    {
+     "at": 926,
+     "says": "Let me think…",
+     "face": "thinking"
+    },
+    {
+     "at": 2194,
+     "says": "I couldn't write anything down from that. Tell me about today's lesson!",
+     "face": "confused"
+    }
+   ]
+  },
+  {
+   "lesson": "PLANT-1002",
+   "kind": "remark",
+   "text": "oxygen is invisible",
+   "waitMs": 1852,
+   "readTwice": true,
+   "claims": [
+    "k6 right: Oxygen is invisible."
+   ],
+   "seen": [
+    {
+     "at": 0,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "idle"
+    },
+    {
+     "at": 18,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "thinking"
+    },
+    {
+     "at": 934,
+     "says": "Let me think…",
+     "face": "thinking"
+    },
+    {
+     "at": 1852,
+     "says": "“oxygen is invisible”. That's in my notebook now! And then?",
+     "face": "delighted"
+    }
+   ]
+  },
+  {
+   "lesson": "PLANT-1002",
+   "kind": "remark",
+   "text": "cactuses live in the desert",
+   "waitMs": 1599,
+   "readTwice": true,
+   "claims": [],
+   "seen": [
+    {
+     "at": 0,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "idle"
+    },
+    {
+     "at": 17,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "thinking"
+    },
+    {
+     "at": 928,
+     "says": "Let me think…",
+     "face": "thinking"
+    },
+    {
+     "at": 1599,
+     "says": "I couldn't write anything down from that. Tell me about today's lesson!",
+     "face": "confused"
+    }
+   ]
+  },
+  {
+   "lesson": "PLANT-1002",
+   "kind": "remark",
+   "text": "plants are alive",
+   "waitMs": 1827,
+   "readTwice": true,
+   "claims": [],
+   "seen": [
+    {
+     "at": 0,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "idle"
+    },
+    {
+     "at": 17,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "thinking"
+    },
+    {
+     "at": 926,
+     "says": "Let me think…",
+     "face": "thinking"
+    },
+    {
+     "at": 1827,
+     "says": "I couldn't write anything down from that. Tell me about today's lesson!",
+     "face": "confused"
+    }
+   ]
+  },
+  {
+   "lesson": "PLANT-1002",
+   "kind": "remark",
+   "text": "the rain is the plant's soup",
+   "waitMs": 1171,
+   "readTwice": false,
+   "claims": [
+    "k3 wrong: The rain is the plant's soup."
+   ],
+   "seen": [
+    {
+     "at": 0,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "idle"
+    },
+    {
+     "at": 20,
+     "says": "I'm an actual goldfish, so I know nothing about this yet. Teach me!",
+     "face": "thinking"
+    },
+    {
+     "at": 934,
+     "says": "Let me think…",
+     "face": "thinking"
+    },
+    {
+     "at": 1171,
+     "says": "“the rain is the plant's soup”. That's in my notebook now! And then?",
+     "face": "delighted"
+    }
+   ]
+  }
+ ]
+}
