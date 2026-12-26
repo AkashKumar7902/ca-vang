@@ -1,0 +1,418 @@
+{
+ "date": "2026-12-26T08:21:12.300Z",
+ "lesson": {
+  "calls": [
+   {
+    "route": "lesson",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "in": 3533,
+    "out": 1663
+   },
+   {
+    "route": "lesson",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "in": 3533,
+    "out": 1672
+   },
+   {
+    "route": "lesson",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "in": 3533,
+    "out": 1631
+   }
+  ],
+  "ideas": [
+   6,
+   6,
+   6
+  ]
+ },
+ "sessions": [
+  {
+   "lessonId": "NUOC-1001",
+   "files": [
+    "heldout/h03-vi-water-class-corrects-each-other.json",
+    "heldout/h06-vi-water-repeat-vague-unintelligible.json"
+   ],
+   "calls": [
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2732,
+     "out": 130
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2789,
+     "out": 121
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2892,
+     "out": 236
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2938,
+     "out": 138
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3014,
+     "out": 165
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3129,
+     "out": 242
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3179,
+     "out": 149
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3229,
+     "out": 140
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3273,
+     "out": 34
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3332,
+     "out": 157
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3379,
+     "out": 149
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3448,
+     "out": 33
+    },
+    {
+     "route": "listen-audit",
+     "model": "claude-opus-5-6",
+     "stop": "end_turn",
+     "in": 2385,
+     "out": 589
+    }
+   ]
+  },
+  {
+   "lessonId": "PLANT-1002",
+   "files": [
+    "heldout/h09-en-photo-class-fix-and-undo.json",
+    "heldout/h10-en-photo-home-made-no-vocabulary.json"
+   ],
+   "calls": [
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2485,
+     "out": 205
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2555,
+     "out": 95
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2594,
+     "out": 128
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2624,
+     "out": 130
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2691,
+     "out": 136
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2742,
+     "out": 148
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2794,
+     "out": 145
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2841,
+     "out": 164
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2906,
+     "out": 146
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2944,
+     "out": 136
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3007,
+     "out": 144
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3062,
+     "out": 1500
+    },
+    {
+     "route": "listen-audit",
+     "model": "claude-opus-5-6",
+     "stop": "end_turn",
+     "in": 2078,
+     "out": 513
+    }
+   ]
+  },
+  {
+   "lessonId": "BACH-1003",
+   "files": [
+    "heldout/h12-vi-bachdang-most-points-misrecognised.json",
+    "heldout/h13-vi-bachdang-confident-errors.json"
+   ],
+   "calls": [
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2856,
+     "out": 215
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 2936,
+     "out": 192
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3041,
+     "out": 232
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3139,
+     "out": 236
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3203,
+     "out": 149
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3253,
+     "out": 33
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3325,
+     "out": 218
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3375,
+     "out": 159
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3448,
+     "out": 214
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3501,
+     "out": 163
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3537,
+     "out": 122
+    },
+    {
+     "route": "listen-live",
+     "model": "claude-haiku-5-5",
+     "stop": "end_turn",
+     "in": 3595,
+     "out": 194
+    },
+    {
+     "route": "listen-audit",
+     "model": "claude-opus-5-6",
+     "stop": "end_turn",
+     "in": 2492,
+     "out": 793
+    }
+   ]
+  }
+ ],
+ "classAudit": {
+  "files": [
+   "heldout/h01-vi-water-most-points-home-examples.json",
+   "heldout/h02-vi-water-self-correction-confident-error.json",
+   "heldout/h03-vi-water-class-corrects-each-other.json",
+   "heldout/h04-vi-water-right-then-contradicted.json",
+   "heldout/h05-vi-water-orders-tangent-question.json",
+   "heldout/h06-vi-water-repeat-vague-unintelligible.json",
+   "cases/vi-water-01-plain.json",
+   "cases/vi-water-03-mention-only.json"
+  ],
+  "sentences": 39,
+  "calls": [
+   {
+    "route": "listen-audit",
+    "model": "claude-opus-5-6",
+    "stop": "end_turn",
+    "in": 3932,
+    "out": 806
+   }
+  ]
+ },
+ "again": {
+  "remarks": [
+   "nước biển mặn chát luôn",
+   "mây màu trắng á",
+   "cầu vồng có bảy màu mọc sau mưa",
+   "sương buổi sáng đọng trên lá",
+   "mùa mưa thì mưa hoài",
+   "mây che mặt trời nên mát"
+  ],
+  "calls": [
+   {
+    "route": "listen-live",
+    "model": "claude-haiku-5-5",
+    "stop": "end_turn",
+    "in": 2721,
+    "out": 37
+   },
+   {
+    "route": "listen-again",
+    "model": "claude-haiku-5-5",
+    "stop": "end_turn",
+    "in": 2722,
+    "out": 38
+   },
+   {
+    "route": "listen-live",
+    "model": "claude-haiku-5-5",
+    "stop": "end_turn",
+    "in": 2717,
+    "out": 97
+   },
+   {
+    "route": "listen-live",
+    "model": "claude-haiku-5-5",
+    "stop": "end_turn",
+    "in": 2729,
+    "out": 34
+   },
+   {
+    "route": "listen-live",
+    "model": "claude-haiku-5-5",
+    "stop": "end_turn",
+    "in": 2724,
+    "out": 34
+   },
+   {
+    "route": "listen-live",
+    "model": "claude-haiku-5-5",
+    "stop": "end_turn",
+    "in": 2723,
+    "out": 34
+   },
+   {
+    "route": "listen-live",
+    "model": "claude-haiku-5-5",
+    "stop": "end_turn",
+    "in": 2721,
+    "out": 133
+   }
+  ]
+ }
+}
