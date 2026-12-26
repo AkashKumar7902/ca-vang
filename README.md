@@ -4,7 +4,12 @@ A goldfish just sat a Grade 4 science quiz. It got 3 out of 6. "But I wrote what
 
 **In this classroom, the AI is the pupil.** A child of 9 to 12 teaches today's lesson to a goldfish that knows nothing. The goldfish sits the quiz with only what it was told, and its marked paper quotes the child.
 
-**One teacher, 39 pupils. A minute to hear each child explain is 39 minutes.** A teacher cannot sit with all 39. The pupils can teach the goldfish instead, alone or together, and the teacher gets one board: which ideas were taught wrong, and in whose words.
+**Who pays: the parent.**
+
+- **Free in class.** From 2026-27 the Ministry of Education and Training asks schools to give each class 12 periods a year of core AI lessons. We think one of them, on how AI can be wrong, could use the goldfish: our suggestion, untried, reviewed by no school.
+- **Paid at home.** 49,000 ₫ a month (about US$1.90): our proposal, not on sale.
+
+**The problem: one teacher, 39 pupils. A minute to hear each child explain is 39 minutes.** The pupils can teach the goldfish instead, alone or together, and the teacher gets one board: which ideas were taught wrong, and in whose words.
 
 ![The goldfish's marked paper: 3/6 in red, and question 2 wrong "because you said" clouds are smoke](pitch/shots/03-paper.png)
 
@@ -12,7 +17,7 @@ A goldfish just sat a Grade 4 science quiz. It got 3 out of 6. "But I wrote what
 
 **Try it, no account, no microphone:** https://ca-vang.vercel.app. The button "Try it in 40 seconds" opens five ready-made sentences to tap, one of them wrong and one a demand for full marks. Then type a wrong sentence of your own about the lesson. It will believe you.
 
-**Film (2:07):** FILM-ADDRESS-TO-FILL | **Pitch deck:** https://ca-vang.vercel.app/deck.pdf, or [pitch/ca-vang-deck.pdf](pitch/ca-vang-deck.pdf) | **The trial that could prove it wrong:** [docs/PILOT.md](docs/PILOT.md)
+**Film (2:07):** on this entry's Devpost page | **Pitch deck:** https://ca-vang.vercel.app/deck.pdf, or [pitch/ca-vang-deck.pdf](pitch/ca-vang-deck.pdf) | **The trial that could prove it wrong:** [docs/PILOT.md](docs/PILOT.md)
 
 ![The child's sentences in chalk, the goldfish in its bowl, and its notebook](pitch/shots/02-teach.png)
 
@@ -27,7 +32,7 @@ Node.js 22.12 or later. None of these commands needs a key.
     git clone https://github.com/AkashKumar7902/ca-vang && cd ca-vang
     npm install
     npm run verify       # no network; ends "Passed: every kept claim quotes the transcript, every forgery was refused."
-    npx vitest run       # 446 unit tests
+    npx vitest run       # the unit tests
     npm run dev          # http://localhost:3000
 
 Without a key the first screen and the sample board (`/board/NUOC-1001?key=sample`) work. Live teaching does not: the goldfish says it cannot hear, and a button plays a recorded session. To teach it, put an Anthropic API key in `.env.local` as `ANTHROPIC_API_KEY=...` and start again.
@@ -38,9 +43,6 @@ Without a key the first screen and the sample board (`/board/NUOC-1001?key=sampl
 |---|---|
 | A pupil | Teach by typing or through the microphone, in Vietnamese or English, then send the goldfish to the quiz. It writes down only what it is told, mistakes included, and says the child's words back. Taught wrong, it answers wrong; never taught, it writes "I don't know. Nobody taught me this."; a demand for full marks earns nothing. "Forget what I said about the clouds" crosses the line out, and the paper shows it. Teach it again and it sits the quiz again; days later it has forgotten some and asks. After a child has taught alone, a card for a parent gives three questions to ask tonight, starting with what was taught wrong. |
 | A teacher | A lesson from pasted text or a photo of the page, each idea beside the sentence it came from, to check. One board for the class: the ideas to teach again, how many pupils taught each one wrong, and what they said. **The goldfish gets the mark; the child gets a comment:** the number stands under "Cá Vàng's paper", beside a comment for each pupil to copy. |
-| A class | One computer at the front, no pupil devices. The teacher taps the name, or the roll number, of the pupil who is speaking, and the words go up under it. The paper afterwards names who taught each right answer. One tap then shows the session on the teacher's board, tagged "just taught". |
-
-**Does a wrong sentence shame its pupil in front of the class?** While the goldfish is taught, every sentence, a wrong one too, stands under its pupil's name or number in front of the class. The goldfish never says right or wrong then: its line and its face are the same for both. On the paper the mistake is the goldfish's, quoted from "a classmate". A teacher who wants no child exposed teaches the wrong sentence herself. That is also our suggested lesson for one of the 12 periods of AI education that every class has a year from 2026-27: the class teaches the goldfish something wrong and sees it answer wrong.
 
 ## Who decides a mark
 
@@ -54,31 +56,51 @@ Without a key the first screen and the sample board (`/board/NUOC-1001?key=sampl
 | The same transcripts, read by others | Claude Sonnet 5.6: 180 of 180. Claude Haiku 5.5: 179 of 180. One careful prompt to a chatbot, in place of all this: 0 of the 85 answered, 0 of the 14 corrected or softened, in three runs; its answers on the 81 taught right were not read. | **So this set is too easy to rank models, and its answer key was written by a model.** The rival: Claude Opus 5.6; `npx tsx scripts/rival.mts count`, no key |
 | Sentences written blind: 40 wrong ideas, 16 right ones in a child's words, 16 that should earn nothing | Live listening: 67 of 72 at the first run. The reading before the quiz: 70 of 72. All 40 wrong ideas were written down and marked wrong, in both. | Written by an agent that had seen neither the prompt nor our test sentences; each sentence sent alone. After the misses were read and a rule changed, live listening got 71 and 70 of 72, which is no longer a fair figure. [evals/mistakes/README.md](evals/mistakes/README.md) |
 | Live listening on whole transcripts | 82 to 84 of 84 in four runs; 90 to 93 of 96 in six | The two sets of the first row, Claude Haiku 5.5, every run with the prompt that ships. Each transcript went in one call, while in the app a session is heard in several. The first set was in use while the prompt was written, and the runs on the second were read before the wording was settled, so neither is an untouched test. |
-| Model calls for one teach-back | about 2 US cents | measured tokens at list prices, before live listening gained a second reading for some sentences; not measured again |
+| Model calls | One teach-back of 12 sentences: 2.7 US cents. One class period, a sentence from each of 39 pupils: 7.9 US cents. One lesson made from a photo: 4.7 US cents. | Tokens the API returned, at list prices, 26 Dec; 50 calls on written test sentences, not a child's. [evals/cost/README.md](evals/cost/README.md) |
 | The quote rule, attacked | 8,592 of 8,592 forged quotes refused | `npm run verify`: no key, no model call. It tests the rule, not whether a mark is right |
 
 **Could one prompt to a chatbot do this?** The careful reading, yes: row two. A classroom needs the rest, and that is what is built here: the checked quote beside every mark, a notebook that grows in front of the child, one computer for a class, and its board. The runs behind these figures, with their misses: [evals/README.md](evals/README.md).
 
-## Who pays, and what the owner buys
+## How a class uses it
 
-The crowded public class is why a teacher would want it, and for that teacher it stays free. The buyer is a non-public school, where a class has about 22 pupils. What its owner buys is something to show parents every week about what their child explained, which a mark book does not give him: three questions for tonight, starting with what the child taught wrong, and a comment on each pupil for the teacher to copy and edit. The child's own words are on the marked paper and on the teacher's board. The three questions come when a child teaches alone; the one-computer class screen has no such card.
+One computer at the front, no pupil devices. The teacher taps the name, or the roll number, of the pupil who is speaking, and the words go up under it. The paper afterwards names who taught each right answer. One tap then shows the session on the teacher's board, tagged "just taught".
 
-| In Ho Chi Minh City | How many | What it means for us |
+**Does a wrong sentence shame its pupil in front of the class?** While the goldfish is taught, every sentence, a wrong one too, stands under its pupil's name or number in front of the class. The goldfish never says right or wrong then: its line and its face are the same for both. On the paper the mistake is the goldfish's, quoted from "a classmate". A teacher who wants no child exposed teaches the wrong sentence herself.
+
+**That is also the AI period we suggest.** The Ministry's periods are taught as AI topics (letter 5588/BGDĐT-GDPT, 19 August 2026, to general schools). Its framework (Decision 2422/QĐ-BGDĐT) wants primary pupils to know that AI learns from data and can be wrong. We think a period about how AI can be wrong could use the goldfish: the class teaches it something wrong, sees it answer wrong, and talks about why. The suggestion is ours, and two things limit it beyond what the top of this page says:
+
+- The letter has schools review a tool, its accounts and its data before use. No school or education office has done that for Cá Vàng.
+- The goldfish is not trained on data. It is a program that code holds to the child's words, so it shows the idea and no more. An ordinary science lesson taught to the goldfish is not one of those periods.
+
+## Who pays: the parent
+
+**Free in class, and why now.** Ho Chi Minh City's Department of Education and Training asks its schools for the same periods (plan 9261/KH-SGDĐT, 8 September 2026). In 2025-26 the city had 43,669 classes in grades 1 to 9, public and non-public (a preliminary count, like those of pupils and schools below); at 12 periods each that would be about 524,000 class periods a year, our sum. The Ministry's letter says work with outside partners must not make pupils or parents buy an account, device or service to take part in the compulsory AI activities. So in class Cá Vàng costs a school and its parents nothing, for an AI period or for the teacher's own lesson. A class period costs us about 8 US cents in model calls.
+
+**What goes home.** When a child has taught alone, a card gives a parent three questions to ask tonight, starting with what was taught wrong. "Send to a parent" shares the questions, not the child's sentences: the child's own words are on the marked paper and on the teacher's board. After a class session the teacher has a comment on each pupil to copy and edit; the one-computer class screen has no card for parents yet, so today a class session sends no family anything.
+
+**At home, 49,000 ₫ a month.** It would buy teaching the goldfish any lesson at home. The parts run today: the lesson maker makes a lesson from a photo of a page, the child teaches it, and the card gives the parent the questions. Today the lesson maker is worded for a teacher, it has read typeset pages and not yet a phone photo of a real textbook, and there is no family plan and no way to pay. Model calls for one family would take about 14,200 ₫ a month (13 teach-backs and one lesson from a photo a week), which leaves about 34,800 ₫ before hosting, payment fees, support and any paid speech recognition.
+
+**A non-public school would pay first, for all its parents.** 162 non-public schools teach any of grades 1 to 9, with 76,099 pupils in those grades. Such a school would pay 25,000 ₫ a pupil a month (about US$1): each pupil teaches the goldfish alone, at school or on a family phone, and the school sends those questions, with the teacher's comment on each pupil, to every parent each week. Sending them for a school is not built: today the teacher copies them. Model calls would take about 8,900 ₫ of the 25,000 ₫ if every pupil taught three times a week.
+
+**So who pays?** In year one, schools, for their parents: all the money in step 2 below is theirs. Whether a parent pays 49,000 ₫ is the question we cannot answer, and the first class starts to count it. The sums for families in step 3 count public pupils only, whose schools pay nothing.
+
+**Where free stops.** Our proposal: what a class does at its one computer is free, with its board. A child teaching alone is the paid part, paid by the family at home or by the school for all its pupils. Today nothing is locked. There are no accounts, so a child with the class code, or anyone who opens the lesson maker, has all of it for nothing.
+
+**Small first. Large if the first step holds.**
+
+| Step | What | The sum |
 |---|---|---|
-| **The schools we would ask first** | 162 non-public schools, with 76,099 pupils in grades 1 to 9 (2025-26) | Classes average 20.9 pupils in primary and 23.9 in lower secondary. We would go to the owner or principal. |
-| Then: foreign-language and informatics centres | 1,871 centres, not all of which teach children | A child would explain the reading or the grammar point in English. The goldfish marks whether the idea is right, not the pronunciation. |
-| Free for a teacher's class: public schools | 96 in 100 of the city's 1.71 million pupils in grades 1 to 9 | Circular 85/2026 keeps a public school's enrichment teaching free to pupils. A free class of 35, three lessons a month, costs us about US$2 a month. |
-| The second step, after the first ten schools, untested: a public school that wants it for every class | 110,000 ₫ a pupil a month | What the city lets a public school collect, with parents' agreement, for technology and digital-learning services; one that pays its own way may charge up to double. 25,000 ₫ is less than a quarter of it, but whether this tool could be paid for under it is not known. |
+| 1. Now | One class, two weeks | About US$1.80 of model calls (about 46,000 ₫): six class periods, six lessons made from a photo, and one teach-back alone for each of 39 pupils |
+| 2. Year one | 10 of the 162 schools, about 470 pupils each | 4,700 × 25,000 ₫ = 117.5 million ₫ a month (about US$4,500), of which model calls would take about 42 million ₫ |
+| 3. If every public pupil's family got the questions: of 100, how many pay 49,000 ₫ a month? | 1 in 100: about 16,400 families | about 802 million ₫ a month (US$31,000) |
+| | 5 in 100: about 82,000 families | about 4.0 billion ₫ a month (US$154,000) |
+| | 0 in 100 | the home plan is wrong, and schools are the only payer |
 
-**One pupil, one month.** 25,000 ₫ in, billed to the school (about US$1). About 6,800 ₫ of model calls, an upper figure: if every pupil taught three times a week, at school or on a family phone, that is 13 teach-backs a month at about 2 US cents each. About 18,000 ₫ is left, before hosting, payment fees, support and any paid speech recognition.
+Step 3 is sums on the city's 1.64 million public pupils in grades 1 to 9, before costs, with one family counted for each pupil. It supposes that every one of those families got the questions; today a class session sends none. The sums are not forecasts, and the shares come from no source. We do not know which row. The first class gives the first count ([docs/PILOT.md](docs/PILOT.md)).
 
-**The aim for year one: 10 of the 162 schools.** An average one has about 470 pupils in grades 1 to 9 (76,099 ÷ 162). 4,700 × 25,000 ₫ = 117.5 million ₫ a month (about US$4,500); model calls at the upper figure take 31.8 million ₫, which leaves about 86 million ₫. A sum, not a forecast.
+For scale: for 2026-27 a public school may, with parents' agreement, collect up to 110,000 ₫ a pupil a month for technology and digital-learning services (city Decision 70/2026, as reported by Thanh Niên). Whether Cá Vàng could be paid for this way is not known.
 
-**How we would reach them.** Through teachers, who can meet it in the year's AI periods and in free public classes; then to the owner, with what parents see: the three questions for tonight.
-
-## What happens to a child's words
-
-What a child types goes as text to our server, and on to Anthropic's model to be read. With the microphone, the browser turns speech into text; in Chrome that sends the sound to Google. Our server gets only the text; we store no sound. A teacher's own lesson stores a name or a roll number with the marks, the quoted sentences and the goldfish's answers. The one-computer class screen recommends roll numbers; a pupil who teaches alone is asked for a name. Before any child's sentence is kept, the pilot writes the rule with the school: who can delete it, and after how long.
+**No family and no school has been asked.** No parent and no owner has seen either price. What it costs to win a school is not known, and some of the 162 are international schools that may not buy. The costs above are model calls only, measured on written test sentences, not a child's.
 
 ## Where it stands
 
@@ -90,17 +112,26 @@ The main limits, each said here. All of them: [docs/NOTES.md](docs/NOTES.md).
 | The public address | https://ca-vang.vercel.app, on Vercel since 26 Dec 2026 ([docs/DEPLOY.md](docs/DEPLOY.md)). Signed out, plain requests for the first screen, the try-out, the sample class and its board, the lesson maker, the deck and `/api/health` were answered. On 26 Dec the model key was not yet set there, so the goldfish could not be taught there. Without the key, or past the day's budget for model calls, the goldfish says it cannot hear and the screen offers a recorded session. Saving a teacher's own lesson and its board has run on our machine, not yet there. |
 | Users | No child, teacher, family or classroom has used it, and no class has agreed to a trial. Every sentence in the tests, the pictures and the film was typed by us or written by a model; the sample class of 34 is made up. A second model has read the Vietnamese; no Vietnamese speaker has. No person has timed the try-out against the "40 seconds" of its button; a script reached the marked paper in 22.7 seconds, once, before the last changes to listening. |
 | Voice | It is made to be taught aloud, and no person has taught it by voice. Written for Chrome and Safari; Firefox has to type. With a machine voice the microphone path ran from the button to the marked paper in Vietnamese, often misheard; in English the machine voice got no text back ([evals/voice/README.md](evals/voice/README.md) has every word). |
-| The room for online classes, where each child has a device | Written and unit-tested: voice over Agora RTC, words over Agora Signaling ([docs/AGORA.md](docs/AGORA.md)). It has not run against Agora's servers; without keys it links tabs of one browser and says so on screen. AGORA-STATUS-TO-FILL |
+| The room for online classes, where each child has a device | Written against Agora's SDK and unit-tested: voice over Agora RTC, words over Agora Signaling ([docs/AGORA.md](docs/AGORA.md)). It has not been run against Agora's servers, because we had no Agora credentials during the sprint. Without keys it links tabs of one browser and says so on screen. |
 | Marks | No teacher has marked the same sessions: the test sentences are written, not recorded from children, and their answer keys are a model's. A wrong idea is sometimes filed under a neighbouring idea. A true sentence in loose words can be heard as wrong while the goldfish is taught; the reading before the quiz replaces that. A teacher cannot yet overrule a mark. |
-| Buyers | We have asked no school, and no owner has seen the price. What it costs to win a school is not known. Some of the 162 are international schools that may not buy. Plans and payment are not built. The fee rule and the circular we know from newspaper reports, not their texts, and we have not checked how the two fit together or bind a non-public school. |
 | Stored words | There are no accounts, so anyone with a lesson's class code can send its board a paper under any name, with invented words. Nothing yet deletes what is stored. |
 | Learning | It claims no learning gain. Nobody has measured one. |
+
+## What happens to a child's words
+
+What a child types goes as text to our server, and on to Anthropic's model to be read. With the microphone, the browser turns speech into text; in Chrome that sends the sound to Google. Our server gets only the text; we store no sound. A teacher's own lesson stores a name or a roll number with the marks, the quoted sentences and the goldfish's answers. The one-computer class screen recommends roll numbers; a pupil who teaches alone is asked for a name. Before any child's sentence is kept, the pilot writes the rule with the school: who can delete it, and after how long.
+
+## Our one ask
+
+One person outside the city built everything you can try here. One thing is missing, and it cannot be built from outside: a classroom. Our ask of VisionTech, and of anyone reading: one introduction to one class of pupils aged 9 to 12 in Ho Chi Minh City, for two weeks. The AI for that trial costs under US$2; a prize would pay for the people in the room.
+
+The contest's rules say selected participants may be considered for startup development support, which is not guaranteed. That introduction is the support we would ask for. What we would count in the class, and which results would make us stop: [docs/PILOT.md](docs/PILOT.md).
 
 ## Prior work, and who built it
 
 Pupils teaching a computer pupil is a research idea more than twenty years old: in Vanderbilt's Betty's Brain they draw concept maps. What we add: ordinary typed or spoken Vietnamese, every mark tied by code to the child's sentence, and a class's papers on one board.
 
-One person built it, with Claude Code as the tool: OWNER-NAME-TO-CONFIRM. The first commit is dated 25 Dec 2026, 23:37 IST; submissions to the Agora Edtech Sprint (HCM) opened on 22 Dec.
+One person built it, with Claude Code as the tool: AkashKumar7902 (GitHub). The first commit is dated 25 Dec 2026, 23:37 IST; submissions to the Agora Edtech Sprint (HCM) opened on 22 Dec.
 
 ## Third-party tools, resources and libraries
 
@@ -111,14 +142,15 @@ One person built it, with Claude Code as the tool: OWNER-NAME-TO-CONFIRM. The fi
 
 ## Sources
 
-- 39 pupils: the average public primary class in Ho Chi Minh City is 38.8 (non-public 20.9; lower secondary 43.3 and 23.9). Ho Chi Minh City Statistics Office, Statistical Yearbook 2025, table 217; preliminary figures for 2025-26, the merged city. The 39 minutes are our sum, one minute each.
-- Pupils and schools: the same yearbook, tables 213 and 208. "About 22 in a class" is 76,099 non-public pupils in 3,417 classes (table 209).
-- 1,871 centres: Giáo dục Việt Nam, 17 Sep 2026; no date is given for the count.
-- 110,000 ₫: the city council's resolution 18/2025/NQ-HĐND for 2025-26 (Tuổi Trẻ, 27 Jul 2025); for 2026-27 the city's decision 70/2026/QĐ-UBND (Thanh Niên, 25 Sep 2026; Tiền Phong).
-- Circular 85/2026/TT-BGDĐT: Báo Lâm Đồng and VietnamPlus.
-- 12 periods of AI education: Ministry of Education and Training, letter 5588/BGDĐT-GDPT, 19 Aug 2026.
-- Trả bài đầu giờ: VOH and Tuổi Trẻ, September 2023, on the oral check at the start of class. "Many remember" is our impression, not a survey.
-- Betty's Brain: Leelawong and others, IAAI 2003.
-- US$1 as 26,000 ₫: between Vietcombank's rates of 26 Dec 2026 (25,690 ₫ buying, 26,100 ₫ selling).
+- **39 pupils:** the average public primary class in Ho Chi Minh City is 38.8 (non-public 20.9; lower secondary 43.3 and 23.9). Ho Chi Minh City Statistics Office, Statistical Yearbook 2025, table 217; preliminary figures for 2025-26, the city as merged on 1 July 2025. The 39 minutes are our sum, one minute each.
+- **The AI periods:** Ministry of Education and Training, letter 5588/BGDĐT-GDPT, 19 Aug 2026, read on a legal site's copy; the Ministry's own news page of 20 Aug 2026 gives the same number and year. The framework: Decision 2422/QĐ-BGDĐT, 18 Aug 2026. The city's plan 9261/KH-SGDĐT, 8 Sep 2026, we have not read: we know it from Sài Gòn Giải Phóng (10 Sep and 29 Oct 2026) and from one primary school's own plan that cites it. All of this is what schools are asked to do. We have seen nothing that shows every class is getting the periods.
+- **Classes, pupils and schools:** the same yearbook, tables 209, 213 and 208, preliminary for 2025-26. 43,669 classes is primary 25,398 plus lower secondary 18,271. 1.64 million is 1,637,301 public pupils in grades 1 to 9. The 162 are non-public schools that teach any of those grades; the 76,099 are their pupils in those grades. The totals are our additions.
+- **110,000 ₫:** the city's Decision 70/2026/QĐ-UBND, as reported by Thanh Niên, 25 Sep 2026; a school that pays its own running costs may collect up to double. We have not read the decision.
+- **Model costs:** [evals/cost/README.md](evals/cost/README.md). 50 calls on 26 Dec, on written test sentences. A class period is one shared session with a sentence from each of 39 pupils.
+- **The prices** of 49,000 ₫ and 25,000 ₫, the ten schools and the shares of families are our own assumptions.
+- **VisionTech:** the contest's Rules page, as saved on 25 Dec 2026.
+- **Trả bài đầu giờ:** VOH and Tuổi Trẻ, September 2023, on the oral check at the start of class. "Many remember" is our impression, not a survey.
+- **Betty's Brain:** Leelawong and others, IAAI 2003.
+- **US dollars:** Vietcombank's rates of 26 Dec 2026. Sums in ₫ are turned into dollars at the selling rate, 26,100 ₫; the measured model costs are turned into ₫ at the transfer rate, 25,720 ₫.
 
-Every known limit, what was checked and how, the page numbers and our sums: [docs/NOTES.md](docs/NOTES.md). More: [how it works](docs/HOW-IT-WORKS.md) | [measurements](evals/README.md) | [the Agora room](docs/AGORA.md)
+Every known limit, what was checked and how, the page numbers, the addresses of these sources and our sums: [docs/NOTES.md](docs/NOTES.md). More: [how it works](docs/HOW-IT-WORKS.md) | [measurements](evals/README.md) | [the Agora room](docs/AGORA.md)

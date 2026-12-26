@@ -1,6 +1,6 @@
 # Agora in this app
 
-The room for online classes, where each child has a device, is written for voice over Agora RTC and words over Agora Signaling, and unit-tested. **It has not run against Agora's servers.** AGORA-STATUS-TO-FILL
+The room for online classes, where each child has a device, is written against Agora's SDK, for voice over Agora RTC and words over Agora Signaling, and unit-tested. **It has not been run against Agora's servers**, because we had no Agora credentials during the sprint.
 
 This page follows Agora's documentation and the type files of the installed packages, as read on 25 and 26 Dec 2026.
 

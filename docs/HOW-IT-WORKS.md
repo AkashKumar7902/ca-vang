@@ -27,7 +27,7 @@ With no model key on the server, or when the day's budget is used up, the goldfi
 
 ## A lesson
 
-A teacher pastes text or photographs a page (`POST /api/lesson`, Claude Opus 5.6). The model returns 4 to 7 key ideas, each with a quiz question, a question for a parent to ask at home, and the sentence of the teacher's material it came from. Code checks that the sentence is really in the pasted text, or, for a photo, in the model's own transcription of the page; an idea whose sentence is not found is shown without one. The screen asks the teacher to check each idea. A lesson made from a topic alone has no source sentences. The class gets a short code; the teacher gets a private link to the class board.
+A teacher pastes text or photographs a page (`/make`, `POST /api/lesson`, Claude Opus 5.6). The screen is worded for a teacher; nothing stops a parent from using it at home, and nothing is made for one. The model returns 4 to 7 key ideas, each with a quiz question, a question for a parent to ask at home, and the sentence of the teacher's material it came from. Code checks that the sentence is really in the pasted text, or, for a photo, in the model's own transcription of the page; an idea whose sentence is not found is shown without one. The screen asks the teacher to check each idea. A lesson made from a topic alone has no source sentences. The class gets a short code; the teacher gets a private link to the class board.
 
 ## The class board
 
@@ -45,7 +45,7 @@ Does a wrong sentence shame its pupil? Every sentence stands under its speaker's
 
 ## A room for online classes
 
-For classes where each child has a device, a second kind of room exists in the code: each device recognises its own pupil's speech and sends the words, and the teacher's tab, the only caller of the model, runs the same listening over everyone's words. Its paper and its teacher's screen follow the same rules as above. It is written and unit-tested for voice over Agora RTC and words over Agora Signaling, with tokens from `/api/agora/token`; without keys it links tabs of one browser through `BroadcastChannel` and says so on screen. See [AGORA.md](AGORA.md). It has not run against Agora's servers. AGORA-STATUS-TO-FILL
+For classes where each child has a device, a second kind of room exists in the code: each device recognises its own pupil's speech and sends the words, and the teacher's tab, the only caller of the model, runs the same listening over everyone's words. Its paper and its teacher's screen follow the same rules as above. It is written and unit-tested for voice over Agora RTC and words over Agora Signaling, with tokens from `/api/agora/token`; without keys it links tabs of one browser through `BroadcastChannel` and says so on screen. See [AGORA.md](AGORA.md). It has not been run against Agora's servers, because we had no Agora credentials during the sprint.
 
 ## What is kept, and where
 
@@ -62,7 +62,7 @@ No audio reaches our server or is stored by it. In Chrome, the browser's speech 
 
 ## Limits on spending
 
-Every model call passes `src/lib/server/guard.ts`: an allowance per caller, and a daily cap for the whole app per kind of call. Past a cap the call is refused until tomorrow. One teach-back costs about 2 US cents in model calls; adding a class session to the board is one more re-read, about 1.5 cents.
+Every model call passes `src/lib/server/guard.ts`: an allowance per caller, and a daily cap for the whole app per kind of call. Past a cap the call is refused until tomorrow. Measured on 26 Dec on written test sentences ([evals/cost/README.md](../evals/cost/README.md)): one teach-back of 12 sentences costs about 2.7 US cents in model calls, and adding a class session to the board is one more re-read, about 2.2 US cents for 12 sentences and 3.2 for 39. A lesson made from a photo costs about 4.7 US cents.
 
 ## Models, and what was measured
 

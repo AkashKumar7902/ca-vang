@@ -14,10 +14,10 @@
   </head>
   <body>
     <!--
-      Markers the builder fills (search for each before the PDF goes out):
-      FILM-ADDRESS-TO-FILL (slide 11), OWNER-NAME-TO-CONFIRM (slide 11), AGORA-STATUS-TO-FILL (slide 10).
-      Slide 10 also holds the limit "The public address": its second sentence is deleted once a teacher's own lesson has been saved there.
-      Slide 10's "No person has timed the try-out" is deleted once a person has.
+      For the builder: slide 12 names "AkashKumar7902 (GitHub)"; put your name there as you want it shown.
+      Slide 11 holds the limit "The public address": its second sentence is deleted once a teacher's own lesson has been saved there.
+      Slide 11's "No person has timed the try-out" is deleted once a person has.
+      After any change: nice -n 15 npx tsx scripts/look/deck.mts
       The pictures were retaken from the running product on 26 Dec; shots/README.md says what each shows.
       The card on the cover is a part of thumbnail.png, which is drawn, not captured.
     -->
@@ -191,7 +191,7 @@
       <div class="two wide-text">
         <ul class="points tight">
           <li>One computer at the front, no pupil devices. The teacher taps who is speaking. <small>The words are typed there and go up under the name, or a roll number, for the class to see, a wrong sentence too. For a real class its set-up screen recommends roll numbers.</small></li>
-          <li>Does a wrong sentence shame its pupil? The goldfish never says right or wrong while it is taught. <small>On the paper the mistake is the goldfish's, quoted from “a classmate”. A teacher who wants no child exposed teaches the wrong sentence herself: our suggested lesson for one of the year's 12 periods of AI education.</small></li>
+          <li>Does a wrong sentence shame its pupil? The goldfish never says right or wrong while it is taught. <small>On the paper the mistake is the goldfish's, quoted from “a classmate”. A teacher who wants no child exposed teaches the wrong sentence herself. That is the AI period we suggest: the class sees the goldfish answer wrong, and talks about why.</small></li>
           <li>One tap after the quiz puts the session on the teacher's board. <small>The screen says first what is sent: the name or roll number and the sentences of every pupil who had a turn.</small></li>
           <li>The board shows what it has just received, tagged “just taught”, beside tomorrow's list to teach again.</li>
         </ul>
@@ -204,7 +204,7 @@
         </figure>
       </div>
       <div class="foot">
-        <span>“Một máy, cả lớp”: one computer, the whole class. On a teacher's own lesson the tap stores the session, and the server keeps only pupils whose sentence taught the goldfish something. 12 periods of AI education a year for every class from 2026-27: the Ministry's letter 5588/BGDĐT-GDPT, 19 Aug 2026.</span>
+        <span>“Một máy, cả lớp”: one computer, the whole class. On a teacher's own lesson the tap stores the session, and the server keeps only pupils whose sentence taught the goldfish something. The AI period is our suggestion: no class has tried it, and no school has reviewed Cá Vàng.</span>
         <span><b>Cá Vàng</b> · 6</span>
       </div>
     </section>
@@ -252,7 +252,7 @@
         </div>
       </div>
       <div class="foot">
-        <span>On the 30 sessions: Claude Opus 5.6, which ships, 180 of 180 key ideas; Claude Sonnet 5.6, 180; Claude Haiku 5.5, 179; one prompt answered 0 of the 85 and corrected 0 of the 14, and its answers on the 81 taught right were not read. The runs behind these figures, with their misses, are in the repository under evals. 446 unit tests pass; <i>npm run verify</i>, no key, attacks the quote rule with 8,592 forged quotes, all refused.</span>
+        <span>On the 30 sessions: Claude Opus 5.6, which ships, 180 of 180 key ideas; Claude Sonnet 5.6, 180; Claude Haiku 5.5, 179; one prompt answered 0 of the 85 and corrected 0 of the 14, and its answers on the 81 taught right were not read. The runs behind these figures, with their misses, are in the repository under evals. The unit tests pass; <i>npm run verify</i>, no key, attacks the quote rule with 8,592 forged quotes, all refused.</span>
         <span><b>Cá Vàng</b> · 7</span>
       </div>
     </section>
@@ -264,7 +264,7 @@
       <div class="two">
         <ul class="points">
           <li>
-            The teacher pastes the lesson text or photographs the textbook page.
+            The teacher pastes the lesson text or photographs the page.
           </li>
           <li>
             Claude proposes 4 to 7 key ideas, each with its quiz question and a question for a parent to ask at home.
@@ -274,7 +274,7 @@
             The class gets a short code. The teacher keeps a private link to the class board.
           </li>
           <li>
-            Built in today: Vietnamese science and history lessons, and one in English.
+            Built in today: science and history lessons in Vietnamese, and science in English.
           </li>
         </ul>
         <figure>
@@ -288,54 +288,86 @@
       </div>
     </section>
 
-    <!-- 9: who pays, and what the owner buys -->
+    <!-- 9: who pays: free in class, paid at home -->
     <section class="slide">
-      <p class="kicker">Who pays · Ho Chi Minh City</p>
-      <h2>Who pays: a school owner, for something to show parents.</h2>
-      <div class="biz pays">
-        <div>
-          <p class="pitch">
-            The crowded public class is why a teacher would want it, and for that teacher it stays free.
-            <b>The owner of a school with about 22 pupils a class buys what a mark book does not give him:</b>
-            something to show parents every week about what their child explained. Three questions for tonight,
-            starting with what the child taught wrong, and a comment on each pupil for the teacher to copy and edit.
-            The child's own words are on the marked paper and the teacher's board.
-          </p>
-          <div class="plans">
-            <div class="plan">
-              <h3>The schools we would ask first</h3>
-              <div class="price">162, with 76,099 pupils</div>
-              <p>Non-public schools, grades 1 to 9.</p>
-            </div>
-            <div class="plan">
-              <h3>One pupil, one month</h3>
-              <div class="price">25,000 ₫ in, about 18,000 ₫ left</div>
-              <p>Model calls take about 6,800 ₫, an upper figure: if every pupil taught three times a week, at school or on a family phone.</p>
-            </div>
-            <div class="plan">
-              <h3>The aim for year one</h3>
-              <div class="price">10 schools: 117.5 million ₫ a month</div>
-              <p>About 470 pupils each. 4,700 × 25,000 ₫, about US$4,500. A sum, not a forecast.</p>
-            </div>
-          </div>
-          <ul class="after">
-            <li><b>Then:</b> 1,871 foreign-language and informatics centres, not all of which teach children.</li>
-            <li><b>Free for a teacher's class:</b> public schools, with 96 in 100 of the city's 1.71 million pupils in grades 1 to 9.</li>
-            <li><b>The second step, after the first ten schools, untested:</b> a public school that wants it for every class. It may collect up to 110,000 ₫ a pupil a month, with parents' agreement, for technology and digital-learning services. 25,000 ₫ is less than a quarter of that, but whether the fee could pay for this tool is not known.</li>
-          </ul>
-        </div>
+      <p class="kicker">Who pays: the parent · Ho Chi Minh City</p>
+      <h2>Free in class. Paid at home.</h2>
+      <div class="route">
+        <figure>
+          <div class="shot top"><img src="shots/13-one-screen.png" alt="The class screen: Teaching now: Trúc Lam. Four pupils' sentences, each under its pupil's name, and the goldfish in its bowl" /></div>
+          <figcaption><b>In class: free.</b> From 2026-27 the Ministry asks schools to give each class 12 periods a year of core AI lessons. Its letter says work with outside partners must not make pupils or parents buy an account, device or service to take part in the compulsory AI activities. We suggest one period on how AI can be wrong: untried, and reviewed by no school. A class period costs us about 8 US cents.</figcaption>
+        </figure>
         <figure>
           <div class="shot top card16"><img src="shots/16-parent-card.png" alt="The card on a phone: Ask your child tonight. Minh just taught Cá Vàng the lesson. Three questions in Vietnamese, and the button: Send to a parent" /></div>
-          <figcaption class="caption">What we would show an owner: the card for a parent after a child has taught alone. The one-computer class screen has no such card. Its three questions start with the idea that was taught wrong: “Con ơi, mây trên trời làm bằng gì vậy?” (what are clouds made of?)</figcaption>
+          <figcaption><b>What goes home.</b> Three questions for a parent to ask tonight, starting with what was taught wrong. Today the card comes only after a child teaches alone. A class session sends none.</figcaption>
+        </figure>
+        <figure>
+          <div class="shot top"><img src="shots/05-teach-phone.png" alt="The teaching screen on a phone: the goldfish says the child's words back, and its notebook holds two lines" /></div>
+          <figcaption><b>At home: 49,000 ₫ a month</b> (about US$1.90), our proposal, not on sale. It would buy any lesson. The lesson maker already makes one from a photo of a typeset page; a phone photo of a real textbook has not been tried. Model calls would take about 14,200 ₫.</figcaption>
         </figure>
       </div>
+      <p class="breaks school">
+        <b>A non-public school would pay first, for its parents:</b> 25,000 ₫ a pupil a month to send those questions to
+        every parent each week. Whether parents pay is what the first class starts to count.
+        <b>No family and no school has been asked.</b>
+      </p>
       <div class="foot">
-        <span>25,000 ₫ is our proposed price, about US$1 at 26,000 ₫. What is left is before hosting, payment fees, support and any paid speech recognition. · Pupils, schools, class sizes: the city's Statistical Yearbook 2025, preliminary for 2025-26; the sums are ours. · 1,871: Giáo dục Việt Nam, 17 Sep 2026. · 110,000 ₫: resolution 18/2025/NQ-HĐND (Tuổi Trẻ, 27 Jul 2025), decision 70/2026/QĐ-UBND (Thanh Niên, 25 Sep 2026).</span>
+        <span>The Ministry's letter 5588/BGDĐT-GDPT, 19 Aug 2026; the city's Department asks the same of its schools (plan 9261/KH-SGDĐT). · The middle picture: “Con ơi, mây trên trời làm bằng gì vậy?” (what are clouds made of?). · Model calls: measured on written test sentences, 26 Dec; a class period is a sentence from each of 39 pupils. · 162 non-public schools teach any of grades 1 to 9, with 76,099 pupils in those grades: the city's Statistical Yearbook 2025, preliminary for 2025-26. · A family plan, payment and sending for a school are not built. With no accounts nothing is locked: today all of it is free to anyone.</span>
         <span><b>Cá Vàng</b> · 9</span>
       </div>
     </section>
 
-    <!-- 10: where it stands: the one place for every limit -->
+    <!-- 10: small first -->
+    <section class="slide">
+      <p class="kicker">The business</p>
+      <h2>Small first. Large if the first step holds.</h2>
+      <div class="ladder">
+        <div>
+          <div class="step">
+            <span class="no">1</span>
+            <h3>Now</h3>
+            <div class="fig">One class, two weeks</div>
+            <p>About US$1.80 of model calls (about 46,000&nbsp;₫): six class periods, six lessons made from a photo, and one teach-back alone for each of 39 pupils.</p>
+          </div>
+          <div class="step">
+            <span class="no">2</span>
+            <h3>Year one</h3>
+            <div class="fig">10 of the 162 schools</div>
+            <p>Schools would pay first, for their parents. About 470 pupils each, at 25,000 ₫ a pupil a month: 117.5 million ₫ a month (about US$4,500). Model calls would take about 42 million ₫ of it.</p>
+          </div>
+        </div>
+        <div class="step ask3">
+          <span class="no">3</span>
+          <h3>Then the parent: the question we cannot answer</h3>
+          <div class="fig">If every public pupil's family got the questions: of 100, how many pay 49,000 ₫ a month?</div>
+          <p>Today a class session sends none.</p>
+          <table class="m rows">
+            <tr>
+              <td class="n">1 in 100</td>
+              <td>about 16,400 families<small>about 802 million ₫ a month (US$31,000)</small></td>
+            </tr>
+            <tr>
+              <td class="n">5 in 100</td>
+              <td>about 82,000 families<small>about 4.0 billion ₫ a month (US$154,000)</small></td>
+            </tr>
+            <tr>
+              <td class="n">0 in 100</td>
+              <td>The home plan is wrong, and schools are the only payer.</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+      <p class="bottom-line four">
+        Sums on the city's 1.64 million public pupils in grades 1 to 9, not forecasts.
+        <span class="gold">We do not know which row. The first class gives the first count.</span>
+      </p>
+      <div class="foot">
+        <span>The prices, the ten schools and the shares are our own assumptions; no family and no school has been asked. The sums are before costs, with one family counted for each pupil. · Model calls: measured on written test sentences, 26 Dec; in step 2, if every pupil taught three times a week. · 1,637,301 public pupils in grades 1 to 9, and 76,099 in 162 non-public schools: the city's Statistical Yearbook 2025, preliminary for 2025-26. · US$1 as 26,100 ₫.</span>
+        <span><b>Cá Vàng</b> · 10</span>
+      </div>
+    </section>
+
+    <!-- 11: where it stands: the one place for every limit -->
     <section class="slide">
       <p class="kicker">Where it stands</p>
       <h2>What runs today, and the main limits.</h2>
@@ -356,9 +388,9 @@
           <ul>
             <li><b>Users.</b> No child, teacher, family or classroom has used it, and no class has agreed to a trial. Every sentence in the tests, the pictures and the film was typed by us or written by a model. No person has timed the try-out.</li>
             <li><b>Voice.</b> It is made to be taught aloud, and no person has taught it by voice. In Vietnamese a machine voice reached the marked paper, often misheard; in English it got no text back.</li>
-            <li><span id="agora-status"><b>Agora.</b> The room for online classes, one device a child, is written with Agora RTC and Agora Signaling and unit-tested. It has not run on Agora's servers. AGORA-STATUS-TO-FILL</span></li>
+            <li><span id="agora-status"><b>Agora.</b> The room for online classes, one device a child, is written against Agora's SDK and unit-tested. It has not been run against Agora's servers, because we had no Agora credentials during the sprint.</span></li>
             <li><b>Marks.</b> No teacher has marked the same sessions. A wrong idea is sometimes filed under a neighbouring idea, and a teacher cannot yet overrule a mark.</li>
-            <li><b>Buyers.</b> We have asked no school, and no owner has seen the price. What it costs to win a school is not known. Some of the 162 are international schools that may not buy. Payment is not built. The public schools' fee rule we know from newspaper reports, not its text.</li>
+            <li><b>Money.</b> Payment, a family plan and sending for a school are not built. What it costs to win a school is not known, and some of the 162 are international schools that may not buy.</li>
             <li><b>Stored words.</b> There are no accounts, so anyone with a class code can send that board a paper under any name. Nothing yet deletes what is stored.</li>
             <li><span id="public-address"><b>The public address.</b> Without our model key, or past the day's budget, the goldfish there offers a recorded session. Saving a teacher's own lesson and its board has run on our machine, not yet there.</span></li>
           </ul>
@@ -370,28 +402,29 @@
       </p>
       <div class="foot">
         <span>Every known limit: docs/NOTES.md in the repository. What would prove it wrong: if its marks do not match the teacher's, the class board does not ship until a teacher can overrule a mark (docs/PILOT.md).</span>
-        <span><b>Cá Vàng</b> · 10</span>
+        <span><b>Cá Vàng</b> · 11</span>
       </div>
     </section>
 
-    <!-- 11: one ask, and who built it -->
+    <!-- 12: one ask, and who built it -->
     <section class="slide cover last">
       <div>
         <p class="kicker">Cá Vàng</p>
-        <h2>One ask: an introduction to one class.</h2>
+        <h2>One thing is missing: a classroom.</h2>
         <p class="lead ask">
-          <span class="gold">Cá Vàng is looking for its first classroom:</span> one class of pupils aged 9 to 12 in
-          Ho Chi Minh City, in a non-public school, for two weeks.
+          One person outside the city built everything you can try here. A classroom cannot be built from outside.
+          <span class="gold">Our ask of VisionTech, and of anyone reading: one introduction to one class of pupils aged 9
+          to 12 in Ho Chi Minh City, for two weeks.</span>
+          The AI for that trial costs under US$2; a prize would pay for the people in the room.
         </p>
         <p class="lead">
-          <b>Who built it:</b> OWNER-NAME-TO-CONFIRM, one person, with Claude Code as the tool. The first commit is
-          dated 25 Dec 2026, 23:37 IST. The contest opened for submissions on 22 Dec, so the whole build falls inside
-          the contest period, and the commit history shows it.
+          <b>Who built it:</b> AkashKumar7902 (GitHub), one person, with Claude Code as the tool. The first commit is
+          dated 25 Dec 2026, 23:37 IST; the contest opened for submissions on 22 Dec.
         </p>
         <div class="links">
           <div><span>Try it</span><b id="link-live-2">https://ca-vang.vercel.app</b></div>
           <div><span>Code</span><b id="link-code">github.com/AkashKumar7902/ca-vang</b></div>
-          <div><span>Film</span><b id="link-film">FILM-ADDRESS-TO-FILL</b></div>
+          <div><span>Film</span><b id="link-film">on this entry's Devpost page</b></div>
         </div>
         <p class="thanks">
           Built with Claude Haiku 5.5 and Claude Opus 5.6 through the Anthropic API, the browser's Web Speech API,
@@ -444,7 +477,7 @@
       </div>
       <div class="foot">
         <span>Agora Edtech Sprint (HCM) · December 2026 · In this classroom, the AI is the pupil.</span>
-        <span><b>Cá Vàng</b> · 11</span>
+        <span><b>Cá Vàng</b> · 12</span>
       </div>
     </section>
   </body>

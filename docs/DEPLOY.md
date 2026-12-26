@@ -70,14 +70,14 @@ This step is the builder's, and it had not been done on 26 Dec. **The key takes 
 
 ## 4. Optional settings
 
-With the value piped in there is no prompt. A changed setting takes effect with the next deploy. The model names are fixed in `src/lib/model/config.ts` and need no variable.
+With the value piped in there is no prompt. A changed setting takes effect with the next deploy. The dollar figures in the table are the caps multiplied by the cost of one call as measured on 26 Dec ([evals/cost/README.md](../evals/cost/README.md)): a re-read of 12 sentences, and a live reading at its average size. All three caps used up in one day come to about US$8.60. The comment beside the caps in `src/lib/server/guard.ts` still gives the earlier, lower estimates. The model names are fixed in `src/lib/model/config.ts` and need no variable.
 
 | Variable | Without it |
 | --- | --- |
 | `AGORA_APP_ID`, `AGORA_APP_CERTIFICATE` | The room for online classes links only tabs of one browser. Where to get them: [AGORA.md](AGORA.md) |
-| `CAVANG_CAP_LIVE` | 3000 live readings a day, about US$1.50. Set to 3000 for Production |
-| `CAVANG_CAP_AUDIT` | 250 re-reads a day, about US$3.75: one before each quiz, one for each class session added to the board. Set to 250 |
-| `CAVANG_CAP_LESSON` | 40 lessons made a day, about US$1.20. Set to 40 |
+| `CAVANG_CAP_LIVE` | 3000 live readings a day, about US$1.20. Set to 3000 for Production |
+| `CAVANG_CAP_AUDIT` | 250 re-reads a day, about US$5.50: one before each quiz, one for each class session added to the board. Set to 250 |
+| `CAVANG_CAP_LESSON` | 40 lessons made a day, about US$1.90 if each is made from a photo. Set to 40 |
 | `CAVANG_CAP_REPORT` | 150 pupils' reports stored a day, one for each pupil of a class session too. No model cost; it protects the Blob quota. Set to 150 |
 | `CAVANG_STORE` | `blob` when a store is connected, otherwise `memory` |
 
