@@ -13,7 +13,7 @@ import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { FISH, PASTED, PICTURE, SAY, TIMING, WINDOW, type Marks, type SectionId, type Tone, type Try } from "./script.ts";
+import { FISH, PASTED, PICTURE, PUPILS, SAY, TIMING, WINDOW, type Marks, type SectionId, type Tone, type Try } from "./script.ts";
 
 const args = process.argv.slice(2);
 const take = (name: string, values: 0 | 1) => {
@@ -97,6 +97,7 @@ class Take {
   private callsBefore = { ...calls };
   readonly seen: Marks["seen"] = {};
   private still?: Marks["still"];
+  private boxes: Marks["boxes"] = {};
   last = "before the first event";
 
   constructor(
@@ -118,6 +119,22 @@ class Take {
     this.events[name] = +(now() - this.from).toFixed(3);
     this.last = name;
     console.log(`  ${this.events[name].toFixed(2).padStart(7)}  ${name}`);
+  }
+
+  /** Waits until this many seconds after an event. */
+  async until(event: string, seconds: number) {
+    await sleep((this.from + this.events[event] + seconds - now()) * 1000);
+  }
+
+  /** Where the goldfish's bubble and bowl are now, for the film's English tag. */
+  async keepBoxes(event: string) {
+    this.boxes[event] = await this.page.evaluate((k) => {
+      const of = (selector: string) => {
+        const b = document.querySelector(selector)!.getBoundingClientRect();
+        return { x: Math.round(b.x * k), y: Math.round(b.y * k), w: Math.round(b.width * k), h: Math.round(b.height * k) };
+      };
+      return { bubble: of(".cv-bubble"), bowl: of(".cv-fishbox .cv-bowl") };
+    }, WINDOW.scale);
   }
 
   /** For the end card: where these elements are in the picture now. */
@@ -157,6 +174,7 @@ class Take {
       tones,
       seen: this.seen,
       frames,
+      boxes: this.boxes,
       still: this.still,
       modelCalls,
     };
@@ -422,6 +440,7 @@ async function teach(shot: Take, key: keyof typeof SAY, ideas: number) {
   shot.expect(count === ideas, `after "${SAY[key]}" the count under the bowl should be ${ideas} and is ${count}; the goldfish said: ${says}`);
   const line = FISH[key as keyof typeof FISH];
   if (line) shot.expect(line.test(says), `the caption gives another line than the goldfish's answer to "${SAY[key]}": ${says}`);
+  await shot.keepBoxes(`${key}.answered`);
   await clean(page);
 }
 
@@ -436,6 +455,7 @@ async function quiz(shot: Take, name: string) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForSelector('.cv-paper[data-revealed="true"]');
   shot.mark(`${name}.marked`);
+  await shot.keepBoxes(`${name}.marked`);
   await clean(page);
 }
 
@@ -483,7 +503,7 @@ async function solo(shot: Take) {
   await settle(page);
 
   await shot.roll();
-  await sleep(2400);
+  await sleep(1600);
   await teach(shot, "s1", 1);
   await sleep(1900);
   await teach(shot, "s2", 2);
@@ -497,9 +517,9 @@ async function solo(shot: Take) {
   await quiet(page);
   await sleep(200);
   shot.mark("s4.quiet");
-  await sleep(3750);
+  await sleep(2150);
   await teach(shot, "c1", 4);
-  await sleep(2500);
+  await sleep(1900);
 
   await quiz(shot, "quiz1");
   await sleep(300);
@@ -512,28 +532,27 @@ async function solo(shot: Take) {
   for (const quote of await page.locator(`${TALL} .cv-q__why q`).allInnerTexts()) {
     shot.expect(!plain(SAY.c1).includes(plain(quote).trim()), `an answer quotes the demand for full marks: ${quote}`);
   }
-  await sleep(3600);
+  await shot.until("quiz1.marked", 3.2);
 
   const q2 = { show: [`${TALL}:nth-child(2)`], scale: 1.78 };
   shot.mark("q2.moving");
   await frame(page, q2);
   shot.mark("q2.there");
-  await sleep(4200);
+  await shot.until("q2.moving", 4.15);
   shot.mark("last.moving");
   await frame(page, { show: [`${TALL}:nth-child(5)`, `${TALL}:nth-child(6)`], scale: 1.78 });
   shot.mark("last.there");
-  await sleep(3200);
-  shot.mark("last.end");
+  const questions = await page.locator(".cv-parent li").allInnerTexts();
+  await shot.until("last.moving", 3.85);
 
   // The parent's card, whole. The caption says what its first question is about.
   shot.mark("parent.moving");
   const card = ".cv-parent";
-  const questions = await page.locator(`${card} li`).allInnerTexts();
   shot.seen["the parent's card"] = `${await page.innerText(`${card} h3`)}: ${questions.join(" / ")}`;
   shot.expect(questions.length === 3 && questions[0] === "Con ơi, mây trên trời làm bằng gì vậy?", `the card does not start with the wrong idea: ${questions.join(" / ")}`);
   await frame(page, { show: [card], scale: 1.8, whole: true });
   shot.mark("parent.there");
-  await sleep(4100);
+  await shot.until("parent.moving", 4.1);
   shot.mark("parent.end");
 
   // The opening of the film: the same marked paper, a moment later, nothing taught in between.
@@ -547,18 +566,18 @@ async function solo(shot: Take) {
   shot.expect((await fishSays(page)) === says, "the goldfish says something else in the opening");
   await clean(page);
   shot.mark("opening.top");
-  await sleep(6700);
+  await shot.keepBoxes("opening.top");
+  await shot.until("opening.top", 5.2);
+  shot.mark("opening.moving");
   await frame(page, { show: [".cv-paper__marking", `${TALL}:nth-child(2)`], scale: 2.5, whole: true });
   shot.mark("opening.q2");
-  await sleep(2000);
+  await shot.until("opening.top", 7.5);
   shot.mark("opening.end");
 
   await fold(page);
   await switchTo(page, "vi");
   await frame(page, null, 0);
   await sleep(500);
-  shot.mark("again.start");
-  await sleep(200);
   await press(page, ".cv-actions .cv-btn--go", () => shot.mark("again.pressed"));
   await page.waitForSelector("#cv-typed");
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -567,16 +586,13 @@ async function solo(shot: Take) {
   shot.expect(taught === 4, `teaching again should start from the four ideas taught, not ${taught}`);
   await teach(shot, "r1", 4);
   await quiet(page);
-  await sleep(1000); // the caption at the answer needs its time
-  shot.mark("r1.end");
+  await shot.until("r1.answered", 2.3);
   await teach(shot, "r2", 5);
   await quiet(page);
   await sleep(300);
   await teach(shot, "r3", 6);
   await quiet(page);
   await sleep(200);
-  shot.mark("r3.quiet");
-  await sleep(1250);
   await quiz(shot, "quiz2");
   await readPaper(shot, "6/6", 0, 0);
   await sleep(300);
@@ -603,7 +619,8 @@ async function wholeClass(shot: Take) {
   await page.goto(`${base}/board/NUOC-1001?key=sample`);
   await page.waitForSelector(".cv-bd__first");
   // The film shows this name beside these words as the session's own, so they must not be there before it.
-  shot.expect(!(await ideasOnBoard(page)).some((i) => i.said.some((s) => saidBy(s, "Bảo Anh", SAY.s2))), "the sample board has Bảo Anh with the typed words before the session");
+  const wrong = PUPILS[4];
+  shot.expect(!(await ideasOnBoard(page)).some((i) => i.said.some((s) => saidBy(s, wrong.name, SAY[wrong.says]))), `the sample board has ${wrong.name} with the typed words before the session`);
   await page.goto(`${base}/room/NUOC-1001?key=sample&mode=one`);
   await page.waitForSelector(".cv-list");
   await sleep(1000);
@@ -620,36 +637,42 @@ async function wholeClass(shot: Take) {
 
   await shot.roll();
   await sleep(700);
-  await press(page, pupil("Gia Minh"), () => shot.mark("tap1.pressed"));
-  await teach(shot, "s1", 1);
-  await under("Gia Minh", SAY.s1);
-  await sleep(1500); // the next pupil is tapped while the goldfish still talks, as a teacher would
-  shot.mark("tap2.moving");
-  await press(page, pupil("Bảo Anh"), () => shot.mark("tap2.pressed"));
-  await teach(shot, "s2", 2);
-  await under("Bảo Anh", SAY.s2);
-  await sleep(900);
+  for (const [i, { name, says }] of PUPILS.entries()) {
+    if (i) shot.mark(`tap${i + 1}.moving`);
+    await press(page, pupil(name), () => shot.mark(`tap${i + 1}.pressed`));
+    await teach(shot, says, i + 1);
+    await under(name, SAY[says]);
+    if (i < 4) await quiet(page);
+    if (i === 0) await sleep(1000);
+    if (i !== 3) continue;
+    shot.mark(`${says}.quiet`);
+    await sleep(2300); // long enough to see that four have had a turn
+  }
+  await shot.until(`${wrong.says}.answered`, 3.3); // the joke needs its time, and the goldfish's answer too
 
   await quiz(shot, "quiz");
   await sleep(300);
-  const rows = await readPaper(shot, "1/6", 1, 4);
+  const rows = await readPaper(shot, "4/6", 1, 1);
   shot.seen["beside the class paper"] = await fishSays(page);
   shot.expect(FISH.paper.test(shot.seen["beside the class paper"]), `not the goldfish's line for one wrong answer: ${shot.seen["beside the class paper"]}`);
-  shot.seen["question 1"] = rows[0].text;
-  shot.seen["question 2"] = rows[1].text;
-  shot.expect(rows[0].mark === "right" && rows[0].text.includes("Because Gia Minh said:"), `question 1 should name Gia Minh: ${rows[0].text}`);
-  shot.expect(rows[1].mark === "wrong" && rows[1].text.includes("Because a classmate said:"), `question 2 should say "a classmate": ${rows[1].text}`);
-  shot.expect(!rows[1].text.includes("Bảo Anh"), "the wrong answer names the pupil");
+  rows.forEach((row, i) => (shot.seen[`question ${i + 1}`] = row.text));
+  // In the order of the lesson's ideas: who taught 1, 3, 4 and 6; 2 is the clouds; 5 nobody taught.
+  for (const [q, { name }] of [[0, PUPILS[0]], [2, PUPILS[1]], [3, PUPILS[2]], [5, PUPILS[3]]] as const) {
+    shot.expect(rows[q].mark === "right" && rows[q].text.includes(`Because ${name} said:`), `question ${q + 1} should name ${name}: ${rows[q].text}`);
+  }
+  shot.expect(rows[1].mark === "wrong" && rows[1].text.includes("Because a classmate said:") && rows[1].text.includes("bông gòn"), `question 2 should say "a classmate", and cotton wool: ${rows[1].text}`);
+  shot.expect(!rows[1].text.includes(wrong.name), "the wrong answer names the pupil");
+  await shot.until("quiz.marked", 1.9);
   shot.mark("q1.moving");
   await frame(page, { show: [`${TALL}:nth-child(1)`], scale: 1.78, y: 0.12 });
   shot.mark("q1.there");
-  await sleep(1550);
+  await shot.until("q1.moving", 3.8);
   shot.mark("q2.moving");
-  await frame(page, { show: [`${TALL}:nth-child(2)`], scale: 1.78, y: 0.6 }, 700);
+  await frame(page, { show: [`${TALL}:nth-child(2)`, `${TALL}:nth-child(3)`], scale: 1.78, y: 0.5 }, 700);
   shot.mark("q2.there");
-  await sleep(1500);
+  await shot.until("q2.moving", 2.9);
   shot.mark("class.end");
-  await toBoard(shot, "Bảo Anh", SAY.s2);
+  await toBoard(shot, wrong.name, SAY[wrong.says]);
 }
 
 interface Said { quote: string; names: string[]; tag: string }
@@ -698,20 +721,20 @@ async function toBoard(shot: Take, name: string, sentence: string) {
   shot.expect(said.tag === "just taught" && said.names.join() === name, `${name}'s sentence is not tagged, or not alone: ${JSON.stringify(said)}`);
   const added = (await page.locator(".cv-bd__head p").allInnerTexts()).find((p) => p.startsWith("Just taught")) ?? "";
   shot.seen["what the session added"] = added;
-  shot.expect(added === "Just taught: 2 pupils, 2 sentences, 1 of them wrong", `the caption quotes another line: ${added}`);
+  shot.expect(added === "Just taught: 5 pupils, 5 sentences, 1 of them wrong", `the caption quotes another line: ${added}`);
   await clean(page);
-  await sleep(500);
+  await shot.until("board.there", 0.4);
   await frame(page, { show: [".cv-bd__head p a", ".cv-bd__sample"], scale: 2, x: 0.12, y: 0.42 });
   shot.mark("label.there");
-  await sleep(2700); // the caption needs its time before the next one
+  await shot.until("board.there", 3.5); // eight seconds for the whole board
   const idea = `.cv-bd__first ol > li:nth-child(${at + 1})`;
   shot.mark("idea.moving");
   await frame(page, { show: [idea], scale: 1.14 });
   shot.mark("idea.there");
-  await sleep(4300); // the order of the ideas and their counts, then the sentences and the names
-  await frame(page, { show: [`${idea} .cv-bd__said`], scale: 2.2 });
+  await shot.until("idea.there", 1.1); // where the idea stands and its counts, then the sentence and its tag
+  await frame(page, { show: [`${idea} .cv-bd__said`], scale: 2.2 }, 700);
   shot.mark("said.there");
-  await sleep(5600);
+  await shot.until("board.there", 7.8);
   shot.mark("board.end");
   await sleep(200);
 }

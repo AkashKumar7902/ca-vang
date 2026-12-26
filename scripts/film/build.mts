@@ -12,8 +12,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { planBlips } from "../../src/lib/client/blip-plan.ts";
-import { bed, BED_MEAN_DB, dice, productSound, RATE, TONES_PEAK_DB } from "./sound.ts";
+import { bed, BED_MEAN_DB, productSound, RATE, TONES_PEAK_DB } from "./sound.ts";
 import {
   CLASS,
   END_CARD,
@@ -22,7 +21,6 @@ import {
   MAKE,
   NARRATION,
   OPENING,
-  PAPER_LINES,
   PICTURE,
   SENTENCES,
   SOLO,
@@ -31,6 +29,7 @@ import {
   type SectionId,
   type Shot,
   type Standing,
+  type Tag,
   type Tone,
   type Try,
   type When,
@@ -116,6 +115,8 @@ const captions: Caption[] = [];
 const layers: { what: Layer; from: number; count: number }[] = [];
 const pictures: string[] = [];
 const tones: Tone[] = [];
+/** The goldfish's lines in English, beside its bubble. */
+const tags: { tag: Tag; marks: Marks; from: number; to: number }[] = [];
 /** The film frame at which each small line starts its seconds in full. */
 const standingFrom = new Map<Standing, number>();
 
@@ -149,12 +150,15 @@ function addShot(shot: Shot) {
   for (const tone of marks.tones) {
     if (tone.t >= first / FPS && tone.t < last / FPS) tones.push({ ...tone, t: (from + tone.t * FPS - first) / FPS });
   }
-  for (const said of PAPER_LINES.filter((p) => p.shot === shot.id)) {
-    const line = marks.seen[said.line];
-    if (!line) throw new Error(`the take of "${shot.section}" has not kept the goldfish's line ${said.line}: record it again`);
-    const start = (from + at(marks, said.at) * FPS - first) / FPS;
-    const blips = planBlips(line, said.mood, "vi", dice(line.length));
-    tones.push(...blips.map((b) => ({ t: start + b.at, length: b.length, hz: b.hz, type: "triangle" })));
+  if (shot.heard) {
+    const [begin, stop] = [at(marks, shot.heard.from), at(marks, shot.heard.to)];
+    const line = marks.tones.filter((t) => t.t >= begin && t.t < stop);
+    if (!line.length) throw new Error(`the product played nothing between ${shot.heard.from[0]} and ${shot.heard.to[0]}: record it again`);
+    const later = (from + at(marks, shot.heard.at) * FPS - first) / FPS - line[0].t;
+    tones.push(...line.map((t) => ({ ...t, t: t.t + later })));
+  }
+  for (const tag of shot.tags ?? []) {
+    tags.push({ tag, marks, from: filmTime(at(marks, tag.from)), to: Math.min(from + last - first, filmTime(at(marks, tag.to))) });
   }
 }
 
@@ -173,7 +177,7 @@ function hold(id: string, picture: string, secs: number, what: Layer, linger = 0
 
 addShot(OPENING);
 SENTENCES.forEach((s, i) => hold(s.id, pictures.at(-1)!, s.seconds, { sentence: i }, i ? 0 : 5));
-SOLO.flatMap((s) => (voiceTake && s.id === "3f" ? VOICE.quiz : [s])).forEach(addShot);
+SOLO.forEach(addShot);
 
 let voiceAt: number | undefined;
 let voiceLasts = 0;
@@ -193,7 +197,7 @@ if (voiceTake) {
   captions.push({ shot: VOICE.id, text: VOICE.caption, from: pictures.length, to: Infinity });
   pictures.push(...files.map((f) => `${work}/voice/${f}`));
 }
-(voiceTake ? VOICE.class : CLASS).forEach(addShot);
+CLASS.forEach(addShot);
 MAKE.forEach(addShot);
 hold(END_CARD.id, pictures.at(-1)!, END_CARD.seconds, "end");
 
@@ -205,7 +209,13 @@ for (const c of captions) {
   const has = (c.to - c.from) / FPS;
   if (has < needs - 0.001) console.warn(`WARNING: caption in ${c.shot} has ${has.toFixed(1)} s and needs ${needs.toFixed(1)}: ${c.text}`);
 }
+// The goldfish has one voice: two of its tones at once would mean that a line is in the film twice.
+tones.sort((a, b) => a.t - b.t);
+tones.slice(1).forEach((tone, i) => {
+  if (tone.t < tones[i].t + tones[i].length - 0.03) throw new Error(`two of the goldfish's tones sound at once, at ${clock(tone.t)}`);
+});
 if (planOnly) {
+  for (const { tag, from, to } of tags) console.log(`${clock(from / FPS).padStart(7)}  ${((to - from) / FPS).toFixed(1).padStart(5)} s  [tag] ${tag.text}`);
   for (const p of parts) console.log(`${clock(p.from / FPS).padStart(7)}  ${(p.count / FPS).toFixed(1).padStart(5)} s  ${p.id}`);
   for (const c of captions) console.log(`${clock(c.from / FPS).padStart(7)}  ${((c.to - c.from) / FPS).toFixed(1).padStart(5)} s  ${c.text}`);
   console.log(clock(total));
@@ -225,6 +235,7 @@ const HEAD = `<!doctype html><meta charset="utf-8">
   .band p { max-width: 1820px; font-size: 48px; font-weight: 600; line-height: 56px; text-wrap: balance; }
   .band q { quotes: none; color: #ffb066; }
   .band small { margin-top: 4px; font-size: 31px; font-weight: 500; line-height: 40px; color: var(--dim); }
+  .band small.once { margin-top: 2px; font-size: 36px; font-weight: 600; line-height: 44px; color: var(--chalk); }
   .over { position: relative; height: ${PICTURE.h}px; }
   .dim { position: absolute; inset: 0; background: rgba(13, 28, 24, .92); display: grid; place-items: center; text-align: center; }
   .dim h1 { max-width: 1700px; font: 400 168px/1.05 var(--hand); text-wrap: balance; }
@@ -232,6 +243,10 @@ const HEAD = `<!doctype html><meta charset="utf-8">
   .dim.cut { background: rgba(13, 28, 24, .72); }
   .dim.cut h1 { padding: 0 90px 14px; border-radius: 30px; background: var(--deep); box-shadow: 0 0 0 6px var(--gold); font-size: 210px; color: var(--gold); }
   .corner { position: absolute; right: 26px; top: 16px; padding: 8px 30px 14px; border-radius: 18px; background: var(--deep); box-shadow: 0 0 0 4px var(--gold); font: 400 58px/1.15 var(--hand); color: var(--gold); }
+  /* A translation, in the film's own colours: nothing in the product looks like this. */
+  .tag { position: absolute; padding: 26px 18px 12px; border-radius: 6px; background: var(--deep); box-shadow: 0 0 0 3px var(--gold); font-size: 31px; font-weight: 600; line-height: 38px; }
+  .tag i { position: absolute; left: 14px; top: -16px; padding: 0 12px; border-radius: 4px; background: var(--gold); color: #11241f; font-size: 24px; font-style: normal; font-weight: 700; line-height: 34px; }
+  .tag.above { padding: 24px 20px 14px; font-size: 40px; line-height: 48px; white-space: nowrap; }
   .end { height: 1080px; padding: 0 70px 0 100px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 60px; align-items: center; background: radial-gradient(1800px 1050px at 30% 20%, #23463d, var(--board)); }
   .end img { display: block; max-width: 760px; max-height: 900px; border: 10px solid #fff; border-radius: 18px; box-shadow: 0 26px 60px rgba(0, 0, 0, .45); transform: rotate(1.6deg); }
   .end h1 { font: 400 190px/.95 var(--hand); }
@@ -260,13 +275,13 @@ const shoot = (file: string, clip?: { x: number; y: number; width: number; heigh
 
 let drawn = 0;
 const bands = new Map<string, string>();
-async function band(caption: string, standing = ""): Promise<string> {
-  const key = `${caption}|${standing}`;
+async function band(caption: string, standing = "", once = false): Promise<string> {
+  const key = `${caption}|${standing}|${once}`;
   let file = bands.get(key);
   if (!file) {
     file = `${work}/band-${++drawn}.png`;
     const quoted = safe(caption).replace(/“[^”]*”/g, "<q>$&</q>");
-    await draw(`<div class="band">${caption ? `<p>${quoted}</p>` : ""}${standing ? `<small>${safe(standing)}</small>` : ""}</div>`, BAND);
+    await draw(`<div class="band">${caption ? `<p>${quoted}</p>` : ""}${standing ? `<small${once ? ' class="once"' : ""}>${safe(standing)}</small>` : ""}</div>`, BAND);
     const fits = await pen.evaluate((h) => {
       const all = [...document.querySelectorAll(".band > *")].map((e) => e.getBoundingClientRect());
       return all.every((r) => r.top >= 4 && r.bottom <= h - 4);
@@ -298,6 +313,24 @@ async function overlay(what: Layer): Promise<string[]> {
   else await draw(`<div class="over"><div class="corner">${safe(what.corner)}</div></div>`, PICTURE.h);
   await shoot(`${name}.png`);
   return [`${name}.png`];
+}
+
+/** The goldfish's line in English, over the picture, beside the bubble it translates. */
+async function translation({ tag, marks }: (typeof tags)[number]): Promise<string> {
+  const { bubble, bowl } = marks.boxes[tag.box];
+  const beside = bowl.x + bowl.w + 8;
+  // Under the bubble on the right of the bowl, over its upper part: the count under the bowl stays free.
+  const place = tag.above ? `left:${bubble.x}px;bottom:${PICTURE.h - bubble.y + 14}px` : `left:${beside}px;width:${PICTURE.w - 16 - beside}px;top:${bubble.y + bubble.h + 30}px`;
+  await draw(`<div class="over"><p class="tag${tag.above ? " above" : ""}" style="${place}"><i>English</i>${safe(tag.text)}</p></div>`, PICTURE.h);
+  const fits = await pen.evaluate((w) => {
+    const e = document.querySelector<HTMLElement>(".tag")!;
+    const b = e.getBoundingClientRect();
+    return e.scrollWidth <= e.clientWidth && b.top >= 16 && b.right <= w - 8;
+  }, PICTURE.w);
+  if (!fits) throw new Error(`the translation has no room beside the goldfish: ${tag.text}`);
+  const file = `${work}/tag-${++drawn}.png`;
+  await shoot(file);
+  return file;
 }
 
 /** The part of the take's own picture that the end card shows. */
@@ -334,13 +367,14 @@ await shoot(endTop, { x: 0, y: 0, width: 1920, height: PICTURE.h });
 await shoot(endBottom, { x: 0, y: PICTURE.h, width: 1920, height: BAND });
 
 const standingAt = (line: Standing | undefined, i: number) =>
-  typeof line === "object" ? (i - standingFrom.get(line)! < line.seconds * FPS ? line.full : line.then) : line;
+  typeof line === "object" ? { text: i - standingFrom.get(line)! < line.seconds * FPS ? line.full : "", once: true } : { text: line ?? "", once: false };
 
 const bandOf: string[] = [];
 for (const part of parts) {
   for (let i = part.from; i < part.from + part.count; i++) {
     const caption = captions.find((c) => i >= c.from && i < c.to)?.text ?? "";
-    bandOf.push(part.id === END_CARD.id ? endBottom : await band(caption, standingAt(part.standing, i)));
+    const small = standingAt(part.standing, i);
+    bandOf.push(part.id === END_CARD.id ? endBottom : await band(caption, small.text, small.once));
   }
 }
 const nothing = `${work}/nothing.png`;
@@ -352,6 +386,8 @@ for (const { what, from, count } of layers) {
   const files = await overlay(what);
   for (let i = 0; i < count; i++) overOf[from + i] = files[Math.min(i, files.length - 1)];
 }
+const tagOf: string[] = pictures.map(() => nothing);
+for (const one of tags) tagOf.fill(await translation(one), one.from, one.to);
 await browser.close();
 
 function sequence(name: string, files: string[], kind: string): string {
@@ -407,14 +443,16 @@ ffmpeg(
   ...["-framerate", FPS, "-i", sequence("picture", pictures, "jpg")],
   ...["-framerate", FPS, "-i", sequence("over", overOf, "png")],
   ...["-framerate", FPS, "-i", sequence("band", bandOf, "png")],
+  ...["-framerate", FPS, "-i", sequence("tag", tagOf, "png")],
   ...["-i", `${work}/sound.wav`, "-filter_complex_threads", 4, "-filter_complex"],
   [
     `[0]crop=${PICTURE.w}:${PICTURE.h}:0:0,format=gbrp[p]`,
     "[p][1]overlay=0:0:format=gbrp[p]",
+    "[p][3]overlay=0:0:format=gbrp[p]",
     "[2]format=gbrp[b]",
     "[p][b]vstack,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv[v]",
   ].join(";"),
-  ...["-map", "[v]", "-map", "3:a", "-frames:v", pictures.length],
+  ...["-map", "[v]", "-map", "4:a", "-frames:v", pictures.length],
   ...["-c:v", "libx264", "-preset", "medium", "-crf", 17, "-threads", 4, "-r", FPS],
   ...["-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", `${work}/film.mp4`],
 );
@@ -452,7 +490,7 @@ function measured(file: string): string {
   return `mean ${level("mean")} dB, loudest peak ${level("max")} dB; silences of 1.5 s or more under -50 dB: ${silences}`;
 }
 
-const captionRows = captions.map((c) => ({ shot: c.shot, from: c.from / FPS, seconds: (c.to - c.from) / FPS, text: c.text }));
+const captionRows = captions.map((c) => ({ shot: c.shot, from: c.from / FPS, seconds: (c.to - c.from) / FPS, text: c.text.replace(/\u00a0/g, " ") }));
 const shotRows = parts.map((p) => ({ id: p.id, from: p.from / FPS, seconds: p.count / FPS }));
 if (main) {
   writeFileSync(`${film}/timeline.json`, `${JSON.stringify({ total, shots: shotRows, captions: captionRows, tones: tones.length }, null, 1)}\n`);
@@ -500,7 +538,7 @@ The build lowers the goldfish's tones and the bed under the voice, in both files
 - Recorded on the running product on ${takenOn}; built on ${day(new Date().toISOString())}
 - Address on the end card: ${address ?? "**none yet: build again with `--address https://…` before publishing**"}
 - Narration: ${narration ? "laid in" : "none"}. Voice take: ${voiceTake ? "laid in" : "none"}.
-- Sound: the goldfish's tones, one for each syllable, their loudest peaks near ${TONES_PEAK_DB} dB. While it is being taught they are the tones the product played in the take, made again from the pitch, start and length its own code asked for. **The product plays nothing beside a marked paper.** There the film adds the goldfish's line in the same tones (shots ${PAPER_LINES.map((p) => p.shot.split(",")[0]).join(", ")}), worked out by the product's own code (\`src/lib/client/blip-plan.ts\`) from the line on the screen; \`PAPER_LINES\` in \`scripts/film/script.ts\` lists them, and emptying it takes them out.
+- Sound: the goldfish's tones, one for each syllable, their loudest peaks near ${TONES_PEAK_DB} dB. They are the tones the product played in the take, while it was taught and beside the marked papers, made again from the pitch, start and length its own code asked for, at the moments it played them. One line is heard a second time: the opening shows the marked paper of shot 4a again, and the tones the product played there for the same line are heard with it (\`heard\` in \`scripts/film/script.ts\`; without it the opening is silent). The build stops if two tones ever sound at once.
 
 ## Commands
 
@@ -529,6 +567,10 @@ ${shotRows.map((s) => `| ${s.id} | ${clock(s.from)} | ${s.seconds.toFixed(1)} s 
 | Caption starts | Stays | Words |
 |---|---|---|
 ${captionRows.map((c) => `| ${clock(c.from)} | ${c.seconds.toFixed(1)} s | ${c.text} |`).join("\n")}
+
+| English beside the goldfish's bubble | Stays | Words |
+|---|---|---|
+${tags.map(({ tag, from, to }) => `| ${clock(from / FPS)} | ${((to - from) / FPS).toFixed(1)} s | ${tag.text} |`).join("\n")}
 
 For the narration, each paragraph starts with the first caption of its shot:
 
