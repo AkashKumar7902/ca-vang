@@ -98,6 +98,7 @@ export const STANDING = {
   /** From the first key on. */
   typed: { full: "Typed for this recording. It is made to be taught aloud.", seconds: 6 },
   class: { full: "Typed at one computer for this recording. All the pupils are made up.", seconds: 6 },
+  /** From the class's paper to the end of its board. */
   board: "All the pupils are made up.",
 } satisfies Record<string, Standing>;
 
@@ -261,20 +262,22 @@ export const CLASS: Shot[] = [
     id: "6a",
     section: "class",
     from: ["start"],
-    to: ["s1.answered", 1.3],
+    to: ["s1.answered", 0.9],
     standing: STANDING.class,
     captions: [
-      { at: ["start"], text: "How a class does it: one computer at the front, no pupil devices. The teacher taps who is speaking." },
-      { at: ["s1.sent"], after: 5.45, text: "The words go up under the pupil's name." },
+      // The answer to the 39 minutes of 2b: shots 3 to 5 are one child alone, this screen is a class together.
+      { at: ["start"], text: "A teacher cannot sit with all 39. They can teach the goldfish instead, alone or together." },
+      { at: ["tap1.moving", -0.1], after: 4.6, text: "One computer, no pupil devices. The teacher taps who is speaking." },
+      { at: ["s1.sent"], after: 3.2, text: "The words go up under the pupil's name." },
     ],
   },
   {
     id: "6b",
     section: "class",
-    from: ["r3.quiet"],
+    from: ["r3.quiet", 0.3],
     to: ["tap5.moving"],
     cut: 1.1,
-    captions: [{ at: ["r3.quiet"], text: "Cut: three more pupils." }],
+    captions: [{ at: ["r3.quiet", 0.3], text: "Cut: three more pupils." }],
   },
   {
     id: "6c",
@@ -293,6 +296,7 @@ export const CLASS: Shot[] = [
     from: ["quiz.marked", -1],
     to: ["q1.moving"],
     corner: { text: WAIT, seconds: 1.4 },
+    standing: STANDING.board,
     captions: [
       { at: ["quiz.marked", -1], text: "" },
       { at: ["quiz.marked", -0.35], text: "The class taught it: 4 out of 6." },
@@ -303,9 +307,13 @@ export const CLASS: Shot[] = [
     section: "class",
     from: ["q1.moving"],
     to: ["board.there"],
+    // The close-ups name pupils and leave the product's own "made-up pupils" out of the picture.
+    standing: STANDING.board,
     captions: [
       { at: ["q1.there", -0.4], text: "The paper names who taught each right answer: “Because Gia Minh said”." },
       { at: ["q2.there", -0.4], text: "For the wrong one, the cotton wool, it says only “a classmate”." },
+      { at: ["q4.there", -0.4], text: "Khánh Linh and Đức Huy are named too." },
+      { at: ["class.end", 0.3], text: "Next, the teacher's board." },
     ],
   },
   // The same take goes on: the teacher's tap has opened the sample board in the same tab. Eight seconds at most.
@@ -315,7 +323,7 @@ export const CLASS: Shot[] = [
     from: ["board.there"],
     to: ["idea.moving"],
     standing: STANDING.board,
-    captions: [{ at: ["board.there", -0.3], text: "One tap, and the sample board says: “5\u00a0pupils, 5\u00a0sentences, 1\u00a0of\u00a0them\u00a0wrong.”" }],
+    captions: [{ at: ["board.there", -0.3], text: "One tap: a made-up class of 34 from before, plus these 5\u00a0sentences, 1\u00a0wrong." }],
   },
   {
     id: "7d",
@@ -379,10 +387,10 @@ export const NARRATION: [shot: string, words: string][] = [
   ["4a", "Three out of six. …"],
   ["4d", "A card for a parent: …"],
   ["5a", "So you teach it again. …"],
-  ["6a", "In a classroom there is one computer at the front, and no phones. …"],
+  ["6a", "A teacher cannot sit with all thirty-nine. …"],
   ["6c", "Then a fifth pupil explains clouds: …"],
   ["7b", "The paper names who taught each right answer. …"],
-  ["7c", "One tap, and the sample board …"],
+  ["7c", "One tap: …"],
   ["8a", "Any lesson works. …"],
   ["9", "Cá Vàng. I am looking for its first classroom, in Ho Chi Minh City."],
 ];

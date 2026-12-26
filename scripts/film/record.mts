@@ -636,9 +636,9 @@ async function wholeClass(shot: Take) {
   };
 
   await shot.roll();
-  await sleep(700);
+  await sleep(4550); // the first caption is about every class, not about this tap: it is read first
   for (const [i, { name, says }] of PUPILS.entries()) {
-    if (i) shot.mark(`tap${i + 1}.moving`);
+    shot.mark(`tap${i + 1}.moving`);
     await press(page, pupil(name), () => shot.mark(`tap${i + 1}.pressed`));
     await teach(shot, says, i + 1);
     await under(name, SAY[says]);
@@ -666,11 +666,16 @@ async function wholeClass(shot: Take) {
   shot.mark("q1.moving");
   await frame(page, { show: [`${TALL}:nth-child(1)`], scale: 1.78, y: 0.12 });
   shot.mark("q1.there");
-  await shot.until("q1.moving", 3.8);
+  await shot.until("q1.moving", 3.95);
   shot.mark("q2.moving");
   await frame(page, { show: [`${TALL}:nth-child(2)`, `${TALL}:nth-child(3)`], scale: 1.78, y: 0.5 }, 700);
   shot.mark("q2.there");
-  await shot.until("q2.moving", 2.9);
+  await shot.until("q2.moving", 3.5);
+  // Questions 3 and 4 name two of the three pupils that the marked cut left out, with what each one said.
+  shot.mark("q4.moving");
+  await frame(page, { show: [`${TALL}:nth-child(3)`, `${TALL}:nth-child(4)`], scale: 1.78, y: 0.5 }, 700);
+  shot.mark("q4.there");
+  await shot.until("q4.there", 2.3);
   shot.mark("class.end");
   await toBoard(shot, wrong.name, SAY[wrong.says]);
 }
