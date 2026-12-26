@@ -2,7 +2,7 @@
 // What each one must show is in pitch/shots/README.md.
 //   npx tsx scripts/look/deck-shots.mts [home teach phone board room make class tryout] [--base http://localhost:3457] [--out dir]
 // No names = the whole set. Needs a running dev server with the model key.
-// Makes real model calls: about 18 listening calls, 4 quizzes and 1 paid lesson.
+// Makes real model calls: 18 live listening calls, 4 quizzes and 1 paid lesson.
 import { chromium, type Browser, type BrowserContext, type BrowserContextOptions, type Page } from "playwright-core";
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -23,8 +23,12 @@ const SAID = [
   "nước mưa thì chảy ra sông ra biển á còn một ít thì thấm xuống đất",
   "rồi mây là khói bay lên tụ lại đó",
 ];
-/** Who says them on the class screen: four names of the made-up sample class. */
-const TAPPED = ["Gia Minh", "Bảo Anh", "Khánh Linh", "Đức Huy"];
+/**
+ * Who says them on the class screen: four names of the made-up sample class. The last one, who says
+ * the wrong sentence, never mentioned clouds in that class (samples/classes.ts), so the board can
+ * only have the sentence beside this name from the session just taught.
+ */
+const TAPPED = ["Gia Minh", "Bảo Anh", "Khánh Linh", "Trúc Lam"];
 const BOOK =
   "Cây xanh tự tạo ra thức ăn cho mình. Quá trình đó gọi là quang hợp và diễn ra chủ yếu ở lá. Lá có màu xanh vì chứa chất diệp lục, chất này hấp thụ năng lượng của ánh sáng mặt trời. Rễ hút nước từ đất, nước theo thân đi lên lá. Lá lấy khí các-bô-níc từ không khí qua những lỗ rất nhỏ gọi là khí khổng. Nhờ năng lượng ánh sáng, cây biến nước và khí các-bô-níc thành đường và khí ô-xi. Cây dùng đường để lớn lên, còn khí ô-xi thoát ra ngoài không khí.";
 
@@ -76,6 +80,25 @@ async function shot(page: Page, file: string) {
   if (local) throw new Error(`${file}: a local address is in the frame: ${local}`);
   await page.screenshot({ path: `${out}/${file}` });
   console.log("saved", file);
+}
+
+type Size = [width: number, height: number];
+/** Windows of the same shape as 1366 by 768, for a picture the deck shows whole. */
+const WIDER: Size[] = [[1366, 768], [1440, 810], [1472, 828], [1504, 846], [1536, 864], [1600, 900], [1664, 936], [1728, 972]];
+const taller = (width: number, from: number): Size[] => Array.from({ length: 30 }, (_, i) => [width, from + i * 16]);
+
+/** Takes the first window in the list in which none of these boxes has anything scrolled out of sight. */
+async function grow(page: Page, sizes: Size[], boxes: string): Promise<void> {
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(900);
+    const whole = await page.evaluate(
+      (selector) => [...document.querySelectorAll(selector)].every((e) => e.scrollHeight - e.clientHeight <= 1),
+      boxes,
+    );
+    if (whole) return console.log(`window for ${boxes}: ${width} by ${height}`);
+  }
+  throw new Error(`no window in the list shows the whole of ${boxes}`);
 }
 
 const lines = (page: Page) => page.locator(".cv-nb__lines li").count();
@@ -140,6 +163,8 @@ async function quiz(page: Page) {
   console.log(await page.innerText(".cv-paper"));
   await rightPaper(page);
   await page.evaluate(() => window.scrollTo(0, 0));
+  const crossed = await page.locator(".cv-paper__crossed").count();
+  console.log(`crossed-out section on this paper: ${crossed ? "yes" : "no"}`);
 }
 
 const scenarios: Record<string, () => Promise<void>> = {
@@ -155,8 +180,10 @@ const scenarios: Record<string, () => Promise<void>> = {
   async teach() {
     await taught(DESKTOP, async (page) => {
       await blur(page);
+      await grow(page, WIDER, ".cv-chalk, .cv-nb__scroll"); // all four sentences and all four notebook lines
       await words(page, "02");
       await shot(page, "02-teach.png");
+      await page.setViewportSize(DESKTOP.viewport!);
       await quiz(page);
       await words(page, "03");
       await shot(page, "03-paper.png");
@@ -177,6 +204,15 @@ const scenarios: Record<string, () => Promise<void>> = {
       await shot(page, "05-teach-phone.png");
       await quiz(page);
       await shot(page, "06-paper-phone.png");
+      // At phone size: on the wide screen the card is already in picture 04.
+      const card = page.locator(".cv-parent");
+      await card.evaluate((e) => e.scrollIntoView({ block: "center" }));
+      await page.waitForTimeout(600);
+      const box = (await card.boundingBox())!;
+      if (box.y < 0 || box.y + box.height > PHONE.viewport!.height) throw new Error("card: not whole in the frame");
+      if ((await card.locator("li").count()) !== 3) throw new Error("card: not three questions");
+      await words(page, "16");
+      await shot(page, "16-parent-card.png");
     });
   },
 
@@ -236,11 +272,18 @@ const scenarios: Record<string, () => Promise<void>> = {
       await page.bringToFront(); // hidden tabs do not animate
       await blur(page);
       await page.waitForTimeout(800);
+      if (page === lan) await grow(lan, taller(390, 844), ".cv-chalk"); // the first sentence too
       await words(page, file);
       await shot(page, file);
     }
     await teacher.bringToFront();
     await quiz(teacher);
+    // As tall as the page, so that the closed section under the paper is in the picture.
+    await teacher.setViewportSize({ width: 1366, height: await teacher.evaluate(() => document.documentElement.scrollHeight) });
+    await teacher.waitForTimeout(900);
+    const only = (await teacher.locator(".cv-only").boundingBox())!;
+    if (only.y + only.height > teacher.viewportSize()!.height) throw new Error("room: the teacher's section is not in the frame");
+    console.log("window for 11", JSON.stringify(teacher.viewportSize()));
     await words(teacher, "11");
     await shot(teacher, "11-room-paper.png");
     await context.close();
@@ -287,8 +330,12 @@ const scenarios: Record<string, () => Promise<void>> = {
     }
     await blur(page);
     await page.waitForTimeout(800);
+    // Taller, so that each of the four sentences shows under its name. No wider window of the same
+    // shape does it: the board's writing grows with the width.
+    await grow(page, taller(1366, 768), ".cv-chalk");
     await words(page, "13");
     await shot(page, "13-one-screen.png");
+    await page.setViewportSize(DESKTOP.viewport!);
 
     await quiz(page);
     await page.getByRole("link", { name: "See it on the sample board" }).click();
@@ -300,6 +347,7 @@ const scenarios: Record<string, () => Promise<void>> = {
     const theirs = clouds.locator(".cv-bd__said li").filter({ hasText: TAPPED[3] }).first();
     if (!(await theirs.isVisible())) await clouds.locator(".cv-bd__said summary").click(); // "n more"
     await theirs.waitFor({ state: "visible", timeout: 5_000 });
+    await theirs.locator(".cv-bd__just").waitFor({ state: "visible", timeout: 5_000 }); // the tag beside the sentence
     // Scroll only as far as the pupil's words need, so that the label above stays in the frame.
     await page.evaluate(() => {
       (document.activeElement as HTMLElement | null)?.blur();
@@ -308,7 +356,11 @@ const scenarios: Record<string, () => Promise<void>> = {
     const box = (await theirs.boundingBox())!;
     const over = box.y + box.height - 750;
     if (over > 0) await page.evaluate((by) => window.scrollBy(0, by), over);
-    if ((await page.locator(".cv-bd__sample").boundingBox())!.y < 0) throw new Error("board: the label and the pupil's words do not fit one frame");
+    // The line about the session is the paragraph just above the label.
+    const about = page.locator(".cv-bd__head p:has(+ .cv-bd__sample)");
+    if (!/\S/.test(await about.innerText())) throw new Error("board: no line about the session");
+    if ((await about.boundingBox())!.y < 0) throw new Error("board: the session's line and the pupil's words do not fit one frame");
+    console.log("boxes for 15", JSON.stringify({ head: await page.locator(".cv-bd__head").boundingBox(), idea: await clouds.boundingBox() }));
     await words(page, "15");
     await shot(page, "15-class-on-board.png");
     await context.close();
