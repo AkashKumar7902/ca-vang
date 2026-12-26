@@ -14,6 +14,7 @@ describe("checkClaims", () => {
       ["u1", "Lan", 99, "live"],
       ["u2", "Minh", 99, "live"],
     ]);
+    expect(accepted.map((c) => c.quote)).toEqual(["Nước ở sông, bốc hơi", "nó thành mây"]); // as the child's sentence has it
   });
 
   it.each([
@@ -26,6 +27,12 @@ describe("checkClaims", () => {
     ["unsure", { ...propose("k1", "bốc hơi lên"), fishBelieves: "Nước bốc hơi, còn đi đâu thì mình chưa biết." }, "unsure_belief"],
   ])("rejects a claim that is %s", (_, claim, reason) => {
     expect(check(claim)).toEqual({ accepted: [], rejected: [{ claim, reason }] });
+  });
+
+  it("rejects a claim read out of a sentence that only takes something back", () => {
+    const back = say("u3", "cái mình nói về mây á, sai rồi, bỏ đi nha");
+    const claims = [propose("k2", "sai rồi, bỏ đi", "wrong"), propose("k2", "mình nói về mây", "wrong")];
+    expect(checkClaims(lesson, [...said, back], claims, "live", 99, ["u3"]).rejected.map((r) => r.reason)).toEqual(["takes_back", "takes_back"]);
   });
 
   it("in a live call takes only quotes from sentences not read before; the re-read takes all", () => {
@@ -83,7 +90,7 @@ describe("lines crossed out before the quiz", () => {
 
   it("lists what the child saw and the reading did not keep, in the child's words and with no name", () => {
     const quiz = after(live, propose("k2", "nó thành mây"));
-    expect(quiz.crossedOut).toEqual([{ pointId: "k1", quote: "nước ở sông", utteranceId: "u1" }]);
+    expect(quiz.crossedOut).toEqual([{ pointId: "k1", quote: "Nước ở sông", utteranceId: "u1" }]);
     // The mark is what it always was.
     expect(runQuiz(lesson, quiz).rows[0]).toMatchObject({ mark: "unknown", answer: null, quote: null });
   });
@@ -100,7 +107,7 @@ describe("lines crossed out before the quiz", () => {
 
   it("stays for the next paper until the idea is taught again", () => {
     const first = after(live, propose("k2", "nó thành mây"));
-    expect(lines(after(first, propose("k2", "nó thành mây")))).toEqual([["k1", "nước ở sông"]]);
+    expect(lines(after(first, propose("k2", "nó thành mây")))).toEqual([["k1", "Nước ở sông"]]);
     const again = addClaims(first, check(propose("k1", "bốc hơi lên")).accepted);
     expect(lines(again)).toEqual([]);
     expect(lines(after(again, propose("k1", "bốc hơi lên"), propose("k2", "nó thành mây")))).toEqual([]);

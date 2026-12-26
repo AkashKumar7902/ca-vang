@@ -144,8 +144,9 @@ describe("a sentence about the lesson that left no line", () => {
       await ask(cotton);
     }
     callModel.mockResolvedValue(heard([]));
+    await ask({ utterances: [say("u1", "cái mình nói về mây sai rồi")] });
     await ask({ ...cotton, believed: [{ pointId: "k2", verdict: "wrong", said: "mây là bông gòn đó" }] });
     await listen(request(cotton), 1, undefined, async () => false);
-    expect(callModel).toHaveBeenCalledTimes(5);
+    expect(callModel).toHaveBeenCalledTimes(6);
   });
 });

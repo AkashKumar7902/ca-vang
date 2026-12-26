@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { afterSlip, denies, droppedLines, takesBack } from "./takeback";
+import { afterSlip, denies, droppedLines, onlyTakesBack, takesBack } from "./takeback";
 
 const cotton = "Mây là bông gòn đó, ông trời xé bông gòn ra thả lên trời";
 const evaporates = "trời nắng thì nước bay hơi lên trời";
@@ -78,6 +78,27 @@ describe("droppedLines", () => {
     expect(drops("forget what I said about the sun", ["plants eat the sun", "leaves catch the sun"], "en")).toEqual([]);
     expect(drops("forget what I said about leaves", ["leaves eat smoke", "leaves are painted green"], "en")).toEqual([0, 1]);
   });
+});
+
+describe("onlyTakesBack", () => {
+  it.each([
+    ["en", "I was wrong"],
+    ["en", "Forget what I said about the leaves and the little holes, I was wrong"],
+    ["en", "forget what i said about the leaves and the little holes i was wrong"],
+    ["en", "What I said about the roots was wrong"],
+    ["vi", "mình nói lộn rồi"],
+    ["vi", "cái mình nói về mây á, sai rồi, bỏ đi nha"],
+  ] as const)("%s: %s", (lang, text) => expect(onlyTakesBack(text, lang)).toBe(true));
+
+  it.each([
+    ["en", "I was wrong, leaves eat smoke"],
+    ["en", "What I said about the roots was wrong, they drink milk"],
+    ["en", "wait no they do make it"],
+    ["en", "Actually plants eat dirt"],
+    ["en", "plants eat dirt"],
+    ["vi", "à mình nói lộn mây là hơi nước"],
+    ["vi", "nước mưa bỏ đi đâu hết rồi"],
+  ] as const)("not %s: %s", (lang, text) => expect(onlyTakesBack(text, lang)).toBe(false));
 });
 
 it("afterSlip: what the child says once they have corrected themself", () => {

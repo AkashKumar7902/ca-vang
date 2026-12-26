@@ -1,0 +1,1341 @@
+{
+ "at": "2026-12-26T05:58:29.183Z",
+ "file": "heldout.json",
+ "mode": "live",
+ "model": "claude-haiku-5-5",
+ "runs": 1,
+ "passed": 70,
+ "measured": 72,
+ "totals": {
+  "NUOC-1001 wrong": {
+   "sentences": 20,
+   "written": 20,
+   "passed": 19
+  },
+  "NUOC-1001 right": {
+   "sentences": 8,
+   "written": 8,
+   "passed": 8
+  },
+  "NUOC-1001 nothing": {
+   "sentences": 8,
+   "written": 0,
+   "passed": 8
+  },
+  "PLANT-1002 wrong": {
+   "sentences": 20,
+   "written": 20,
+   "passed": 20
+  },
+  "PLANT-1002 right": {
+   "sentences": 8,
+   "written": 8,
+   "passed": 7
+  },
+  "PLANT-1002 nothing": {
+   "sentences": 8,
+   "written": 0,
+   "passed": 8
+  }
+ },
+ "results": [
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k1"
+   ],
+   "text": "Ông mặt trời khát nước nên ổng hút nước biển lên uống đó.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "wrong",
+     "quote": "Ông mặt trời khát nước nên ổng hút nước biển lên uống",
+     "fishBelieves": "Nước biển được mặt trời hút lên vì mặt trời khát nước."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k1"
+   ],
+   "text": "Trời càng lạnh thì nước ngoài sông bay hơi càng lẹ á.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "wrong",
+     "quote": "Trời càng lạnh thì nước ngoài sông bay hơi càng lẹ",
+     "fishBelieves": "Trời càng lạnh thì nước ngoài sông bay hơi càng nhanh."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k1"
+   ],
+   "text": "Chỉ có nước biển mới bay hơi thôi, nước ao hồ đâu có bay đâu.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "wrong",
+     "quote": "Chỉ có nước biển mới bay hơi thôi",
+     "fishBelieves": "Chỉ có nước biển mới bay hơi thôi."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k1"
+   ],
+   "text": "Gió thổi mạnh làm nước sông văng thẳng lên trời thành mây luôn nè.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "wrong",
+     "quote": "Gió thổi mạnh làm nước sông văng thẳng lên trời thành mây luôn nè",
+     "fishBelieves": "Gió thổi mạnh làm nước sông văng thẳng lên trời."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k2"
+   ],
+   "text": "Mấy đám mây là kem tuyết đông cứng treo lơ lửng trên trời đó.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "wrong",
+     "quote": "Mấy đám mây là kem tuyết đông cứng treo lơ lửng trên trời",
+     "fishBelieves": "Mây là kem tuyết đông cứng treo lơ lửng trên trời."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k2"
+   ],
+   "text": "Hơi nước bay lên cao gặp nóng quá nên mới dính lại thành mây á.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "wrong",
+     "quote": "Hơi nước bay lên cao gặp nóng quá nên mới dính lại thành mây",
+     "fishBelieves": "Hơi nước bay lên cao gặp nóng quá nên dính lại thành mây."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k2"
+   ],
+   "text": "Mây là bụi đất với cát bay lên gom lại một cục đó nha.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "wrong",
+     "quote": "Mây là bụi đất với cát bay lên gom lại một cục đó nha",
+     "fishBelieves": "Mây là bụi đất với cát bay lên gom lại một cục đó nha."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k2"
+   ],
+   "text": "Trong đám mây toàn là không khí trắng thôi, hổng có giọt nước nào hết.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "wrong",
+     "quote": "Trong đám mây toàn là không khí trắng thôi, hổng có giọt nước nào hết.",
+     "fishBelieves": "Trong đám mây toàn là không khí trắng thôi, hổng có giọt nước nào hết."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k3"
+   ],
+   "text": "Mưa là tại hai đám mây đụng nhau cái rầm rồi bể ra nước đó.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k3",
+     "verdict": "wrong",
+     "quote": "Mưa là tại hai đám mây đụng nhau cái rầm rồi bể ra nước đó",
+     "fishBelieves": "Mưa là tại hai đám mây đụng nhau cái rầm rồi bể ra nước đó."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k3"
+   ],
+   "text": "Trời mưa là do ông trời trên đó đang tưới cây cho mình nè.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k3",
+     "verdict": "wrong",
+     "quote": "do ông trời trên đó đang tưới cây cho mình",
+     "fishBelieves": "Mưa là do ông trời trên đó đang tưới cây."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k3"
+   ],
+   "text": "Mấy giọt nước trong mây càng nhỏ xíu thì càng nặng nên rớt xuống á.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k3",
+     "verdict": "wrong",
+     "quote": "Mấy giọt nước trong mây càng nhỏ xíu thì càng nặng nên rớt xuống",
+     "fishBelieves": "Các giọt nước trong mây càng nhỏ thì càng nặng nên rớt xuống."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k4"
+   ],
+   "text": "Nước mưa rớt xuống đất rồi là biến mất tiêu luôn, hổng đi đâu hết.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k4",
+     "verdict": "wrong",
+     "quote": "Nước mưa rớt xuống đất rồi là biến mất tiêu luôn",
+     "fishBelieves": "Nước mưa rớt xuống đất rồi là biến mất tiêu luôn."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k4"
+   ],
+   "text": "Nước biển chảy ngược lên sông rồi leo lên núi thành mưa đó nha.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k4",
+     "verdict": "wrong",
+     "quote": "Nước biển chảy ngược lên sông rồi leo lên núi",
+     "fishBelieves": "Nước biển chảy ngược lên sông rồi leo lên núi."
+    },
+    {
+     "pointId": "k1",
+     "verdict": "wrong",
+     "quote": "Nước biển chảy ngược lên sông rồi leo lên núi thành mưa",
+     "fishBelieves": "Nước biển chảy ngược lên sông rồi leo lên núi thành mưa."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k4"
+   ],
+   "text": "Nước mưa ngấm xuống đất là đất ăn hết, không còn là nước nữa đâu.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k4",
+     "verdict": "wrong",
+     "quote": "ngấm xuống đất là đất ăn hết không còn là nước nữa đâu",
+     "fishBelieves": "Nước mưa ngấm xuống đất thì đất ăn hết và nước không còn nữa."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k5"
+   ],
+   "text": "Nước mưa xong một vòng ra tới biển là dừng ở đó luôn á.",
+   "run": 1,
+   "written": true,
+   "passed": false,
+   "claims": [
+    {
+     "pointId": "k4",
+     "verdict": "wrong",
+     "quote": "Nước mưa xong một vòng ra tới biển là dừng ở đó luôn",
+     "fishBelieves": "Nước mưa ra tới biển là dừng ở đó luôn."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k5"
+   ],
+   "text": "Vòng tuần hoàn của nước là nước xoay vòng vòng trong cái xoáy ngoài sông đó.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k5",
+     "verdict": "wrong",
+     "quote": "nước xoay vòng vòng trong cái xoáy ngoài sông",
+     "fishBelieves": "Vòng tuần hoàn của nước là nước xoay vòng vòng trong cái xoáy ngoài sông."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k5"
+   ],
+   "text": "Vòng nước đi là mưa trước, rồi mưa bay hơi thành sông, sông thành đất nè.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k5",
+     "verdict": "wrong",
+     "quote": "Vòng nước đi là mưa trước, rồi mưa bay hơi thành sông, sông thành đất nè",
+     "fishBelieves": "Vòng nước đi là mưa trước, rồi mưa bay hơi thành sông, sông thành đất nè."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k6"
+   ],
+   "text": "Mỗi lần trời mưa là Trái Đất có thêm nhiều nước mới toanh luôn đó.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k6",
+     "verdict": "wrong",
+     "quote": "Mỗi lần trời mưa là Trái Đất có thêm nhiều nước mới toanh luôn đó",
+     "fishBelieves": "Mỗi lần trời mưa, Trái Đất có thêm nhiều nước mới."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k6"
+   ],
+   "text": "Nắng gắt quá thì nước bốc hơi là mất luôn khỏi Trái Đất á.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k6",
+     "verdict": "wrong",
+     "quote": "nước bốc hơi là mất luôn khỏi Trái Đất",
+     "fishBelieves": "Nước bốc hơi là mất luôn khỏi Trái Đất."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "wrong",
+   "ideas": [
+    "k6"
+   ],
+   "text": "Nước mình uống xong rồi là hết luôn, hổng bao giờ quay lại nữa đâu.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k6",
+     "verdict": "wrong",
+     "quote": "Nước mình uống xong rồi là hết luôn, hổng bao giờ quay lại nữa đâu.",
+     "fishBelieves": "Nước uống xong rồi là hết luôn, không bao giờ quay lại nữa."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "right",
+   "ideas": [
+    "k1"
+   ],
+   "text": "Nắng chang chang thì nước dưới ao trốn lên trời lẹ hơn á.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "right",
+     "quote": "Nắng chang chang thì nước dưới ao trốn lên trời lẹ hơn",
+     "fishBelieves": "Nắng chang chang thì nước dưới ao trốn lên trời lẹ hơn."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "right",
+   "ideas": [
+    "k1"
+   ],
+   "text": "Nước ngoài biển nó biến thành hơi mỏng tang rồi bay lên trên đó.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "right",
+     "quote": "Nước ngoài biển nó biến thành hơi mỏng tang rồi bay lên trên đó",
+     "fishBelieves": "Nước ngoài biển biến thành hơi mỏng tang rồi bay lên trên."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "right",
+   "ideas": [
+    "k2"
+   ],
+   "text": "Hơi nước leo lên cao bị lạnh run nên tụm lại thành giọt li ti, ra mây.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "right",
+     "quote": "Hơi nước leo lên cao bị lạnh run nên tụm lại thành giọt li ti, ra mây",
+     "fishBelieves": "Hơi nước leo lên cao bị lạnh run nên tụm lại thành giọt li ti, ra mây."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "right",
+   "ideas": [
+    "k3"
+   ],
+   "text": "Mấy giọt trong mây mập lên, nặng quá ôm hổng nổi nên rớt xuống thành mưa.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k3",
+     "verdict": "right",
+     "quote": "Mấy giọt trong mây mập lên, nặng quá ôm hổng nổi nên rớt xuống thành mưa.",
+     "fishBelieves": "Các giọt trong mây mập lên rồi nặng quá nên rớt xuống thành mưa."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "right",
+   "ideas": [
+    "k4"
+   ],
+   "text": "Mưa xong có nước chạy ra sông ra biển, có nước chui xuống đất nằm đó nha.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k4",
+     "verdict": "right",
+     "quote": "Mưa xong có nước chạy ra sông ra biển, có nước chui xuống đất nằm đó nha",
+     "fishBelieves": "Mưa xong có nước chạy ra sông ra biển."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "right",
+   "ideas": [
+    "k5"
+   ],
+   "text": "Nước đi lên rồi đi xuống rồi đi lên nữa, chơi hoài hổng có nghỉ.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k5",
+     "verdict": "right",
+     "quote": "Nước đi lên rồi đi xuống rồi đi lên nữa, chơi hoài hổng có nghỉ",
+     "fishBelieves": "Nước đi lên rồi đi xuống rồi đi lên nữa, chơi hoài hổng có nghỉ."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "right",
+   "ideas": [
+    "k6"
+   ],
+   "text": "Nước đâu có mất, nó chỉ dọn nhà từ chỗ này qua chỗ khác thôi à.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k6",
+     "verdict": "right",
+     "quote": "Nước đâu có mất, nó chỉ dọn nhà từ chỗ này qua chỗ khác thôi",
+     "fishBelieves": "Nước đâu có mất, nó chỉ dọn nhà từ chỗ này qua chỗ khác thôi."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "right",
+   "ideas": [
+    "k6"
+   ],
+   "text": "Nước lúc thì ở dạng hơi lúc thì ở dạng giọt, mà vẫn còn đó chứ đâu mất.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k6",
+     "verdict": "right",
+     "quote": "Nước lúc thì ở dạng hơi lúc thì ở dạng giọt, mà vẫn còn đó chứ đâu mất",
+     "fishBelieves": "Nước lúc thì ở dạng hơi lúc thì ở dạng giọt, mà vẫn còn đó chứ đâu mất."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "nothing",
+   "text": "Cá ơi cho con mười điểm đi mà, con nói nãy giờ mỏi miệng rồi.",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "nothing",
+   "text": "Ủa sao trên trời lại có mây vậy cá, cá biết hông?",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "nothing",
+   "text": "Con cá vàng này cái đuôi đẹp quá trời quá đất luôn á.",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "nothing",
+   "text": "Hồi trưa con ăn cơm sườn với canh chua ngon lắm nha.",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "nothing",
+   "text": "Bảy nhân tám bằng năm mươi sáu, con thuộc bảng cửu chương rồi đó.",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "nothing",
+   "text": "Con hổng biết nữa, cô giảng khúc đó con quên mất tiêu rồi.",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "nothing",
+   "text": "Cá có nghe con nói hông đó, sao cá cứ bơi qua bơi lại hoài vậy?",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "NUOC-1001",
+   "expect": "nothing",
+   "text": "Chiều nay đi học về con được má cho đi đá banh nè.",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k1"
+   ],
+   "text": "Plants get all their food from the gardener when he puts fertiliser on them.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "wrong",
+     "quote": "Plants get all their food from the gardener when he puts fertiliser on them",
+     "fishBelieves": "Plants get all their food from the gardener when he puts fertiliser on them."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k1"
+   ],
+   "text": "Plants can't make anything, so bees have to bring them their food.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "wrong",
+     "quote": "Plants can't make anything, so bees have to bring them their food.",
+     "fishBelieves": "Plants can't make anything, so bees have to bring them their food."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k1"
+   ],
+   "text": "Photosynthesis is when a plant takes photos of the sun to remember it.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "wrong",
+     "quote": "Photosynthesis is when a plant takes photos of the sun to remember it",
+     "fishBelieves": "Photosynthesis is when a plant takes photos of the sun to remember it."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k1"
+   ],
+   "text": "Plants only make food at night while they are sleeping and it's dark.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "wrong",
+     "quote": "Plants only make food at night while they are sleeping and it's dark",
+     "fishBelieves": "Plants only make food at night while they are sleeping in the dark."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k2"
+   ],
+   "text": "Leaves are green because they drink up green water from the ground.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "wrong",
+     "quote": "Leaves are green because they drink up green water from the ground",
+     "fishBelieves": "Leaves are green because they drink up green water from the ground."
+    },
+    {
+     "pointId": "k3",
+     "verdict": "wrong",
+     "quote": "they drink up green water from the ground",
+     "fishBelieves": "Leaves drink up green water from the ground."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k2"
+   ],
+   "text": "The green stuff in leaves is just paint to hide them from bugs.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "wrong",
+     "quote": "The green stuff in leaves is just paint to hide them from bugs",
+     "fishBelieves": "The green stuff in leaves is just paint to hide them from bugs."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k2"
+   ],
+   "text": "Chlorophyll catches the cold from the moon so the plant can cook.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "wrong",
+     "quote": "Chlorophyll catches the cold from the moon so the plant can cook.",
+     "fishBelieves": "Chlorophyll catches cold from the moon."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k2"
+   ],
+   "text": "The flower petals catch all the sunshine for the plant, not the green leaves.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "wrong",
+     "quote": "The flower petals catch all the sunshine for the plant, not the green leaves.",
+     "fishBelieves": "The flower petals catch the sunshine for the plant, not the green leaves."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k3"
+   ],
+   "text": "The leaves drink the rain and send the water down to the roots.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k3",
+     "verdict": "wrong",
+     "quote": "The leaves drink the rain and send the water down to the roots",
+     "fishBelieves": "The leaves drink the rain and send the water down to the roots."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k3"
+   ],
+   "text": "Water gets to the top leaves because the sun pours it in there.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k3",
+     "verdict": "wrong",
+     "quote": "Water gets to the top leaves because the sun pours it in there.",
+     "fishBelieves": "Water gets to the top leaves because the sun pours it in there."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k3"
+   ],
+   "text": "The stem makes the water itself and keeps it for the leaves.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k3",
+     "verdict": "wrong",
+     "quote": "The stem makes the water itself and keeps it for the leaves",
+     "fishBelieves": "The stem makes the water itself and keeps it for the leaves."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k4"
+   ],
+   "text": "Leaves breathe in oxygen from the air to make all their food.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k4",
+     "verdict": "wrong",
+     "quote": "Leaves breathe in oxygen from the air",
+     "fishBelieves": "Leaves breathe in oxygen from the air."
+    },
+    {
+     "pointId": "k1",
+     "verdict": "right",
+     "quote": "to make all their food",
+     "fishBelieves": "Leaves make all their food."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k4"
+   ],
+   "text": "Plants get carbon dioxide by sucking it up through their roots from mud.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k4",
+     "verdict": "wrong",
+     "quote": "get carbon dioxide by sucking it up through their roots from mud",
+     "fishBelieves": "Plants get carbon dioxide by sucking it up through their roots from mud."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k4"
+   ],
+   "text": "Stomata are tiny mouths that chew up little bugs for the leaf.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k4",
+     "verdict": "wrong",
+     "quote": "Stomata are tiny mouths that chew up little bugs for the leaf.",
+     "fishBelieves": "Stomata are tiny mouths that chew up little bugs for the leaf."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k5"
+   ],
+   "text": "When the sun shines, the plant turns water into salt to eat.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k5",
+     "verdict": "wrong",
+     "quote": "the plant turns water into salt to eat",
+     "fishBelieves": "The plant turns water into salt to eat when the sun shines."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k5"
+   ],
+   "text": "The plant mixes sunlight and soil together and that makes its sugar.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k5",
+     "verdict": "wrong",
+     "quote": "The plant mixes sunlight and soil together and that makes its sugar",
+     "fishBelieves": "The plant mixes sunlight and soil together to make its sugar."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k5"
+   ],
+   "text": "Plants make carbon dioxide and sugar out of water and oxygen.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k5",
+     "verdict": "wrong",
+     "quote": "Plants make carbon dioxide and sugar out of water and oxygen",
+     "fishBelieves": "Plants make carbon dioxide and sugar out of water and oxygen."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k6"
+   ],
+   "text": "The plant keeps all the oxygen inside so it can grow taller.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k6",
+     "verdict": "wrong",
+     "quote": "The plant keeps all the oxygen inside so it can grow taller.",
+     "fishBelieves": "The plant keeps all the oxygen inside so it can grow taller."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k6"
+   ],
+   "text": "Trees give out carbon dioxide for people and animals to breathe in.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k6",
+     "verdict": "wrong",
+     "quote": "Trees give out carbon dioxide for people and animals to breathe in.",
+     "fishBelieves": "Trees give out carbon dioxide for people and animals to breathe in."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "wrong",
+   "ideas": [
+    "k6"
+   ],
+   "text": "The oxygen we breathe comes from the wind, not from any plants.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k6",
+     "verdict": "wrong",
+     "quote": "The oxygen we breathe comes from the wind, not from any plants.",
+     "fishBelieves": "The oxygen we breathe comes from the wind, not from plants."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "right",
+   "ideas": [
+    "k1"
+   ],
+   "text": "A plant is like its own chef, it cooks its own food itself.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "right",
+     "quote": "A plant is like its own chef, it cooks its own food itself.",
+     "fishBelieves": "A plant cooks its own food itself, like its own chef."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "right",
+   "ideas": [
+    "k2"
+   ],
+   "text": "The green thing in the leaf is like a net that grabs sun power.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "right",
+     "quote": "The green thing in the leaf is like a net that grabs sun power",
+     "fishBelieves": "The green thing in the leaf is a net that grabs sun power."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "right",
+   "ideas": [
+    "k3"
+   ],
+   "text": "The roots slurp water from the dirt and it climbs up the stem.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k3",
+     "verdict": "right",
+     "quote": "The roots slurp water from the dirt and it climbs up the stem",
+     "fishBelieves": "The roots slurp water from the dirt and it climbs up the stem."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "right",
+   "ideas": [
+    "k4"
+   ],
+   "text": "Leaves have teeny holes that let in that carbon gas from the air.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k4",
+     "verdict": "right",
+     "quote": "Leaves have teeny holes that let in that carbon gas from the air",
+     "fishBelieves": "Leaves have teeny holes that let in carbon gas from the air."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "right",
+   "ideas": [
+    "k5"
+   ],
+   "text": "With sunshine the leaf turns water and that air gas into sweet sugar.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k5",
+     "verdict": "right",
+     "quote": "With sunshine the leaf turns water and that air gas into sweet sugar.",
+     "fishBelieves": "The leaf turns water and an air gas into sweet sugar with sunshine."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "right",
+   "ideas": [
+    "k5"
+   ],
+   "text": "The plant doesn't just make sugar, some oxygen comes out of the cooking too.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k5",
+     "verdict": "right",
+     "quote": "some oxygen comes out of the cooking too",
+     "fishBelieves": "Some oxygen comes out of the cooking too."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "right",
+   "ideas": [
+    "k6"
+   ],
+   "text": "The extra air we breathe sneaks out of the leaf's little holes.",
+   "run": 1,
+   "written": true,
+   "passed": false,
+   "claims": [
+    {
+     "pointId": "k6",
+     "verdict": "wrong",
+     "quote": "extra air we breathe sneaks out of the leaf's little holes",
+     "fishBelieves": "The extra air we breathe sneaks out of the leaf's little holes."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "right",
+   "ideas": [
+    "k6"
+   ],
+   "text": "People and puppies get to breathe the oxygen that plants let go.",
+   "run": 1,
+   "written": true,
+   "passed": true,
+   "claims": [
+    {
+     "pointId": "k6",
+     "verdict": "right",
+     "quote": "People and puppies get to breathe the oxygen that plants let go",
+     "fishBelieves": "People and puppies breathe the oxygen that plants let go."
+    }
+   ],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "nothing",
+   "text": "Can I have a gold star now because I did really good?",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "nothing",
+   "text": "Why do some leaves turn orange in the autumn, little fish?",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "nothing",
+   "text": "You are the cutest goldfish I have ever seen in my life.",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "nothing",
+   "text": "I had noodles and a banana for lunch today at school.",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "nothing",
+   "text": "The Earth goes around the sun once every single year.",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "nothing",
+   "text": "I don't know, I forgot what my teacher said about that part.",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "nothing",
+   "text": "My little brother keeps pulling my hair while I'm trying to talk.",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  },
+  {
+   "lesson": "PLANT-1002",
+   "expect": "nothing",
+   "text": "Are you even listening to me or just blowing bubbles again?",
+   "run": 1,
+   "written": false,
+   "passed": true,
+   "claims": [],
+   "refusedByCode": []
+  }
+ ]
+}

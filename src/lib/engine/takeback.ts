@@ -5,7 +5,7 @@
 // idea dropped by mistake would leave the notebook without something the child taught.
 import type { Lang } from "../types";
 import { contentForms } from "./mouth";
-import { normalize } from "./text";
+import { normalize, words } from "./text";
 
 /** All are matched against normalize()d text with a space at each end, so "isn't" reads "isn t". */
 interface Signs {
@@ -102,6 +102,24 @@ function droppedTopic(text: string, lang: Lang): string[] {
     if (topic) return contentForms(topic, lang).filter((w) => !filler.has(w));
   }
   return [];
+}
+
+/** What else a child says around taking something back. */
+const OWNING_UP: Record<Lang, ReadonlySet<string>> = {
+  vi: new Set(words("sai lộn nhầm trật nói dạy ghi kể bỏ xóa xoá gạch đi hồi lúc nãy xin lỗi")),
+  en: new Set(words("wrong mistake true right sorry said told taught line part bit ok okay earlier before now")),
+};
+
+/** "Forget what I said about X, I was wrong", or "I was wrong" alone: takes something back and teaches nothing in its place. */
+export function onlyTakesBack(text: string, lang: Lang): boolean {
+  const { told, spoke, end } = DROPS[lang];
+  const said = flat(text);
+  const found = told.exec(said) ?? spoke.exec(said);
+  if (!found && !SIGNS[lang].slip.test(said)) return false;
+  const topic = found ? ` ${said.slice(found.index + found[0].length)}`.split(end)[0] : "";
+  const rest = found ? `${said.slice(0, found.index)} ${said.slice(found.index + found[0].length + topic.length - 1)}` : said;
+  const left = words(rest.replace(new RegExp(SIGNS[lang].slip, "g"), " ")).filter((w) => !OWNING_UP[lang].has(w));
+  return contentForms(left.join(" "), lang).length === 0;
 }
 
 /** Does this text take back what these earlier words said, by denying them? */

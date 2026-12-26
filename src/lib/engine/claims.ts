@@ -1,6 +1,7 @@
 // The gate between what the model says it heard and what the goldfish believes.
 import type { Claim, CrossedOut, Lesson, ProposedClaim, RejectedClaim, Session, Utterance } from "../types";
 import { notebookLine } from "./mouth";
+import { onlyTakesBack } from "./takeback";
 import { findQuote, quoteSpan, words } from "./text";
 
 /**
@@ -55,6 +56,10 @@ export function checkClaims(
       rejected.push({ claim, reason: before ? "heard_before" : "quote_not_found" });
       continue;
     }
+    if (onlyTakesBack(claim.quote, lesson.lang) || onlyTakesBack(said.text, lesson.lang)) {
+      rejected.push({ claim, reason: "takes_back" });
+      continue;
+    }
     if (!claim.fishBelieves.trim()) {
       rejected.push({ claim, reason: "empty_belief" });
       continue;
@@ -69,7 +74,7 @@ export function checkClaims(
       // Fields are listed one by one so that nothing extra the model sent is carried along.
       pointId: claim.pointId,
       verdict: claim.verdict,
-      quote: claim.quote,
+      quote: asSaid(claim.quote, said.text),
       fishBelieves,
       utteranceId: said.id,
       speakerId: said.speakerId,
@@ -79,6 +84,12 @@ export function checkClaims(
     });
   }
   return { accepted: [...byPoint.values()], rejected };
+}
+
+/** The words are the same by now; a comma or capital the model dropped comes back from the child's sentence. */
+function asSaid(quote: string, text: string): string {
+  const span = text.includes(quote) ? null : quoteSpan(quote, text);
+  return span ? text.slice(span.start, span.end) : quote;
 }
 
 /** What the goldfish believes now: the last accepted claim for each point. */

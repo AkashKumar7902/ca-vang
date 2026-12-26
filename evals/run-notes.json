@@ -8,5 +8,15 @@
   "2026-12-25T183247-listen-live-heldout.json": { "group": "earlier", "note": "the prompt that shipped until any wrong idea about the lesson was written down" },
   "2026-12-25T202137-listen-live-heldout.json": { "group": "earlier", "note": "the prompt that shipped until any wrong idea about the lesson was written down" },
   "2026-12-25T210546-listen-live.json": { "group": "earlier", "note": "the prompt that shipped until any wrong idea about the lesson was written down" },
-  "2026-12-25T210624-listen-live-heldout.json": { "group": "earlier", "note": "the prompt that shipped until any wrong idea about the lesson was written down" }
+  "2026-12-25T210624-listen-live-heldout.json": { "group": "earlier", "note": "the prompt that shipped until any wrong idea about the lesson was written down" },
+  "2026-12-26T045934-listen-live.json": { "group": "earlier", "note": "the prompt that shipped until the listener had to name what is wrong before it marks" },
+  "2026-12-26T050032-listen-live.json": { "group": "earlier", "note": "the prompt that shipped until the listener had to name what is wrong before it marks" },
+  "2026-12-26T050037-listen-live-heldout.json": { "group": "earlier", "note": "the prompt that shipped until the listener had to name what is wrong before it marks" },
+  "2026-12-26T050253-listen-live-heldout.json": { "group": "earlier", "note": "the prompt that shipped until the listener had to name what is wrong before it marks" },
+  "2026-12-26T050500-listen-live-heldout.json": { "group": "earlier", "note": "the prompt that shipped until the listener had to name what is wrong before it marks" },
+  "2026-12-26T053155-listen-live.json": { "group": "reverted", "note": "a wording about which key idea a sentence belongs to, tried and not used: the goldfish quoted the child less exactly" },
+  "2026-12-26T053408-listen-live-heldout.json": { "group": "reverted", "note": "a wording about which key idea a sentence belongs to, tried and not used: the goldfish quoted the child less exactly" },
+  "2026-12-26T053603-listen-live.json": { "group": "reverted", "note": "a wording about which key idea a sentence belongs to, tried and not used: the goldfish quoted the child less exactly" },
+  "2026-12-26T053820-listen-live-heldout.json": { "group": "reverted", "note": "a wording about which key idea a sentence belongs to, tried and not used: the goldfish quoted the child less exactly" },
+  "2026-12-26T054031-listen-live-heldout.json": { "group": "reverted", "note": "a wording about which key idea a sentence belongs to, tried and not used: the goldfish quoted the child less exactly" }
 }

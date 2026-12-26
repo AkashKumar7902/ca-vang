@@ -6,7 +6,8 @@
 // way still passes.
 // What the goldfish SAYS is never the model's: reply.ts writes it.
 import type { Lang, Lesson } from "../types";
-import { normalize, words } from "./text";
+import { ownView } from "./own-view";
+import { normalize, quoteSpan, words } from "./text";
 
 /**
  * Words that carry no lesson content. When in doubt a word is NOT here, so the
@@ -135,8 +136,31 @@ export function notebookLine(claim: { quote: string; fishBelieves: string }, les
   const line = plainBelief(claim.fishBelieves);
   const added = ADDED[lang].test(belief) && !ADDED[lang].test(flat(sentence)) && !UNSURE[lang].test(flat(sentence));
   const unsaid = unsaidWords(line, lang, said);
-  if (added || unsaid.length > 0) return ownWordsLine(unsaid.length > 1 ? claim.quote : partMeant(claim.quote, line, lang));
+  if (added || unsaid.length > 0) {
+    const own = ownView(sentence, lang);
+    // "My brother says leaves breathe in oxygen but I think it's ...": what the brother says is not the child's line.
+    const quote = own && (quoteSpan(claim.quote, sentence)?.end ?? 0) > sentence.normalize("NFC").length - own.length ? own : claim.quote;
+    return (own && inTheirWords(lang === "vi" ? southern(line) : line, lang, sentence)) || ownWordsLine(unsaid.length > 1 ? quote : partMeant(quote, line, lang));
+  }
   return lang === "vi" ? southern(line) : line;
+}
+
+/**
+ * "But I think it's carbon dioxide" does not name the leaves; the model's line does, and may be
+ * kept with the child's own word in place of its own: "leaves TAKE in" is "leaves BREATHE in" when
+ * that is what was said, with the same words on both sides. Null when that does not make it all theirs.
+ */
+function inTheirWords(line: string, lang: Lang, sentence: string): string | null {
+  const plain = ADDED[lang].test(` ${normalize(sentence)} `) ? line : line.replace(/,? (?:not|instead of|chứ (?:không|hông|hổng)(?: phải)?) [^,.;]*(?=[.]?$)/iu, "");
+  const [word, ...more] = unsaidWords(plain, lang, [{ text: sentence }]);
+  if (more.length > 0) return null;
+  const all = words(plain);
+  const at = all.indexOf(word);
+  const heard = words(sentence);
+  const theirs = word && heard.find((_, i) => i > 0 && at > 0 && heard[i - 1] === all[at - 1] && heard[i + 1] !== undefined && heard[i + 1] === all[at + 1]);
+  if (word && !theirs) return null;
+  const said = word && theirs ? plain.replace(new RegExp(`(?<![\\p{L}\\p{M}])${word}(?![\\p{L}\\p{M}])`, "iu"), theirs) : plain;
+  return ADDED[lang].test(` ${normalize(said)} `) && !ADDED[lang].test(` ${normalize(sentence)} `) ? null : said;
 }
 
 /** Where one thing said ends and the next begins; the joining word opens the next. */

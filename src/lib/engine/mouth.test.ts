@@ -113,6 +113,17 @@ describe("notebookLine", () => {
     expect(note(water, [lake, "nó bay hơi đó"], lake, "Nắng làm nước ở hồ bay hơi.")).toBe("Nắng làm nước ở hồ bay hơi.");
   });
 
+  it("names the thing in the child's own words when their view only says 'it'", () => {
+    const co2 = "My brother says leaves breathe in oxygen from the air but I think it's carbon dioxide";
+    for (const quote of ["I think it's carbon dioxide", "leaves breathe in oxygen from the air but I think it's carbon dioxide"])
+      for (const belief of ["I believe leaves take in carbon dioxide from the air.", "I think leaves take in carbon dioxide from the air, not oxygen."])
+        expect(note(plants, [co2], quote, belief)).toBe("Leaves breathe in carbon dioxide from the air.");
+    // No word of theirs stands there: their own view as they said it, and never the brother's.
+    expect(note(plants, [co2], "leaves breathe in oxygen from the air but I think it's carbon dioxide", "Leaves take carbon dioxide through holes.")).toBe("It's carbon dioxide.");
+    const plane = "cô nói mưa từ trong mây rớt xuống mà mình thấy là máy bay xịt nước đó";
+    expect(note(water, [plane], "mình thấy là máy bay xịt nước đó", "Mưa là do máy bay phun nước xuống.")).toBe("Mưa là do máy bay xịt nước xuống.");
+  });
+
   it("writes the child's words when the note holds an earlier belief up as wrong", () => {
     const up = "the water goes up the stem to the leaves";
     const heard = ["plants get their food by eating dirt", up];

@@ -7,6 +7,7 @@ import { closerIdea } from "../engine/filing";
 import { ownView } from "../engine/own-view";
 import { repeats } from "../engine/repeats";
 import { fishReply, takenBack } from "../engine/reply";
+import { onlyTakesBack } from "../engine/takeback";
 import type { Claim, KeyPoint, ListenCounts, ListenRequest, ListenResponse, ProposedClaim, RejectedClaim, RouteError } from "../types";
 import { callModel } from "./call";
 import { MODEL_CONFIG, type ModelConfig } from "./config";
@@ -17,8 +18,8 @@ const verdict = z.enum(["taught_right", "taught_wrong"]);
 const quote = z.string();
 const fish_believes = z.string();
 const AuditOutput = z.object({ claims: z.array(z.object({ point_id, verdict, quote, fish_believes })) });
-// The live model does not think first, so it marks the words after it has written them down.
-const liveClaims = z.array(z.object({ point_id, quote, fish_believes, verdict }));
+// The live model does not think first, so it marks the words after it has written them down and said what is wrong with them.
+const liveClaims = z.array(z.object({ point_id, quote, fish_believes, clash: z.string(), verdict }));
 const LiveOutput = z.object({
   // Having to sort each sentence before writing it down is what makes a small model without
   // thinking keep the odd ones and leave the questions out.
@@ -26,7 +27,7 @@ const LiveOutput = z.object({
 });
 const claimsIn = (output: z.infer<typeof LiveOutput>) => output.heard.flatMap((h) => h.claims);
 
-const fromModel = (list: z.infer<typeof liveClaims>): ProposedClaim[] =>
+const fromModel = (list: Omit<z.infer<typeof liveClaims>[number], "clash">[]): ProposedClaim[] =>
   list.map((c) => ({
     pointId: c.point_id,
     verdict: c.verdict === "taught_right" ? "right" : "wrong",
@@ -117,11 +118,11 @@ export async function listen(
   }
   // The goldfish believes anything it is told about the lesson. So a new sentence that says
   // something about it, by the model's own sorting, and left no line is read once more with time
-  // to think. Not one that only says again what is held: there silence is right.
+  // to think. Not one that only says again what is held, or only takes it back: there silence is right.
   const silent = res.output.heard
     .filter((h) => h.kind === "states" && h.about.trim() !== "" && !accepted.some((c) => c.utteranceId === h.id))
     .flatMap((h) => utterances.filter((u) => u.id === h.id && unheard.has(u.id)))
-    .filter((u) => !req.believed.some((b) => b.said !== undefined && repeats(u.text, b.said, lesson.lang)));
+    .filter((u) => !onlyTakesBack(u.text, lesson.lang) && !req.believed.some((b) => b.said !== undefined && repeats(u.text, b.said, lesson.lang)));
   let late: Claim[] = [];
   if (silent.length > 0 && (await mayReadAgain())) {
     const again = await read(lesson.keyPoints, "listen-again");

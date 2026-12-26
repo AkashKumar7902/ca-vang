@@ -66,6 +66,7 @@ export type RejectReason =
   | "quote_not_found" // quote is not a span of any utterance
   | "quote_too_short" // fewer than 2 words
   | "heard_before" // live only: the quote is from a sentence an earlier call already read, not from a new one
+  | "takes_back" // the child only took something back ("I was wrong"): that teaches nothing new
   | "empty_belief"
   | "unsure_belief"; // the belief says the goldfish does not know, or asks: nothing was taught
 

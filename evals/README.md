@@ -55,14 +55,18 @@ Does the goldfish write down whatever a child claims about the lesson, however c
 
 `evals/mistakes/tuning.json` holds 73 sentences on two lessons: 42 wrong ideas, 15 right ones in odd words, 16 that must earn nothing. Results go to `evals/mistakes/runs`. **This set was in use while the prompt was being changed, so its result is not a fair test.** It says that these sentences work, not how a new one will do. One label was widened after a run: "a plant is like a baby, it just drinks milk from the ground" may be filed under food or under water.
 
-| 26 Dec 2026 | Before the change | After it |
-|---|---|---|
-| Tuning set, live | 116 of 146 (2 runs) | 219 of 219 (3 runs) |
-| Tuning set, re-read | 71 of 73 (file not kept) | 73 of 73 |
-| First set, live | 83 and 82 of 84 | 82 and 84 of 84 |
-| Held-out set, live | 92, 90 and 91 of 96 | 92, 96 and 91 of 96 |
-| First set, re-read | 84 of 84 | 84 of 84 |
-| Held-out set, re-read | 96 of 96 | 96 of 96 |
+| 26 Dec 2026 | Before the change | After it | As it stands: the listener names what is wrong before it marks |
+|---|---|---|---|
+| Tuning set, live | 116 of 146 (2 runs) | 219 of 219 (3 runs) | 219 of 219 (3 runs) |
+| Tuning set, re-read | 71 of 73 (file not kept) | 73 of 73 | its prompt did not change; not run again |
+| Held-out mistakes, live | not run | **67 of 72** | 71 and 70 of 72, after its misses were read |
+| Held-out mistakes, re-read | not run | **70 of 72** | its prompt did not change; not run again |
+| First set, live | 83 and 82 of 84 | 82 and 84 of 84 | 83 and 84 of 84 |
+| Held-out set, live | 92, 90 and 91 of 96 | 92, 96 and 91 of 96 | 91, 90 and 92 of 96 |
+| First set, re-read | 84 of 84 | 84 of 84 | its prompt did not change; not run again |
+| Held-out set, re-read | 96 of 96 | 96 of 96 | its prompt did not change; not run again |
+
+The held-out mistakes are 72 sentences written by an agent that had seen neither the prompt nor the tuning set: [mistakes/README.md](mistakes/README.md). The figures in bold are the only fair test of the two; the last column was measured after a rule was changed because of them.
 
 The first set and the held-out set were also run on wordings tried in between, and those runs were read before the wording was settled. Their files are not kept. So the held-out set is no longer untouched by the live prompt.
 
