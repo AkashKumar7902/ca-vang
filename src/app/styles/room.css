@@ -348,6 +348,9 @@
   color: var(--chalk-dim);
   font-size: 14px;
 }
+.cv-list__real {
+  text-align: center;
+}
 .cv-list__check b {
   color: var(--chalk);
 }
@@ -547,6 +550,8 @@
 .cv-one .cv-paper__head dl,
 .cv-one .cv-paper__grade-line,
 .cv-one .cv-paper__box-label,
+.cv-one .cv-paper__crossed,
+.cv-one .cv-paper__crossed h3,
 .cv-one .cv-paper__note {
   font-size: clamp(14px, 1.25vw, 30px);
 }

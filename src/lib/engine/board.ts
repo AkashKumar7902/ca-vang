@@ -1,5 +1,6 @@
 // The teacher's view of a class. Everything is counted here, from the reports.
-import type { ClassBoard, Lesson, Mark, SessionReport } from "../types";
+import { tt } from "../i18n/teacher-strings";
+import type { ClassBoard, Lang, Lesson, Mark, QuizRow, SessionReport } from "../types";
 import { isHeard } from "./class-reports";
 import { normalize } from "./text";
 
@@ -55,23 +56,33 @@ export function neverMentioned(students: Rows, pointId: string): string[] {
   return students.filter((s) => !s.inClass && !taught.has(nameKey(s.name))).map((s) => s.name);
 }
 
-/** Students who said the same wrong thing are put together, biggest group first. */
-function wrongQuotesFor(pointId: string, reports: SessionReport[]) {
-  const groups = new Map<string, { quote: string; studentName: string }[]>();
-  for (const r of reports) {
-    const row = r.quiz.rows.find((x) => x.pointId === pointId);
-    if (row?.mark !== "wrong" || !row.quote) continue;
+type WrongQuote = ClassBoard["perPoint"][number]["wrongQuotes"][number];
+
+/** Students who said the same wrong thing are put together, biggest group first. The session just taught comes before all. */
+function wrongQuotesFor(pointId: string, reports: SessionReport[], just: ReadonlySet<QuizRow>): WrongQuote[] {
+  const groups = new Map<string, WrongQuote[]>();
+  const said = reports.flatMap((r) => r.quiz.rows.filter((x) => x.pointId === pointId).map((row) => ({ r, row })));
+  for (const { r, row } of said.sort((a, b) => Number(just.has(b.row)) - Number(just.has(a.row)))) {
+    if (row.mark !== "wrong" || !row.quote) continue;
     const key = normalize(row.quote);
     const group = groups.get(key) ?? [];
     // The same words from the same name, alone and in class, are listed once.
     if (group.some((g) => nameKey(g.studentName) === nameKey(r.studentName))) continue;
-    groups.set(key, [...group, { quote: row.quote, studentName: r.studentName }]);
+    groups.set(key, [...group, { quote: row.quote, studentName: r.studentName, ...(just.has(row) && { justTaught: true as const }) }]);
   }
-  return [...groups.values()].sort((a, b) => b.length - a.length).flat();
+  const all = [...groups.values()].sort((a, b) => b.length - a.length).flat();
+  return [...all.filter((q) => q.justTaught), ...all.filter((q) => !q.justTaught)];
 }
 
-export function buildBoard(lesson: Lesson, reports: readonly SessionReport[]): ClassBoard {
+/** `justTaught` picks the reports of the session to point out. It changes no count. */
+export function buildBoard(
+  lesson: Lesson,
+  reports: readonly SessionReport[],
+  justTaught: (r: SessionReport) => boolean = () => false,
+): ClassBoard {
   const own = reports.filter((r) => r.lessonId === lesson.id);
+  // Rows, not reports: a pupil's row in class can hold marks of earlier sessions too.
+  const just = new Set(own.filter(justTaught).flatMap((r) => r.quiz.rows.filter((row) => row.mark !== "unknown")));
   const latest = [
     ...latestPerStudent(own.filter((r) => !r.inClass)),
     ...togetherInClass(own.filter((r) => r.inClass)),
@@ -94,6 +105,7 @@ export function buildBoard(lesson: Lesson, reports: readonly SessionReport[]): C
       attempt: r.attempt,
       ...(r.inClass && { inClass: true as const }),
       ...(r.inClass && r.sample && !lesson.sample && { madeUp: true as const }),
+      ...(r.quiz.rows.some((row) => just.has(row)) && { justTaught: true as const }),
     };
   });
 
@@ -104,7 +116,7 @@ export function buildBoard(lesson: Lesson, reports: readonly SessionReport[]): C
       right: count("right"),
       wrong: count("wrong"),
       unknown: neverMentioned(students, point.id).length,
-      wrongQuotes: wrongQuotesFor(point.id, latest),
+      wrongQuotes: wrongQuotesFor(point.id, latest, just),
     };
   });
 
@@ -129,12 +141,13 @@ function csvCell(value: string | number): string {
 /**
  * The BOM makes Excel read Vietnamese as UTF-8. Pupils who taught in class have no total and an
  * empty cell for an idea they were not asked about; a column says who they are when there are any.
+ * The two counts are headed as the goldfish's, in the reader's language: they are not the child's mark.
  */
-export function boardToCsv(board: ClassBoard): string {
+export function boardToCsv(board: ClassBoard, lang: Lang): string {
   const points = board.lesson.keyPoints;
   const mixed = board.students.some((s) => s.inClass);
   const table: (string | number)[][] = [
-    ["name", ...(mixed ? ["taught"] : []), "right", "total", ...points.map((p) => p.label)],
+    ["name", ...(mixed ? ["taught"] : []), tt(lang, "bd.csv.right"), tt(lang, "bd.csv.total"), ...points.map((p) => p.label)],
     ...board.students.map((s) => [
       s.name,
       ...(mixed ? [s.inClass ? "in class" : "alone"] : []),

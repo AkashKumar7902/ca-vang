@@ -116,6 +116,24 @@ test("sentences a quiz has marked are counted, so the board can show them withou
   expect(again.getSnapshot().state.examined).toBe(0);
 });
 
+test("a line crossed out before the quiz is kept through a reload, and goes when the teacher takes it off the board", async () => {
+  const { core, calls, deps } = classroom(twoPoints);
+  core.tap("seat-1");
+  core.say("nước bay hơi", "typed");
+  const { id } = core.getSnapshot().state.session.utterances[0];
+  await calls[0].answer(heard([{ ...claim("right"), utteranceId: id }]));
+  const quiz = core.startQuiz();
+  await calls[1].answer(heard());
+  expect(await quiz).toMatchObject({ right: 0, wrong: 0, unknown: 2 });
+  const again = new OneScreenCore(twoPoints, deps);
+  again.begin(core.save());
+  const crossed = () => again.getSnapshot().state.session.crossedOut;
+  expect(crossed()).toEqual([{ pointId: "k1", quote: "nước bay hơi", utteranceId: id }]);
+  again.teachAgain();
+  again.removeLine(id);
+  expect(crossed()).toEqual([]);
+});
+
 test("quiz, re-teach list, reload and restart", async () => {
   const { core, calls, deps } = classroom(twoPoints);
   core.tap("seat-1");

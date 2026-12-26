@@ -3,7 +3,7 @@ import { useState, type CSSProperties } from "react";
 import { penStyle } from "@/components/reveal";
 import { BRAND } from "@/lib/brand";
 import { markWord, ownWordsLabel, remark, t } from "@/lib/i18n/strings";
-import type { Lang, Lesson, Mark, OwnWords, QuizResult } from "@/lib/types";
+import type { CrossedOut, Lang, Lesson, Mark, OwnWords, QuizResult } from "@/lib/types";
 
 // The teacher's pen. Letters first (Vietnamese teachers write Đ and S), colour second.
 const GLYPH: Record<Lang, Record<Mark, string>> = {
@@ -24,6 +24,7 @@ export function Paper({
   ownWords,
   showWho,
   because,
+  crossedOut = [],
   note,
   revealed,
 }: {
@@ -36,11 +37,14 @@ export function Paper({
   showWho?: boolean;
   /** In place of "Because you said:", when the reader is not the one who taught. */
   because?: string;
+  /** Notebook lines the reading before the quiz did not keep. */
+  crossedOut?: CrossedOut[];
   note?: string;
   /** The score has been inked. */
   revealed: boolean;
 }) {
   const own = ownWords ? ownWordsLabel(lang, ownWords) : "";
+  const idk = (pointId: string) => t(lesson.lang, crossedOut.some((c) => c.pointId === pointId) ? "quiz.idk.crossed" : "quiz.idk");
   return (
     <article className="cv-paper" style={penStyle(quiz.rows.length)} data-revealed={revealed || undefined}>
       <header className="cv-paper__head">
@@ -86,7 +90,7 @@ export function Paper({
               <p className="cv-q__question">
                 <b>{t(lang, "quiz.q", { i: i + 1 })}</b> {row.question}
               </p>
-              <p className="cv-q__answer cv-hand">{row.answer ?? t(lesson.lang, "quiz.idk")}</p>
+              <p className="cv-q__answer cv-hand">{row.answer ?? idk(row.pointId)}</p>
               <div className="cv-q__marking">
                 <p className="cv-q__why">
                   <strong>{markWord(lang, row.mark)}</strong>
@@ -110,6 +114,18 @@ export function Paper({
           </li>
         ))}
       </ol>
+      {crossedOut.length > 0 && (
+        <section className="cv-paper__crossed">
+          <h3>{t(lang, "quiz.crossed")}</h3>
+          <ul>
+            {crossedOut.map((c) => (
+              <li key={`${c.pointId} ${c.utteranceId}`}>
+                <q lang={lesson.lang}>{c.quote}</q> {t(lang, "quiz.crossed.why")}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {note && <p className="cv-paper__note">{note}</p>}
     </article>
   );

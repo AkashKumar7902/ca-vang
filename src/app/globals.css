@@ -951,6 +951,28 @@ p {
   border-left: 3px solid var(--pen);
   font-size: 14px;
 }
+.cv-paper__crossed {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 2px solid var(--text);
+  font-size: 14px;
+}
+.cv-paper__crossed h3 {
+  font-size: 15px;
+}
+.cv-paper__crossed ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-paper__crossed li + li {
+  margin-top: 6px;
+}
+.cv-paper__crossed q {
+  display: block;
+  font-style: italic;
+  text-decoration: line-through;
+}
 .cv-paper__note {
   margin-top: 14px;
   font-size: 13px;

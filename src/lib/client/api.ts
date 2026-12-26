@@ -100,8 +100,10 @@ export function postReport(report: SessionReport): Promise<{ ok: true } | RouteE
   return call("/api/report", { body: report, timeoutMs: 15_000 }, (b) => b.ok === true);
 }
 
-export function getBoard(id: string, key: string): Promise<{ ok: true; board: ClassBoard } | RouteError> {
-  return call(`/api/board/${encodeURIComponent(id)}?key=${encodeURIComponent(key)}`, { timeoutMs: 15_000 }, (b) =>
+/** `session`: the class session the board should point out. */
+export function getBoard(id: string, key: string, session?: string): Promise<{ ok: true; board: ClassBoard } | RouteError> {
+  const taught = session ? `&session=${encodeURIComponent(session)}` : "";
+  return call(`/api/board/${encodeURIComponent(id)}?key=${encodeURIComponent(key)}${taught}`, { timeoutMs: 15_000 }, (b) =>
     b.ok === true && isFields(b.board),
   );
 }
@@ -110,7 +112,7 @@ export function getBoard(id: string, key: string): Promise<{ ok: true; board: Cl
 export function postClassSession(lessonId: string, body: ClassSessionRequest): Promise<ClassSessionResponse | RouteError> {
   // Longer than the route's own deadline, so that its answer is the one that arrives.
   return call(`/api/board/${encodeURIComponent(lessonId)}/session`, { body, timeoutMs: 60_000 }, (b) =>
-    b.ok === true && typeof b.pupils === "number",
+    b.ok === true && typeof b.pupils === "number" && typeof b.sentences === "number" && typeof b.wrong === "number",
   );
 }
 

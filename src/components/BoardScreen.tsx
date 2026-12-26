@@ -4,13 +4,14 @@ import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ClassLink } from "@/components/MakeScreen";
 import { TopBar } from "@/components/TopBar";
+import { BRAND } from "@/lib/brand";
 import { getBoard, isRouteError } from "@/lib/client/api";
-import { withClassInTab } from "@/lib/client/room/class-to-board";
+import { lastAdded, withClassInTab } from "@/lib/client/room/class-to-board";
 import { boardToCsv, neverMentioned, pupilCount } from "@/lib/engine/board";
 import { classComments, pupilComment } from "@/lib/engine/comment";
 import { normalize } from "@/lib/engine/text";
 import { markWord, ownWordsLabel, t } from "@/lib/i18n/strings";
-import { tt } from "@/lib/i18n/teacher-strings";
+import { justTaughtLine, tt } from "@/lib/i18n/teacher-strings";
 import { useLang } from "@/lib/i18n/useLang";
 import type { ClassBoard, Lang, Mark } from "@/lib/types";
 
@@ -24,34 +25,43 @@ const GLYPH: Record<Lang, Record<Mark, string>> = {
 };
 
 interface Heard {
+  key: string;
   quote: string;
   names: string[];
+  justTaught: boolean;
 }
 
-/** Pupils who said the same thing stand behind one quote, so three quotes are three different ideas. */
+/**
+ * Pupils who said the same thing stand behind one quote, so three quotes are three different ideas.
+ * The session just taught keeps its own quote, so that its tag is true of every name beside it.
+ */
 function sameWords(quotes: ClassBoard["perPoint"][number]["wrongQuotes"]): Heard[] {
   const groups = new Map<string, Heard>();
-  for (const { quote, studentName } of quotes) {
-    const key = normalize(quote);
+  for (const { quote, studentName, justTaught = false } of quotes) {
+    const key = `${justTaught ? "just" : "before"} ${normalize(quote)}`;
     const group = groups.get(key);
     if (group) group.names.push(studentName);
-    else groups.set(key, { quote, names: [studentName] });
+    else groups.set(key, { key, quote, names: [studentName], justTaught });
   }
   return [...groups.values()];
 }
 
 /** Pupils' own words, in chalk on a piece of board. */
 function Said({ heard }: { heard: Heard[] }) {
+  const [lang] = useLang();
   return (
     <ul>
       {heard.map((h) => (
-        <li key={h.quote}>
-          <q className="cv-hand">{h.quote}</q> <span>{h.names.join(", ")}</span>
+        <li key={h.key}>
+          <q className="cv-hand">{h.quote}</q> <span>{h.names.join(", ")}</span>{" "}
+          {h.justTaught && <b className="cv-bd__just">{tt(lang, "bd.just")}</b>}
         </li>
       ))}
     </ul>
   );
 }
+
+const ideaId = (pointId: string) => `idea-${pointId}`;
 
 function ReteachRow({ board, pointId, place }: { board: ClassBoard; pointId: string; place: number }) {
   const [lang] = useLang();
@@ -59,14 +69,15 @@ function ReteachRow({ board, pointId, place }: { board: ClassBoard; pointId: str
   const count = board.perPoint.find((p) => p.pointId === pointId);
   if (!point || !count) return null;
   const heard = sameWords(count.wrongQuotes);
-  const more = heard.slice(SHOWN_QUOTES);
+  const shown = Math.max(SHOWN_QUOTES, heard.filter((h) => h.justTaught).length); // these come first, and are never folded
+  const more = heard.slice(shown);
   const missed = neverMentioned(board.students, pointId);
   // Shorter than the others where pupils who taught in class were not asked, so that one right
   // answer out of thirty pupils does not look like a whole class. Full length when all taught alone.
   const counted = count.wrong + count.unknown + count.right;
   const share = Math.min(1, counted / pupilCount(board.students));
   return (
-    <li className="cv-bd__point">
+    <li className="cv-bd__point" id={ideaId(pointId)}>
       <div className="cv-bd__what">
         <h3 lang={board.lesson.lang}>
           {place}. {point.text}
@@ -98,7 +109,7 @@ function ReteachRow({ board, pointId, place }: { board: ClassBoard; pointId: str
       {heard.length > 0 && (
         <div className="cv-bd__said">
           <p>{t(lang, "board.said")}</p>
-          <Said heard={heard.slice(0, SHOWN_QUOTES)} />
+          <Said heard={heard.slice(0, shown)} />
           {more.length > 0 && (
             <details>
               <summary>{tt(lang, "bd.more", { n: more.flatMap((h) => h.names).length })}</summary>
@@ -185,6 +196,7 @@ function Grid({ board }: { board: ClassBoard }) {
           <thead>
             <tr>
               <th scope="col">{t(lang, "board.pupil")}</th>
+              <th scope="col">{tt(lang, "bd.paper")}</th>
               {points.map((p) => (
                 <th key={p.id} scope="col" lang={board.lesson.lang}>
                   {p.label}
@@ -198,14 +210,8 @@ function Grid({ board }: { board: ClassBoard }) {
                 <th scope="row">
                   <div className="cv-bd__who">
                     <div>
-                      <span className="cv-bd__name">
-                        {s.name}{" "}
-                        {!s.inClass && (
-                          <b>
-                            {s.right}/{s.total}
-                          </b>
-                        )}
-                      </span>
+                      <span className="cv-bd__name">{s.name}</span>
+                      {s.justTaught && <b className="cv-bd__just">{tt(lang, "bd.just")}</b>}
                       {s.inClass && (
                         <span className="cv-bd__own">
                           {tt(lang, "bd.class")}
@@ -227,6 +233,17 @@ function Grid({ board }: { board: ClassBoard }) {
                     </button>
                   </div>
                 </th>
+                {/* The goldfish's mark, not the child's. A pupil in class taught it only some of the paper, so there is none. */}
+                <td className="cv-bd__paper">
+                  {!s.inClass && (
+                    <>
+                      <span>{BRAND.name}</span>{" "}
+                      <b>
+                        {s.right}/{s.total}
+                      </b>
+                    </>
+                  )}
+                </td>
                 {points.map((p) =>
                   s.inClass && s.marks[p.id] === "unknown" ? (
                     <td key={p.id}>
@@ -250,8 +267,8 @@ function Grid({ board }: { board: ClassBoard }) {
   );
 }
 
-function downloadCsv(board: ClassBoard) {
-  const url = URL.createObjectURL(new Blob([boardToCsv(board)], { type: "text/csv;charset=utf-8" }));
+function downloadCsv(board: ClassBoard, lang: Lang) {
+  const url = URL.createObjectURL(new Blob([boardToCsv(board, lang)], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
   link.download = `${board.lesson.id}.csv`;
@@ -272,6 +289,8 @@ export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: st
   const sampleLine = !taughtInTab
     ? t(lang, "board.sample")
     : tt(lang, students.every((s) => s.inClass) ? "bd.tab.only" : "bd.tab");
+  const just = students.some((s) => s.justTaught) && board.justTaught;
+  const justWrong = board.reteachOrder.find((id) => board.perPoint.some((p) => p.pointId === id && p.wrongQuotes.some((q) => q.justTaught)));
 
   return (
     <main className="cv-bd">
@@ -282,6 +301,7 @@ export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: st
             {t(lang, "board.title")} ·{" "}
             <b>{pupils === 1 ? tt(lang, "bd.count.one") : t(lang, "board.count", { n: pupils })}</b>
           </p>
+          {just && <p>{justWrong ? <a href={`#${ideaId(justWrong)}`}>{justTaughtLine(lang, just)}</a> : justTaughtLine(lang, just)}</p>}
           {lesson.sample && <p className="cv-bd__sample">{sampleLine}</p>}
         </div>
         <div className="cv-mk__buttons">
@@ -292,7 +312,7 @@ export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: st
             {tt(lang, "bd.room")}
           </Link>
           {!empty && (
-            <button type="button" className="cv-btn" onClick={() => downloadCsv(board)}>
+            <button type="button" className="cv-btn" onClick={() => downloadCsv(board, lang)}>
               {t(lang, "board.csv")}
             </button>
           )}
@@ -327,7 +347,9 @@ type Answer = ClassBoard | "missing" | "failed";
 export function BoardScreen() {
   const { id: rawId } = useParams<{ id: string }>();
   const id = decodeURIComponent(rawId);
-  const key = useSearchParams().get("key") ?? "";
+  const query = useSearchParams();
+  const key = query.get("key") ?? "";
+  const fromClass = query.has("taught"); // opened from the class screen (RoomToBoard.tsx)
   const [lang] = useLang();
   const [tries, setTries] = useState(0);
   const [fetched, setFetched] = useState<{ asked: string; answer: Answer } | null>(null);
@@ -335,16 +357,17 @@ export function BoardScreen() {
 
   useEffect(() => {
     let live = true;
-    void getBoard(id, key).then((r) => {
+    const added = fromClass ? lastAdded(id) : null;
+    void getBoard(id, key, added?.session).then((r) => {
       if (!live) return;
       // Only the server's own "not found" may say so; a dropped connection is a different sentence.
-      const answer = !isRouteError(r) ? withClassInTab(r.board) : r.code === "not_found" ? "missing" : "failed";
+      const answer = !isRouteError(r) ? withClassInTab({ ...r.board, justTaught: added?.tally }) : r.code === "not_found" ? "missing" : "failed";
       setFetched({ asked, answer });
     });
     return () => {
       live = false;
     };
-  }, [id, key, asked]);
+  }, [id, key, fromClass, asked]);
 
   const answer = fetched?.asked === asked ? fetched.answer : "loading";
   return (

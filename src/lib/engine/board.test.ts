@@ -102,6 +102,27 @@ describe("pupils who taught in class", () => {
     expect(board.reteachOrder).toEqual(["k3", "k2", "k1"]);
   });
 
+  it("of the session just taught come first and are tagged, and no count changes", () => {
+    const reports = [
+      report("s1", "Gia Minh", ["wrong", "right", "unknown"], 1, 0, "mây là khói"),
+      report("s2", "Ân", ["wrong", "right", "unknown"], 1, 0, "mây là khói"),
+      inClass("old", "Lan", ["unknown", "wrong", "unknown"], 1, "mưa là nước mắt"),
+      inClass("new-1", "Gia Minh", ["wrong", "unknown", "unknown"], 2, "Mây là khói"),
+      inClass("new-2", "Lan", ["wrong", "unknown", "unknown"], 2, "mây là bông gòn"),
+    ];
+    const board = buildBoard(lesson, reports, (r) => r.id.startsWith("new"));
+    expect(board.perPoint[0].wrongQuotes).toEqual([
+      { quote: "Mây là khói", studentName: "Gia Minh", justTaught: true },
+      { quote: "mây là bông gòn", studentName: "Lan", justTaught: true },
+      { quote: "mây là khói", studentName: "Ân" },
+    ]);
+    // Lan's row also holds a sentence of an earlier session, which is not "just taught".
+    expect(board.perPoint[1].wrongQuotes).toEqual([{ quote: "mưa là nước mắt", studentName: "Lan" }]);
+    expect(board.students.map((s) => [s.reportId, s.justTaught ?? false])).toEqual([["s2", false], ["s1", false], ["new-1", true], ["new-2", true]]);
+    const counts = (b: typeof board) => [b.reteachOrder, pupilCount(b.students), b.perPoint.map((p) => [p.right, p.wrong, p.unknown])];
+    expect(counts(board)).toEqual(counts(buildBoard(lesson, reports)));
+  });
+
   it("say so when their names are made up", () => {
     const board = buildBoard(lesson, [{ ...inClass("c1", "Gia Minh", ["right", "unknown", "unknown"]), sample: true }]);
     expect(board.students[0].madeUp).toBe(true);
@@ -113,9 +134,9 @@ describe("boardToCsv", () => {
     const csv = boardToCsv(buildBoard(lesson, [
       report("s1", "Bảo", ["right", "unknown", "unknown"]),
       inClass("c1", "Bảo", ["unknown", "wrong", "unknown"]),
-    ]));
+    ]), "en");
     expect(csv.slice(1).split("\r\n")).toEqual([
-      '"name","taught","right","total","bay hơi","ngưng tụ","mưa"',
+      '"name","taught","Cá Vàng\'s paper: right","Cá Vàng\'s paper: total","bay hơi","ngưng tụ","mưa"',
       '"Bảo","alone","1","3","right","unknown","unknown"',
       '"Bảo","in class","0","","","wrong",""',
       "",
@@ -126,10 +147,10 @@ describe("boardToCsv", () => {
     const csv = boardToCsv(buildBoard(lesson, [
       report("1", "Lê, \"Tí\"", ["right", "wrong", "unknown"]),
       report("2", "=1+1", ["unknown", "unknown", "unknown"]),
-    ]));
+    ]), "vi");
     expect(csv.charCodeAt(0)).toBe(0xfeff);
     expect(csv.slice(1).split("\r\n")).toEqual([
-      '"name","right","total","bay hơi","ngưng tụ","mưa"',
+      '"name","Bài của Cá Vàng: số câu đúng","Bài của Cá Vàng: tổng số câu","bay hơi","ngưng tụ","mưa"',
       `"'=1+1","0","3","unknown","unknown","unknown"`,
       '"Lê, ""Tí""","1","3","right","wrong","unknown"',
       "",
@@ -138,7 +159,7 @@ describe("boardToCsv", () => {
 
   it("keeps a name in one cell for a program that also splits at a semicolon or a tab", () => {
     const none = ["unknown", "unknown", "unknown"] as const;
-    const csv = boardToCsv(buildBoard(lesson, [report("1", "x;=1+1", [...none]), report("2", "y\t=1+1", [...none])]));
+    const csv = boardToCsv(buildBoard(lesson, [report("1", "x;=1+1", [...none]), report("2", "y\t=1+1", [...none])]), "vi");
     expect(csv).toContain('\r\n"x;=1+1",');
     expect(csv).toContain('\r\n"y\t=1+1",');
   });

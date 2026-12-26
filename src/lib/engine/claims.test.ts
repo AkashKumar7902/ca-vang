@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { addClaims, beliefs, checkClaims, replaceClaims } from "./claims";
 import { lesson, propose, say, session } from "./fixtures";
+import { runQuiz } from "./quiz";
 
 const said = [say("u1", "Nước ở sông, bốc hơi lên.", "Lan"), say("u2", "Rồi nó thành mây", "Minh")];
 const check = (...p: ReturnType<typeof propose>[]) => checkClaims(lesson, said, p, "live", 99);
@@ -72,5 +73,36 @@ describe("beliefs and addClaims", () => {
     expect([...beliefs(audited)].map(([id, c]) => [id, c.verdict])).toEqual([["k2", "wrong"]]);
     expect(beliefs(replaceClaims(live, [])).size).toBe(0);
     expect(live.claims).toHaveLength(2);
+  });
+});
+
+describe("lines crossed out before the quiz", () => {
+  const live = addClaims(session(said), check(propose("k1", "nước ở sông"), propose("k2", "nó thành mây")).accepted);
+  const after = (from: typeof live, ...p: ReturnType<typeof propose>[]) => replaceClaims(from, check(...p).accepted);
+  const lines = (s: typeof live) => s.crossedOut?.map((c) => [c.pointId, c.quote]);
+
+  it("lists what the child saw and the reading did not keep, in the child's words and with no name", () => {
+    const quiz = after(live, propose("k2", "nó thành mây"));
+    expect(quiz.crossedOut).toEqual([{ pointId: "k1", quote: "nước ở sông", utteranceId: "u1" }]);
+    // The mark is what it always was.
+    expect(runQuiz(lesson, quiz).rows[0]).toMatchObject({ mark: "unknown", answer: null, quote: null });
+  });
+
+  it("is empty when every line is kept, cut otherwise, marked otherwise or filed under another idea", () => {
+    expect(lines(after(live, propose("k1", "ở sông bốc hơi"), propose("k2", "rồi nó thành mây", "wrong")))).toEqual([]);
+    expect(lines(after(live, propose("k1", "nước ở sông"), propose("k3", "nó thành mây")))).toEqual([]);
+    expect(lines(after(live, propose("k1", "nước ở sông"), propose("k2", "bốc hơi lên")))).toEqual([]); // same idea, same verdict
+  });
+
+  it("lists a line whose idea is answered the other way from another sentence", () => {
+    expect(lines(after(live, propose("k1", "nước ở sông"), propose("k2", "bốc hơi lên", "wrong")))).toEqual([["k2", "nó thành mây"]]);
+  });
+
+  it("stays for the next paper until the idea is taught again", () => {
+    const first = after(live, propose("k2", "nó thành mây"));
+    expect(lines(after(first, propose("k2", "nó thành mây")))).toEqual([["k1", "nước ở sông"]]);
+    const again = addClaims(first, check(propose("k1", "bốc hơi lên")).accepted);
+    expect(lines(again)).toEqual([]);
+    expect(lines(after(again, propose("k1", "bốc hơi lên"), propose("k2", "nó thành mây")))).toEqual([]);
   });
 });

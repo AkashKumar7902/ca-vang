@@ -1,7 +1,7 @@
 // A session at the front of the class, added to the lesson's class board. Of what the browser
 // sends only the sentences and who said them are used: marks come from this route's own re-read.
 // Relative imports, as in the token route: vitest does not know the "@/" alias.
-import { classReports, emptied } from "../../../../../lib/engine/class-reports";
+import { classReports, emptied, sessionTally } from "../../../../../lib/engine/class-reports";
 import { hasKey, noKey, routeError } from "../../../../../lib/model/call";
 import { listen } from "../../../../../lib/model/listen";
 import { keepAlive, within } from "../../../../../lib/server/background";
@@ -86,6 +86,6 @@ function storeSession(request: Request, params: Promise<{ id: string }>): Promis
     const writes = [...reports, ...emptied(lesson, session, stored, reports)];
     const kept = await Promise.all(writes.map((r) => store.addReport(r, MAX_REPORTS)));
     if (kept.includes(false)) return reply(routeError("too_long", `This lesson already has ${MAX_REPORTS} reports.`));
-    return reply({ ok: true, pupils: reports.length });
+    return reply({ ok: true, ...sessionTally(heard) });
   });
 }

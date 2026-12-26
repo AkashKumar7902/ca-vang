@@ -97,6 +97,7 @@ export function RoomOneResult({
             // A number, not the names: with few speakers, a list of them would point at whoever was wrong.
             taughtBy={rt(lang, "one.taughtBy", { n: taughtIds(session).size })}
             showWho
+            crossedOut={session.crossedOut}
             note={room.auditFailed ? t(lang, "quiz.audit.failed") : undefined}
             revealed={revealed}
           />

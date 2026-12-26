@@ -97,6 +97,15 @@ export interface Session {
   replies: { afterUtteranceId: string; reply: FishReply }[];
   attempt: number; // 1 for the first try, +1 each time the child teaches again after a quiz
   startedAt: number;
+  /** Lines the child saw in the notebook that the reading before the quiz did not keep (engine/claims.ts). */
+  crossedOut?: CrossedOut[];
+}
+
+/** No speaker here: in a room the paper names nobody for such a line. */
+export interface CrossedOut {
+  pointId: string;
+  quote: string;
+  utteranceId: string;
 }
 
 export type Mark = "right" | "wrong" | "unknown";
@@ -166,6 +175,8 @@ export interface ClassBoard {
     inClass?: true;
     /** A name from the made-up class, on a real lesson's board. */
     madeUp?: true;
+    /** Holds a mark from the session just taught. */
+    justTaught?: true;
   }[];
   /** Pupils, not rows: a name with two rows counts once for each mark. */
   perPoint: {
@@ -174,11 +185,20 @@ export interface ClassBoard {
     wrong: number;
     /** Pupils who taught alone and never mentioned it, neither then nor in class. */
     unknown: number;
-    /** Wrong beliefs heard for this point, most common first: the students' own words. */
-    wrongQuotes: { quote: string; studentName: string }[];
+    /** Wrong beliefs heard for this point: the session just taught, then most common first. The students' own words. */
+    wrongQuotes: { quote: string; studentName: string; justTaught?: true }[];
   }[];
   /** Key point ids, the one most worth re-teaching first. */
   reteachOrder: string[];
+  /** Set by the browser that has just added a session. */
+  justTaught?: SessionTally;
+}
+
+/** What one session adds to a board: only the sentences the goldfish holds an idea from. */
+export interface SessionTally {
+  pupils: number;
+  sentences: number;
+  wrong: number;
 }
 
 /** One remembered key point in the goldfish's long-term bowl. */
@@ -273,10 +293,9 @@ export interface ClassSessionRequest {
   madeUpNames: boolean;
 }
 
-export interface ClassSessionResponse {
+/** Counts what is now on the board from this session. */
+export interface ClassSessionResponse extends SessionTally {
   ok: true;
-  /** Pupils now on the board from this session. */
-  pupils: number;
 }
 
 export interface MakeLessonRequest {

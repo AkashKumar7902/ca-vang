@@ -76,6 +76,7 @@ const vi = {
   "list.title": "Danh sách lớp",
   "list.names": "Dùng tên",
   "list.numbers": "Dùng số thứ tự",
+  "list.real": "Lớp thật? Dùng số thứ tự là đủ, không cần tên.",
   "list.paste": "Dán hoặc gõ tên, mỗi dòng một bạn",
   "list.sample": "Điền lớp mẫu (tên không có thật)",
   "list.short": "Họ tên dài được rút gọn cho vừa màn hình.",
@@ -83,7 +84,7 @@ const vi = {
   "list.size.line": "Màn hình hiện các số từ 1 đến {n}, không có tên bạn nào.",
   "list.count": "{n} bạn trong danh sách",
   "list.max": "Tối đa {max} bạn. Các tên phía sau chưa được thêm.",
-  "list.private": "Danh sách nằm trong trình duyệt này. Sau bài kiểm tra, nếu thầy cô bấm “Ghi vào bảng lớp” thì tên các bạn đã dạy mới được gửi đi.",
+  "list.private": "Danh sách nằm trong trình duyệt này. Sau bài kiểm tra, nếu thầy cô bấm “Ghi vào bảng lớp”, tên hoặc số thứ tự và câu nói của mọi bạn đã lên tiếng sẽ được gửi lên máy chủ. Máy chủ chỉ giữ lại những bạn có câu dạy được Cá Vàng.",
   "list.private.sample": "Danh sách chỉ nằm trong trình duyệt này, không gửi lên máy chủ.",
 
   "one.number": "Số {n}",
@@ -119,7 +120,7 @@ const vi = {
   "again.paper": "Xem lại bài kiểm tra",
 
   "tb.add": "Ghi vào bảng lớp",
-  "tb.what": "Tên và câu nói của các bạn đã dạy sẽ được gửi lên bảng lớp của bài này.",
+  "tb.what": "Tên hoặc số thứ tự và câu nói của mọi bạn đã lên tiếng sẽ được gửi lên máy chủ. Máy chủ chỉ giữ lại những bạn có câu dạy được Cá Vàng.",
   "tb.replaces": "Lần ghi trước của buổi này sẽ được thay.",
   "tb.sending": "Đang đọc lại cả buổi rồi ghi…",
   "tb.saved": `Đã ghi {n} bạn có dạy được ${N} ít nhất một ý.`,
@@ -207,6 +208,7 @@ const en: Record<RoomStringKey, string> = {
   "list.title": "Class list",
   "list.names": "Use names",
   "list.numbers": "Use roll numbers",
+  "list.real": "A real class? Roll numbers are enough; no names needed.",
   "list.paste": "Paste or type names, one per line",
   "list.sample": "Fill in the sample class (made-up names)",
   "list.short": "Long names are shortened to fit the screen.",
@@ -214,7 +216,7 @@ const en: Record<RoomStringKey, string> = {
   "list.size.line": "The screen shows the numbers 1 to {n} and no pupil's name.",
   "list.count": "Pupils on the list: {n}",
   "list.max": "At most {max} pupils. The names after that were not added.",
-  "list.private": "The list stays in this browser. Only if you press “Add to the class board” after the quiz are the names of the pupils who taught sent.",
+  "list.private": "The list stays in this browser. If you press “Add to the class board” after the quiz, the name or roll number and the sentences of every pupil who had a turn are sent. The server keeps only the pupils whose sentence taught the goldfish something.",
   "list.private.sample": "The list stays in this browser. It is not sent to the server.",
 
   "one.number": "Number {n}",
@@ -250,7 +252,7 @@ const en: Record<RoomStringKey, string> = {
   "again.paper": "Back to the paper",
 
   "tb.add": "Add to the class board",
-  "tb.what": "The names and sentences of the pupils who taught will be sent to this lesson's class board.",
+  "tb.what": "The name or roll number and the sentences of every pupil who had a turn will be sent. The server keeps only the pupils whose sentence taught the goldfish something.",
   "tb.replaces": "What was added from this session before will be replaced.",
   "tb.sending": "Re-reading the whole session, then adding it…",
   "tb.saved": `Added {n}: the pupils who taught ${N} at least one idea.`,

@@ -38,8 +38,8 @@ const send = async (change: object = {}, id = lesson.id) => {
   const res = await POST(request, { params: Promise.resolve({ id }) });
   return { status: res.status, body: await res.json() };
 };
-const board = async (): Promise<ClassBoard> => {
-  const res = await GET(new Request(`http://x.test/api/board/${lesson.id}?key=secret`), { params: Promise.resolve({ id: lesson.id }) });
+const board = async (more = ""): Promise<ClassBoard> => {
+  const res = await GET(new Request(`http://x.test/api/board/${lesson.id}?key=secret${more}`), { params: Promise.resolve({ id: lesson.id }) });
   return (await res.json()).board;
 };
 
@@ -58,7 +58,7 @@ afterEach(() => {
 });
 
 it("stores one report for each pupil the goldfish learnt from, and the board shows them", async () => {
-  expect(await send()).toEqual({ status: 200, body: { ok: true, pupils: 2 } });
+  expect(await send()).toEqual({ status: 200, body: { ok: true, pupils: 2, sentences: 2, wrong: 1 } });
   expect(callModel).toHaveBeenCalledTimes(1);
   const { students, perPoint } = await board();
   expect(students.map((s) => [s.name, s.inClass, s.right])).toEqual([["Bảo", true, 0], ["Lan", true, 1]]);
@@ -83,7 +83,7 @@ it.each([
 it("ignores claims and marks sent by the browser", async () => {
   finds();
   const claims = [{ pointId: "k1", verdict: "right", quote: "nước ở sông bốc hơi", speakerId: "seat-4" }];
-  expect((await send({ claims, quiz: { right: 3 } })).body).toEqual({ ok: true, pupils: 0 });
+  expect((await send({ claims, quiz: { right: 3 } })).body).toEqual({ ok: true, pupils: 0, sentences: 0, wrong: 0 });
   expect(await store.listReports(lesson.id)).toEqual([]);
 });
 
@@ -97,6 +97,16 @@ it("replaces a session saved again, also for a pupil who is no longer in it", as
   expect(JSON.stringify(await store.listReports(lesson.id))).not.toMatch(/khói|Bảo/);
   await send({ session: "session-0002", sentences: [{ ...good.sentences[0], name: "Mai" }] });
   expect((await board()).students.map((s) => s.name)).toEqual(["Lan", "Mai"]);
+});
+
+it("points out the session asked for, and no other", async () => {
+  await send();
+  await send({ session: "session-0002", sentences: [{ ...good.sentences[1], name: "Mai" }, good.sentences[0]] });
+  const tagged = async (more?: string) => (await board(more)).students.filter((s) => s.justTaught).map((s) => s.name);
+  expect(await tagged("&session=session-0002")).toEqual(["Lan", "Mai"]);
+  expect((await board("&session=session-0002")).perPoint[1].wrongQuotes[0]).toEqual({ quote: "mây là khói", studentName: "Mai", justTaught: true });
+  expect(await tagged()).toEqual([]);
+  expect(await tagged("&session=")).toEqual([]);
 });
 
 it("takes a session as large as the re-read before the quiz, and nothing larger", async () => {

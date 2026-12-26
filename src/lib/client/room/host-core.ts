@@ -184,7 +184,7 @@ export class HostCore extends Store<HostSnapshot> {
   removeLine(utteranceId: string): void {
     if (this.phase !== "teaching") return;
     const saved = this.teach.save();
-    const { utterances, claims } = saved.session;
+    const { utterances, claims, crossedOut } = saved.session;
     // A long sentence is kept in parts, "x", "x.2", "x.3" (TeachCore.add): all of them go.
     const whole = utteranceId.split(".")[0];
     const stays = (id: string) => id.split(".")[0] !== whole;
@@ -199,6 +199,7 @@ export class HostCore extends Store<HostSnapshot> {
         ...saved.session,
         utterances: kept,
         claims: claims.filter((c) => stays(c.utteranceId)),
+        crossedOut: crossedOut?.filter((c) => stays(c.utteranceId)),
         replies: [], // they quote the board and count ideas, so an old one may now be untrue or repeat the removed words
       },
     });

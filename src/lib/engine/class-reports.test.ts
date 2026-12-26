@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import type { Claim } from "../types";
 import { addClaims, checkClaims } from "./claims";
-import { classReports, emptied, isHeard } from "./class-reports";
+import { classReports, emptied, isHeard, isOfSession, sessionTally } from "./class-reports";
 import { lesson, propose, session } from "./fixtures";
 
 const NAMES: Record<string, string> = { "seat-1": "Lan", "seat-2": "Bảo", "seat-3": "Chi" };
@@ -30,6 +30,13 @@ it("gives each kept claim to the pupil whose sentence it quotes, and nobody else
   // No seat number, and no words of another pupil, in anyone's report.
   expect(JSON.stringify(reports)).not.toContain("#");
   expect(JSON.stringify(reports[0])).not.toContain("khói");
+});
+
+it("counts what a session adds: pupils and sentences the goldfish holds an idea from", () => {
+  const claims = heard(["k1", "nước ở sông bốc hơi"], ["k2", "mây là khói", "wrong"], ["k3", "là khói bay lên", "wrong"]);
+  expect(sessionTally({ claims })).toEqual({ pupils: 2, sentences: 2, wrong: 1 }); // one sentence, two ideas
+  expect(sessionTally({ claims: [] })).toEqual({ pupils: 0, sentences: 0, wrong: 0 });
+  expect([isOfSession(split(claims)[0], "abc"), isOfSession(split(claims)[0], "ab")]).toEqual([true, false]);
 });
 
 it("empties what an earlier save left for a pupil who is not in the new one", () => {

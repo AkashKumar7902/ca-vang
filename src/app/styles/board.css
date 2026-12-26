@@ -34,6 +34,20 @@
 .cv-bd h2 {
   font-size: 20px;
 }
+/* the session just taught */
+.cv-bd__just {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cv-bd__point {
+  scroll-margin-top: 12px;
+}
 
 /* what to re-teach */
 .cv-bd__first {
@@ -186,9 +200,15 @@
   font-weight: 500;
 }
 .cv-bd__name {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
+  display: block;
+}
+.cv-bd__paper {
+  line-height: 20px;
+}
+.cv-bd__paper span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
 }
 .cv-bd__own {
   display: block;

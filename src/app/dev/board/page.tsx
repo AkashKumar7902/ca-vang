@@ -1,9 +1,10 @@
+import { notFound } from "next/navigation";
 import { BoardView } from "@/components/BoardScreen";
 import { buildBoard } from "@/lib/engine/board";
 import { SAMPLE_LESSONS } from "@/lib/samples/lessons";
 import type { Mark, SessionReport } from "@/lib/types";
 
-// Development sheet: the class board filled with a made-up class, so the screen
+// Development sheet, "not found" in a production build: the class board filled with a made-up class, so the screen
 // can be judged by eye. Not linked from the product.
 const lesson = SAMPLE_LESSONS[0];
 const NAMES =
@@ -54,6 +55,7 @@ const reports: SessionReport[] = NAMES.map((name, i) => {
 });
 
 export default function BoardSheet() {
+  if (process.env.NODE_ENV === "production") notFound();
   return (
     <>
       <p className="cv-loading">Development page: made-up data, no real pupils.</p>

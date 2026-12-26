@@ -1,4 +1,4 @@
-import type { Lang, RouteError } from "@/lib/types";
+import type { Lang, RouteError, SessionTally } from "@/lib/types";
 
 // Words only the two teacher screens use (/make and /board), and the pupil comments
 // the board copies (engine/comment.ts). Same rules as
@@ -78,6 +78,10 @@ const vi = {
   "bd.class.nobody": "Chưa em nào dạy ý này",
   "bd.class.allright": "Ý nào cũng đã có em dạy đúng, chưa có câu nào sai.",
   "bd.madeup": "tên mẫu, không có thật",
+  "bd.just": "vừa dạy",
+  "bd.paper": "Bài của Cá Vàng",
+  "bd.csv.right": "Bài của Cá Vàng: số câu đúng",
+  "bd.csv.total": "Bài của Cá Vàng: tổng số câu",
   "bd.tab": "Lớp mẫu (bịa) + buổi vừa dạy (chỉ lưu trong tab này)",
   "bd.tab.only": "Buổi vừa dạy (chỉ lưu trong tab này)",
 
@@ -172,6 +176,10 @@ const en: Record<TeacherKey, string> = {
   "bd.class.nobody": "Nobody has taught this idea yet",
   "bd.class.allright": "Every idea has been taught right, and none taught wrong.",
   "bd.madeup": "made-up name",
+  "bd.just": "just taught",
+  "bd.paper": "Cá Vàng's paper",
+  "bd.csv.right": "Cá Vàng's paper: right",
+  "bd.csv.total": "Cá Vàng's paper: total",
   "bd.tab": "Sample class (made-up) + the session just taught (kept in this tab only)",
   "bd.tab.only": "The session just taught (kept in this tab only)",
 
@@ -196,6 +204,14 @@ export function tt(lang: Lang, key: TeacherKey, vars?: Record<string, string | n
   let s: string = TABLE[lang][key];
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
   return s;
+}
+
+/** The line under the board's heading, for the session just added to it. */
+export function justTaughtLine(lang: Lang, { pupils, sentences, wrong }: SessionTally): string {
+  if (lang === "vi") return `Buổi vừa dạy: ${pupils} bạn, ${sentences} câu, ${wrong ? `${wrong} câu sai` : "không câu nào sai"}`;
+  const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const marked = !wrong ? "none wrong" : sentences === 1 ? "and it was wrong" : `${wrong} of them wrong`;
+  return `Just taught: ${count(pupils, "pupil")}, ${count(sentences, "sentence")}, ${marked}`;
 }
 
 /** Making a lesson never answers "not_found"; if it ever does, it is a plain failure. */

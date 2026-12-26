@@ -54,6 +54,7 @@ export function RoomClassSetup({ lesson, choosePath, onStart }: { lesson: Lesson
               </button>
             ))}
           </div>
+          <p className="cv-list__real">{rt(lang, "list.real")}</p>
           {kind === "names" ? (
             <>
               <label htmlFor="cv-list-names">{rt(lang, "list.paste")}</label>

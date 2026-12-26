@@ -6,7 +6,7 @@ import { Bowl, type PebbleTone } from "@/components/Bowl";
 import type { NotebookLine } from "@/components/Notebook";
 import { Bubble, ChalkLine, MicButton } from "@/components/TeachScreen";
 import type { AgoraStatus, AgoraTransport } from "@/lib/client/room/agora";
-import { reteach, type Pupil } from "@/lib/client/room/class-list";
+import { reteach, taughtIds, type Pupil } from "@/lib/client/room/class-list";
 import type { RoomTransport } from "@/lib/client/room/transport";
 import { reaction } from "@/lib/client/reaction";
 import type { Speech } from "@/lib/client/speech";
@@ -385,12 +385,12 @@ export function classPaper(lang: Lang, quiz: QuizResult, nameOf: (row: QuizRow) 
 /** One device per pupil: the same paper on the teacher's screen and on every pupil's. */
 export function roomPaper(lang: Lang, state: RoomState, quiz: QuizResult): { quiz: QuizResult; taughtBy: string } {
   const teacher = state.members.find((m) => m.role === "teacher");
-  const pupils = new Set(state.session.utterances.map((u) => u.speakerId));
-  if (teacher) pupils.delete(teacher.id);
+  const pupils = taughtIds(state.session);
+  const teacherTaught = teacher !== undefined && pupils.delete(teacher.id);
   return {
     quiz: classPaper(lang, quiz, (row) => row.speakerName ?? "", teacher?.id),
     // A number, not the names: with few speakers, a list of them would point at whoever was wrong.
-    taughtBy: pupils.size === 0 && teacher ? teacher.name : rt(lang, "one.taughtBy", { n: pupils.size }),
+    taughtBy: pupils.size === 0 && teacherTaught ? teacher.name : rt(lang, "one.taughtBy", { n: pupils.size }),
   };
 }
 

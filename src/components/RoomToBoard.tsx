@@ -64,7 +64,8 @@ export function RoomToBoard({
           <b>{saving.pupils > 0 ? rt(lang, "tb.saved", { n: saving.pupils }) : rt(lang, "tb.saved.none")}</b>{" "}
           <small>{rt(lang, "tb.names")}</small>
         </p>
-        <Link href={board} className="cv-btn">
+        {/* Only a board opened from here points out this session. */}
+        <Link href={`${board}&taught=1`} className="cv-btn">
           {rt(lang, "tb.open")}
         </Link>
       </div>
