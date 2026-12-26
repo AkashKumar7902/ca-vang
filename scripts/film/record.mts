@@ -1,5 +1,5 @@
-// Records the film's three sections by driving the running product in headless Chrome.
-//   npx tsx scripts/film/record.mts [solo board class] [--base http://localhost:3457] [--tries 3]
+// Records the film's two sections by driving the running product in headless Chrome.
+//   npx tsx scripts/film/record.mts [solo class] [--base http://localhost:3457] [--tries 3]
 //                                   [--build] [--address https://…]
 // No names = all. --build then assembles the film (build.mts), with the address for the end card.
 //
@@ -24,7 +24,7 @@ const base = (take("--base", 1) ?? "http://localhost:3457").replace(/\/$/, "");
 const tries = Number(take("--tries", 1) ?? 3);
 const address = take("--address", 1);
 const build = take("--build", 0) !== undefined;
-const ALL: SectionId[] = ["solo", "board", "class"];
+const ALL: SectionId[] = ["solo", "class"];
 const unknown = args.filter((a) => !(ALL as string[]).includes(a));
 if (unknown.length) throw new Error(`section? ${unknown.join(" ")}; one of: ${ALL.join(" ")}`);
 const wanted = args.length ? ALL.filter((s) => args.includes(s)) : ALL;
@@ -431,7 +431,7 @@ async function solo(shot: Take) {
   await sleep(1900);
   await teach(shot, "s2", 2);
   await quiet(page);
-  await sleep(950); // the caption at the answer needs its time before the cut
+  await sleep(1100); // the caption at the answer needs its time before the cut
   shot.mark("s2.end");
   await teach(shot, "s3", 3);
   await quiet(page);
@@ -507,30 +507,14 @@ async function solo(shot: Take) {
   await sleep(200);
 }
 
-async function board(shot: Take) {
-  const { page } = shot;
-  await page.goto(`${base}/board/NUOC-1001?key=sample`);
-  await page.waitForSelector(".cv-bd");
-  await settle(page);
-  shot.expect((await page.innerText(".cv-bd__sample")) === "Sample class: made-up pupils", "the label of the sample class is not on the board");
-  shot.expect((await page.innerText(".cv-bd__head")).includes("34"), "the caption says a class of 34");
-  const second = ".cv-bd__first ol > li:nth-child(2)";
-  const idea = (await page.innerText(second)).replace(/\s+/g, " ");
-  shot.seen["second idea"] = idea;
-  shot.expect(/\d+ taught it wrong/.test(idea) && (await page.locator(`${second} q`).count()) > 0, `no wrong sentences beside the second idea: ${idea}`);
-  await clean(page);
-  await shot.roll();
-  await sleep(3700);
-  shot.mark("idea.moving");
-  await frame(page, { show: [second], scale: 1.14 });
-  shot.mark("idea.there");
-  await sleep(4700);
-  shot.mark("board.end");
-  await sleep(200);
-}
+/** What the sample board says it holds once a session has been added to it (src/lib/i18n/teacher-strings.ts, "bd.tab"). */
+const TAB_ONLY = "Sample class (made-up) + the session just taught (kept in this tab only)";
 
 async function wholeClass(shot: Take) {
   const { page } = shot;
+  // The development server builds a page at its first visit; nobody should wait for that in the film.
+  await page.goto(`${base}/board/NUOC-1001?key=sample`);
+  await page.waitForSelector(".cv-bd");
   await page.goto(`${base}/room/NUOC-1001?key=sample&mode=one`);
   await page.waitForSelector(".cv-list");
   await sleep(1000);
@@ -575,6 +559,52 @@ async function wholeClass(shot: Take) {
   shot.mark("q2.there");
   await sleep(3000);
   shot.mark("class.end");
+  await toBoard(shot, "Bảo Anh", SAY.s2);
+}
+
+/** The teacher's tap on the result, then the board it opens: it must carry this session. */
+async function toBoard(shot: Take, name: string, sentence: string) {
+  const { page } = shot;
+  const link = ".cv-quiz__side .cv-toboard a";
+  shot.expect((await page.innerText(link)).trim() === "See it on the sample board", "the result has no way to the sample board");
+  await frame(page, { show: [".cv-quiz__side .cv-actions", ".cv-quiz__side .cv-toboard"], scale: 1.5, x: 0.9 });
+  await press(page, link, () => shot.mark("board.pressed"));
+  await page.waitForSelector(".cv-bd__first");
+  shot.mark("board.there");
+  const label = (await page.innerText(".cv-bd__sample")).trim();
+  shot.seen["the board's label"] = label;
+  shot.expect(label === TAB_ONLY, `the board does not say that it holds the session: ${label}`);
+  const head = (await page.innerText(".cv-bd__head p")).trim();
+  shot.seen["the board's head"] = head;
+  shot.expect(/\b34 pupils\b/.test(head), `the caption says 34 pupils: ${head}`);
+  // The idea that has this pupil's sentence, among the quotes that are open to see.
+  const ideas = await page.$$eval(".cv-bd__first ol > li", (all) =>
+    all.map((li) => ({
+      text: (li as HTMLElement).innerText.replace(/\s+/g, " "),
+      said: [...li.querySelectorAll(".cv-bd__said > ul > li")].map((s) => ({
+        quote: s.querySelector("q")!.textContent!,
+        names: s.querySelector("span")!.textContent!.split(", "),
+      })),
+    })),
+  );
+  const at = ideas.findIndex((i) => i.said.some((s) => plain(sentence).includes(plain(s.quote).trim()) && s.names.includes(name)));
+  shot.expect(at >= 0, `the board does not show ${name} with the words "${sentence}"`);
+  shot.seen["the idea about clouds"] = ideas[at].text;
+  shot.expect(/tạo thành mây/.test(ideas[at].text) && /\d+ taught it wrong/.test(ideas[at].text), `not the idea about clouds, or no count: ${ideas[at].text}`);
+  await clean(page);
+  await sleep(700);
+  await frame(page, { show: [".cv-bd__head > div:first-child"], scale: 1.5, x: 0.06, y: 0.1 });
+  shot.mark("label.there");
+  await sleep(2300);
+  const idea = `.cv-bd__first ol > li:nth-child(${at + 1})`;
+  shot.mark("idea.moving");
+  await frame(page, { show: [idea], scale: 1.14 });
+  shot.mark("idea.there");
+  await sleep(2100); // the idea and its count, then the sentences and the names
+  await frame(page, { show: [`${idea} .cv-bd__said`], scale: 2 });
+  shot.mark("said.there");
+  await sleep(2750);
+  shot.mark("board.end");
   await sleep(200);
 }
 
@@ -591,7 +621,6 @@ const browser = await chromium.launch({
 });
 const SECTIONS: Record<SectionId, [lang: "vi" | "en", run: (shot: Take) => Promise<void>]> = {
   solo: ["vi", solo],
-  board: ["en", board],
   class: ["en", wholeClass],
 };
 let failed = false;

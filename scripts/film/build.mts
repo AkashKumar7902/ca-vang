@@ -4,14 +4,13 @@
 // Nothing is sped up, slowed down or enlarged: every picture of the film is a picture of the take,
 // shown at the time it was taken. Captions, the word "Cut" and the sound hang on the take's own log.
 // Optional, laid in when they exist: <voice>/narration.(m4a|wav|mp3) over the whole film, and
-// <voice>/take.(mp4|webm|mov) before the class board (docs/FILM.md, "If the builder sends a voice take").
+// <voice>/take.(mp4|webm|mov) before the class (docs/FILM.md, "If the builder sends a voice take").
 import { chromium, type Page } from "playwright-core";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  BOARD,
   CLASS,
   END_CARD,
   FPS,
@@ -66,7 +65,7 @@ const seconds = (file: string) => Number((JSON.parse(probe(file, "format=duratio
 // ---------- what there is ----------
 
 const takes = Object.fromEntries(
-  (["solo", "board", "class"] as SectionId[]).map((s) => {
+  (["solo", "class"] as SectionId[]).map((s) => {
     const file = `${film}/takes/${s}/marks.json`;
     if (!existsSync(file)) throw new Error(`no good take of "${s}": record it first (scripts/film/record.mts ${s})`);
     return [s, JSON.parse(readFileSync(file, "utf8")) as Marks];
@@ -175,7 +174,6 @@ if (voiceTake) {
   captions.push({ shot: VOICE.id, text: VOICE.caption, from: pictures.length, to: Infinity });
   pictures.push(...files.map((f) => `${work}/voice/${f}`));
 }
-BOARD.forEach(addShot);
 (voiceTake ? VOICE.class : CLASS).forEach(addShot);
 hold(END_CARD.id, pictures.at(-1)!, END_CARD.seconds, "end");
 
@@ -405,15 +403,33 @@ if (main) {
     return Object.entries(calls).map(([k, n]) => `${n} ${k}`).join(", ") || "none";
   };
   const thrown = (list: Try[]) => list.filter((t) => !t.ok).map((t) => `- Thrown away, ${t.at}, ${t.section}, after ${t.step}: ${t.why}`).join("\n") || "- None thrown away.";
-  const attempts = (["solo", "board", "class"] as SectionId[]).map((s) => {
+  const attempts = ["solo", "class", "board"].map((s) => {
     const of = recut.filter((t) => t.section === s);
-    return `| ${s} | ${of.length} | ${of.filter((t) => !t.ok).length} | ${of.filter((t) => t.ok).length - 1} | ${takes[s].recordedAt} |`;
+    const used = takes[s as SectionId]?.recordedAt; // "board" was a section of its own until the class reached the board
+    const good = of.filter((t) => t.ok).length;
+    return `| ${s} | ${of.length} | ${of.length - good} | ${good - (used ? 1 : 0)} | ${used ?? "none: the board is now the end of the class take"} |`;
   });
+  /** With the first caption of its shot; the two drawn cards have none. */
+  const startOf = (id: string) => (captionRows.find((c) => c.shot === id) ?? shotRows.find((s) => s.id === id)!).from;
   writeFileSync(
     `${film}/README.md`,
     `# The demo film
 
 Written by \`scripts/film/build.mts\`; do not edit by hand. The plan and the words are in \`docs/FILM.md\`.
+
+## Adding the builder's voice
+
+1. Watch the film with the sound off, and read each paragraph of the narration in \`docs/FILM.md\` aloud when its first caption appears. The true times are at the end of "Shots" below.
+2. Record it as one audio file that starts when the film starts, and save it as \`film/voice/narration.m4a\` (or .wav or .mp3).
+3. Run the rebuild command (it records nothing and calls no model):
+
+\`\`\`
+nice -n 15 npx tsx scripts/film/build.mts${address ? ` --address ${address}` : ""}
+\`\`\`
+
+The build lowers the product's sounds under the voice. Nothing else changes.${address ? "" : " When the public address is known, add `--address https://ADDRESS` to the command."}
+
+## The film
 
 - Film: \`film/ca-vang-film.mp4\`, ${clock(total)} (${total.toFixed(1)} s), 1920x1080, ${FPS} frames a second, H.264, one AAC stream
 - Recorded on the running product on ${takenOn}; built on ${day(new Date().toISOString())}
@@ -423,7 +439,7 @@ Written by \`scripts/film/build.mts\`; do not edit by hand. The plan and the wor
 
 ## Commands
 
-Everything again: records three sections (${["solo", "board", "class"].map((s) => `${s} ${Math.round(takes[s as SectionId].duration)} s`).join(", ")}), tries each up to three times, then builds. Five to eight minutes when every first try is good, and about ${count((["solo", "class"] as SectionId[]).map((s) => ({ modelCalls: takes[s].modelCalls }) as unknown as Try))} calls to the model:
+Everything again: records two sections (${["solo", "class"].map((s) => `${s} ${Math.round(takes[s as SectionId].duration)} s`).join(", ")}), tries each up to three times, then builds. Five to eight minutes when every first try is good, and about ${count((["solo", "class"] as SectionId[]).map((s) => ({ modelCalls: takes[s].modelCalls }) as unknown as Try))} calls to the model:
 
 \`\`\`
 nice -n 15 npx tsx scripts/film/record.mts --build --address https://ADDRESS
@@ -435,9 +451,9 @@ Only a caption, the address or the voice has changed: builds from the last good 
 nice -n 15 npx tsx scripts/film/build.mts --address https://ADDRESS
 \`\`\`
 
-Needs the product on http://localhost:3457 (or \`--base\`) for the first, Chrome and ffmpeg for both. \`record.mts solo\` (or \`board\`, \`class\`) records one section. A new good take replaces the old one; a bad one is deleted, counted below, and the old one stays.
+Needs the product on http://localhost:3457 (or \`--base\`) for the first, Chrome and ffmpeg for both. \`record.mts solo\` (or \`class\`) records one section. A new good take replaces the old one; a bad one is deleted, counted below, and the old one stays.
 
-Optional, laid in when the file is there: \`film/voice/narration.m4a\` (or .wav, .mp3) from 0:00, with the product's sounds lowered under it; \`film/voice/take.mp4\` (or .webm, .mov), up to ${VOICE.maxSeconds} seconds, before the class board.
+Optional, laid in when the file is there: \`film/voice/narration.m4a\` (or .wav, .mp3) from 0:00, with the product's sounds lowered under it; \`film/voice/take.mp4\` (or .webm, .mov), up to ${VOICE.maxSeconds} seconds, before the class.
 
 ## Shots
 
@@ -449,9 +465,9 @@ ${shotRows.map((s) => `| ${s.id} | ${clock(s.from)} | ${s.seconds.toFixed(1)} s 
 |---|---|---|
 ${captionRows.map((c) => `| ${clock(c.from)} | ${c.seconds.toFixed(1)} s | ${c.text} |`).join("\n")}
 
-For the narration, each paragraph starts at the true time of its shot:
+For the narration, each paragraph starts with the first caption of its shot:
 
-${NARRATION.map(([id, words]) => `- ${clock(shotRows.find((s) => s.id === id)?.from ?? shotRows.find((s) => s.id.startsWith(id))!.from)} “${words}”`).join("\n")}
+${NARRATION.map(([id, words]) => `- ${clock(startOf(id))} “${words}”`).join("\n")}
 
 ## Every attempt
 
