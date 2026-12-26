@@ -187,8 +187,75 @@ const BACHDANG: Lesson = {
   ],
 };
 
+const WATER: Lesson = {
+  id: "WATER-1004",
+  title: "The water cycle",
+  lang: "en",
+  grade: "Science in English, Grade 4",
+  sample: true,
+  createdAt: 1766620800000,
+  sourceText:
+    "Water in rivers, lakes and the sea is always turning into water vapour, a gas we cannot see. This is called evaporation. Heat from the sun makes it happen, so it is faster on a hot day. The vapour rises into the sky. High up the air is cold, and there the vapour turns back into tiny drops of water. A cloud is made of a huge number of these tiny drops. Inside the cloud the drops join together and grow. When they are too heavy to stay up, they fall as rain. Some of the rain runs into streams and rivers and back to the sea, and some soaks into the ground. Then it all begins again. Water goes up, makes clouds and falls as rain, round and round without stopping, and that is why we call it the water cycle. The Earth keeps the same water all the time. It is not lost, and rain does not add any new water. It only moves from place to place and changes from one form to another.",
+  keyPoints: [
+    {
+      id: "k1",
+      label: "evaporation",
+      text: "The sun warms the water in rivers, lakes and the sea, and it rises into the air as water vapour; the hotter the day, the faster it goes.",
+      question: "How does water from rivers and the sea get up into the sky?",
+      askTonight: "When wet clothes dry in the sun, where does the water go?",
+      sourceQuote: "Water in rivers, lakes and the sea is always turning into water vapour",
+    },
+    {
+      id: "k2",
+      label: "clouds",
+      text: "High up in the cold air, water vapour turns into tiny drops of water, and clouds are made of these drops.",
+      question: "What are clouds made of?",
+      askTonight: "If you could touch a cloud, what would it feel like?",
+      sourceQuote: "A cloud is made of a huge number of these tiny drops",
+    },
+    {
+      id: "k3",
+      label: "rain",
+      text: "The drops in a cloud join together and grow until they are too heavy to stay up, and then they fall as rain.",
+      question: "Why does it rain?",
+      askTonight: "What happens inside a cloud just before it rains?",
+      sourceQuote: "When they are too heavy to stay up, they fall as rain",
+    },
+    {
+      id: "k4",
+      label: "back to the sea",
+      text: "Rain runs into streams and rivers and back to the sea, and some of it soaks into the ground.",
+      question: "Where does rainwater go after it falls?",
+      askTonight: "After a big rain, where do all the puddles go?",
+      sourceQuote: "Some of the rain runs into streams and rivers and back to the sea, and some soaks into the ground",
+    },
+    {
+      id: "k5",
+      label: "round and round",
+      text: "Water goes up, makes clouds and falls as rain, again and again without ever stopping, and that is why it is called a cycle.",
+      question: "Why do we call it the water cycle?",
+      askTonight: "Once water has gone up and come down again, does it stop there?",
+      sourceQuote: "round and round without stopping, and that is why we call it the water cycle",
+    },
+    {
+      id: "k6",
+      label: "the same water",
+      text: "The Earth keeps the same water: it is not lost and rain adds no new water, it only moves from place to place and changes form.",
+      question: "Does rain give the Earth more water? Does any water get lost?",
+      askTonight: "Could the water in your glass have been rain long ago?",
+      sourceQuote: "It is not lost, and rain does not add any new water",
+    },
+  ],
+};
+
+/** The built-in lessons a list shows. */
 export const SAMPLE_LESSONS: Lesson[] = [NUOC, PLANTS, BACHDANG];
 
+// Built in too, but in no list and without try-out sentences: opened by its code only.
+// The server looks a code up with SAMPLE_LESSONS.find, so `find`, and nothing else, sees these as well.
+const BUILT_IN: Lesson[] = [...SAMPLE_LESSONS, WATER];
+Object.defineProperty(SAMPLE_LESSONS, "find", { value: BUILT_IN.find.bind(BUILT_IN) });
+
 export function sampleLesson(id: string): Lesson | undefined {
-  return SAMPLE_LESSONS.find((l) => l.id === id);
+  return BUILT_IN.find((l) => l.id === id);
 }
