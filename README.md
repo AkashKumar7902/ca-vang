@@ -1,6 +1,6 @@
 # Cá Vàng: the AI is the pupil
 
-**In this classroom, the AI is the pupil.** A child of 9 to 12 teaches today's lesson, out loud or by typing, to a goldfish that knows nothing. The goldfish sits the quiz with only what it was told, and its marked paper quotes the child.
+**In this classroom, the AI is the pupil.** A child of 9 to 12 teaches today's lesson to a goldfish that knows nothing. The goldfish sits the quiz with only what it was told, and its marked paper quotes the child.
 
 ![The goldfish's marked paper: one answer wrong "because you said" clouds are smoke, and two answers "never taught"](pitch/shots/04-paper-rows.png)
 
@@ -26,7 +26,7 @@ Many who went to school in Ho Chi Minh City remember **trả bài đầu giờ**
 
 ## Run it
 
-Node.js 20.9 or later. None of these commands needs a key.
+Node.js 22.12 or later (22 or 24). None of these commands needs a key.
 
     git clone https://github.com/AkashKumar7902/ca-vang && cd ca-vang
     npm install
@@ -43,7 +43,7 @@ Without a key the first screen and the sample class board (`/board/NUOC-1001?key
 | A pupil | Teach by typing or by voice, in Vietnamese or English, then send the goldfish to the quiz. Teach it again and it sits the quiz again. Days later it has forgotten some of the lesson and asks to be taught again. |
 | A parent | Three questions to ask tonight, starting with what the goldfish got wrong or was never taught. One tap on "Send to a parent" passes them on. |
 | A teacher | A lesson from pasted text or a photo of the page, each idea shown beside the sentence it came from for the teacher to check. One board for the class: which idea to teach again, how many pupils taught it wrong, and what they said. **The goldfish gets the mark; the child gets a comment:** one for each pupil to copy, put together by code from the marked paper. |
-| A class | One screen, whole class ("Một máy, cả lớp"): one computer at the front and no pupil devices. The teacher taps the name of the pupil who is speaking, and can take a line off the board before the quiz. The marked paper names who taught each right answer and says "a classmate" for a wrong one. |
+| A class | One screen, whole class ("Một máy, cả lớp"): one computer at the front and no pupil devices. The teacher taps the name of the pupil who is speaking. The marked paper names who taught each right answer and says "a classmate" for a wrong one. Then one tap, "Add to the class board", puts the session on the teacher's board: tomorrow's list to teach again. |
 
 ## Who pays
 
@@ -71,7 +71,7 @@ The model reads; code decides. A lesson has 4 to 7 **key ideas**. When the child
 
 **Could one prompt to a chatbot do this?** The careful reading, yes. We ran the rival a sceptic would name and published the table whatever it said: on written transcripts one careful prompt was as restrained as our re-read (row four). A classroom needs the rest, and that is what is built here: a paper put together by code, only from quotes it has checked word for word; a notebook that grows in front of the child; a goldfish whose lines code writes, so a model that knows the lesson never talks to the child; a board that adds up the class's papers into what to teach again tomorrow; and one computer at the front for a whole class.
 
-How to read the table. All runs are dated 25 Dec 2026 (UTC); the commands, and every run with its misses, are in [evals/README.md](evals/README.md). The transcripts are written, not recorded from children, and a second model wrote the answer key without seeing the first model's output; a teacher's marks are the next test. Only 14 of the 180 key ideas test "taught wrong". On the other 14 transcripts live listening scored 82 and 83 of 84, but one rule was added from that set's own misses, so it is not a clean measure. `npm run verify` shows that a quoted sentence was said, not that it teaches the idea it is filed under. That judgement, and the wording of the notebook sentence, stay with the model, so the child's words are printed beside every right or wrong mark, where a teacher can disagree.
+How to read the table. All runs are dated 25 Dec 2026 (UTC); the commands are in [evals/README.md](evals/README.md), and every run with its misses is in `evals/runs`. The transcripts are written, not recorded from children, and a second model wrote the answer key without seeing the first model's output; a teacher's marks are the next test. Only 14 of the 180 key ideas test "taught wrong". On the other 14 transcripts live listening scored 82 and 83 of 84, but one rule was added from that set's own misses, so it is not a clean measure. `npm run verify` shows that a quoted sentence was said, not that it teaches the idea it is filed under. That judgement, and the wording of the notebook sentence, stay with the model, so the child's words are printed beside every right or wrong mark, where a teacher can disagree.
 
 ## Where it stands
 
@@ -79,12 +79,12 @@ How to read the table. All runs are dated 25 Dec 2026 (UTC); the commands, and e
 |---|---|
 | Teaching by typing in Vietnamese and English; the marked paper traced to the child's words; the parent's three questions; the lesson maker from text or a photo; the class board with its comments and a file to download; the bowl that forgets | Runs today |
 | The 40-second try-out with five ready-made sentences | Runs today. The 40 seconds are our estimate; nobody has timed it. With no model key, or past the day's budget, the screen says so and offers a session recorded with the real model on our own sentences, labelled as recorded. |
-| One screen, whole class | Runs today by typing at the front computer. Speaking into it is written, and no one has tried it. |
-| Teaching by voice | Written, for Chrome and Safari; Firefox has to type. It uses the browser's speech recognition (in Chrome the audio goes to Google; our server receives text only and stores no audio). No person has taught it by voice in this build. How well it hears a ten-year-old is the first thing the pilot measures. |
+| One screen, whole class, and its session on the class board | Runs today by typing at the front computer. On a built-in sample lesson the session shows on the sample board in that tab only, and nothing is stored. Speaking into the computer is written; nobody has done it. |
+| Teaching by voice | Written, for Chrome and Safari; Firefox has to type. It uses the browser's speech recognition (in Chrome the audio goes to Google; our server receives text only and stores no audio). No person has taught it by voice. How well it hears a ten-year-old is the first thing the pilot measures. |
 | A room for online classes where each child has a device | Written and unit-tested with the packages agora-rtc-sdk-ng, agora-rtm and agora-token: voice over Agora RTC, words over Agora Signaling ([docs/AGORA.md](docs/AGORA.md)). It has not run against Agora's servers; without keys it links tabs of one browser and says so on screen. AGORA-STATUS-TO-FILL |
 | The public address | Written to deploy on Vercel ([docs/DEPLOY.md](docs/DEPLOY.md)). DEPLOY-STATUS-TO-FILL |
 | A classroom | No child, teacher, family or classroom has used it. It claims no learning gain: the paper shows what a child could explain. |
-| A teacher overruling a mark; accounts (a class board is protected only by its private link); the plans and their limits; payment; saving a session at the front of the class to the class board | Not built |
+| A teacher overruling a mark; accounts (a board is read only through its private link, but anyone with a lesson's class code can send it a paper under any name); the plans and their limits; payment | Not built |
 
 Every known limit is in [docs/NOTES.md](docs/NOTES.md).
 
@@ -104,7 +104,7 @@ One person built it, with Claude Code as the tool: OWNER-NAME-TO-CONFIRM. The fi
 - **The room for online classes:** the three packages named in the status table above.
 - **Tools used to build, test and present:** Claude Code; Vitest; tsx; ESLint with eslint-config-next; playwright-core driving Google Chrome for the screenshots, the deck's PDF, the thumbnail and the film recording; ffmpeg and ffprobe for cutting the film; the DejaVu Sans font on the film's checking sheet; Node.js and npm; git and GitHub.
 - **Typefaces:** Be Vietnam Pro and Patrick Hand, both under the SIL Open Font License, from Google Fonts. The app serves them itself through next/font; the deck and the thumbnail load them from Google Fonts.
-- **Content:** the sample lessons are our own wording of standard school topics. The sample class of 34 pupils is made up and labelled so in the product. The goldfish, the browser-tab icon and the thumbnail are drawn for this product; the starter's pictures have been removed, and no third-party picture is shown.
+- **Content:** the sample lessons are our own wording of standard school topics. The sample class of 34 pupils is made up and labelled so in the product. The goldfish, the browser-tab icon and the thumbnail are drawn for this product; no third-party picture is shown.
 
 ## Sources
 

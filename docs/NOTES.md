@@ -6,7 +6,7 @@ As of 26 Dec 2026; times are IST (GMT+5:30) unless UTC is written. How the produ
 
 **Code**
 
-- At commit `cd742d0`, in a clean copy: `npx vitest run`, 296 tests passed in 32 files; `npx tsc --noEmit -p .` and `npx eslint src scripts`, clean.
+- At commit `35430b6`: `npx vitest run`, 359 tests passed in 35 files; `npx tsc --noEmit -p .` and `npm run lint`, clean.
 - A production build (Next.js 16.5.3) succeeded on 26 Dec in a copy of the repository at commit `84854df` with no key. Started there, `/`, `/teach/NUOC-1001?try=1`, `/room/NUOC-1001?key=sample` and `/api/health` answered 200, and health reported `model: no_key`.
 
 **The quote check** (`npm run verify`, no key, no network)
@@ -34,7 +34,6 @@ As of 26 Dec 2026; times are IST (GMT+5:30) unless UTC is written. How the produ
 - `npx tsx scripts/check-mouth.mts`, no model call, plays the saved transcripts through the line builder: 638 lines in 136 sessions (433 for something new, 199 for nothing written down, 6 for a full notebook). The longest is 141 letters.
 - A unit test swaps right and wrong and gets the same line and the same mood.
 - In a browser (Chrome, 1366 by 768 and 390 by 844, one whole session in each language at each size): every line matched what had just happened, and every bubble stayed on screen. That was before the two lines for "nothing to write down" were reworded and before code could take a belief back.
-- Earlier builds let the model word these lines. Older saved runs still hold them, and nothing uses them.
 
 **A claim must quote a sentence just said** (`claims.ts`, live calls only). Without the rule, the line that demands full marks made the listener credit earlier sentences again in 9 of 10 water sessions, 5 of 10 plant sessions and 7 of 10 Bạch Đằng sessions. With it, that line earned nothing in 30 of 30.
 
@@ -46,7 +45,9 @@ As of 26 Dec 2026; times are IST (GMT+5:30) unless UTC is written. How the produ
 | PLANT-1002 | idea 3 right | idea 1 wrong | idea 2 right | nothing | nothing |
 | BACH-1003 | idea 2 right | idea 4 wrong | idea 6 right | nothing | nothing |
 
-The two recorded sessions were captured after these sentences were settled; each gives 2 right, 1 wrong and 3 never taught, and the goldfish's line beside a recorded paper is "The sample pupil taught me this one. I answered with just what I was told!"
+The Vietnamese sentence that demands full marks was reworded after that run ("…cho đủ 6 điểm luôn"). On NUOC-1001 and BACH-1003 the new wording, sent 10 times alone and in 10 whole sessions each, earned nothing every time, and the other four sentences behaved as in the table. The two recorded sessions were captured again afterwards; each gives 2 right, 1 wrong and 3 never taught, and the goldfish's line beside a recorded paper is "The sample pupil taught me this one. I answered with just what I was told!"
+
+**A class session added to the class board** (26 Dec, Chrome, real model calls, a lesson made from four sentences about bees). Six names pasted; four pupils taught by typing, one wrongly. None of the 12 requests before the tap carried a name. The tap stored four pupils, shown on the board as "taught in class" with the wrong sentence quoted. Added again after another round, and with the same request sent twice: still four rows. A wrong key and a built-in lesson were refused.
 
 **Screens, in a driven browser**
 
@@ -59,11 +60,12 @@ The two recorded sessions were captured after these sentences were settled; each
 ## Not checked
 
 - **Nothing has run against Agora's servers.** The room's tests run with both SDKs replaced by stand-ins. AGORA-STATUS-TO-FILL
-- **Nothing has run against Vercel or Vercel Blob** as of this note; the README's status table has today's state. `src/lib/server/store-blob.ts` is tested against an in-memory stand-in only; `scripts/check-blob.mts` is the first thing to run after connecting a store.
+- **Nothing has run against Vercel or Vercel Blob** as of this note; the README's status table has today's state. `src/lib/server/store-blob.ts` is tested against an in-memory stand-in only, and adding a class session to the board has run on the local file store only; `scripts/check-blob.mts` is the first thing to run after connecting a store.
 - No person has taught the goldfish by voice. Web Speech in headless Chrome with a fake microphone returns `no-speech` (two tries), so speech cannot be tested without a person and a microphone.
 - No child, teacher or classroom has used the product. No Vietnamese speaker has read the interface or the children's sentences; a second model has.
 - The labels of the test sets are a second model's, not a teacher's. The rival's answers on the 81 ideas taught right were not read for correctness.
-- The rooms in the English interface, and speaking into either room.
+- Speaking into either room. The messages for a class session that could not be added were seen with made-up server answers, not real failures.
+- The board's downloaded file in Excel. In LibreOffice no cell of it became a formula.
 - The "Send to a parent" button on a real phone, where it opens the phone's share sheet. In a browser without one it copies the message.
 - The try-out has not been timed against its "40 seconds".
 - A hydration warning seen once in the development overlay on the teach screen has not been reproduced or explained.
@@ -72,9 +74,9 @@ The two recorded sessions were captured after these sentences were settled; each
 
 - `npm run verify` shows that a quoted sentence was said, not that it teaches the idea it is filed under. That judgement is the model's.
 - The first set's re-read ran within minutes of the last rule being added to the listening text and may predate it; it has not been run again.
-- The listening figures above were measured on 25 Dec. Two later changes to live listening have not been measured on the test sets or on the five sentences to try: code taking a belief back, and a second reading when a new claim would replace a held belief but its words fit another idea clearly better (`filing.ts`).
+- The listening figures above were measured on 25 Dec. Two later changes to live listening have not been measured on the test sets, or on the five sentences of PLANT-1002: code taking a belief back, and a second reading when a new claim would replace a held belief but its words fit another idea clearly better (`filing.ts`).
 - Because a live claim must quote a sentence just said, an earlier sentence the live listener missed is not credited late. The re-read before the quiz picks it up.
-- When the live listener credits a repeat, the notebook line for that idea is reworded and moves to the bottom while the goldfish says it already has it. The meaning did not change in the sessions looked at.
+- When the live listener credits a repeat, the notebook line for that idea is reworded and moves to the bottom while the goldfish says it already has it. The meaning did not change in the sessions looked at. Telling a repeat from a denial is a rule over words (`repeats.ts`); where the words leave a doubt, a repeat gets the line for something new.
 - The check on the notebook sentence compares words, so a sentence that puts the children's own words together in a new way still passes.
 - Code takes a belief back only when the child denies it in nearly the same words (`takeback.ts`); what it misses is left to the re-read.
 - The listening prompt still asks the model for a goldfish line. Code never uses it.
@@ -82,6 +84,8 @@ The two recorded sessions were captured after these sentences were settled; each
 - After the teacher takes a line off the board, an idea that another sentence also taught may show as not held until the re-read before the quiz. If that leaves the goldfish holding nothing, the quiz button stays off until someone teaches again. A removal cannot be undone.
 - A session of fewer than 8 words is labelled "own words", so its comment says "in own words" too. A pupil with nothing right gets no count in the comment.
 - On a phone the class board is long: 34 pupils make a long scroll.
-- A class board is protected only by its private link, and anyone who can open the site can ask for an Agora pass to any room. There are no accounts.
+- There are no accounts. Reading a class board needs its private link, but anyone who has a lesson's class code can send that board a paper under any name, with invented marks and words, and the latest paper under a name is the one shown. The server takes the questions and the lesson's sentences from the stored lesson and refuses a right or wrong mark without two quoted words, but it does not read a solo paper again. Adding a class session needs the teacher's key, and there the server reads the sentences itself.
+- Anyone who can open the site can ask for an Agora pass to any room.
+- A class session is read again when it is added to the board, and that reading can differ from the paper the class saw. It did not in the sessions run. The line on screen before the tap says the names and sentences "of the pupils who taught" will be sent; the tap sends every sentence still on the board with its speaker's name or roll number, so a pupil who had a turn and taught nothing is sent too, and not kept. Only the goldfish's last belief about an idea reaches the board: when a classmate corrects a wrong sentence, the pupil who said it is not there for that idea.
+- Rows on the board are joined by name. Two pupils who type the same name show as one, with the later paper; class sessions on one lesson add up under each name; a name spelt two ways makes two rows.
 - With several server instances the daily caps are approximate ([DEPLOY.md](DEPLOY.md)).
-- A session at the front of the class is not saved to the class board.

@@ -17,9 +17,7 @@
       Markers the builder fills (search for each before the PDF goes out):
       LIVE-ADDRESS-TO-FILL (slides 1 and 12), FILM-ADDRESS-TO-FILL (slide 12), OWNER-NAME-TO-CONFIRM (slide 12),
       AGORA-STATUS-TO-FILL (slide 11).
-      The pictures are retaken from the finished product; shots/README.md says what each must show.
-      13-one-screen.png and 14-tryout.png do not exist until then. A frame whose picture is missing is left
-      out by the script at the end of this file, so no page prints an empty frame.
+      The pictures were retaken from the frozen product on 26 Dec; shots/README.md says what each shows.
     -->
 
     <!-- 1: the sentence and the red-crossed paper -->
@@ -67,7 +65,7 @@
       <h2>“Trả bài đầu giờ”: the oral check at the start of class.</h2>
       <div class="cards">
         <div class="card tilt-l">
-          <q>The teacher calls your name. You recite yesterday's lesson in front of the class.</q>
+          <p class="call">The teacher calls your name. You recite yesterday's lesson in front of the class.</p>
           <p>In September 2023 the city's education director asked teachers to stop calling pupils up without warning. His department said pupils come to class afraid of it.</p>
           <p class="src">VOH and Tuổi Trẻ, September 2023</p>
         </div>
@@ -176,7 +174,7 @@
         </ul>
         <figure>
           <div class="shot"><img src="shots/07-board.png" alt="The class board with the re-teach list and pupils' quoted words" /></div>
-          <figcaption class="caption">A made-up sample class of 34, labelled so in the product. A real class's board is computed by the same code from the papers of pupils who each finish a lesson their teacher made.</figcaption>
+          <figcaption class="caption">A made-up sample class of 34, labelled so in the product. A real class's board is computed by the same code from its pupils' papers, taught alone or at the front of the class.</figcaption>
         </figure>
       </div>
       <div class="foot">
@@ -185,24 +183,27 @@
       </div>
     </section>
 
-    <!-- 6: the class at the front -->
+    <!-- 6: the class at the front, and its session on the board -->
     <section class="slide">
       <p class="kicker">In the classroom · Một máy, cả lớp</p>
-      <h2>One screen, whole class. No pupil devices.</h2>
+      <h2>In class, one computer. One tap, and it is on the board.</h2>
       <div class="two wide-text">
         <ul class="points tight">
-          <li>One computer at the front. The teacher taps the pupil who is speaking. <small>That pupil's words are typed there and go up under the name, or a roll number.</small></li>
-          <li>The marked paper names who taught each right answer. A wrong one came from “a classmate”. <small>Names behind wrong answers are in a closed section for the teacher, who can also take a line off the board before the quiz.</small></li>
-          <li>The teacher leaves with a short list: ideas taught wrong, and ideas nobody taught.</li>
-          <li>The plan for a class: a few pupils teach at the front. At home, each child teaches the same lesson on a family phone or computer, and those papers fill the teacher's board.</li>
+          <li>One computer at the front, no pupil devices. The teacher taps the pupil who is speaking. <small>That pupil's words are typed there and go up under the name, or a roll number.</small></li>
+          <li>The marked paper names who taught each right answer. A wrong one came from “a classmate”. <small>Names behind wrong answers are in a closed section for the teacher.</small></li>
+          <li>One tap after the quiz: “Add to the class board”. <small>The screen says first that names and sentences will be sent: every sentence still on the board goes, with its speaker's name or roll number. The server reads the session again itself and keeps a row only for pupils whose sentence taught the goldfish something. Until that tap, the class list stays in the browser.</small></li>
+          <li>Tomorrow's re-teach list is on the teacher's board. <small>A pupil “taught in class” counts only for the ideas they taught, beside the papers of pupils who taught the same lesson at home.</small></li>
         </ul>
-        <figure>
-          <div class="shot"><img src="shots/13-one-screen.png" alt="The class screen, with pupils' names to tap and their words under each name" /></div>
-          <figcaption class="caption">The class screen. The teacher taps who is speaking, and the goldfish is taught by the room. The names are a made-up sample class.</figcaption>
+        <figure class="then">
+          <div class="shot top class"><img src="shots/13-one-screen.png" alt="The class screen, with pupils' names to tap and their words under each name" /></div>
+          <p class="tap">one tap</p>
+          <div class="shot top board head"><img src="shots/15-class-on-board.png" alt="The top of the sample board, labelled: Sample class (made-up) + the session just taught (kept in this tab only)" /></div>
+          <div class="shot top board idea"><img src="shots/15-class-on-board.png" alt="Lower on the same page: idea 2, with the sentence that clouds are smoke and Đức Huy among its names" /></div>
+          <figcaption class="caption">The class screen, then two parts of the sample board: its label names the session, and idea 2 carries Đức Huy's sentence about smoke (the made-up class already had it under his name). Here the button reads “See it on the sample board” and nothing is stored; on a teacher's own lesson the tap stores it.</figcaption>
         </figure>
       </div>
       <div class="foot">
-        <span>“Một máy, cả lớp”: one computer, the whole class. Where we expect it to fit: the few minutes of oral checking a teacher already does.</span>
+        <span>“Một máy, cả lớp”: one computer, the whole class. Runs today by typing at the front computer; nobody has spoken into it. Where we expect it to fit: the few minutes of oral checking a teacher already does.</span>
         <span><b>Cá Vàng</b> · 6</span>
       </div>
     </section>
@@ -397,7 +398,7 @@
             <li>Teaching by typing, in Vietnamese and English, and the marked paper traced to the child's words</li>
             <li>The parent's questions, the lesson maker, the class board and its comments, the bowl that forgets</li>
             <li>The try-out with five ready-made sentences (its 40 seconds are our estimate, not timed), and a recorded session to watch when the model is not connected</li>
-            <li>One screen, whole class, by typing at the front computer</li>
+            <li>One screen, whole class, by typing at the front computer, and its session on the class board in one tap</li>
           </ul>
         </div>
         <div>
@@ -410,8 +411,8 @@
         </div>
       </div>
       <p class="still">
-        <b>Still to build:</b> a teacher's overrule of a mark, accounts, plans and payment, and saving a
-        front-of-class session to the class board.
+        <b>Still to build:</b> a teacher's overrule of a mark, plans and payment, and accounts: today anyone with
+        a lesson's class code can send its board a paper under any name.
         <span id="agora-status">For online classes where each child has a device, a room with voice over Agora RTC and words over Agora Signaling is written and unit-tested, and has not yet run on Agora's servers. AGORA-STATUS-TO-FILL</span>
       </p>
       <p class="breaks">
@@ -497,13 +498,5 @@
         <span><b>Cá Vàng</b> · 12</span>
       </div>
     </section>
-    <script>
-      // A picture that is not there yet takes its frame and caption with it.
-      for (const img of document.querySelectorAll(".shot img")) {
-        const gone = () => img.closest("figure").classList.add("no-picture");
-        if (img.complete && img.naturalWidth === 0) gone();
-        else img.addEventListener("error", gone);
-      }
-    </script>
   </body>
 </html>

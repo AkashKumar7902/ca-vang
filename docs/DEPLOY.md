@@ -38,6 +38,7 @@ What the app uses, worked out from the code and not measured:
 | A pupil's report is sent (stored even if the list is slow or fails) | 1, plus one list per lesson every 10 minutes on each server instance | 0 or 1 |
 | A lesson is opened by its code | 0 | 0 or 1, up to 2 for a code that does not exist; one address may ask 90 times per 10 minutes on each instance |
 | A read fails with a network error or a 5xx | 0 | 1 more (one retry) |
+| A class session is added to the board, P pupils stored | P, plus 1 for the list of reports | as for opening the board |
 | The class board is opened, N reports | 1; none again on the same instance for 15 seconds | N the first time on an instance, then only new or changed reports |
 | 20 counted calls (listening, lessons, reports) | about 2 | 1 for each other instance that has written since |
 
@@ -49,7 +50,7 @@ Time limits: a new instance waits at most 2.5 seconds for the other instances' c
 
 ## 3. The model key
 
-These lines pass the key from its file, kept outside the repository, to Vercel without showing it. Do not use `--value`: it would leave the key in the shell history.
+These lines pass the key to Vercel without showing it. `scripts/with-key.sh` reads it from `.env.local`, which git ignores; with the key in another file, put `CAVANG_KEYFILE=/path/to/file` in front of both commands. Do not use `--value`: it would leave the key in the shell history.
 
 ```bash
 scripts/with-key.sh sh -c 'test -n "$ANTHROPIC_API_KEY" && echo "key found"'
@@ -67,9 +68,9 @@ Each command asks for the value. A changed setting takes effect with the next de
 | --- | --- |
 | `AGORA_APP_ID`, `AGORA_APP_CERTIFICATE` | The room for online classes links only tabs of one browser. Where to get them: [AGORA.md](AGORA.md) |
 | `CAVANG_CAP_LIVE` | 3000 live readings a day, about US$1.50 |
-| `CAVANG_CAP_AUDIT` | 250 re-reads before the quiz a day, about US$3.75 |
+| `CAVANG_CAP_AUDIT` | 250 re-reads a day, about US$3.75: one before each quiz, one for each class session added to the board |
 | `CAVANG_CAP_LESSON` | 40 lessons made a day, about US$1.20 |
-| `CAVANG_CAP_REPORT` | 150 pupils' reports stored a day. No model cost; it protects the Blob quota |
+| `CAVANG_CAP_REPORT` | 150 pupils' reports stored a day, one for each pupil of a class session too. No model cost; it protects the Blob quota |
 | `CAVANG_STORE` | `blob` when a store is connected, otherwise `memory` |
 
 ```bash
@@ -83,12 +84,11 @@ A cap of `0` switches that kind of call off. The day starts at midnight in Vietn
 ## 5. Deploy
 
 ```bash
-mkdir -p public && cp pitch/ca-vang-deck.pdf public/deck.pdf
 vercel deploy --dry
 vercel deploy --prod
 ```
 
-The first line puts the pitch deck where the site serves it, at `/deck.pdf`; do it again whenever the deck is rebuilt. The second uploads nothing and shows which files would go: `public/deck.pdf` must be among them, `.data/` and any `.env` file must not. The third prints the deployment's address. Give people the project's production domain (`vercel project inspect` or the dashboard), not that long generated address: under Vercel's Standard Protection the generated one asks for a Vercel login.
+The first line uploads nothing and shows which files would go: `public/deck.pdf` (the pitch deck, which the site serves at `/deck.pdf`) must be among them, `.data/` and any `.env` file must not. The second prints the deployment's address. Give people the project's production domain (`vercel project inspect` or the dashboard), not that long generated address: under Vercel's Standard Protection the generated one asks for a Vercel login.
 
 ## 6. Check the live address
 
@@ -105,6 +105,7 @@ curl -s https://YOUR-DOMAIN/api/health
 - [ ] Open the class link in a private window. The lesson is there.
 - [ ] In that window, teach a few sentences and finish the quiz.
 - [ ] Open the class board from the first window. The session is on it.
+- [ ] From the board, teach it with the whole class on one screen: type two sentences, finish the quiz, tap "Add to the class board". The pupils are on the board, marked "taught in class".
 - [ ] Wait ten minutes and open the class link and the board again. Both are still there.
 - [ ] The store itself works. The script below tries it on the real store: two lessons with the same id, two reports at once, a changed report read again, a counter written and listed. It cleans up after itself and costs about fifteen advanced operations. Every line must say `ok`. **(unverified)**
 

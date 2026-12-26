@@ -5,12 +5,12 @@ This page is for the person who sends the entry: the text of the Devpost page, a
 | Devpost field | What goes in it |
 |---|---|
 | Project name | `Cá Vàng: the AI is the pupil` |
-| Elevator pitch (tagline) | The 140-character line under "Tagline". Use the 195-character one only if the field takes 200. |
+| Elevator pitch (tagline) | The 140-character line under "Tagline". Use the 189-character one only if the field takes 200. |
 | Thumbnail | `pitch/thumbnail.png`: 1500 by 1000, the 3:2 Devpost recommends, PNG, under its 5 MB limit. |
 | Project story ("About the project") | Everything between "Start of the About text" and "End of the About text". The field takes Markdown. |
 | Built with | The twelve tags under "Built with". Devpost allows 25. |
 | Try it out links | LIVE-ADDRESS-TO-FILL, then https://github.com/AkashKumar7902/ca-vang |
-| Image gallery | The six pictures under "Pictures", in that order, each with its sentence. |
+| Image gallery | The seven pictures under "Pictures", in that order, each with its sentence. |
 | Video demo link | FILM-ADDRESS-TO-FILL. It must be a public YouTube or Vimeo address. |
 | Pitch deck | Devpost's form has no field for one. The About text says where the deck is. If the organisers' own step takes a file, upload `pitch/ca-vang-deck.pdf`. |
 | The last step | Press Submit. A draft is not a submission. Answer any extra question from the organisers out of the sections below. |
@@ -18,7 +18,7 @@ This page is for the person who sends the entry: the text of the Devpost page, a
 Markers to settle before sending. Search every document for `TO-FILL` and `TO-CONFIRM` and leave none:
 
 - `LIVE-ADDRESS-TO-FILL`, `FILM-ADDRESS-TO-FILL`: the two addresses.
-- `DECK-ADDRESS-TO-FILL`: the live address followed by `/deck.pdf`, once the site is up ([DEPLOY.md](DEPLOY.md), step 5, puts the file there). One line of the About text.
+- `DECK-ADDRESS-TO-FILL`: the live address followed by `/deck.pdf`, once the site is up (the file is `public/deck.pdf`, deployed with the site). One line of the About text.
 - `OWNER-NAME-TO-CONFIRM`: the builder's name as he wants it shown.
 - `AGORA-STATUS-TO-FILL`: one line under "Where it stands". Replace it with what is true on the day.
 - `DEPLOY-STATUS-TO-FILL`: one line, in the README's status table only.
@@ -29,9 +29,9 @@ For a field of 140 characters (136, counted; it contains "AI" and "pupil"):
 
 The AI is the pupil. A child teaches a goldfish that knows nothing; it sits the quiz, and its marked paper quotes the child's own words.
 
-For a field of 200 characters (195):
+For a field of 200 characters (189):
 
-The AI is the pupil. A child teaches today's lesson aloud to a goldfish that knows nothing. It sits the quiz with only that. Its marked paper quotes the child and shows a teacher what went wrong.
+The AI is the pupil. A child teaches today's lesson to a goldfish that knows nothing. It sits the quiz with only that. Its marked paper quotes the child and shows a teacher what went wrong.
 
 In Vietnamese, for a caption: Ở lớp này, AI mới là học trò.
 
@@ -41,7 +41,7 @@ Start of the About text.
 
 **In this classroom, the AI is the pupil.**
 
-A child of 9 to 12 teaches today's lesson, out loud or by typing, to a goldfish that knows nothing. The goldfish sits the quiz with only what it was told. Its marked paper quotes the child: *Wrong, because you said "clouds are smoke."* What nobody taught it, it answers: *"I don't know. Nobody taught me this."* When the paper comes back, the goldfish says: *"But I wrote what you taught me!"* The teacher gets the same for the whole class: which ideas were taught wrong, and in whose words.
+A child of 9 to 12 teaches today's lesson to a goldfish that knows nothing. The goldfish sits the quiz with only what it was told. Its marked paper quotes the child: *Wrong, because you said "clouds are smoke."* What nobody taught it, it answers: *"I don't know. Nobody taught me this."* When the paper comes back, the goldfish says: *"But I wrote what you taught me!"* The teacher gets the same for the whole class: which ideas were taught wrong, and in whose words.
 
 Many who went to school in Ho Chi Minh City remember **trả bài đầu giờ**: the teacher calls your name and you recite yesterday's lesson in front of the class. Here it is turned round. The child is the teacher, and the goldfish's paper gets the red pen. The goldfish failed, not the child. "Não cá vàng", goldfish brain, is the joking Vietnamese name for a forgetful friend, so the pupil is a goldfish.
 
@@ -59,8 +59,8 @@ In September 2023 the city's education director asked teachers to stop calling p
 
 - **A child teaches**, by typing or by voice, in Vietnamese or English. The goldfish writes in its notebook only what it was told, mistakes included. It says the child's own words back and asks for more: *"“clouds are smoke”. That's in my notebook now! And then?"* No model writes a word of what it says while it is taught.
 - **The goldfish sits the quiz** with exactly that. Taught wrong, it answers wrong, and the red pen quotes the child. Never taught, it writes "I don't know", which scores no mark and shows what is still to teach. A line that demands full marks earns nothing. Then the child teaches it again, and it sits the quiz again. A parent gets three questions to ask tonight, starting with what went wrong.
-- **A teacher** makes a lesson from pasted text or a photo of the textbook page, checks each key idea beside the sentence it came from, and gets one board for the class: which idea to teach again, how many pupils taught it wrong, and what exactly they said. **The goldfish gets the mark; the child gets a comment:** beside each pupil is one to copy, put together by code from the marked paper. The plan for a class: a few pupils teach at the front, and at home each child teaches the same lesson on a family phone or computer; those papers fill the board.
-- **One screen, whole class** ("Một máy, cả lớp"). One computer at the front, no pupil devices. The teacher taps the name, or the roll number, of the pupil who is speaking. The marked paper names who taught each right answer and says only "a classmate" for a wrong one. The teacher can take a line off the board before the quiz.
+- **A teacher** makes a lesson from pasted text or a photo of the textbook page, checks each key idea beside the sentence it came from, and gets one board for the class: which idea to teach again, how many pupils taught it wrong, and what exactly they said. **The goldfish gets the mark; the child gets a comment:** beside each pupil is one to copy, put together by code from the marked paper. The plan for a class: a few pupils teach at the front, the others teach the same lesson at home on a family phone or computer, and both fill the one board.
+- **One screen, whole class** ("Một máy, cả lớp"). One computer at the front, no pupil devices. The teacher taps the name, or the roll number, of the pupil who is speaking. The marked paper names who taught each right answer and says only "a classmate" for a wrong one. Then one tap, "Add to the class board", puts the session on the teacher's board: tomorrow's list to teach again, in the pupils' words.
 - **Days later** the goldfish has forgotten some of the lesson and asks to be taught again.
 
 ### Business model
@@ -96,13 +96,13 @@ What stays with the model: which idea a sentence teaches, whether it is right or
 
 ### Where it stands
 
-**Runs today:** typing in Vietnamese and English, the marked paper, the parent's questions, the lesson maker, the class board and its comments, the bowl that forgets, the try-out, and one screen for the whole class by typing at the front computer. When the model is not connected, the screen says so and offers a session recorded with the real model, labelled as recorded.
+**Runs today:** typing in Vietnamese and English, the marked paper, the parent's questions, the lesson maker, the class board and its comments, the bowl that forgets, the try-out, and one screen for the whole class, typed at the front computer and added to the class board in one tap (on the built-in sample lessons the session shows on the sample board in that tab only, and nothing is stored). When the model is not connected, the screen says so and offers a session recorded with the real model, labelled as recorded.
 
 **Not yet:**
 
 - No person has taught it by voice. How well the browser's speech recognition hears a ten-year-old is the first thing the pilot measures.
 - The voice room for online classes, where each child has a device, is written with Agora RTC and Agora Signaling and unit-tested, but has not run on Agora's servers. AGORA-STATUS-TO-FILL
-- Not built: a teacher's overrule of a mark, accounts, plans and payment, and saving a front-of-class session to the class board.
+- Not built: a teacher's overrule of a mark, plans and payment, and accounts. Without accounts, anyone with a lesson's class code can send its board a paper under any name.
 - The measurements used written transcripts, not recordings of children. No child, teacher, family or classroom has used it. Do children learn more with it? "I don't know. Nobody has measured it," says the goldfish, and we do not claim it: the paper shows what a child could explain.
 
 ### What's next
@@ -155,17 +155,18 @@ Add `vercel` only when the public address runs there. Add `agora-rtc` and `agora
 
 1. `pitch/shots/04-paper-rows.png`: Wrong, because you said "clouds are smoke". Never taught: "I don't know."
 2. `pitch/shots/02-teach.png`: It writes down only what the child says, mistakes included, and says the child's words back.
-3. `pitch/shots/07-board.png`: The teacher's morning: what to teach again, in the pupils' own words. (Sample class, made up.)
-4. `pitch/shots/13-one-screen.png`: One screen, whole class. The teacher taps who is speaking.
-5. `pitch/shots/14-tryout.png`: Try it in 40 seconds, no microphone.
-6. Page 10 of the deck, as a picture: About 2 US cents a teach-back. 25,000 ₫ a pupil a month for a school; free for a public class.
+3. `pitch/shots/13-one-screen.png`: In class, one computer. The teacher taps who is speaking, and the room teaches the goldfish. (Made-up names.)
+4. `pitch/shots/15-class-on-board.png`: One tap after the quiz, and that session is on the class board: what to teach again tomorrow, in the pupils' words. (Sample board: a made-up class plus the session just taught.)
+5. `pitch/shots/08-board-grid.png`: The goldfish gets the mark; the child gets a comment to copy. (Sample class, made up.)
+6. `pitch/shots/14-tryout.png`: Try it in 40 seconds, no microphone.
+7. Page 10 of the deck, as a picture: About 2 US cents a teach-back. 25,000 ₫ a pupil a month for a school; free for a public class.
 
-All of `pitch/shots` is retaken from the finished product first ([pitch/shots/README.md](../pitch/shots/README.md) says what each picture must show), and the deck is rebuilt afterwards.
+All were retaken from the frozen product on 26 Dec, and the deck rebuilt from them; [pitch/shots/README.md](../pitch/shots/README.md) says what each shows.
 
 ## Before sending
 
-- The pictures are retaken and the deck rebuilt from them. As they stand, pictures 02, 03 and 04 show an earlier build: a goldfish line and a button the product no longer has. Pictures 13 and 14 do not exist yet, and the deck leaves their two frames out until they do.
-- The repository is public. Today it is private, so its address answers "not found" to a signed-out visitor, and nothing in it can be checked. Before opening it: choose a licence, add a LICENSE file and one line in the README; decide whether `docs/CONTRACT.md` (the working contract of the build), `film/README.md` (the log of the earlier film) and this page stay in it; and know that the first commit's author address becomes public with it.
+- No screen has changed since the pictures were taken on 26 Dec. If one has, retake them and rebuild the deck.
+- The repository is public. Today it is private, so its address answers "not found" to a signed-out visitor, and nothing in it can be checked. Before opening it: choose a licence, add a LICENSE file and one line in the README; decide whether `film/README.md` (the film's build notes) and this page stay in it; and know that the first commit's author address becomes public with it.
 - No `TO-FILL` and no `TO-CONFIRM` is left in this file, in README.md, in the deck or in the other documents.
 - Each link opens in a private window, signed out. The film is public, not unlisted. Play it for ten seconds.
 - Time the try-out once, from the first tap to the marked paper. If it takes longer than 40 seconds, change the number here, in the README, in the deck and on the product's first screen. Then take "our estimate" out of the README's status table and the deck's page 11.
