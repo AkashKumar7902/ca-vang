@@ -1,7 +1,8 @@
-// The product screenshots for the pitch deck, written to pitch/shots/.
-//   npx tsx scripts/look/deck-shots.mts [home teach phone board room make] [--base http://localhost:3457] [--out dir]
+// The product screenshots for the pitch deck, the README and the contest gallery, written to pitch/shots/.
+// What each one must show is in pitch/shots/README.md.
+//   npx tsx scripts/look/deck-shots.mts [home teach phone board room make class tryout] [--base http://localhost:3457] [--out dir]
 // No names = the whole set. Needs a running dev server with the model key.
-// Makes real model calls: about 12 listening calls, 3 quizzes and 1 paid lesson.
+// Makes real model calls: about 18 listening calls, 4 quizzes and 1 paid lesson.
 import { chromium, type Browser, type BrowserContext, type BrowserContextOptions, type Page } from "playwright-core";
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -15,12 +16,15 @@ const base = flag("--base", "http://localhost:3457");
 const out = flag("--out", fileURLToPath(new URL("../../pitch/shots", import.meta.url)));
 mkdirSync(out, { recursive: true });
 
+// The wrong one is last, so that the goldfish's last line quotes it.
 const SAID = [
   "nước ở sông ở biển á trời nắng nóng thì nó bay hơi lên trời",
-  "rồi mây là khói bay lên tụ lại đó",
   "mấy hạt nước trong mây nó to lên nặng quá thì rớt xuống thành mưa",
-  "mưa xong nước chảy ra sông ra biển với ngấm xuống đất nữa",
+  "nước mưa thì chảy ra sông ra biển á còn một ít thì thấm xuống đất",
+  "rồi mây là khói bay lên tụ lại đó",
 ];
+/** Who says them on the class screen: four names of the made-up sample class. */
+const TAPPED = ["Gia Minh", "Bảo Anh", "Khánh Linh", "Đức Huy"];
 const BOOK =
   "Cây xanh tự tạo ra thức ăn cho mình. Quá trình đó gọi là quang hợp và diễn ra chủ yếu ở lá. Lá có màu xanh vì chứa chất diệp lục, chất này hấp thụ năng lượng của ánh sáng mặt trời. Rễ hút nước từ đất, nước theo thân đi lên lá. Lá lấy khí các-bô-níc từ không khí qua những lỗ rất nhỏ gọi là khí khổng. Nhờ năng lượng ánh sáng, cây biến nước và khí các-bô-níc thành đường và khí ô-xi. Cây dùng đường để lớn lên, còn khí ô-xi thoát ra ngoài không khí.";
 
@@ -59,11 +63,40 @@ async function shot(page: Page, file: string) {
   await page.waitForTimeout(400);
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   if (wide > 0) console.log(`WRONG: ${file} page is ${wide}px too wide`);
+  const local = await page.evaluate(() => {
+    const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+      const el = node.parentElement!;
+      const box = el.getBoundingClientRect();
+      const seen = el.checkVisibility({ visibilityProperty: true }) && box.bottom > 0 && box.top < window.innerHeight;
+      if (seen && node.textContent?.includes(window.location.host)) return node.textContent;
+    }
+    return null;
+  });
+  if (local) throw new Error(`${file}: a local address is in the frame: ${local}`);
   await page.screenshot({ path: `${out}/${file}` });
   console.log("saved", file);
 }
 
 const lines = (page: Page) => page.locator(".cv-nb__lines li").count();
+
+const blur = (page: Page) =>
+  page.evaluate(() => {
+    (document.activeElement as HTMLElement | null)?.blur();
+    window.scrollTo(0, 0);
+  });
+
+/** What the screen says, as a reader gets it: for the log, and to compare with the shot list. */
+async function words(page: Page, label: string) {
+  console.log(`--- words on ${label}\n${await page.innerText("body")}\n---`);
+}
+
+/** The paper the four sentences must earn: 3 of 6, question 2 wrong, 5 and 6 never taught. */
+async function rightPaper(page: Page) {
+  const rows = await page.locator(".cv-paper__rows > li").allInnerTexts();
+  const marks = rows.map((r) => (/Never taught/i.test(r) ? "-" : /\bWrong\b/i.test(r) ? "x" : "v")).join("");
+  if (marks !== "vxvv--") throw new Error(`paper: marks are ${marks}, not vxvv--`);
+}
 
 /** Opens the lesson as Minh and teaches the four sentences. False if the goldfish left one out. */
 async function teach(page: Page): Promise<boolean> {
@@ -105,6 +138,7 @@ async function quiz(page: Page) {
   await page.waitForSelector(".cv-paper", { timeout: 60_000 });
   await page.waitForTimeout(7000);
   console.log(await page.innerText(".cv-paper"));
+  await rightPaper(page);
   await page.evaluate(() => window.scrollTo(0, 0));
 }
 
@@ -120,8 +154,11 @@ const scenarios: Record<string, () => Promise<void>> = {
 
   async teach() {
     await taught(DESKTOP, async (page) => {
+      await blur(page);
+      await words(page, "02");
       await shot(page, "02-teach.png");
       await quiz(page);
+      await words(page, "03");
       await shot(page, "03-paper.png");
       // Question 2 to the top, so that as many of rows 2 to 6 as fit are in the frame.
       const seen = await page.evaluate(() => {
@@ -136,10 +173,7 @@ const scenarios: Record<string, () => Promise<void>> = {
 
   async phone() {
     await taught(PHONE, async (page) => {
-      await page.evaluate(() => {
-        (document.activeElement as HTMLElement | null)?.blur();
-        window.scrollTo(0, 0);
-      });
+      await blur(page);
       await shot(page, "05-teach-phone.png");
       await quiz(page);
       await shot(page, "06-paper-phone.png");
@@ -152,6 +186,7 @@ const scenarios: Record<string, () => Promise<void>> = {
     await page.goto(`${base}/board/NUOC-1001?key=sample`);
     await page.waitForSelector(".cv-bd", { timeout: 30_000 });
     await page.waitForTimeout(800);
+    await words(page, "07");
     await shot(page, "07-board.png");
     await page.evaluate(() => document.querySelector(".cv-bd__grid")!.scrollIntoView());
     await shot(page, "08-board-grid.png");
@@ -196,22 +231,17 @@ const scenarios: Record<string, () => Promise<void>> = {
     }
     const known = await lines(teacher);
     console.log("room notebook lines", known);
-    if (known < 3) throw new Error("room: fewer than three notebook lines");
+    if (known < 4) throw new Error("room: fewer than four notebook lines");
     for (const [page, file] of [[teacher, "09-room-teacher.png"], [lan, "10-room-pupil-phone.png"]] as const) {
       await page.bringToFront(); // hidden tabs do not animate
-      await page.evaluate(() => {
-        (document.activeElement as HTMLElement | null)?.blur();
-        window.scrollTo(0, 0);
-      });
+      await blur(page);
       await page.waitForTimeout(800);
+      await words(page, file);
       await shot(page, file);
     }
     await teacher.bringToFront();
-    await teacher.click(".cv-btn--quiz");
-    await teacher.waitForSelector(".cv-paper", { timeout: 60_000 });
-    await teacher.waitForTimeout(7000);
-    console.log(await teacher.innerText(".cv-paper"));
-    await teacher.evaluate(() => window.scrollTo(0, 0));
+    await quiz(teacher);
+    await words(teacher, "11");
     await shot(teacher, "11-room-paper.png");
     await context.close();
   },
@@ -229,11 +259,78 @@ const scenarios: Record<string, () => Promise<void>> = {
     if (await page.$(".cv-mk__error")) throw new Error(`make: ${await page.innerText(".cv-mk__error")}`);
     await page.waitForTimeout(1000);
     console.log(await page.innerText(".cv-mk__lesson"));
+    await blur(page);
+    // The two links carry this machine's address (and the board's private key). They are blanked
+    // where they stand, so that nothing else on the page moves.
+    await page.addStyleTag({ content: ".cv-mk__url { visibility: hidden !important; }" });
+    await shot(page, "12-make.png");
+    await context.close();
+  },
+
+  /** One screen, whole class (13), then the same session on the sample class board (15). */
+  async class() {
+    const context = await fresh(DESKTOP);
+    const page = await context.newPage();
+    await page.goto(`${base}/room/NUOC-1001?key=sample&mode=one`);
+    await page.getByRole("button", { name: "Fill in the sample class (made-up names)" }).click();
+    await page.getByRole("button", { name: "Start teaching" }).click();
+    await page.waitForSelector("#cv-typed");
+    await page.waitForTimeout(700);
+    for (const [i, text] of SAID.entries()) {
+      const before = await page.locator(".cv-bubble").innerText();
+      await page.locator(".cv-chip").filter({ hasText: new RegExp(`^${TAPPED[i]}$`) }).click();
+      await page.fill("#cv-typed", text);
+      await page.keyboard.press("Enter");
+      await page.waitForFunction((old) => document.querySelector(".cv-bubble")?.textContent !== old, before, { timeout: 40_000 });
+      await page.waitForTimeout(1500);
+      console.log(`${TAPPED[i]} said: ${text}\n  fish: ${await page.locator(".cv-bubble").innerText()}`);
+    }
+    await blur(page);
+    await page.waitForTimeout(800);
+    await words(page, "13");
+    await shot(page, "13-one-screen.png");
+
+    await quiz(page);
+    await page.getByRole("link", { name: "See it on the sample board" }).click();
+    await page.getByText("kept in this tab only").waitFor({ timeout: 30_000 });
+    await page.waitForTimeout(1200);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    // The idea about clouds, and the pupil who typed the wrong sentence with those words.
+    const clouds = page.locator(".cv-bd__point").filter({ hasText: "mây là khói" }).first();
+    const theirs = clouds.locator(".cv-bd__said li").filter({ hasText: TAPPED[3] }).first();
+    if (!(await theirs.isVisible())) await clouds.locator(".cv-bd__said summary").click(); // "n more"
+    await theirs.waitFor({ state: "visible", timeout: 5_000 });
+    // Scroll only as far as the pupil's words need, so that the label above stays in the frame.
     await page.evaluate(() => {
       (document.activeElement as HTMLElement | null)?.blur();
       window.scrollTo(0, 0);
     });
-    await shot(page, "12-make.png");
+    const box = (await theirs.boundingBox())!;
+    const over = box.y + box.height - 750;
+    if (over > 0) await page.evaluate((by) => window.scrollBy(0, by), over);
+    if ((await page.locator(".cv-bd__sample").boundingBox())!.y < 0) throw new Error("board: the label and the pupil's words do not fit one frame");
+    await words(page, "15");
+    await shot(page, "15-class-on-board.png");
+    await context.close();
+  },
+
+  /** What the first screen's button opens in English, after its first two ready-made sentences. */
+  async tryout() {
+    const context = await fresh(DESKTOP);
+    const page = await context.newPage();
+    await page.goto(`${base}/teach/PLANT-1002?try=1`);
+    await page.waitForSelector(".cv-try__chip");
+    await page.waitForTimeout(700);
+    for (const i of [0, 1]) {
+      await page.locator(".cv-try__chip").nth(i).click();
+      await page.waitForFunction((n) => document.querySelectorAll(".cv-nb__lines li").length >= n, i + 1, { timeout: 40_000 });
+      await page.waitForTimeout(1500);
+      console.log(`fish: ${await page.innerText(".cv-bubble")}`);
+    }
+    await blur(page);
+    await page.waitForTimeout(800);
+    await words(page, "14");
+    await shot(page, "14-tryout.png");
     await context.close();
   },
 };
