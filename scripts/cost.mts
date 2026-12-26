@@ -123,7 +123,7 @@ async function classAudit(): Promise<Run["classAudit"]> {
     "cases/vi-water-01-plain.json",
     "cases/vi-water-03-mention-only.json",
   ];
-  const utterances = said(files).map((text, i) => ({ id: `u${i + 1}`, speakerId: `p${i + 1}`, speakerName: `${i + 1}`, text, at: i }));
+  const utterances = said(files).map((text, i) => ({ id: `u${i + 1}`, speakerId: `p${i + 1}`, speakerName: `${i + 1}`, text, at: i, via: "typed" as const }));
   const res = await listen({ lesson: sampleLesson("NUOC-1001")!, utterances, newUtteranceIds: utterances.map((u) => u.id), believed: [], mode: "audit", sentenceCount: utterances.length }, Date.now());
   if (!res.ok) throw new Error(res.message);
   return { files, sentences: utterances.length, calls: taken() };
@@ -137,7 +137,7 @@ async function measureAgain(): Promise<NonNullable<Run["again"]>> {
     if (calls.filter((c) => c.route === "listen-again").length >= 3) break;
     const text = s.say[0].text;
     remarks.push(text);
-    const res = await listen({ lesson: sampleLesson(s.lesson)!, utterances: [{ id: "u1", speakerId: "me", speakerName: "Bạn mẫu", text, at: 0 }], newUtteranceIds: ["u1"], believed: [], mode: "live", sentenceCount: 1 }, Date.now());
+    const res = await listen({ lesson: sampleLesson(s.lesson)!, utterances: [{ id: "u1", speakerId: "me", speakerName: "Bạn mẫu", text, at: 0, via: "typed" }], newUtteranceIds: ["u1"], believed: [], mode: "live", sentenceCount: 1 }, Date.now());
     if (!res.ok) throw new Error(res.message);
   }
   return { remarks, calls: taken() };
@@ -152,6 +152,7 @@ const money = (d: number) => `${(d * 100).toFixed(d < 0.001 ? 4 : 2)} US cents =
 
 function count(run: Run) {
   const row = (name: string, cs: Call[]) =>
+    cs.length > 0 &&
     console.log(`${name.padEnd(28)} n=${String(cs.length).padStart(2)} in=${Math.round(mean(cs.map((c) => c.in)))} (${Math.min(...cs.map((c) => c.in))}-${Math.max(...cs.map((c) => c.in))}) out=${Math.round(mean(cs.map((c) => c.out)))} (${Math.min(...cs.map((c) => c.out))}-${Math.max(...cs.map((c) => c.out))}) each ${money(mean(cs.map(usd)))}`);
   const all = run.sessions.flatMap((s) => s.calls);
   row("lesson from a photo", run.lesson.calls);
