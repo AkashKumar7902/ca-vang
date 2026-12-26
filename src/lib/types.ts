@@ -140,6 +140,7 @@ export interface SessionReport {
   ownWords: OwnWords;
   turns: number; // utterances by the child
   words: number; // words spoken or typed
+  /** In a stored report, when the server got it: api/report does not keep the browser's time. */
   finishedAt: number;
   /** True for the made-up class shipped for demos, and for a session taught under its made-up names. */
   sample: boolean;
@@ -150,7 +151,7 @@ export interface SessionReport {
   inClass?: true;
 }
 
-/** Teacher's view of one lesson across many reports (latest attempt per student). */
+/** Teacher's view of one lesson across many reports (the latest per student). */
 export interface ClassBoard {
   lesson: Lesson;
   students: {

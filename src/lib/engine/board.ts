@@ -9,13 +9,16 @@ const byName = new Intl.Collator("vi", { numeric: true }).compare;
 /** "Lan" and "lan " are one child. */
 const nameKey = (name: string) => name.normalize("NFC").trim().toLowerCase();
 
-/** One report per student who taught alone: highest attempt, then latest. */
+/**
+ * One report per student who taught alone: the latest to reach the server. Not the highest attempt:
+ * that number comes from the browser, and it starts at 1 again when a pupil starts over.
+ */
 function latestPerStudent(reports: readonly SessionReport[]): SessionReport[] {
   const best = new Map<string, SessionReport>();
   for (const r of reports) {
     const key = nameKey(r.studentName);
     const old = best.get(key);
-    if (!old || r.attempt > old.attempt || (r.attempt === old.attempt && r.finishedAt > old.finishedAt)) {
+    if (!old || r.finishedAt > old.finishedAt || (r.finishedAt === old.finishedAt && r.attempt > old.attempt)) {
       best.set(key, r);
     }
   }

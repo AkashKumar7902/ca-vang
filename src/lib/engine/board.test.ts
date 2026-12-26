@@ -14,16 +14,16 @@ function report(id: string, name: string, marks: Mark[], attempt = 1, finishedAt
 }
 
 describe("buildBoard", () => {
-  it("uses the highest attempt, then the latest, and sorts by name", () => {
+  it("uses the latest report, whatever its attempt number, and sorts by name", () => {
     const board = buildBoard(lesson, [
-      report("a2", "Ân", ["right", "right", "right"], 2, 1),
-      report("a1", "Ân", ["wrong", "wrong", "wrong"], 1, 9),
+      report("a-old", "Ân", ["wrong", "wrong", "wrong"], 1000, 1),
+      report("a-new", "Ân", ["right", "right", "right"], 1, 9),
       report("b-old", "Bình", ["unknown", "unknown", "unknown"], 1, 1),
       report("b-new", "bình ", ["right", "unknown", "unknown"], 1, 2),
       report("d", "Đạt", ["right", "right", "unknown"]),
       { ...report("x", "Khác", ["right", "right", "right"]), lessonId: "OTHER" },
     ]);
-    expect(board.students.map((s) => [s.reportId, s.right])).toEqual([["a2", 3], ["b-new", 1], ["d", 2]]);
+    expect(board.students.map((s) => [s.reportId, s.right])).toEqual([["a-new", 3], ["b-new", 1], ["d", 2]]);
   });
 
   it("orders re-teaching by wrong x2 + unknown, ties in lesson order", () => {

@@ -63,6 +63,8 @@ const count = z.number().int().min(0).max(100_000);
 const holdsUp = (r: { mark: string; answer: string | null; quote: string | null }) =>
   r.mark === "unknown" ? r.answer === null && r.quote === null : !!r.answer?.trim() && words(r.quote ?? "").length >= 2;
 
+// The browser also sends finishedAt. It is dropped here, and the route sets its own: the board shows
+// each pupil's latest report, so a time from outside could hide every later one.
 export const ReportSchema = z.object({
   id: id.refine((v) => !v.startsWith(CLASS_ID), "reports from class are made by the server"),
   lessonId: id,
@@ -94,7 +96,6 @@ export const ReportSchema = z.object({
   }),
   turns: count,
   words: count,
-  finishedAt: z.number(),
   // Only the shipped demo class is sample data, and it never arrives here.
   sample: z.literal(false),
 });

@@ -23,10 +23,11 @@ function storeReport(request: Request): Promise<Response> {
     const read = await readBody(request, ReportSchema, 100_000);
     if (!read.ok) return reply(read);
     const report = read.body;
+    const receivedAt = Date.now();
 
     // Before the lesson is looked up, because that already costs a storage operation.
     const store = getStore();
-    const stopped = await guard("report", request.headers, store, Date.now());
+    const stopped = await guard("report", request.headers, store, receivedAt);
     if (stopped) return reply(stopped);
 
     const found = await findLesson(report.lessonId);
@@ -49,7 +50,8 @@ function storeReport(request: Request): Promise<Response> {
     const ownRows = found.lesson.keyPoints.flatMap((k) =>
       rows.filter((r) => r.pointId === k.id).map((r) => ({ ...r, question: k.question, truth: k.text })),
     );
-    const kept = await store.addReport({ ...report, quiz: { rows: ownRows, ...totals } }, MAX_REPORTS);
+    const stored = { ...report, finishedAt: receivedAt, quiz: { rows: ownRows, ...totals } };
+    const kept = await store.addReport(stored, MAX_REPORTS);
     return reply(kept ? { ok: true } : routeError("rate_limited", `This lesson already has ${MAX_REPORTS} reports.`));
   });
 }
