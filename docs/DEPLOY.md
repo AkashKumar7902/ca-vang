@@ -1,30 +1,36 @@
 # Putting the app on Vercel
 
-Run everything from the repository's top folder, in this order. Written 26 Dec 2026 from the help of the installed CLI (69.10.0) and the Vercel docs of that day. **As of that day none of these commands has been run**; the status table in the [README](../README.md) says where the public address stands now. Steps marked **(unverified)** rest on something the docs leave open.
+The site is public at https://ca-vang.vercel.app. It was deployed on 26 Dec 2026 with the installed CLI (69.10.0): project `ca-vang`, Hobby plan, Node 26.x, not connected to Git. This page is the order of the steps, corrected from what that deployment found. A step marked **(unverified)** was not proven that day.
+
+**What is left for the builder:** the model key (section 3), then one more production deployment (section 5), then the checks of section 6. Until then `/api/health` says `"model":"no_key"` and the try-out plays a recorded session.
+
+Deploy from a clean copy of the pushed commit, not from the working folder, and run every command below in that copy. A fresh clone needs `npm ci` before any script runs.
 
 ## 1. Log in and link the project
 
 ```bash
 vercel login
 vercel whoami
-vercel link
-vercel project inspect
+vercel link --yes --scope <scope> --project ca-vang
+vercel project ls --query ca-vang
 ```
 
-`vercel link` asks for the team and the project; answer "no" to linking an existing project and name the new one `ca-vang`. It writes `.vercel/`, which git ignores. Check that `vercel project inspect` names the right owner and project before going on. If any command offers to pull environment variables into `.env.local`, say no: the local dev server reads that file.
+With `--yes`, the scope and the project name, `vercel link` asks nothing. It writes `.vercel/`, which git ignores. **It also writes `.env.local` with `VERCEL_OIDC_TOKEN`, without asking.** So never run it in a folder whose dev server reads `.env.local`: that is the second reason for the clean copy. Check that `vercel project ls --query ca-vang` names the right owner and project before going on.
 
 ## 2. The store for lessons, reports and counters
 
 ```bash
 vercel blob create-store ca-vang-store --access private --environment production --environment preview
+vercel storage update ca-vang-store --auth oidc --environment production --environment preview --yes
 vercel storage status
 ```
 
-- If it asks whether to connect the store to this project, say yes. `vercel storage status` must then show it connected to Production and Preview. **(unverified)** that naming the environments leaves no other question.
-- Connecting sets `BLOB_STORE_ID`. The app then signs in with the short-lived token Vercel gives each request (OIDC). No Blob key needs to be copied anywhere.
-- Do not connect Development: the CLI would then write the store's credentials into `.env.local`, which the running dev server loads, and local work could end up in the real store. The dev server keeps using `.data/`.
+- The first command asked nothing and connected the store to Production and Preview. But it set a long-lived `BLOB_READ_WRITE_TOKEN`. The second command put that right: it removed the token variable, and the app now signs in with the short-lived token Vercel gives each request (OIDC). The connection sets `BLOB_STORE_ID` and `BLOB_WEBHOOK_PUBLIC_KEY`. No Blob key is copied anywhere.
+- As it stands: store `ca-vang-store`, private, region `iad1`, connected to Production and Preview only.
+- Do not connect Development: the CLI would then write the store's credentials into `.env.local`, which a running dev server loads, and local work could end up in the real store. The dev server keeps using `.data/`.
 - Preview deployments share this store with production, so what is made on a preview is real data and uses the same quota.
 - Leave the region alone. The store and the functions both default to `iad1`, and they should stay together.
+- The account holds another Blob store. If the free monthly allowance is counted for the account, the two share it. Not checked.
 
 ### What the free Blob plan allows
 
@@ -50,7 +56,7 @@ Time limits: a new instance waits at most 2.5 seconds for the other instances' c
 
 ## 3. The model key
 
-These lines pass the key to Vercel without showing it. `scripts/with-key.sh` reads it from `.env.local`, which git ignores; with the key in another file, put `CAVANG_KEYFILE=/path/to/file` in front of both commands. Do not use `--value`: it would leave the key in the shell history.
+These lines pass the key to Vercel without showing it. `scripts/with-key.sh` reads it from `.env.local`, which git ignores, or from the file named in `CAVANG_KEYFILE`. In the clean copy `.env.local` holds only what `vercel link` wrote, so put `CAVANG_KEYFILE=/path/to/file` in front of both commands. Do not use `--value`: it would leave the key in the shell history.
 
 ```bash
 scripts/with-key.sh sh -c 'test -n "$ANTHROPIC_API_KEY" && echo "key found"'
@@ -60,60 +66,65 @@ vercel env ls
 
 Go on to the second line only if the first says `key found`. `--sensitive` means the value cannot be read back from Vercel later. `vercel env ls` shows the name, not the value (do not add `--json`, which prints readable values).
 
+This step is the builder's, and it had not been done on 26 Dec. **The key takes effect only after another production deployment** (section 5).
+
 ## 4. Optional settings
 
-Each command asks for the value. A changed setting takes effect with the next deploy.
+With the value piped in there is no prompt. A changed setting takes effect with the next deploy. The model names are fixed in `src/lib/model/config.ts` and need no variable.
 
 | Variable | Without it |
 | --- | --- |
 | `AGORA_APP_ID`, `AGORA_APP_CERTIFICATE` | The room for online classes links only tabs of one browser. Where to get them: [AGORA.md](AGORA.md) |
-| `CAVANG_CAP_LIVE` | 3000 live readings a day, about US$1.50 |
-| `CAVANG_CAP_AUDIT` | 250 re-reads a day, about US$3.75: one before each quiz, one for each class session added to the board |
-| `CAVANG_CAP_LESSON` | 40 lessons made a day, about US$1.20 |
-| `CAVANG_CAP_REPORT` | 150 pupils' reports stored a day, one for each pupil of a class session too. No model cost; it protects the Blob quota |
+| `CAVANG_CAP_LIVE` | 3000 live readings a day, about US$1.50. Set to 3000 for Production |
+| `CAVANG_CAP_AUDIT` | 250 re-reads a day, about US$3.75: one before each quiz, one for each class session added to the board. Set to 250 |
+| `CAVANG_CAP_LESSON` | 40 lessons made a day, about US$1.20. Set to 40 |
+| `CAVANG_CAP_REPORT` | 150 pupils' reports stored a day, one for each pupil of a class session too. No model cost; it protects the Blob quota. Set to 150 |
 | `CAVANG_STORE` | `blob` when a store is connected, otherwise `memory` |
 
 ```bash
+printf %s 3000 | vercel env add CAVANG_CAP_LIVE --environment production --no-sensitive
 vercel env add AGORA_APP_ID --environment production
 vercel env add AGORA_APP_CERTIFICATE --environment production --sensitive
-vercel env add CAVANG_CAP_LIVE --environment production --no-sensitive
 ```
 
-A cap of `0` switches that kind of call off. The day starts at midnight in Vietnam. With several server instances the caps are approximate; `src/lib/server/store-blob.ts` says by how much.
+The two Agora lines ask for the value; neither has been run. A cap of `0` switches that kind of call off. The day starts at midnight in Vietnam. With several server instances the caps are approximate; `src/lib/server/store-blob.ts` says by how much.
 
 ## 5. Deploy
 
 ```bash
 vercel deploy --dry
-vercel deploy --prod
+vercel deploy --prod --yes
+vercel project ls --query ca-vang
 ```
 
-The first line uploads nothing and shows which files would go: `public/deck.pdf` (the pitch deck, which the site serves at `/deck.pdf`) must be among them, `.data/` and any `.env` file must not. The second prints the deployment's address. Give people the project's production domain (`vercel project inspect` or the dashboard), not that long generated address: under Vercel's Standard Protection the generated one asks for a Vercel login.
+The first line uploads nothing and shows which files would go (as JSON when it is not run in a terminal): `public/deck.pdf` (the pitch deck, which the site serves at `/deck.pdf`) must be among them, `.data/` and any `.env` file must not. The second prints the production address. The third shows the production domain; `vercel project inspect` does not. Give people that domain, https://ca-vang.vercel.app, not the long generated address of one deployment: protection is left at Standard, so the production address needs no login and the generated one redirects to a Vercel login.
+
+Deploy again after the model key is set, and after `public/deck.pdf` changes.
 
 ## 6. Check the live address
 
 ```bash
-curl -s https://YOUR-DOMAIN/api/health
+curl -s https://ca-vang.vercel.app/api/health
 ```
 
-- [ ] It says `"model":"connected"` and `"store":"blob"`, and `dailyCapLeft` is 3000 or a little less. This does **not** prove the store works: `"blob"` only means the variables are set, and counter errors are not shown. The script below is the proof.
+**Seen on 26 Dec, signed out, with plain requests:** `/`, `/teach/NUOC-1001?try=1`, `/room/NUOC-1001?key=sample`, `/board/NUOC-1001?key=sample`, `/make`, `/deck.pdf`, `/icon.svg` and `/api/health` answered 200, and `/dev/board` answered 404. Health, before the key: `{"model":"no_key","store":"blob","agora":"not_set","dailyCapLeft":3000}`. Reading from the store works: an unknown lesson code gives a clean 404. **Writing to the store and listing it were not proven that day**, so every box below from "Make a lesson" on is still to tick.
+
+- [ ] Health says `"model":"connected"` and `"store":"blob"`, and `dailyCapLeft` is 3000 or a little less. This does **not** prove the store works: `"blob"` only means the variables are set, and counter errors are not shown.
+  - `"no_key"`: the model key is not set, or no production deployment has been made since it was.
   - `"memory"`: the store is not connected to Production. Connect it, then deploy again.
   - `"file"`: the project hides Vercel's own variables. Tick "Enable access to System Environment Variables" under Environment Variables in the dashboard, then deploy again.
-- [ ] `https://YOUR-DOMAIN/deck.pdf` opens the deck. That address goes into the contest text ([SUBMISSION.md](SUBMISSION.md)).
-- [ ] The try-out button on the first screen reaches a marked paper.
+- [ ] `https://ca-vang.vercel.app/deck.pdf` opens the deck, and it is the newest one.
+- [ ] The try-out button on the first screen reaches a marked paper. Then a wrong sentence of your own is written down.
 - [ ] Make a lesson from a text, and one from a phone photo.
 - [ ] Open the class link in a private window. The lesson is there.
 - [ ] In that window, teach a few sentences and finish the quiz.
 - [ ] Open the class board from the first window. The session is on it.
 - [ ] From the board, teach it with the whole class on one screen: type two sentences, finish the quiz, tap "Add to the class board". The pupils are on the board, marked "taught in class".
 - [ ] Wait ten minutes and open the class link and the board again. Both are still there.
-- [ ] The store itself works. The script below tries it on the real store: two lessons with the same id, two reports at once, a changed report read again, a counter written and listed. It cleans up after itself and costs about fifteen advanced operations. Every line must say `ok`. **(unverified)**
 
-```bash
-vercel env run -e preview -- npx tsx scripts/check-blob.mts
-```
+When these have passed, take the limit headed "The public address" out of the contest text, the README and the deck ([SUBMISSION.md](SUBMISSION.md), "Before sending").
 
-If it says there is no credential, or the store refuses it (**(unverified)** whether a token pulled this way is accepted for a store not connected to Development), take `BLOB_READ_WRITE_TOKEN` from the store's page in the dashboard, if it has one, and give it to this one run without putting it in a file or the shell history:
+**The store script cannot pass as things are.** `scripts/check-blob.mts` tries the real store: two lessons with the same id, two reports at once, a changed report read again, a counter written and listed. But `vercel env run -e preview` (and `-e production`) hands the script a token marked `development`, and Development is not connected to the store, on purpose: the script's first read gets a 403. The boxes above are the proof instead. To run the script all the same, take `BLOB_READ_WRITE_TOKEN` from the store's page in the dashboard, if it has one, and give it to this one run without putting it in a file or the shell history **(unverified)**:
 
 ```bash
 read -rs BLOB_READ_WRITE_TOKEN && export BLOB_READ_WRITE_TOKEN

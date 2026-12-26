@@ -23,8 +23,9 @@ One thing is not decided today, and nothing in the product does it: who can dele
 1. **Do the goldfish's marks match the teacher's?** The teacher reads the same words the goldfish was given and marks each key idea, taught right, taught wrong or never taught, without seeing the goldfish's paper. We count the key ideas on which the two agree and list every one on which they differ.
 2. **How many spoken sentences are misheard?** This comes first, because no person has yet taught the goldfish by voice. An adult sits beside the pupil and ticks each sentence: heard as said, heard with its meaning changed, or lost.
 3. **How many children only read the page aloud?** The teacher counts them, and we compare that count with the product's own label, "Mostly read aloud from the page".
-4. **Would the school pay, and what for?** At the end we ask the owner or principal whether they would pay 25,000 ₫ a pupil a month, and why or why not. We write the answer down as it is given.
-5. **What did it take to get there?** How many meetings, with whom, and how many hours of ours in the classroom. Today we do not know what it costs to win a school; this is how it gets known.
+4. **Would the school pay, and what for?** At the end we ask the owner or principal whether they would pay 25,000 ₫ a pupil a month, and why or why not. We think the reason is something to show parents every week about what their child explained: the three questions for tonight and a comment on each pupil for the teacher to edit. The questions come today only when a child teaches alone; the class screen has no such card. We write the answer down as it is given.
+5. **Is any pupil exposed?** The goldfish never says right or wrong while it is taught, and the paper says only "a classmate" for a wrong answer, but the class has heard who spoke. In the opening session the teacher teaches the wrong sentence herself. After each later session we ask the teacher whether any pupil was teased for a sentence or stopped offering one.
+6. **What did it take to get there?** How many meetings, with whom, and how many hours of ours in the classroom. Today we do not know what it costs to win a school; this is how it gets known.
 
 ## What would prove it wrong
 
@@ -33,7 +34,8 @@ One thing is not decided today, and nothing in the product does it: who can dele
 | The goldfish's marks do not match the teacher's. Our proposed line is a difference on more than one key idea in ten. | The class board does not ship until a teacher can overrule a mark. |
 | The browser changes the meaning of what pupils say often enough that papers come out wrong. Our proposed line is more than one sentence in ten. | Voice is switched off for that age group and the teacher types, until a recogniser that hears them has been found and priced. No price is fixed before that. |
 | Most pupils read the page aloud and do not explain. | The paper is measuring reading. The product is reworked before anyone is asked to pay for it. |
-| The owner would not pay, or would pay for a different reason from ours (something to show parents). | The price and the reason in "Who can pay" are rewritten from what the owner said. |
+| A pupil is teased for a sentence, or pupils stop offering one. | In class the teacher types the wrong sentences herself, until the class screen can hide who said what. |
+| The owner would not pay, or would pay for a different reason from ours (something to show parents). | The price and the reason in "Who pays" are rewritten from what the owner said. |
 
 The lines in this table are our proposal. They are fixed in writing with the teacher before the first session, and not moved afterwards.
 

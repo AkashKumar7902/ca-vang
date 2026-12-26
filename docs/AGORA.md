@@ -26,7 +26,7 @@ This page follows Agora's documentation and the type files of the installed pack
    - `AGORA_APP_ID`: 32 hex characters. Without it the route answers `not_found`.
    - `AGORA_APP_CERTIFICATE`: 32 hex characters, server only, never `NEXT_PUBLIC_`. Leave it out only if the project has no certificate enabled; the route then gives null tokens.
 
-`/api/health` says `agora: "set"` when an App ID exists. It does not check that the App ID or certificate works.
+`/api/health` says `agora: "set"` when an App ID exists. It does not check that the App ID or certificate works. On the public address, https://ca-vang.vercel.app, it said `agora: "not_set"` on 26 Dec: no Agora key is set there, and the room links only tabs of one browser.
 
 ## Free limits and list prices (Agora's pages, 25 and 26 Dec 2026; the console has the last word)
 

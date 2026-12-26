@@ -1104,3 +1104,86 @@ table.m td.n {
 .shot.top.card16 img {
   object-position: 0 97.5%;
 }
+
+/* ---------- fifth pass: the buyer and what he buys, the limits on one page ---------- */
+
+/* Evidence table: where a figure comes from, small, under its row. */
+table.m td small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+table.m th,
+table.m td {
+  padding: 10px 16px;
+}
+.limits b {
+  color: var(--chalk);
+  font-weight: 600;
+}
+
+/* Who pays: the two sentences, three boxes, then three short lines. */
+.biz.pays {
+  grid-template-columns: 1fr 300px;
+  margin-top: 18px;
+}
+.pitch {
+  font-size: 17.5px;
+  line-height: 1.45;
+}
+.pitch b {
+  color: var(--gold);
+  font-weight: 600;
+}
+.biz.pays .plans {
+  margin-top: 22px;
+  gap: 20px;
+}
+.biz.pays .plan {
+  padding: 10px 14px 12px;
+}
+.biz.pays .price {
+  font-size: 25px;
+}
+.biz.pays .plan p {
+  font-size: 13.5px;
+}
+.after {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.after b {
+  color: var(--chalk);
+  font-weight: 600;
+}
+
+/* Where it stands: what runs on the left, every limit on the right. */
+.status.limits-page {
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 40px;
+  margin-top: 20px;
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+.status.limits-page h3 {
+  font-size: 26px;
+}
+.status.limits-page h3.next {
+  margin-top: 18px;
+}
+.status.limits-page li + li {
+  margin-top: 6px;
+}
+.status.limits-page b {
+  color: var(--chalk);
+  font-weight: 600;
+}
+.status + .breaks.learn {
+  margin-top: 18px;
+}
