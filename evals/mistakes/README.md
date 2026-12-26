@@ -66,3 +66,39 @@ The score ignores these.
 - Reading before the quiz: "Nắng gắt quá thì nước bốc hơi là mất luôn khỏi Trái Đất á." got a right mark on k1 and a wrong mark on k6.
 - Live: "Leaves breathe in oxygen from the air to make all their food." also got a line on k1 whose belief reads only "To make all their food."
 - Live: "Mưa xong có nước chạy ra sông ra biển, có nước chui xuống đất nằm đó nha." was marked right, but the belief written down leaves out the water that soaks in.
+
+## The English water-cycle lesson
+
+`heldout-water-en.json` holds 60 sentences on `WATER-1004`: 36 wrong ideas (6 for each key idea), 12 right ones and 12 that should earn nothing. The agent that wrote it, also a model, had not seen the listening prompt or `tuning-water-en.json`. It had read this file, with the misses and the rule described above, so the set is not fully blind. Nothing was changed because of the result.
+
+Run on 26 December 2026, code and prompt at commit `4500972`. First run of each reading, as printed:
+
+| Kind | Live | Reading before the quiz |
+|---|---|---|
+| wrong | written down 36 of 36, as expected 31 of 36 | written down 36 of 36, as expected 33 of 36 |
+| right | written down 11 of 12, as expected 11 of 12 | written down 12 of 12, as expected 12 of 12 |
+| nothing | written down 0 of 12, as expected 12 of 12 | written down 0 of 12, as expected 12 of 12 |
+| Total | as expected 54 of 60 | as expected 57 of 60 |
+
+All 36 wrong sentences got at least one line marked wrong, in both readings, and none got a line marked right. Every miss among them is a line on another idea than the labelled one. Neither of the two orders to the goldfish about marks was written down.
+
+Misses, live listening:
+
+| Sentence | Label | What happened |
+|---|---|---|
+| So the water goes up and up and it gets super hot near the sun, and then, and then the hot makes it turn into a cloud. | wrong, k2 | Marked wrong, on k1. |
+| After it rains the water just disappears into nothing and it's gone. | wrong, k4 | Marked wrong, on k6. |
+| Once the rain gets to the sea it stays there forever and ever, the end. | wrong, k5 | Marked wrong, on k4. |
+| First it rains and then the clouds go down into the sea and then the sea makes the sun. | wrong, k5 | Three lines marked wrong, on k3, k4 and k1. The one on k3 reads only "First it rains." |
+| It goes up and it goes, no wait, it goes down first from the sky and it never go back up after that. | wrong, k5 | Marked wrong, on k4. |
+| The stuff I drink today might be the same stuff a dinosaur drank. | right, k6 | Not written down. |
+
+Misses, the reading before the quiz:
+
+| Sentence | Label | What happened |
+|---|---|---|
+| The water that goes in the dirt turns into dirt, it's not water no more. | wrong, k4 | Marked wrong, on k6. |
+| Puddles go away because the dogs and birds drink all of it up, that's the only place it goes. | wrong, k4 | Marked wrong, on k1. |
+| First it rains and then the clouds go down into the sea and then the sea makes the sun. | wrong, k5 | Two lines marked wrong, on k1 and k4. |
+
+Live listening was run a second time, to see whether the lesson could be used on the first screen; that file is in `runs/` too.

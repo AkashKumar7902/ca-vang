@@ -53,7 +53,7 @@ const WATER_EN: DareAsk = {
 
 export const DARE: { mode: DareMode; asks: Record<Lang, DareAsk> } = {
   mode: "full",
-  asks: { vi: WATER_VI, en: PLANT_EN },
+  asks: { vi: WATER_VI, en: WATER_EN },
 };
 
 /** Every question written here, in use or not: all of them have their chips recorded. */

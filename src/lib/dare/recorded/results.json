@@ -1,7 +1,7 @@
 [
   {
     "text": "Mây là bông gòn",
-    "recordedAt": "2026-12-26T08:24:49.551Z",
+    "recordedAt": "2026-12-26T09:20:48.645Z",
     "reading": {
       "ok": true,
       "lessonId": "NUOC-1001",
@@ -14,17 +14,17 @@
           "utteranceId": "u1",
           "speakerId": "me",
           "speakerName": "",
-          "at": 1798273488253,
+          "at": 1798276847472,
           "source": "audit"
         }
       ],
       "sort": null,
-      "ms": 1285
+      "ms": 1164
     }
   },
   {
     "text": "Mây là khói bếp",
-    "recordedAt": "2026-12-26T08:24:51.194Z",
+    "recordedAt": "2026-12-26T09:20:50.262Z",
     "reading": {
       "ok": true,
       "lessonId": "NUOC-1001",
@@ -37,17 +37,17 @@
           "utteranceId": "u1",
           "speakerId": "me",
           "speakerName": "",
-          "at": 1798273489560,
+          "at": 1798276848655,
           "source": "audit"
         }
       ],
       "sort": null,
-      "ms": 1628
+      "ms": 1604
     }
   },
   {
     "text": "Mây là hạt nước nhỏ xíu",
-    "recordedAt": "2026-12-26T08:24:52.427Z",
+    "recordedAt": "2026-12-26T09:20:51.582Z",
     "reading": {
       "ok": true,
       "lessonId": "NUOC-1001",
@@ -60,17 +60,17 @@
           "utteranceId": "u1",
           "speakerId": "me",
           "speakerName": "",
-          "at": 1798273491204,
+          "at": 1798276850274,
           "source": "audit"
         }
       ],
       "sort": null,
-      "ms": 1219
+      "ms": 1303
     }
   },
   {
     "text": "A plant eats soil",
-    "recordedAt": "2026-12-26T08:24:53.620Z",
+    "recordedAt": "2026-12-26T09:20:53.292Z",
     "reading": {
       "ok": true,
       "lessonId": "PLANT-1002",
@@ -83,17 +83,17 @@
           "utteranceId": "u1",
           "speakerId": "me",
           "speakerName": "",
-          "at": 1798273492437,
+          "at": 1798276851596,
           "source": "audit"
         }
       ],
       "sort": null,
-      "ms": 1180
+      "ms": 1691
     }
   },
   {
     "text": "A plant eats worms and flies",
-    "recordedAt": "2026-12-26T08:24:55.291Z",
+    "recordedAt": "2026-12-26T09:20:55.292Z",
     "reading": {
       "ok": true,
       "lessonId": "PLANT-1002",
@@ -106,17 +106,17 @@
           "utteranceId": "u1",
           "speakerId": "me",
           "speakerName": "",
-          "at": 1798273493633,
+          "at": 1798276853305,
           "source": "audit"
         }
       ],
       "sort": null,
-      "ms": 1655
+      "ms": 1985
     }
   },
   {
     "text": "A plant eats food it makes itself",
-    "recordedAt": "2026-12-26T08:24:56.420Z",
+    "recordedAt": "2026-12-26T09:20:56.538Z",
     "reading": {
       "ok": true,
       "lessonId": "PLANT-1002",
@@ -129,17 +129,17 @@
           "utteranceId": "u1",
           "speakerId": "me",
           "speakerName": "",
-          "at": 1798273495298,
+          "at": 1798276855302,
           "source": "audit"
         }
       ],
       "sort": null,
-      "ms": 1119
+      "ms": 1232
     }
   },
   {
     "text": "Clouds are made of cotton wool",
-    "recordedAt": "2026-12-26T08:24:57.491Z",
+    "recordedAt": "2026-12-26T09:20:57.636Z",
     "reading": {
       "ok": true,
       "lessonId": "WATER-1004",
@@ -152,17 +152,17 @@
           "utteranceId": "u1",
           "speakerId": "me",
           "speakerName": "",
-          "at": 1798273496426,
+          "at": 1798276856549,
           "source": "audit"
         }
       ],
       "sort": null,
-      "ms": 1061
+      "ms": 1081
     }
   },
   {
     "text": "Clouds are made of smoke from the kitchen",
-    "recordedAt": "2026-12-26T08:24:58.639Z",
+    "recordedAt": "2026-12-26T09:20:58.845Z",
     "reading": {
       "ok": true,
       "lessonId": "WATER-1004",
@@ -175,17 +175,17 @@
           "utteranceId": "u1",
           "speakerId": "me",
           "speakerName": "",
-          "at": 1798273497497,
+          "at": 1798276857643,
           "source": "audit"
         }
       ],
       "sort": null,
-      "ms": 1137
+      "ms": 1197
     }
   },
   {
     "text": "Clouds are made of tiny drops of water",
-    "recordedAt": "2026-12-26T08:24:59.809Z",
+    "recordedAt": "2026-12-26T09:21:00.027Z",
     "reading": {
       "ok": true,
       "lessonId": "WATER-1004",
@@ -198,12 +198,12 @@
           "utteranceId": "u1",
           "speakerId": "me",
           "speakerName": "",
-          "at": 1798273498653,
+          "at": 1798276858858,
           "source": "audit"
         }
       ],
       "sort": null,
-      "ms": 1152
+      "ms": 1166
     }
   }
 ]
