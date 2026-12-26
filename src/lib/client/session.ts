@@ -21,8 +21,10 @@
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { beliefs as beliefsOf } from "@/lib/engine/claims";
 import { buildReport } from "@/lib/engine/report";
+import { takeCarried, withCarried } from "@/lib/dare/carry";
 import type { Claim, Lesson, QuizResult, RouteError, Utterance } from "@/lib/types";
 import { isRouteError, postReport } from "./api";
+import { randomId } from "./ids";
 import { readingPause, replayListen, type Recording } from "./replay";
 import { readJson, writeStored } from "./storage";
 import { browserTeachDeps, isSavedTeach } from "./teach-browser";
@@ -72,6 +74,9 @@ export function useTeachSession(lesson: Lesson, studentName: string, recording?:
       return () => core.dispose();
     }
     const key = storageKey(lesson.id, studentName);
+    // A sentence brought from the first screen is on the board as if it had been typed here.
+    const carried = takeCarried(lesson.id);
+    if (carried) writeStored(key, JSON.stringify(withCarried(readJson(key, isSavedTeach), carried, lesson, studentName, randomId(), Date.now())));
     core.hydrate(readJson(key, isSavedTeach));
     const stopSaving = core.subscribe(() => {
       const saved = core.save();
@@ -81,6 +86,8 @@ export function useTeachSession(lesson: Lesson, studentName: string, recording?:
       stopSaving();
       core.dispose();
     };
+    // By id, as above.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [core, lesson.id, studentName, recording]);
 
   const snapshot = useSyncExternalStore(core.subscribe, core.getSnapshot, core.getSnapshot);

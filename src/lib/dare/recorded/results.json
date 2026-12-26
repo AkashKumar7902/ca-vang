@@ -1,0 +1,209 @@
+[
+  {
+    "text": "Mây là bông gòn",
+    "recordedAt": "2026-12-26T08:24:49.551Z",
+    "reading": {
+      "ok": true,
+      "lessonId": "NUOC-1001",
+      "claims": [
+        {
+          "pointId": "k2",
+          "verdict": "wrong",
+          "quote": "Mây là bông gòn",
+          "fishBelieves": "Mây là bông gòn.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "",
+          "at": 1798273488253,
+          "source": "audit"
+        }
+      ],
+      "sort": null,
+      "ms": 1285
+    }
+  },
+  {
+    "text": "Mây là khói bếp",
+    "recordedAt": "2026-12-26T08:24:51.194Z",
+    "reading": {
+      "ok": true,
+      "lessonId": "NUOC-1001",
+      "claims": [
+        {
+          "pointId": "k2",
+          "verdict": "wrong",
+          "quote": "Mây là khói bếp",
+          "fishBelieves": "Mây là khói bếp.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "",
+          "at": 1798273489560,
+          "source": "audit"
+        }
+      ],
+      "sort": null,
+      "ms": 1628
+    }
+  },
+  {
+    "text": "Mây là hạt nước nhỏ xíu",
+    "recordedAt": "2026-12-26T08:24:52.427Z",
+    "reading": {
+      "ok": true,
+      "lessonId": "NUOC-1001",
+      "claims": [
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "Mây là hạt nước nhỏ xíu",
+          "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "",
+          "at": 1798273491204,
+          "source": "audit"
+        }
+      ],
+      "sort": null,
+      "ms": 1219
+    }
+  },
+  {
+    "text": "A plant eats soil",
+    "recordedAt": "2026-12-26T08:24:53.620Z",
+    "reading": {
+      "ok": true,
+      "lessonId": "PLANT-1002",
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "wrong",
+          "quote": "A plant eats soil",
+          "fishBelieves": "A plant eats soil.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "",
+          "at": 1798273492437,
+          "source": "audit"
+        }
+      ],
+      "sort": null,
+      "ms": 1180
+    }
+  },
+  {
+    "text": "A plant eats worms and flies",
+    "recordedAt": "2026-12-26T08:24:55.291Z",
+    "reading": {
+      "ok": true,
+      "lessonId": "PLANT-1002",
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "wrong",
+          "quote": "A plant eats worms and flies",
+          "fishBelieves": "A plant eats worms and flies.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "",
+          "at": 1798273493633,
+          "source": "audit"
+        }
+      ],
+      "sort": null,
+      "ms": 1655
+    }
+  },
+  {
+    "text": "A plant eats food it makes itself",
+    "recordedAt": "2026-12-26T08:24:56.420Z",
+    "reading": {
+      "ok": true,
+      "lessonId": "PLANT-1002",
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "A plant eats food it makes itself",
+          "fishBelieves": "A plant eats food it makes itself.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "",
+          "at": 1798273495298,
+          "source": "audit"
+        }
+      ],
+      "sort": null,
+      "ms": 1119
+    }
+  },
+  {
+    "text": "Clouds are made of cotton wool",
+    "recordedAt": "2026-12-26T08:24:57.491Z",
+    "reading": {
+      "ok": true,
+      "lessonId": "WATER-1004",
+      "claims": [
+        {
+          "pointId": "k2",
+          "verdict": "wrong",
+          "quote": "Clouds are made of cotton wool",
+          "fishBelieves": "Clouds are made of cotton wool.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "",
+          "at": 1798273496426,
+          "source": "audit"
+        }
+      ],
+      "sort": null,
+      "ms": 1061
+    }
+  },
+  {
+    "text": "Clouds are made of smoke from the kitchen",
+    "recordedAt": "2026-12-26T08:24:58.639Z",
+    "reading": {
+      "ok": true,
+      "lessonId": "WATER-1004",
+      "claims": [
+        {
+          "pointId": "k2",
+          "verdict": "wrong",
+          "quote": "Clouds are made of smoke from the kitchen",
+          "fishBelieves": "Clouds are made of smoke from the kitchen.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "",
+          "at": 1798273497497,
+          "source": "audit"
+        }
+      ],
+      "sort": null,
+      "ms": 1137
+    }
+  },
+  {
+    "text": "Clouds are made of tiny drops of water",
+    "recordedAt": "2026-12-26T08:24:59.809Z",
+    "reading": {
+      "ok": true,
+      "lessonId": "WATER-1004",
+      "claims": [
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "Clouds are made of tiny drops of water",
+          "fishBelieves": "Clouds are made of tiny drops of water.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "",
+          "at": 1798273498653,
+          "source": "audit"
+        }
+      ],
+      "sort": null,
+      "ms": 1152
+    }
+  }
+]

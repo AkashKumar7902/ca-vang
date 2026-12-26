@@ -42,6 +42,126 @@
 .cv-hero__fish .cv-bowl {
   width: min(300px, 34dvh);
 }
+/* The dare: a question, one sentence, and the paper where the slips were. */
+.cv-dare {
+  grid-template-areas: "kicker fish" "title fish" "stage fish";
+  grid-template-rows: auto auto 1fr;
+  gap: 0 32px;
+  align-items: start; /* the paper is taller than what it replaces, and nothing above it moves */
+  padding: 14px 0 28px;
+}
+.cv-dare .cv-hero__kicker {
+  grid-area: kicker;
+}
+.cv-dare .cv-hero__fish {
+  grid-area: fish;
+  /* Room for the longest thing it says, so the bowl stays where it is. */
+  grid-template-rows: 152px auto;
+}
+.cv-dare .cv-bubble {
+  align-self: end;
+}
+.cv-dare h1 {
+  grid-area: title;
+  margin: 4px 0 20px;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.15;
+}
+.cv-dare h1 span {
+  display: inline-block;
+}
+.cv-dare__stage {
+  grid-area: stage;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.cv-dare__stage > * {
+  max-width: 100%;
+}
+.cv-dare__form {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.cv-dare__form .cv-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 60px;
+  font-size: 20px;
+  border-color: var(--chalk);
+}
+.cv-dare__form .cv-input:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: var(--chalk); /* some browsers dim it, and it is being read */
+}
+.cv-dare__form .cv-btn {
+  min-height: 60px;
+  padding: 0 28px;
+  font-size: 19px;
+  white-space: nowrap;
+}
+.cv-dare__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--chalk-dim);
+}
+.cv-dare__chips ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-dare__chips .cv-try__chip {
+  min-height: var(--tap);
+  padding: 6px 16px;
+  font-size: 16px;
+}
+.cv-dare__chips .cv-try__chip:disabled {
+  color: var(--chalk);
+  border-color: var(--chalk-dim);
+}
+.cv-dare__small {
+  max-width: 36em;
+  font-size: 15px;
+  color: var(--chalk-dim);
+}
+.cv-dare__recorded {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #ffd9a8;
+  color: #2a1500;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cv-dare__result {
+  width: 100%;
+  outline: none;
+}
+.cv-dare .cv-paper {
+  padding: 18px 26px 12px;
+}
+.cv-dare .cv-paper__marking {
+  margin: 12px 0 2px;
+}
+.cv-dare .cv-paper__box {
+  min-height: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cv-dare .cv-paper {
+    animation: cv-hand-in 0.45s ease-out both;
+  }
+}
+@keyframes cv-hand-in {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+}
 .cv-steps {
   margin: 8px 0 0;
   padding: 0;
@@ -237,6 +357,97 @@
     padding: 8px 16px;
     line-height: 1.25;
     text-align: center;
+  }
+  /* The goldfish on the left, what it says on the right: the button must be in the first 600 pixels. */
+  .cv-dare {
+    grid-template-areas: "kicker" "fish" "title" "stage";
+    grid-template-rows: auto;
+    padding: 0 0 8px;
+  }
+  .cv-dare .cv-hero__kicker {
+    font-size: 12.5px;
+  }
+  .cv-dare .cv-hero__fish {
+    order: 0;
+    grid-template-columns: min(116px, 30vw) 1fr;
+    grid-template-rows: 124px;
+    column-gap: 14px;
+    justify-items: start;
+    align-items: center;
+  }
+  .cv-dare .cv-hero__fish .cv-bowl {
+    grid-area: 1 / 1;
+    width: 100%;
+  }
+  .cv-dare .cv-bubble,
+  .cv-dare .cv-thought,
+  .cv-dare .cv-thought + .cv-bubble {
+    grid-area: 1 / 2;
+    align-self: center;
+  }
+  .cv-dare .cv-bubble::after {
+    left: -9px;
+    top: 50%;
+    bottom: auto;
+    margin: -11px 0 0;
+  }
+  .cv-dare .cv-thought {
+    font-size: 18px;
+    padding: 8px 14px;
+  }
+  .cv-dare .cv-thought::before {
+    left: -8px;
+    top: 50%;
+  }
+  .cv-dare .cv-thought::after {
+    left: -17px;
+    top: calc(50% + 10px);
+    margin: 0;
+  }
+  .cv-dare h1 {
+    margin: 4px 0 8px;
+  }
+  .cv-dare__stage {
+    gap: 8px;
+  }
+  .cv-dare__form {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cv-dare__chips {
+    row-gap: 4px;
+  }
+  .cv-dare__form .cv-input,
+  .cv-dare__form .cv-btn {
+    flex: none;
+    min-height: var(--tap);
+    font-size: 17px;
+  }
+  .cv-dare__chips .cv-try__chip {
+    padding: 6px 12px;
+    font-size: 15px;
+  }
+  .cv-dare__try {
+    width: 100%;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .cv-dare .cv-paper {
+    padding: 12px 14px 4px;
+  }
+  .cv-dare .cv-paper h2 {
+    margin: 0 0 2px;
+    font-size: 20px;
+  }
+  .cv-dare .cv-paper dl {
+    gap: 0 18px;
+    font-size: 14px;
+  }
+  .cv-dare .cv-paper__marking {
+    margin-top: 8px;
+  }
+  .cv-dare .cv-q {
+    padding: 10px 0 8px;
   }
   .cv-steps,
   .cv-labels {
