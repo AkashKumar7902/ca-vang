@@ -67,7 +67,8 @@
   font-size: clamp(34px, 5vw, 60px);
   line-height: 1.15;
 }
-.cv-dare h1 span {
+.cv-dare h1 span,
+.cv-dare__small span {
   display: inline-block;
 }
 .cv-dare__stage {
@@ -126,9 +127,14 @@
   border-color: var(--chalk-dim);
 }
 .cv-dare__small {
-  max-width: 36em;
   font-size: 15px;
   color: var(--chalk-dim);
+}
+.cv-dare__try {
+  margin-top: 10px; /* the other way in stands apart from the dare */
+}
+.cv-dare__result + .cv-dare__try {
+  margin-top: 14px;
 }
 .cv-dare__recorded {
   padding: 8px 14px;
@@ -142,8 +148,21 @@
   width: 100%;
   outline: none;
 }
+/* The way on comes after the mark; its room is kept, so nothing moves. */
+.cv-dare__result .cv-home__row {
+  visibility: hidden;
+  opacity: 0;
+}
+.cv-dare__result[data-revealed] .cv-home__row {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.2s;
+}
 .cv-dare .cv-paper {
   padding: 18px 26px 12px;
+}
+.cv-dare .cv-paper dl {
+  align-items: baseline;
 }
 .cv-dare .cv-paper__marking {
   margin: 12px 0 2px;
@@ -428,6 +447,7 @@
     font-size: 15px;
   }
   .cv-dare__try {
+    margin-top: 0;
     width: 100%;
     line-height: 1.25;
     text-align: center;
@@ -445,6 +465,14 @@
   }
   .cv-dare .cv-paper__marking {
     margin-top: 8px;
+  }
+  /* The answer, the mark and what the lesson says on one screen: the headline makes room, and the lesson's title. */
+  .cv-dare:has(.cv-paper) h1,
+  .cv-dare .cv-paper dl > div:nth-child(2) {
+    display: none;
+  }
+  .cv-dare .cv-remark {
+    font-size: 20px;
   }
   .cv-dare .cv-q {
     padding: 10px 0 8px;

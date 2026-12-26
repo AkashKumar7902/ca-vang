@@ -32,8 +32,8 @@ for (const ask of ALL_ASKS) {
     });
     const reading = (await response.json()) as DareReading | RouteError;
     if (!reading.ok) throw new Error(`${text}: ${reading.code}: ${reading.message}`);
-    const outcome = outcomeOf(lesson.lang, ask, text, reading);
-    if (outcome.kind !== "paper") throw new Error(`${text}: no mark; nothing written. ${outcome.line}`);
+    const outcome = outcomeOf(ask, text, reading);
+    if (outcome.kind !== "paper") throw new Error(`${text}: no mark; nothing written, sorted ${outcome.sort}`);
     const [row] = outcome.quiz.rows;
     console.log(`${ask.lessonId} ${row.pointId} ${row.mark}: “${text}” ${reading.ms} ms; the goldfish: ${row.answer}`);
     results.push({ text, recordedAt: new Date().toISOString(), reading });

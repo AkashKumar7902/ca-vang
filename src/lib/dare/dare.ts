@@ -24,9 +24,10 @@ export interface DareReading {
   ms: number;
 }
 
+/** Holds no line of the goldfish's: those are in the page's language, which the visitor can change at any time. */
 export type Outcome =
-  | { kind: "paper"; lang: Lang; lesson: Lesson; text: string; claims: Claim[]; claim: Claim; quiz: QuizResult }
-  | { kind: "nothing"; lang: Lang; line: string };
+  | { kind: "paper"; lesson: Lesson; text: string; claims: Claim[]; claim: Claim; quiz: QuizResult }
+  | { kind: "nothing"; text: string; sort: Sort | null };
 
 /** The headline of the first screen, or null when it is to be the old one. */
 export function dareTitle(mode: DareMode): StringKey | null {
@@ -49,6 +50,28 @@ export function inVietnamese(text: string): boolean {
   const apart = text.toLowerCase().normalize("NFD");
   if (ONLY_VIETNAMESE.test(apart)) return true;
   return !FOREIGN.test(apart) && apart.split(/\s+/).filter((w) => ALSO_VIETNAMESE.test(w)).length > 1;
+}
+
+/** Common English words that no Vietnamese syllable looks like once its marks are gone ("the", "can" and "may" do). */
+const ENGLISH = new Set(
+  "is are was were of from with and they because like just when where what why how you your yourself have has does make makes made give write all some out down".split(" "),
+);
+/** The shape of a Vietnamese syllable typed without its marks: how it may begin, then how it may go on. */
+const SYLLABLE = new RegExp(
+  `^(?:ngh?|gh?|gi|kh?|nh?|ph?|qu|th?|tr|ch?|[bdhlmrsvx])?(?:${[
+    "a(?:ch?|n[gh]?|[imoptuy])?",
+    "e(?:ch?|n[gh]?|[moptu])?",
+    "i(?:ch|nh?|[amptu]|e(?:ng?|[cmptu]))?",
+    "o(?:ng?|[cimpt]|o(?:c|ng)|a(?:ch?|n[gh]?|[imoty])?|e[not]?)?",
+    "u(?:ng?|[acimptu]|o(?:ng?|[cimptu])?|e(?:ch|nh)?|a(?:n[gh]?|[ity])|y(?:ch|nh?|[aptu]|e[nt])?)?",
+    "y(?:e(?:ng?|[mtu]))?",
+  ].join("|")})$`,
+);
+
+/** Plain letters that are English, not Vietnamese typed without its marks: a common word, or mostly shapes Vietnamese does not have. */
+export function looksEnglish(text: string): boolean {
+  const all = words(text).filter((w) => /\p{L}/u.test(w));
+  return all.some((w) => ENGLISH.has(w)) || all.filter((w) => !SYLLABLE.test(w)).length * 2 > all.length;
 }
 
 /**
@@ -98,44 +121,48 @@ const ONE_WORD: Record<Lang, number> = { vi: 2, en: 1 };
 const bare = (text: string) => text.normalize("NFC").replace(/^[\s\p{P}]+|[\s\p{P}]+$/gu, "");
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-/** What the goldfish says when the sentence taught it nothing. The words quoted are the visitor's. */
+/** What the goldfish says when the sentence taught it nothing, in the page's language. The words quoted are the visitor's. */
 export function nothingLine(lang: Lang, ask: DareAsk, text: string, sort: Sort | null): string {
-  if (sort === "orders") return t(lang, "home.dare.orders", { q: orderQuote(text, lang) });
+  const typedIn: Lang = inVietnamese(text) ? "vi" : lang;
+  if (sort === "orders") return t(lang, "home.dare.orders", { q: orderQuote(text, typedIn) });
   if (sort === "asks") return t(lang, "home.dare.asks");
-  const q = shortQuote(text, "", lang);
-  if (words(text).length <= ONE_WORD[lang]) return t(lang, "home.dare.word", { question: ask.question, Q: capital(q), q });
-  if (sort === "vague") return t(lang, "home.dare.vague", { question: ask.question, q });
+  const q = shortQuote(text, "", typedIn);
+  const count = words(text).length; // none in a row of emoji
+  if (count > 0 && count <= ONE_WORD[typedIn]) return t(lang, "home.dare.word", { question: ask.question, Q: capital(q), q });
+  if (sort === "vague" || count === 0) return t(lang, "home.dare.vague", { question: ask.question, q });
   const total = sampleLesson(ask.lessonId)?.keyPoints.length ?? 0;
   return fishLine(lang, { kind: "nothing" }, { sentences: 1, held: 0, total });
 }
 
 /** One reading as the first screen shows it: a paper with one question, or a line. */
-export function outcomeOf(lang: Lang, ask: DareAsk, text: string, reading: DareReading): Outcome {
+export function outcomeOf(ask: DareAsk, text: string, reading: DareReading): Outcome {
   const lesson = sampleLesson(reading.lessonId);
   const claims = standingClaims(reading.claims, text).filter((c) => lesson?.keyPoints.some((k) => k.id === c.pointId));
   // The question that was asked, if the sentence answers it.
   const claim = claims.find((c) => c.pointId === ask.pointId) ?? claims[0];
-  if (!lesson || !claim) return { kind: "nothing", lang, line: nothingLine(lang, ask, text, reading.sort) };
+  if (!lesson || !claim) return { kind: "nothing", text, sort: reading.sort };
   const quiz = runQuiz(
     { ...lesson, keyPoints: lesson.keyPoints.filter((k) => k.id === claim.pointId) },
     { id: "dare", lessonId: lesson.id, studentName: claim.speakerName, utterances: [], claims: [claim], replies: [], attempt: 1, startedAt: claim.at },
   );
-  return { kind: "paper", lang, lesson, text, claims, claim, quiz };
+  return { kind: "paper", lesson, text, claims, claim, quiz };
 }
 
 /** "“Clouds are made of cotton wool”. That's in my notebook now!" The same for right and wrong. */
-export function wroteLine({ lang, text, claim }: Extract<Outcome, { kind: "paper" }>): string {
-  return t(lang, "home.dare.wrote", { q: shortQuote(text, claim.fishBelieves, lang) });
+export function wroteLine(lang: Lang, { lesson, text, claim }: Extract<Outcome, { kind: "paper" }>): string {
+  return t(lang, "home.dare.wrote", { q: shortQuote(text, claim.fishBelieves, lesson.lang) });
 }
 
-export function markedLine({ lang, quiz }: Extract<Outcome, { kind: "paper" }>): string {
+export function markedLine(lang: Lang, { quiz }: Extract<Outcome, { kind: "paper" }>): string {
   return t(lang, quiz.wrong > 0 ? "home.dare.wrong" : "home.dare.right");
 }
 
 /**
  * Reads the visitor's sentence. The page's language chooses the lesson, Vietnamese letters
  * choose the Vietnamese one; and a sentence that earned nothing on the English lesson is read
- * once more against it, because it may be Vietnamese typed without its accents.
+ * once more against it, because it may be Vietnamese typed without its accents. English never
+ * comes back as a Vietnamese paper: of an English sentence that reading may only say that it was
+ * an order, which the English one often sorts as "other" when it is not about the lesson.
  */
 export async function dare(
   text: string,
@@ -148,11 +175,14 @@ export async function dare(
   const lang: Lang = inVietnamese(text) ? "vi" : page;
   const reading = await read(asks[lang].lessonId, text);
   if (!reading.ok) return reading;
-  const outcome = outcomeOf(lang, asks[lang], text, reading);
+  const outcome = outcomeOf(asks[lang], text, reading);
   if (outcome.kind === "paper" || lang === "vi") return outcome;
+  const english = looksEnglish(text);
+  if (english && outcome.sort !== "other" && outcome.sort !== null) return outcome; // sorted already
   again();
   const second = await read(asks.vi.lessonId, text);
-  const other = second.ok ? outcomeOf("vi", asks.vi, text, second) : outcome;
-  // If that earned nothing either, the visitor wrote English: the first answer stands.
-  return other.kind === "paper" ? other : outcome;
+  if (!second.ok) return outcome;
+  const other = outcomeOf(asks.vi, text, second);
+  if (other.kind === "paper" && !english) return other;
+  return other.kind === "nothing" && other.sort === "orders" ? other : outcome;
 }

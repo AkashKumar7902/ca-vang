@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { Bowl } from "@/components/Bowl";
 import { Paper } from "@/components/Paper";
@@ -16,7 +16,7 @@ import { BRAND } from "@/lib/brand";
 import { canHear, readSentence } from "@/lib/dare/ask";
 import { carry } from "@/lib/dare/carry";
 import { DARE } from "@/lib/dare/config";
-import { dare, dareTitle, markedLine, MAX_DARE_CHARS, wroteLine, type Outcome } from "@/lib/dare/dare";
+import { dare, dareTitle, markedLine, MAX_DARE_CHARS, nothingLine, wroteLine, type Outcome } from "@/lib/dare/dare";
 import { recordedDare } from "@/lib/dare/recorded";
 import { markWord, t, type StringKey } from "@/lib/i18n/strings";
 import { useLang } from "@/lib/i18n/useLang";
@@ -117,9 +117,19 @@ type Marked = Extract<Outcome, { kind: "paper" }>;
 const WROTE_MS = 700;
 /** A recorded answer takes a moment, as a live one does. */
 const RECORDED_MS = 1_100;
+/** Seconds the answer stands alone on the paper, long enough to be read before it is marked. */
+const PEN_WAIT = 0.8;
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 const DEAF: Partial<Record<RouteError["code"], StringKey>> = { no_key: "teach.deaf", daily_cap: "teach.cap", rate_limited: "teach.limit" };
+
+/** Each sentence in a span of its own, so that a line breaks between two of them first. */
+const sentences = (text: string) =>
+  text.split(/(?<=\.) /).map((sentence) => (
+    <Fragment key={sentence}>
+      <span>{sentence}</span>{" "}
+    </Fragment>
+  ));
 
 const toEnd = (input: HTMLInputElement) => input.setSelectionRange(input.value.length, input.value.length);
 
@@ -137,14 +147,14 @@ function Dare({ title, startTry, first }: { title: StringKey; startTry(): void; 
   const [hears, setHears] = useState(true);
   const [reading, setReading] = useState<"no" | "once" | "again">("no");
   /** In place of the question, after a sentence that taught nothing or was not heard. */
-  const [line, setLine] = useState<{ text: string; problem?: boolean } | null>(null);
+  const [line, setLine] = useState<Extract<Outcome, { kind: "nothing" }> | { kind: "problem"; says: StringKey } | null>(null);
   const [marked, setMarked] = useState<Marked | null>(null);
   const [handedIn, setHandedIn] = useState(false);
   const field = useRef<HTMLInputElement>(null);
   const result = useRef<HTMLDivElement>(null);
   const fish = useRef<HTMLDivElement>(null);
   const quiz = marked && handedIn ? marked.quiz : null;
-  const revealed = useRevealed(quiz);
+  const revealed = useRevealed(quiz, PEN_WAIT);
   const busy = reading !== "no";
   const value = typed ?? ask.opens;
 
@@ -211,9 +221,9 @@ function Dare({ title, startTry, first }: { title: StringKey; startTry(): void; 
     }
     setReading("no");
     if ("ok" in answer) {
-      setLine({ text: t(lang, DEAF[answer.code] ?? "teach.failed"), problem: true });
+      setLine({ kind: "problem", says: DEAF[answer.code] ?? "teach.failed" });
     } else if (answer.kind === "nothing") {
-      setLine({ text: answer.line });
+      setLine(answer);
       setTyped(null);
     } else {
       setMarked(answer);
@@ -237,7 +247,8 @@ function Dare({ title, startTry, first }: { title: StringKey; startTry(): void; 
     router.push(`/teach/${marked.lesson.id}?try=1`); // the sentence is never in the address
   }
 
-  const says = marked ? (revealed ? markedLine(marked) : wroteLine(marked)) : (line?.text ?? ask.bubble);
+  const said = line && (line.kind === "problem" ? t(lang, line.says) : nothingLine(lang, ask, line.text, line.sort));
+  const says = marked ? (revealed ? markedLine : wroteLine)(lang, marked) : (said ?? ask.bubble);
   const row = marked?.quiz.rows[0];
   const mood = busy ? "thinking" : !marked ? "curious" : !revealed ? "delighted" : row?.mark === "wrong" ? "confused" : "delighted";
   const total = marked?.lesson.keyPoints.length ?? 6;
@@ -247,7 +258,7 @@ function Dare({ title, startTry, first }: { title: StringKey; startTry(): void; 
     <section className="cv-hero cv-dare">
       <p className="cv-hero__kicker">{t(lang, "home.kicker")}</p>
       <div className="cv-fishbox cv-hero__fish" ref={fish}>
-        <Bubble tone={line?.problem ? "problem" : "plain"} thought={busy ? t(lang, reading === "again" ? "home.dare.reread" : "fish.thinks") : undefined}>
+        <Bubble tone={line?.kind === "problem" ? "problem" : "plain"} thought={busy ? t(lang, reading === "again" ? "home.dare.reread" : "fish.thinks") : undefined}>
           {says}
         </Bubble>
         <Bowl
@@ -258,12 +269,7 @@ function Dare({ title, startTry, first }: { title: StringKey; startTry(): void; 
           label={marked ? t(lang, "teach.knows", { n: 1, total }) : t(lang, "teach.knows.0")}
         />
       </div>
-      <h1 className="cv-hand">
-        {/* Each sentence on a line of its own where there is room. */}
-        {t(lang, title).split(/(?<=\.) /).map((sentence) => (
-          <span key={sentence}>{sentence} </span>
-        ))}
-      </h1>
+      <h1 className="cv-hand">{sentences(t(lang, title))}</h1>
       <div className="cv-dare__stage">
         {!hears && (
           <p className="cv-dare__recorded" role="note">
@@ -271,8 +277,8 @@ function Dare({ title, startTry, first }: { title: StringKey; startTry(): void; 
           </p>
         )}
         {marked && quiz ? (
-          <div className="cv-dare__result" ref={result} tabIndex={-1} role="group" aria-label={t(lang, "quiz.title")}>
-            <Paper lang={lang} lesson={marked.lesson} quiz={quiz} taughtBy={t(lang, "teach.defaultName")} revealed={revealed} />
+          <div className="cv-dare__result" ref={result} data-revealed={revealed || undefined} tabIndex={-1} role="group" aria-label={t(lang, "quiz.title")}>
+            <Paper lang={lang} lesson={marked.lesson} quiz={quiz} taughtBy={t(lang, "teach.defaultName")} revealed={revealed} penWait={PEN_WAIT} />
             <p className="cv-sr" role="status">
               {revealed && row && `${markWord(lang, row.mark)}. ${t(lang, "quiz.because")} ${row.quote}. ${row.mark === "wrong" ? `${t(lang, "quiz.truth")} ${row.truth}` : ""}`}
             </p>
@@ -330,12 +336,15 @@ function Dare({ title, startTry, first }: { title: StringKey; startTry(): void; 
                 ))}
               </ul>
             </div>
-            {hears && <p className="cv-dare__small">{t(lang, "home.dare.small")}</p>}
+            {hears && <p className="cv-dare__small">{sentences(t(lang, "home.dare.small"))}</p>}
           </>
         )}
-        <Link href={`/teach/${first}?try=1`} className="cv-btn cv-dare__try" onClick={startTry}>
-          {t(lang, "home.try")}
-        </Link>
+        {/* Under a paper there are two ways on already; it is a third only when no new sentence can be read. */}
+        {!(quiz && hears) && (
+          <Link href={`/teach/${first}?try=1`} className="cv-btn cv-dare__try" onClick={startTry}>
+            {t(lang, "home.try")}
+          </Link>
+        )}
       </div>
     </section>
   );

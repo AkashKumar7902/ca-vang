@@ -28,6 +28,7 @@ export function Paper({
   addedLate = [],
   note,
   revealed,
+  penWait = 0,
 }: {
   lang: Lang;
   lesson: Lesson;
@@ -45,11 +46,13 @@ export function Paper({
   note?: string;
   /** The score has been inked. */
   revealed: boolean;
+  /** Seconds the answers stand alone before the pen comes. Give useRevealed the same. */
+  penWait?: number;
 }) {
   const own = ownWords ? ownWordsLabel(lang, ownWords) : "";
   const isCrossed = (row: QuizRow) => row.mark === "unknown" && crossedOut.some((c) => c.pointId === row.pointId);
   return (
-    <article className="cv-paper" style={penStyle(quiz.rows.length)} data-revealed={revealed || undefined}>
+    <article className="cv-paper" style={penStyle(quiz.rows.length, penWait)} data-revealed={revealed || undefined}>
       <header className="cv-paper__head">
         <p className="cv-paper__grade-line">{lesson.grade}</p>
         <h2>{t(lang, "quiz.title")}</h2>
