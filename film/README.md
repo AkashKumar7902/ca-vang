@@ -9,10 +9,10 @@ Written by `scripts/film/build.mts`; do not edit by hand. The plan and the words
 3. Run the rebuild command (it records nothing and calls no model):
 
 ```
-nice -n 15 npx tsx scripts/film/build.mts
+nice -n 15 npx tsx scripts/film/build.mts --address https://ca-vang.vercel.app
 ```
 
-The build lowers the goldfish's tones and the bed under the voice, in both files. Nothing else changes. When the public address is known, add `--address https://ADDRESS` to the command.
+The build lowers the goldfish's tones and the bed under the voice, in both files. Nothing else changes.
 
 ## The film
 
@@ -21,7 +21,7 @@ The build lowers the goldfish's tones and the bed under the voice, in both files
   - `film/ca-vang-film-music.mp4`: the same with a quiet bed under it. The bed is made by the build itself (`scripts/film/sound.ts`): slow soft notes of D major pentatonic, about -30 dB mean, lower under the tones and under a voice, faded in and out. No recording and no third-party audio is in it. Measured: mean -29.3 dB, loudest peak -8.2 dB; silences of 1.5 s or more under -50 dB: none.
 - 2:06.7 (126.7 s), 1920x1080, 30 frames a second, H.264, one AAC stream
 - Recorded on the running product on 26 December 2026; built on 26 December 2026
-- Address on the end card: **none yet: build again with `--address https://…` before publishing**
+- Address on the end card: https://ca-vang.vercel.app
 - Narration: none. Voice take: none.
 - Sound: the goldfish's tones, one for each syllable, their loudest peaks near -9 dB. They are the tones the product played in the take, while it was taught and beside the marked papers, made again from the pitch, start and length its own code asked for, at the moments it played them. One line is heard a second time: the opening shows the marked paper of shot 4a again, and the tones the product played there for the same line are heard with it (`heard` in `scripts/film/script.ts`; without it the opening is silent). The build stops if two tones ever sound at once.
 
