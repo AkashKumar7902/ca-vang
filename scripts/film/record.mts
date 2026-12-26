@@ -1,5 +1,5 @@
-// Records the film's two sections by driving the running product in headless Chrome.
-//   npx tsx scripts/film/record.mts [solo class] [--base http://localhost:3457] [--tries 3]
+// Records the film's three sections by driving the running product in headless Chrome.
+//   npx tsx scripts/film/record.mts [solo class make] [--base http://localhost:3457] [--tries 3]
 //                                   [--build] [--address https://…]
 // No names = all. --build then assembles the film (build.mts), with the address for the end card.
 //
@@ -13,7 +13,7 @@ import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { FISH, SAY, TIMING, WINDOW, type Marks, type SectionId, type Tone, type Try } from "./script.ts";
+import { FISH, PASTED, PICTURE, SAY, TIMING, WINDOW, type Marks, type SectionId, type Tone, type Try } from "./script.ts";
 
 const args = process.argv.slice(2);
 const take = (name: string, values: 0 | 1) => {
@@ -24,7 +24,7 @@ const base = (take("--base", 1) ?? "http://localhost:3457").replace(/\/$/, "");
 const tries = Number(take("--tries", 1) ?? 3);
 const address = take("--address", 1);
 const build = take("--build", 0) !== undefined;
-const ALL: SectionId[] = ["solo", "class"];
+const ALL: SectionId[] = ["solo", "class", "make"];
 const unknown = args.filter((a) => !(ALL as string[]).includes(a));
 if (unknown.length) throw new Error(`section? ${unknown.join(" ")}; one of: ${ALL.join(" ")}`);
 const wanted = args.length ? ALL.filter((s) => args.includes(s)) : ALL;
@@ -96,6 +96,7 @@ class Take {
   private events: Marks["events"] = {};
   private callsBefore = { ...calls };
   readonly seen: Marks["seen"] = {};
+  private still?: Marks["still"];
   last = "before the first event";
 
   constructor(
@@ -117,6 +118,20 @@ class Take {
     this.events[name] = +(now() - this.from).toFixed(3);
     this.last = name;
     console.log(`  ${this.events[name].toFixed(2).padStart(7)}  ${name}`);
+  }
+
+  /** For the end card: where these elements are in the picture now. */
+  async keepStill(show: string[]) {
+    const box = await this.page.evaluate((all) => {
+      const boxes = all.map((s) => document.querySelector(s)!.getBoundingClientRect());
+      const [x, y] = [Math.min(...boxes.map((b) => b.left)), Math.min(...boxes.map((b) => b.top))];
+      return { x, y, w: Math.max(...boxes.map((b) => b.right)) - x, h: Math.max(...boxes.map((b) => b.bottom)) - y };
+    }, show);
+    this.mark("still");
+    const px = (v: number) => Math.round(v * WINDOW.scale);
+    this.still = { t: this.events.still, x: px(box.x), y: px(box.y), w: px(box.w), h: px(box.h) };
+    const { x, y, w, h } = this.still;
+    this.expect(x >= 0 && y >= 0 && x + w <= PICTURE.w && y + h <= PICTURE.h, `the end card's picture is not whole: ${JSON.stringify(this.still)}`);
   }
 
   /** The caption needs this to be so. */
@@ -142,6 +157,7 @@ class Take {
       tones,
       seen: this.seen,
       frames,
+      still: this.still,
       modelCalls,
     };
     writeFileSync(`${this.dir}/marks.json`, JSON.stringify(marks));
@@ -183,10 +199,30 @@ const LISTEN_TO_BLIPS = `
     };
   }`;
 
+/**
+ * For the opening and the end card: the paper's other parts are folded away, so that what is left stands as close
+ * together as on the gallery thumbnail. Nothing is redrawn, moved from one side to the other or given other words.
+ * Folded parts stay in the page unseen: taken out, the red pen would write them again when they come back.
+ */
+const FOLD = `
+  html.film-fold :is(.cv-top, .cv-paper__head dl, .cv-q:not(:nth-child(2)), .cv-q__truth, .cv-actions, .cv-parent, .cv-knows),
+  html.film-fold-end :is(.cv-paper__head, .cv-q) { position: absolute; visibility: hidden; pointer-events: none; }
+  html.film-fold .cv-quiz { max-width: 880px; padding: 0 20px; gap: 24px; grid-template-columns: minmax(0, 1fr) 316px; align-items: center; }
+  html.film-fold .cv-paper { padding: 20px 26px 12px; }
+  html.film-fold .cv-paper__head { display: flex; justify-content: center; align-items: baseline; gap: 16px; }
+  html.film-fold .cv-paper__head h2 { margin: 0; }
+  html.film-fold .cv-paper__marking { margin: 10px 0 4px; }
+  html.film-fold .cv-q { border-bottom: 0; }
+  html.film-fold .cv-quiz__side { position: static; }
+  html.film-fold-end .cv-quiz { max-width: 470px; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  html.film-fold-end .cv-quiz__side { order: -1; }
+  html.film-fold-end .cv-paper { padding: 14px 26px 18px; }
+`;
+
 const HIDE_BADGE = `
   const hide = () => {
     const style = document.createElement("style");
-    style.textContent = "nextjs-portal { display: none !important; } html { scrollbar-width: none; overflow-x: hidden; }";
+    style.textContent = "nextjs-portal { display: none !important; } html { scrollbar-width: none; overflow-x: hidden; }" + ${JSON.stringify(FOLD)};
     document.head.append(style);
   };
   if (document.head) hide(); else document.addEventListener("DOMContentLoaded", hide);`;
@@ -211,8 +247,9 @@ async function newPage(browser: Browser, lang: "vi" | "en"): Promise<Page> {
   await context.addInitScript("globalThis.__name = (f) => f;"); // tsx wraps named functions in this; the page has none
   await context.addInitScript(`if (location.protocol.startsWith("http")) { localStorage.setItem("cavang.lang", "${lang}"); ${LISTEN_TO_BLIPS} ${HIDE_BADGE} }`);
   context.on("request", (r) => {
-    if (r.method() !== "POST" || new URL(r.url()).pathname !== "/api/listen") return;
-    const name = (r.postDataJSON() as { mode?: string }).mode === "audit" ? "quiz re-read" : "listening";
+    const path = new URL(r.url()).pathname;
+    if (r.method() !== "POST" || !["/api/listen", "/api/lesson"].includes(path)) return;
+    const name = path === "/api/lesson" ? "lesson" : (r.postDataJSON() as { mode?: string }).mode === "audit" ? "quiz re-read" : "listening";
     calls[name] = (calls[name] ?? 0) + 1;
   });
   context.on("response", (r) => {
@@ -234,7 +271,14 @@ const settle = async (page: Page) => {
 /** Neither a local address nor the development error overlay may be in the picture. */
 async function clean(page: Page) {
   const bad = await page.evaluate(() => {
-    if (/localhost|127\.0\.0\.1/.test(document.body.innerText)) return "a local address is on the screen";
+    const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      if (!/localhost|127\.0\.0\.1/.test(texts.currentNode.textContent!) || texts.currentNode.parentElement!.closest("script, style")) continue;
+      const range = document.createRange();
+      range.selectNodeContents(texts.currentNode);
+      const box = range.getBoundingClientRect();
+      if (box.width && box.right > 0 && box.left < innerWidth && box.bottom > 0 && box.top < innerHeight) return "a local address is on the screen";
+    }
     const shadow = document.querySelector("nextjs-portal")?.shadowRoot;
     return shadow?.querySelector("[data-nextjs-dialog]") ? "the development error overlay is open" : "";
   });
@@ -251,6 +295,8 @@ interface Frame {
   /** Where the elements stand in the picture, top to bottom: 0 = at the top, 0.5 = centred. */
   y?: number;
   x?: number;
+  /** Never so close that they do not fit the height either. */
+  whole?: boolean;
 }
 
 /** Scales and shifts the page smoothly. Null = back to the whole page. The browser redraws the text at every step. */
@@ -270,10 +316,10 @@ async function frame(page: Page, to: Frame | null, ms = TIMING.moveMs) {
         const right = own(Math.max(...boxes.map((b) => b.right)), "x");
         const top = own(Math.min(...boxes.map((b) => b.top)), "y");
         const bottom = own(Math.max(...boxes.map((b) => b.bottom)), "y");
-        const s = Math.min(to.scale, (innerWidth * 0.955) / (right - left));
+        const s = Math.min(to.scale, (innerWidth * 0.955) / (right - left), to.whole ? (innerHeight * 0.95) / (bottom - top) : Infinity);
         const free = { x: innerWidth - (right - left) * s, y: innerHeight - (bottom - top) * s };
         goal = { s, x: free.x * (to.x ?? 0.5) - left * s - origin.x, y: free.y * (to.y ?? 0.5) - top * s - origin.y };
-        goal.y = Math.min(goal.y, -origin.y); // never above the page's own top
+        if (!to.whole) goal.y = Math.min(goal.y, -origin.y); // never above the page's own top
       }
       root.style.transformOrigin = "0 0";
       const from = { s: was.a, x: was.e, y: was.f };
@@ -411,6 +457,17 @@ async function readPaper(shot: Take, score: string, wrong: number, untaught: num
   return rows;
 }
 
+/** The product's own switch in the top bar. The goldfish and the lesson keep the lesson's language; the paper's words change. */
+async function switchTo(page: Page, lang: "vi" | "en") {
+  await page.evaluate(() => [...document.querySelectorAll<HTMLElement>(".cv-top button")].at(-1)!.click());
+  await page.waitForFunction((title) => document.querySelector(".cv-paper__head h2")?.textContent === title, lang === "en" ? "QUIZ" : "BÀI KIỂM TRA");
+}
+
+const fold = (page: Page, ...names: string[]) =>
+  page.evaluate((on) => {
+    for (const name of ["film-fold", "film-fold-end"]) document.documentElement.classList.toggle(name, on.includes(name));
+  }, names);
+
 const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, "");
 
 // ---------- the sections ----------
@@ -426,7 +483,7 @@ async function solo(shot: Take) {
   await settle(page);
 
   await shot.roll();
-  await sleep(2700);
+  await sleep(2400);
   await teach(shot, "s1", 1);
   await sleep(1900);
   await teach(shot, "s2", 2);
@@ -465,21 +522,41 @@ async function solo(shot: Take) {
   shot.mark("last.moving");
   await frame(page, { show: [`${TALL}:nth-child(5)`, `${TALL}:nth-child(6)`], scale: 1.78 });
   shot.mark("last.there");
-  await sleep(3700);
+  await sleep(3200);
   shot.mark("last.end");
 
-  // The opening of the film: the same marked paper, a moment later, nothing pressed in between.
-  await frame(page, { show: [".cv-paper__head", ".cv-paper__marking"], scale: 1.72, y: 0.16 }, 0);
-  await sleep(500);
+  // The parent's card, whole. The caption says what its first question is about.
+  shot.mark("parent.moving");
+  const card = ".cv-parent";
+  const questions = await page.locator(`${card} li`).allInnerTexts();
+  shot.seen["the parent's card"] = `${await page.innerText(`${card} h3`)}: ${questions.join(" / ")}`;
+  shot.expect(questions.length === 3 && questions[0] === "Con ơi, mây trên trời làm bằng gì vậy?", `the card does not start with the wrong idea: ${questions.join(" / ")}`);
+  await frame(page, { show: [card], scale: 1.8, whole: true });
+  shot.mark("parent.there");
+  await sleep(4100);
+  shot.mark("parent.end");
+
+  // The opening of the film: the same marked paper, a moment later, nothing taught in between.
+  await switchTo(page, "en");
+  await fold(page, "film-fold");
+  await frame(page, { show: [".cv-paper", ".cv-quiz__side .cv-fishbox"], scale: 2, whole: true }, 0);
+  await sleep(700);
+  const row = (await page.innerText(`${TALL}:nth-child(2)`)).replace(/\s+/g, " ");
+  shot.seen["the opening"] = `${await page.innerText(".cv-score")} · ${row}`;
+  shot.expect(/^✗ Q2\. .+ Wrong · Because you said: .*khói/.test(row), `the opening needs the wrong answer about smoke: ${row}`);
+  shot.expect((await fishSays(page)) === says, "the goldfish says something else in the opening");
+  await clean(page);
   shot.mark("opening.top");
-  await sleep(3900);
-  await frame(page, q2);
+  await sleep(6700);
+  await frame(page, { show: [".cv-paper__marking", `${TALL}:nth-child(2)`], scale: 2.5, whole: true });
   shot.mark("opening.q2");
-  await sleep(4700);
+  await sleep(2000);
   shot.mark("opening.end");
 
+  await fold(page);
+  await switchTo(page, "vi");
   await frame(page, null, 0);
-  await sleep(400);
+  await sleep(500);
   shot.mark("again.start");
   await sleep(200);
   await press(page, ".cv-actions .cv-btn--go", () => shot.mark("again.pressed"));
@@ -490,7 +567,7 @@ async function solo(shot: Take) {
   shot.expect(taught === 4, `teaching again should start from the four ideas taught, not ${taught}`);
   await teach(shot, "r1", 4);
   await quiet(page);
-  await sleep(500);
+  await sleep(1000); // the caption at the answer needs its time
   shot.mark("r1.end");
   await teach(shot, "r2", 5);
   await quiet(page);
@@ -502,9 +579,19 @@ async function solo(shot: Take) {
   await sleep(1250);
   await quiz(shot, "quiz2");
   await readPaper(shot, "6/6", 0, 0);
-  await sleep(3400);
+  await sleep(300);
+  shot.seen["beside the second paper"] = await fishSays(page);
+  shot.expect(FISH.allRight.test(shot.seen["beside the second paper"]), `not the goldfish's line for a paper all right: ${shot.seen["beside the second paper"]}`);
+  await sleep(3100);
   shot.mark("solo.end");
-  await sleep(200);
+
+  // For the end card: the same paper and the same goldfish, one above the other.
+  await switchTo(page, "en");
+  await fold(page, "film-fold", "film-fold-end");
+  await frame(page, { show: [".cv-paper", ".cv-quiz__side .cv-fishbox"], scale: 2, whole: true }, 0);
+  await sleep(900);
+  await shot.keepStill([".cv-paper", ".cv-quiz__side .cv-fishbox"]);
+  await sleep(300);
 }
 
 /** What the sample board says it holds once a session has been added to it (src/lib/i18n/teacher-strings.ts, "bd.tab"). */
@@ -515,7 +602,7 @@ async function wholeClass(shot: Take) {
   // The development server builds a page at its first visit; nobody should wait for that in the film.
   await page.goto(`${base}/board/NUOC-1001?key=sample`);
   await page.waitForSelector(".cv-bd__first");
-  // The film outlines this name beside these words as the session's own, so they must not be there before it.
+  // The film shows this name beside these words as the session's own, so they must not be there before it.
   shot.expect(!(await ideasOnBoard(page)).some((i) => i.said.some((s) => saidBy(s, "Bảo Anh", SAY.s2))), "the sample board has Bảo Anh with the typed words before the session");
   await page.goto(`${base}/room/NUOC-1001?key=sample&mode=one`);
   await page.waitForSelector(".cv-list");
@@ -536,8 +623,7 @@ async function wholeClass(shot: Take) {
   await press(page, pupil("Gia Minh"), () => shot.mark("tap1.pressed"));
   await teach(shot, "s1", 1);
   await under("Gia Minh", SAY.s1);
-  await quiet(page);
-  await sleep(200);
+  await sleep(1500); // the next pupil is tapped while the goldfish still talks, as a teacher would
   shot.mark("tap2.moving");
   await press(page, pupil("Bảo Anh"), () => shot.mark("tap2.pressed"));
   await teach(shot, "s2", 2);
@@ -547,6 +633,8 @@ async function wholeClass(shot: Take) {
   await quiz(shot, "quiz");
   await sleep(300);
   const rows = await readPaper(shot, "1/6", 1, 4);
+  shot.seen["beside the class paper"] = await fishSays(page);
+  shot.expect(FISH.paper.test(shot.seen["beside the class paper"]), `not the goldfish's line for one wrong answer: ${shot.seen["beside the class paper"]}`);
   shot.seen["question 1"] = rows[0].text;
   shot.seen["question 2"] = rows[1].text;
   shot.expect(rows[0].mark === "right" && rows[0].text.includes("Because Gia Minh said:"), `question 1 should name Gia Minh: ${rows[0].text}`);
@@ -559,12 +647,12 @@ async function wholeClass(shot: Take) {
   shot.mark("q2.moving");
   await frame(page, { show: [`${TALL}:nth-child(2)`], scale: 1.78, y: 0.6 }, 700);
   shot.mark("q2.there");
-  await sleep(2300);
+  await sleep(1700);
   shot.mark("class.end");
   await toBoard(shot, "Bảo Anh", SAY.s2);
 }
 
-interface Said { quote: string; names: string[] }
+interface Said { quote: string; names: string[]; tag: string }
 
 /** The ideas under "Re-teach first", with the quotes that are open to see. */
 const ideasOnBoard = (page: Page): Promise<{ text: string; said: Said[] }[]> =>
@@ -574,37 +662,12 @@ const ideasOnBoard = (page: Page): Promise<{ text: string; said: Said[] }[]> =>
       said: [...li.querySelectorAll(".cv-bd__said > ul > li")].map((s) => ({
         quote: s.querySelector("q")!.textContent!,
         names: s.querySelector("span")!.textContent!.trim().split(", "),
+        tag: s.querySelector(".cv-bd__just")?.textContent ?? "",
       })),
     })),
   );
 
 const saidBy = (s: Said, name: string, sentence: string) => plain(sentence).includes(plain(s.quote).trim()) && s.names.includes(name);
-
-/** The film's own outline, in the colour of its "Cut", round a quote on the board and round one of the names beside it. */
-async function outline(page: Page, line: string, name: string) {
-  await page.evaluate(
-    ({ line, name }) => {
-      const li = document.querySelector(line)!;
-      const texts = document.createTreeWalker(li.querySelector("span")!, NodeFilter.SHOW_TEXT);
-      const range = document.createRange();
-      while (texts.nextNode()) {
-        const at = texts.currentNode.textContent!.indexOf(name);
-        if (at < 0) continue;
-        range.setStart(texts.currentNode, at);
-        range.setEnd(texts.currentNode, at + name.length);
-      }
-      const boxes = [li.querySelector("q")!.getBoundingClientRect(), range.getBoundingClientRect()];
-      if (boxes.some((b) => b.width === 0)) throw new Error(`nothing to outline for ${name}`);
-      for (const b of boxes) {
-        const ring = document.createElement("div");
-        ring.style.cssText = `position:fixed;left:${b.left - 5}px;top:${b.top - 3}px;width:${b.width + 10}px;height:${b.height + 6}px;border:3px solid #ff8a1f;border-radius:10px;z-index:2147483646;pointer-events:none`;
-        document.documentElement.append(ring);
-        ring.animate([{ opacity: 0 }, { opacity: 1 }], 200);
-      }
-    },
-    { line, name },
-  );
-}
 
 /** The teacher's tap on the result, then the board it opens: it must carry this session. */
 async function toBoard(shot: Take, name: string, sentence: string) {
@@ -627,24 +690,68 @@ async function toBoard(shot: Take, name: string, sentence: string) {
   shot.expect(at >= 0, `the board does not show ${name} with the words "${sentence}"`);
   shot.seen["the idea about clouds"] = ideas[at].text;
   shot.expect(/tạo thành mây/.test(ideas[at].text) && /\d+ taught it wrong/.test(ideas[at].text), `not the idea about clouds, or no count: ${ideas[at].text}`);
+  const line = ideas[at].said.findIndex((s) => saidBy(s, name, sentence));
+  const said = ideas[at].said[line];
+  shot.seen["the sentence just taught"] = `“${said.quote}” ${said.names.join(", ")} [${said.tag}]`;
+  shot.expect(said.tag === "just taught" && said.names.join() === name, `${name}'s sentence is not tagged, or not alone: ${JSON.stringify(said)}`);
+  const added = (await page.locator(".cv-bd__head p").allInnerTexts()).find((p) => p.startsWith("Just taught")) ?? "";
+  shot.seen["what the session added"] = added;
+  shot.expect(added === "Just taught: 2 pupils, 2 sentences, 1 of them wrong", `the caption quotes another line: ${added}`);
   await clean(page);
-  await sleep(700);
-  await frame(page, { show: [".cv-bd__head > div:first-child"], scale: 1.5, x: 0.06, y: 0.1 });
+  await sleep(500);
+  await frame(page, { show: [".cv-bd__head p a", ".cv-bd__sample"], scale: 2, x: 0.12, y: 0.42 });
   shot.mark("label.there");
-  await sleep(1600); // the caption needs its time before the next one
+  await sleep(2700); // the caption needs its time before the next one
   const idea = `.cv-bd__first ol > li:nth-child(${at + 1})`;
   shot.mark("idea.moving");
   await frame(page, { show: [idea], scale: 1.14 });
   shot.mark("idea.there");
-  await sleep(2100); // the idea and its count, then the sentences and the names
-  await frame(page, { show: [`${idea} .cv-bd__said`], scale: 2 });
+  await sleep(2800); // the idea and its count, then the sentences and the names
+  await frame(page, { show: [`${idea} .cv-bd__said`], scale: 2.2 });
   shot.mark("said.there");
-  await sleep(850);
-  const line = ideas[at].said.findIndex((s) => saidBy(s, name, sentence)) + 1;
-  await outline(page, `${idea} .cv-bd__said > ul > li:nth-child(${line})`, name);
-  shot.mark("outline.there");
-  await sleep(4200);
+  await sleep(4850);
   shot.mark("board.end");
+  await sleep(200);
+}
+
+/** One paid call per take. */
+async function make(shot: Take) {
+  const { page } = shot;
+  const inPage = (s: string) => s.replace(/\s+/g, " ").trim();
+  await page.goto(`${base}/make`);
+  await page.waitForSelector("#cv-text");
+  await sleep(1000);
+  await page.fill("#cv-text", PASTED);
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await settle(page);
+  const go = ".cv-mk__form button[type=submit]";
+  await frame(page, { show: ['label[for="cv-text"]', "#cv-text", go], scale: 1.45, whole: true }, 0);
+  await sleep(300);
+  await clean(page);
+
+  await shot.roll();
+  await sleep(1350);
+  await press(page, go, () => shot.mark("make.pressed"));
+  await page.waitForSelector(".cv-mk__points li, .cv-mk__error");
+  shot.mark("make.made");
+  shot.expect((await page.locator(".cv-mk__error").count()) === 0, "no lesson was made");
+  const card = (n: number) => `.cv-mk__points li:nth-child(${n})`;
+  const quotes = (await page.locator(".cv-mk__quote q").allInnerTexts()).map(inPage);
+  const ideas = await page.locator(".cv-mk__points li").count();
+  shot.seen["the lesson"] = `${await page.innerText(".cv-mk__lesson h2")}: ${ideas} ideas; from the text: ${quotes.join(" | ")}`;
+  shot.expect(ideas >= 4 && quotes.length === ideas, `${quotes.length} of ${ideas} ideas have a sentence of the text`);
+  for (const quote of quotes) shot.expect(plain(PASTED).includes(plain(quote).trim()), `not in the pasted text: ${quote}`);
+  // The links beside the lesson carry this computer's address: they stay out of the picture.
+  const close = { scale: 1.5, x: 0.84 };
+  await frame(page, { ...close, show: [".cv-mk__lesson h2", card(1)], y: 0.06 }, 0);
+  await sleep(250);
+  await clean(page);
+  shot.mark("cards.there");
+  await sleep(1700);
+  await frame(page, { ...close, show: [card(2), card(3)], y: 0.5 }, 1200);
+  await sleep(1700);
+  await clean(page);
+  shot.mark("make.end");
   await sleep(200);
 }
 
@@ -662,6 +769,7 @@ const browser = await chromium.launch({
 const SECTIONS: Record<SectionId, [lang: "vi" | "en", run: (shot: Take) => Promise<void>]> = {
   solo: ["vi", solo],
   class: ["en", wholeClass],
+  make: ["en", make],
 };
 let failed = false;
 try {

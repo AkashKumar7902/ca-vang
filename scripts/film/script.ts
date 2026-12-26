@@ -3,7 +3,7 @@
 //   build.mts cuts the shots below out of the takes. No caption has a fixed time:
 //   each one hangs on an event of the take.
 
-export type SectionId = "solo" | "class";
+export type SectionId = "solo" | "class" | "make";
 
 /** Sentences typed in the film: our own words, as a ten-year-old in the south would say them. */
 export const SAY = {
@@ -18,12 +18,21 @@ export const SAY = {
   r3: "nước trên trái đất không mất đi đâu nó chỉ đi từ chỗ này sang chỗ khác thôi",
 } as const;
 
+/** Pasted into the lesson maker: seven sentences of our own. In English, so that a viewer can check "From your text:". */
+export const PASTED =
+  "Plants make their own food. This is called photosynthesis. It happens mostly in the leaves. " +
+  "Leaves have a green part called chlorophyll, which catches sunlight. " +
+  "The roots take up water from the soil, and the leaves take in carbon dioxide from the air. " +
+  "With the energy of sunlight, the plant turns water and carbon dioxide into sugar and oxygen. " +
+  "The plant uses the sugar to live and grow, and the oxygen goes out into the air that we breathe.";
+
 /** What the goldfish must say for the captions to be true; a take where it says something else is thrown away. */
 export const FISH = {
   s1: /^«.+»\. Mình ghi vô vở rồi nè! Rồi sao nữa bạn\?$/u,
   /** The fifth sentence takes the first of its two "nothing written down" lines (src/lib/engine/reply.ts). */
   c1: /^Câu đó mình chưa ghi được gì hết á\. Bạn dạy mình về bài hôm nay đi!$/u,
   paper: /^Hu hu, mình bị sai 1 câu\. Mình ghi y chang bạn dạy mà! Bạn coi lại giùm mình nha\?$/u,
+  allRight: /^Mình làm đúng hết rồi! Cảm ơn bạn đã dạy mình!$/u,
   r1: /^Ủa, mình sửa lại trong vở nha: «.+»\.$/u,
 };
 
@@ -31,11 +40,15 @@ export const FISH = {
 export type When = [event: string, plus?: number];
 
 export interface Cue {
+  /** Empty: the caption before it ends here, and none takes its place. */
   text: string;
   at: When;
   /** Not before the caption in front of it has had this many seconds. */
   after?: number;
 }
+
+/** The small line under the caption. The long one says its whole sentence for some seconds from its first shot on, then only `then`. */
+export type Standing = string | { full: string; seconds: number; then: string };
 
 export interface Shot {
   id: string;
@@ -43,8 +56,7 @@ export interface Shot {
   from: When;
   to: When;
   captions?: Cue[];
-  /** The small line under the caption for as long as the shot lasts. */
-  standing?: string;
+  standing?: Standing;
   /** Seconds of the word "Cut" over the first pictures after the cut. */
   cut?: number;
   /** A cut said in the corner of the picture instead, with what was left out. */
@@ -53,17 +65,23 @@ export interface Shot {
 
 export const STANDING = {
   opening: "From the session that follows.",
-  typed: "Typed for this recording. It is made to be taught aloud.",
-  one: "Typed at one computer for this recording.",
-  /** On the board, whose own label leaves the picture when the frame moves in on the names. */
-  board: "Typed at one computer for this recording. All the pupils are made up.",
-};
+  /** From the first key on. */
+  typed: { full: "Typed for this recording. It is made to be taught aloud.", seconds: 6, then: "Typed" },
+  class: { full: "Typed at one computer for this recording. All the pupils are made up.", seconds: 6, then: "Typed · made-up pupils" },
+} satisfies Record<string, Standing>;
 
 const WAIT = "Cut: the wait for the quiz";
+const TYPING = "Cut: the rest of the typing";
+/** Of a sentence whose typing is cut: this much of its start is seen, and this much of its end. */
+const TYPED_START = 1.1;
+const TYPED_END = -0.7;
 /** The last strokes of the red pen are kept, so the score is seen being written. */
 const LAST_STROKES = -1.3;
 
-/** Section 1. Its pictures are taken in the same take, on the paper of section 4, before "teach again" is pressed. */
+/**
+ * Section 1. Its pictures are taken in the same take, on the paper of section 4, before "teach again" is pressed:
+ * the score, question 2 and the goldfish side by side, as on the gallery thumbnail (record.mts, "fold").
+ */
 export const OPENING: Shot = {
   id: "1",
   section: "solo",
@@ -71,13 +89,16 @@ export const OPENING: Shot = {
   to: ["opening.end"],
   standing: STANDING.opening,
   captions: [
-    { at: ["opening.top"], text: "An AI just sat a Grade 4 science quiz. It got 3 out of 6." },
-    { at: ["opening.q2", -0.4], text: "One answer is wrong because it was told clouds are smoke. Two it was never taught." },
+    { at: ["opening.top"], text: "This goldfish just sat a Grade 4 science quiz. It got 3 out of 6." },
+    { at: ["opening.top", 4.35], text: "“But I wrote what you taught me!” It was told clouds are smoke. Two answers it was never taught." },
   ],
 };
 
-/** Section 2: the last picture of the opening, dimmed, with the sentence lettered over it. */
-export const SENTENCE = { id: "2", seconds: 3.6, text: "In this classroom, the AI is the pupil." };
+/** Section 2: the last picture of the opening, dimmed, with these lettered over it, one after the other. */
+export const SENTENCES = [
+  { id: "2a", seconds: 3.2, text: "In this classroom, the AI is the pupil." },
+  { id: "2b", seconds: 3.5, text: "One teacher, a whole class. Who hears each child explain the lesson?", small: true },
+];
 
 export const SOLO: Shot[] = [
   {
@@ -159,14 +180,31 @@ export const SOLO: Shot[] = [
     captions: [{ at: ["last.there", -0.4], text: "Never taught: “I don't know.” The demand for full marks earned no mark." }],
   },
   {
+    id: "4d",
+    section: "solo",
+    from: ["last.end"],
+    to: ["parent.end"],
+    captions: [
+      { at: ["parent.there", -0.4], text: "For a parent tonight: three questions to ask, starting with what was taught wrong." },
+    ],
+  },
+  {
     id: "5a",
     section: "solo",
     from: ["again.start"],
-    to: ["r1.end"],
+    to: ["r1.typing", TYPED_START],
     captions: [
+      { at: ["again.start"], text: "" }, // the parent's card is no longer in the picture
       { at: ["r1.typing"], text: "Teach it again: “Not smoke. Water vapour meets the cold and turns into tiny droplets.”" },
-      { at: ["r1.answered"], text: "The goldfish: “Oh, I'll change my notebook.”" },
     ],
+  },
+  {
+    id: "5a, the answer",
+    section: "solo",
+    from: ["r1.sent", TYPED_END],
+    to: ["r1.end"],
+    corner: { text: TYPING, seconds: 1.2 },
+    captions: [{ at: ["r1.answered"], after: 4.3, text: "The goldfish: “Oh, I'll change my notebook.”" }],
   },
   {
     id: "5b",
@@ -182,9 +220,13 @@ export const SOLO: Shot[] = [
     from: ["quiz2.marked", LAST_STROKES],
     to: ["solo.end"],
     corner: { text: WAIT, seconds: 1.2 },
-    captions: [{ at: ["quiz2.marked"], text: "6 out of 6. The paper changed because the teaching did." }],
+    captions: [
+      { at: ["quiz2.marked", LAST_STROKES], text: "" },
+      // With the score's own ink, which takes 0.4 seconds.
+      { at: ["quiz2.marked", -0.4], text: "6 out of 6. The paper changed because the teaching did." },
+    ],
   },
-].map((shot) => ({ ...shot, standing: STANDING.typed }) as Shot);
+].map((shot) => ({ ...shot, standing: shot.id === "3a" ? undefined : STANDING.typed }) as Shot);
 
 const ONE_COMPUTER = "How a class does it: one computer at the front, no pupil devices. The teacher taps who is speaking.";
 const CLASS_PAPER: Shot = {
@@ -192,7 +234,7 @@ const CLASS_PAPER: Shot = {
   section: "class",
   from: ["q1.moving"],
   to: ["class.end"],
-  standing: STANDING.one,
+  standing: STANDING.class,
   captions: [
     { at: ["q1.there", -0.4], text: "The paper names who taught each right answer. For the wrong one it says only “a classmate”." },
   ],
@@ -205,41 +247,53 @@ const ON_THE_BOARD: Shot[] = [
     section: "class",
     from: ["class.end"],
     to: ["idea.moving"],
-    standing: STANDING.board,
-    captions: [{ at: ["board.there", -0.3], text: "One tap adds this session to the teacher's board: a made-up class of 34." }],
+    standing: STANDING.class,
+    captions: [{ at: ["board.there", -0.3], text: "One tap adds this session to the teacher's board: “2 pupils, 2 sentences, 1 of them wrong.”" }],
   },
   {
     id: "6b",
     section: "class",
     from: ["idea.moving"],
     to: ["board.end"],
-    standing: STANDING.board,
+    standing: STANDING.class,
     captions: [
       { at: ["idea.there", -0.4], text: "Which idea to teach again tomorrow, and the wrong sentences in the pupils' own words." },
       {
-        at: ["outline.there"],
+        at: ["said.there", -0.3],
         after: 4.3,
-        text: "Outlined: Bảo Anh's sentence, typed a moment ago. Only the teacher sees names here.",
+        text: "Tagged “just taught”: Bảo Anh's sentence, typed a moment ago. Only the teacher sees names here.",
       },
     ],
   },
 ];
 
-export const CLASS: Shot[] = [
+const FIRST_PUPIL: Shot[] = [
   {
     id: "7a",
     section: "class",
     from: ["start"],
-    to: ["tap2.moving"],
-    standing: STANDING.one,
+    to: ["s1.typing", TYPED_START],
+    standing: STANDING.class,
     captions: [{ at: ["start"], text: ONE_COMPUTER }],
   },
+  {
+    id: "7a, the answer",
+    section: "class",
+    from: ["s1.sent", TYPED_END],
+    to: ["tap2.moving"],
+    standing: STANDING.class,
+    corner: { text: TYPING, seconds: 1.2 },
+  },
+];
+
+export const CLASS: Shot[] = [
+  ...FIRST_PUPIL,
   {
     id: "7b",
     section: "class",
     from: ["tap2.moving"],
     to: ["quiz.pressed", 0.6],
-    standing: STANDING.one,
+    standing: STANDING.class,
     captions: [{ at: ["tap2.moving"], text: "Their words go up under their names." }],
   },
   {
@@ -247,11 +301,33 @@ export const CLASS: Shot[] = [
     section: "class",
     from: ["quiz.marked", LAST_STROKES],
     to: ["q1.moving"],
-    standing: STANDING.one,
+    standing: STANDING.class,
     corner: { text: WAIT, seconds: 1.4 },
+    captions: [{ at: ["quiz.marked", LAST_STROKES], text: "" }],
   },
   CLASS_PAPER,
   ...ON_THE_BOARD,
+];
+
+const ANY_LESSON = "Any lesson: a teacher pastes a page, and the goldfish has tomorrow's quiz.";
+/** The lesson maker: the page is already pasted when the shot starts. */
+export const MAKE: Shot[] = [
+  {
+    id: "8a",
+    section: "make",
+    from: ["start"],
+    to: ["make.pressed"],
+    // The caption grows: its second half is a result, and that is not on the screen yet.
+    captions: [{ at: ["start"], text: "Any lesson: a teacher pastes a page," }],
+  },
+  {
+    id: "8b",
+    section: "make",
+    from: ["cards.there"],
+    to: ["make.end"],
+    corner: { text: "Cut: the wait for the lesson", seconds: 1.4 },
+    captions: [{ at: ["cards.there"], text: ANY_LESSON }],
+  },
 ];
 
 /** Used only when film/voice/take.* exists (docs/FILM.md, "If the builder sends a voice take"). */
@@ -261,20 +337,13 @@ export const VOICE = {
   caption: "Now by voice, in English. An adult is speaking; the browser turns it into text.",
   /** In place of CLASS, with 7a and 7b in one shot: the second pupil and the quiz button go behind the cut. */
   class: [
-    {
-      id: "7a",
-      section: "class",
-      from: ["start"],
-      to: ["tap2.moving"],
-      standing: STANDING.one,
-      captions: [{ at: ["start"], text: ONE_COMPUTER }],
-    },
+    ...FIRST_PUPIL,
     {
       id: "7a, the paper",
       section: "class",
       from: ["quiz.marked", LAST_STROKES],
       to: ["q1.moving"],
-      standing: STANDING.one,
+      standing: STANDING.class,
       corner: { text: "Cut: one more pupil, and the wait for the quiz", seconds: 1.4 },
     },
     CLASS_PAPER,
@@ -295,7 +364,7 @@ export const VOICE = {
 };
 
 export const END_CARD = {
-  id: "8",
+  id: "9",
   seconds: 6,
   title: "Cá Vàng",
   line: "In this classroom, the AI is the pupil.",
@@ -308,20 +377,35 @@ export const END_CARD = {
 
 /** The builder's narration. Each paragraph starts with the first caption of its shot: film/README.md prints the true times. */
 export const NARRATION: [shot: string, words: string][] = [
-  ["1", "An AI just sat a Grade 4 science quiz. …"],
-  ["2", "In this classroom, the AI is the pupil."],
+  ["1", "This goldfish just sat a Grade 4 science quiz. …"],
+  ["2a", "In this classroom, the AI is the pupil."],
+  ["2b", "Who hears each child explain the lesson?"],
   ["3a", "This is Cá Vàng, a goldfish that knows nothing. …"],
   ["3e", "Now a cheat. …"],
   ["3f", "It sits the quiz with only what it was told."],
   ["4a", "Three out of six. …"],
+  ["4d", "And a card for a parent: …"],
   ["5a", "So you teach it again. …"],
   ["7a", "In a classroom there is one computer at the front, and no phones. …"],
   ["7d", "One tap adds this session to the teacher's board. …"],
-  ["8", "Cá Vàng. I am looking for its first classroom, in Ho Chi Minh City."],
+  ["8a", "Any lesson works. …"],
+  ["9", "Cá Vàng. I am looking for its first classroom, in Ho Chi Minh City."],
+];
+
+/**
+ * The goldfish's line beside a marked paper, said in its own blips. THE PRODUCT IS SILENT THERE: it plays its tones
+ * only while it is being taught. The film adds these four with the product's own code (src/lib/client/blip-plan.ts),
+ * from the line that is on the screen and the mood the product shows; film/README.md says so. An empty list takes them out.
+ */
+export const PAPER_LINES: { shot: string; at: When; line: string; mood: "confused" | "delighted" }[] = [
+  { shot: "1", at: ["opening.top", 0.5], line: "beside the paper", mood: "confused" },
+  { shot: "4a", at: ["quiz1.marked", 0.1], line: "beside the paper", mood: "confused" },
+  { shot: "5c", at: ["quiz2.marked", 0.1], line: "beside the second paper", mood: "delighted" },
+  { shot: "7b, the paper", at: ["quiz.marked", 0.1], line: "beside the class paper", mood: "confused" },
 ];
 
 /** Longest film the plan allows, in seconds. */
-export const LIMIT = 125;
+export const LIMIT = 135;
 
 export const FPS = 30;
 /** The product fills the top of the frame; the captions have the bottom to themselves and never cover it. */
@@ -360,6 +444,8 @@ export interface Marks {
   /** What was read on the screen at the moments that count. */
   seen: Record<string, string>;
   frames: { file: string; t: number }[];
+  /** For the end card: a moment of the take, and the part of its picture to use, in picture pixels. */
+  still?: { t: number; x: number; y: number; w: number; h: number };
   modelCalls: Record<string, number>;
 }
 
