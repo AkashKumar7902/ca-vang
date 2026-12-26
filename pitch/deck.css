@@ -909,7 +909,7 @@ table.m td.n {
   font-weight: 600;
 }
 .still + .breaks {
-  margin-top: 22px;
+  margin-top: 16px;
 }
 .hand-a {
   font-family: var(--hand);
@@ -954,7 +954,7 @@ table.m td.n {
   object-position: top left;
 }
 .shot.top.class {
-  aspect-ratio: 2732 / 1190;
+  aspect-ratio: 2732 / 1332;
 }
 /* The board: two parts of one picture, each as wide as the board's own column. */
 .shot.top.board img {
@@ -963,17 +963,17 @@ table.m td.n {
   margin-left: -7.5%;
 }
 .shot.top.board.head {
-  aspect-ratio: 2376 / 222;
+  aspect-ratio: 2376 / 262;
 }
 .shot.top.board.head img {
-  object-position: 0 8%;
+  object-position: 0 7.85%;
 }
 .shot.top.board.idea {
-  aspect-ratio: 2376 / 290;
+  aspect-ratio: 2376 / 222;
   margin-top: 5px;
 }
 .shot.top.board.idea img {
-  object-position: 0 62.44%;
+  object-position: 0 62.7%;
 }
 .then .caption {
   margin-top: 8px;
@@ -981,6 +981,8 @@ table.m td.n {
 .then {
   display: flex;
   flex-direction: column;
+  width: 590px;
+  justify-self: end;
 }
 .tap {
   position: relative;
@@ -1009,4 +1011,96 @@ table.m td.n {
 }
 .row3 + .plans .plan p {
   font-size: 15.5px;
+}
+
+/* ---------- fourth pass: the 3/6 on the cover, who can pay, the business in one pupil ---------- */
+
+/* Cover: the right-hand part of the gallery card, so the red 3/6 and "because you said" lead. */
+.shot.mark {
+  width: 440px;
+  aspect-ratio: 810 / 850;
+  border-radius: 4px;
+  border: 0;
+  background: #fff;
+}
+.shot.mark img {
+  width: 185.2%;
+  max-width: none;
+  margin-left: -85.2%;
+  margin-top: -6.2%;
+}
+.cover {
+  grid-template-columns: 1fr 470px;
+}
+.sheet {
+  justify-self: end;
+  width: 440px;
+}
+
+/* Who can pay: four figures, each with what is known about it. */
+.nums.market {
+  grid-template-columns: 1.05fr 0.95fr 0.85fr 1.15fr;
+  gap: 24px;
+  margin-top: 26px;
+}
+.nums.market .big {
+  font-size: 58px;
+}
+.nums.market p {
+  font-size: 16.5px;
+  line-height: 1.4;
+}
+.nums.market b,
+.nums + .breaks b {
+  color: var(--gold);
+  font-weight: 600;
+}
+.nums + .breaks {
+  margin-top: 26px;
+  font-size: 18.5px;
+}
+.breaks + .breaks {
+  margin-top: 12px;
+  font-size: 18.5px;
+}
+
+/* Business: the sum on the left, what the owner is sold on at the right. */
+.biz {
+  display: grid;
+  grid-template-columns: 1fr 318px;
+  gap: 28px;
+  margin-top: 22px;
+  align-items: start;
+}
+.biz .row3 {
+  margin-top: 0;
+}
+.biz .row3 .fig {
+  font-size: 38px;
+}
+.biz .row3 > div {
+  padding: 12px 16px 12px 32px;
+}
+.biz .row3 .minus::before,
+.biz .row3 .equals::before {
+  top: 28px;
+}
+.biz .row3 + .plans {
+  margin-top: 30px;
+  gap: 22px;
+}
+.biz .row3 + .plans .plan {
+  padding: 12px 14px 14px;
+}
+.biz .row3 + .plans .price {
+  font-size: 27px;
+}
+.biz .row3 + .plans .plan p {
+  font-size: 14px;
+}
+.shot.top.card16 {
+  aspect-ratio: 780 / 640;
+}
+.shot.top.card16 img {
+  object-position: 0 97.5%;
 }

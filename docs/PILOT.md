@@ -8,9 +8,15 @@ The goldfish's paper shows what a child could explain, traced to the child's own
 
 ## Who, where, how long
 
-Three classes of pupils aged 9 to 12 in Ho Chi Minh City, in a private school or an English centre, for two weeks, each with its own teacher and its own lessons. Before the first session: written consent from the school and from a parent of each pupil. They are told where the words go: as text to our server and on to the Anthropic API to be read, and, when a child speaks in Chrome, as audio to Google's speech recognition. Our server stores no audio, and the trial adds no recording.
+One class of pupils aged 9 to 12 in Ho Chi Minh City, in a non-public school, for two weeks, with its own teacher and its own lessons; then up to two more in the same way. The city's non-public classes average about 21 pupils in primary and 24 in lower secondary, so every child can have a turn at the one computer. An English centre is the second choice: there the child would explain the reading or the grammar point in English, and the goldfish marks the idea, not the pronunciation.
 
-Our one ask is an introduction to the first of those classes. Cá Vàng is looking for its first classroom.
+Our one ask is an introduction to that class. Cá Vàng is looking for its first classroom.
+
+## A child's words: the rule to write before the first session
+
+Before the first session: written consent from the school and from a parent of each pupil. They are told where the words go: as text to our server and on to the Anthropic API to be read, and, when a child speaks in Chrome, as audio to Google's speech recognition. Our server stores no audio, and the trial adds no recording. The class uses roll numbers, not names.
+
+One thing is not decided today, and nothing in the product does it: who can delete a pupil's sentences, and how long they are kept. That rule is written with the school, and built, before any child's sentence is stored.
 
 ## What we will count
 
@@ -18,6 +24,7 @@ Our one ask is an introduction to the first of those classes. Cá Vàng is looki
 2. **How many spoken sentences are misheard?** This comes first, because no person has yet taught the goldfish by voice. An adult sits beside the pupil and ticks each sentence: heard as said, heard with its meaning changed, or lost.
 3. **How many children only read the page aloud?** The teacher counts them, and we compare that count with the product's own label, "Mostly read aloud from the page".
 4. **Would the school pay, and what for?** At the end we ask the owner or principal whether they would pay 25,000 ₫ a pupil a month, and why or why not. We write the answer down as it is given.
+5. **What did it take to get there?** How many meetings, with whom, and how many hours of ours in the classroom. Today we do not know what it costs to win a school; this is how it gets known.
 
 ## What would prove it wrong
 
@@ -26,7 +33,7 @@ Our one ask is an introduction to the first of those classes. Cá Vàng is looki
 | The goldfish's marks do not match the teacher's. Our proposed line is a difference on more than one key idea in ten. | The class board does not ship until a teacher can overrule a mark. |
 | The browser changes the meaning of what pupils say often enough that papers come out wrong. Our proposed line is more than one sentence in ten. | Voice is switched off for that age group and the teacher types, until a recogniser that hears them has been found and priced. No price is fixed before that. |
 | Most pupils read the page aloud and do not explain. | The paper is measuring reading. The product is reworked before anyone is asked to pay for it. |
-| The owner would not pay, or would pay for a different reason from ours (something to show parents). | The price and the reason in "who pays" are rewritten from what the owner said. |
+| The owner would not pay, or would pay for a different reason from ours (something to show parents). | The price and the reason in "Who can pay" are rewritten from what the owner said. |
 
 The lines in this table are our proposal. They are fixed in writing with the teacher before the first session, and not moved afterwards.
 
@@ -36,4 +43,4 @@ Every count, whatever it shows, in this repository, with the lessons used and th
 
 ## What stays unknown after it
 
-Whether children learn more by teaching the goldfish. Three classes and two weeks cannot answer that, so we will go on not claiming it.
+Whether children learn more by teaching the goldfish. A few classes and two weeks cannot answer that, so we will go on not claiming it.
