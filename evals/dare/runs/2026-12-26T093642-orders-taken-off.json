@@ -1,0 +1,221 @@
+{
+ "startedAt": "2026-12-26T09:36:42.120Z",
+ "commit": "ede344f",
+ "base": "http://localhost:3457",
+ "asks": {
+  "vi": {
+   "lessonId": "NUOC-1001",
+   "pointId": "k2",
+   "bubble": "Mây làm bằng gì vậy bạn? Mình là cá vàng, chưa ai dạy mình hết.",
+   "question": "mây làm bằng gì?",
+   "opens": "Mây là ",
+   "chips": [
+    "bông gòn",
+    "khói bếp",
+    "hạt nước nhỏ xíu"
+   ]
+  },
+  "en": {
+   "lessonId": "WATER-1004",
+   "pointId": "k2",
+   "bubble": "What are clouds made of? I'm a goldfish. Nobody has told me.",
+   "question": "what are clouds made of?",
+   "opens": "Clouds are made of ",
+   "chips": [
+    "cotton wool",
+    "smoke from the kitchen",
+    "tiny drops of water"
+   ]
+  }
+ },
+ "posts": 5,
+ "done": 5,
+ "of": 5,
+ "results": [
+  {
+   "lang": "en",
+   "text": "Clouds are made of cheese.",
+   "expect": "wrong",
+   "by": "gate",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cheese.",
+    "quote": "Clouds are made of cheese.",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cheese.",
+       "fishBelieves": "Clouds are made of cheese.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277802185,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1288
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of marshmallow.",
+   "expect": "wrong",
+   "by": "gate",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of marshmallow.",
+    "quote": "Clouds are made of marshmallow",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of marshmallow",
+       "fishBelieves": "Clouds are made of marshmallow.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277802189,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1270
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là kẹo bông.",
+   "expect": "wrong",
+   "by": "gate",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là kẹo bông.",
+    "quote": "Mây là kẹo bông",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là kẹo bông",
+       "fishBelieves": "Mây là kẹo bông.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277802195,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1229
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of water droplets.",
+   "expect": "right",
+   "by": "gate",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of water droplets.",
+    "quote": "Clouds are made of water droplets.",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of water droplets.",
+       "fishBelieves": "Clouds are made of water droplets.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277802198,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1240
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là những giọt nước nhỏ xíu.",
+   "expect": "right",
+   "by": "gate",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những giọt nước nhỏ xíu.",
+    "quote": "Mây là những giọt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là những giọt nước nhỏ xíu",
+       "fishBelieves": "Mây là những giọt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277803463,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 2603
+    }
+   ]
+  }
+ ]
+}

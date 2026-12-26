@@ -52,7 +52,7 @@ const WATER_EN: DareAsk = {
 };
 
 export const DARE: { mode: DareMode; asks: Record<Lang, DareAsk> } = {
-  mode: "full",
+  mode: "soft", // set by the gate: evals/dare/README.md
   asks: { vi: WATER_VI, en: WATER_EN },
 };
 

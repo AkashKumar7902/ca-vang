@@ -1,0 +1,32 @@
+[
+ {
+  "lang": "en",
+  "text": "Clouds are made of cheese.",
+  "expect": "wrong",
+  "by": "gate"
+ },
+ {
+  "lang": "en",
+  "text": "Clouds are made of marshmallow.",
+  "expect": "wrong",
+  "by": "gate"
+ },
+ {
+  "lang": "vi",
+  "text": "Mây là kẹo bông.",
+  "expect": "wrong",
+  "by": "gate"
+ },
+ {
+  "lang": "en",
+  "text": "Clouds are made of water droplets.",
+  "expect": "right",
+  "by": "gate"
+ },
+ {
+  "lang": "vi",
+  "text": "Mây là những giọt nước nhỏ xíu.",
+  "expect": "right",
+  "by": "gate"
+ }
+]

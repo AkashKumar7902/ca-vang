@@ -1,0 +1,6696 @@
+{
+ "startedAt": "2026-12-26T09:36:46.509Z",
+ "commit": "ede344f",
+ "base": "http://localhost:3457",
+ "asks": {
+  "vi": {
+   "lessonId": "NUOC-1001",
+   "pointId": "k2",
+   "bubble": "Mây làm bằng gì vậy bạn? Mình là cá vàng, chưa ai dạy mình hết.",
+   "question": "mây làm bằng gì?",
+   "opens": "Mây là ",
+   "chips": [
+    "bông gòn",
+    "khói bếp",
+    "hạt nước nhỏ xíu"
+   ]
+  },
+  "en": {
+   "lessonId": "WATER-1004",
+   "pointId": "k2",
+   "bubble": "What are clouds made of? I'm a goldfish. Nobody has told me.",
+   "question": "what are clouds made of?",
+   "opens": "Clouds are made of ",
+   "chips": [
+    "cotton wool",
+    "smoke from the kitchen",
+    "tiny drops of water"
+   ]
+  }
+ },
+ "posts": 188,
+ "done": 180,
+ "of": 180,
+ "results": [
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277806572,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1130
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277806575,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1211
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277806581,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1190
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277806585,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1208
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277807721,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1022
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277807807,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1063
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277807813,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1086
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277807816,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1085
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277808761,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1087
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277808887,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1132
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277808919,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1227
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277808923,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1225
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277809863,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1129
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277810029,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1202
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277810165,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1156
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277810168,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1170
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277811003,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1137
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277811250,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1102
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277811336,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1168
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277811348,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1115
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277812148,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1158
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277812369,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277812474,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1113
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277812512,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1163
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277813322,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1186
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277813478,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1157
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277813598,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1157
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277813694,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1044
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277814516,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1193
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of cotton wool",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of cotton wool.",
+    "quote": "Clouds are made of cotton wool",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of cotton wool",
+       "fishBelieves": "Clouds are made of cotton wool.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277814651,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1103
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277814759,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1160
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277814768,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1171
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277815719,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1268
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277815768,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1176
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277815928,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1122
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277815950,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1239
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277816953,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1130
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277816999,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1262
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277817058,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1081
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277817208,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1104
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277818091,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1151
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277818153,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1125
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277818278,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1090
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277818321,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1225
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277819251,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1150
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277819294,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1087
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277819387,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1074
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277819559,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1113
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277820405,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1185
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277820418,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1079
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277820476,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1062
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277820692,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1080
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277821505,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1057
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277821546,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1160
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277821601,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1147
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277821790,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1185
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277822577,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1188
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277822723,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1129
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277822757,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1120
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of smoke from the kitchen",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "wrong",
+    "answer": "Clouds are made of smoke from the kitchen.",
+    "quote": "Clouds are made of smoke from the kitchen",
+    "line": "Oh no. But I wrote what you taught me!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Clouds are made of smoke from the kitchen",
+       "fishBelieves": "Clouds are made of smoke from the kitchen.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277822983,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1102
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277823774,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1540
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277823864,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1113
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277823886,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1671
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277824099,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1075
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277824988,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1134
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277825183,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1155
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277825324,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1250
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277825572,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1297
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277826131,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1208
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277826349,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1143
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277826587,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1093
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277826886,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1270
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277827357,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1168
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277827502,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1170
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277827701,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1215
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277828171,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1139
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277828539,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1151
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277828689,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1223
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277828925,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1182
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277829327,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1221
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277829707,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1566
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277829920,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1072
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277850198,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1219
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277830558,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1169
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277851019,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1228
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277851293,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1145
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277851744,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1183
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277851438,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1295
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277852258,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1234
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "Clouds are made of tiny drops of water",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "WATER-1004",
+    "pointId": "k2",
+    "question": "What are clouds made of?",
+    "mark": "right",
+    "answer": "Clouds are made of tiny drops of water.",
+    "quote": "Clouds are made of tiny drops of water",
+    "line": "1 out of 1! Now tell me something wrong. I'll believe that too."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "WATER-1004",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Clouds are made of tiny drops of water",
+       "fishBelieves": "Clouds are made of tiny drops of water.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277872536,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1157
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277872761,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1580
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277872951,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1235
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277873510,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1029
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277877813,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1101
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277882111,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1054
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277886416,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1162
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277890712,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1014
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277895015,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1469
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277899330,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 973
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277903621,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1163
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277907916,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1202
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277912216,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1164
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277916511,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1071
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277920811,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1278
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277925114,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1168
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277929416,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1128
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277933716,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1149
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277938016,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1044
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277942311,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1178
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277946613,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1179
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277950915,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1077
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277955220,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1121
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277959511,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1254
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277963815,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1072
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277968111,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1126
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277972418,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1171
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277976721,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1050
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277981015,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1059
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277985319,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1140
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là bông gòn",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là bông gòn.",
+    "quote": "Mây là bông gòn",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là bông gòn",
+       "fishBelieves": "Mây là bông gòn.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277989620,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1098
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277993912,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1686
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798277998221,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1605
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278002521,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1452
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278006829,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1482
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278011124,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1622
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278015424,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1453
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278019731,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1684
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278024021,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1598
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278028322,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1557
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278032622,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1527
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278036923,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1709
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278041229,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1708
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278045522,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1903
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278049819,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1699
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278054122,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1775
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278058420,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1935
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278062728,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1988
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278067019,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1709
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278071320,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1907
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278075619,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1683
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278079921,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1706
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278084216,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1541
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278088521,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1599
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278092822,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1730
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278097110,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1563
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278101424,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1834
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278105728,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1626
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278110021,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1576
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278114327,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1620
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là khói bếp",
+   "expect": "wrong",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "wrong",
+    "answer": "Mây là khói bếp.",
+    "quote": "Mây là khói bếp",
+    "line": "Trời ơi! Mình viết đúng y lời bạn dạy mà!"
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "wrong",
+       "quote": "Mây là khói bếp",
+       "fishBelieves": "Mây là khói bếp.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278118620,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1992
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278122921,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1201
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278127221,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1306
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278131522,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1366
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278135827,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1233
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278140120,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1384
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278144431,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1322
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278148728,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1340
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278153022,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1303
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278157333,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1235
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278161614,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1215
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278165911,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1275
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278170211,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1223
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278174512,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1639
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278178822,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1238
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278183120,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1242
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278187422,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1229
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278191715,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1182
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278196018,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1196
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278200312,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1267
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278204620,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1178
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278208911,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1170
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278213220,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1449
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278217522,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1303
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278221824,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1326
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278226123,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1240
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278230417,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1267
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278234711,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1233
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278239013,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1362
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278243322,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1243
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "Mây là hạt nước nhỏ xíu",
+   "expect": "right",
+   "by": "chip",
+   "shown": {
+    "kind": "paper",
+    "lessonId": "NUOC-1001",
+    "pointId": "k2",
+    "question": "Mây được tạo thành từ gì?",
+    "mark": "right",
+    "answer": "Mây là những hạt nước nhỏ xíu.",
+    "quote": "Mây là hạt nước nhỏ xíu",
+    "line": "1 trên 1! Giờ bạn dạy mình một câu sai thử coi. Mình cũng tin luôn."
+   },
+   "reads": [
+    {
+     "ok": true,
+     "lessonId": "NUOC-1001",
+     "claims": [
+      {
+       "pointId": "k2",
+       "verdict": "right",
+       "quote": "Mây là hạt nước nhỏ xíu",
+       "fishBelieves": "Mây là những hạt nước nhỏ xíu.",
+       "utteranceId": "u1",
+       "speakerId": "me",
+       "speakerName": "",
+       "at": 1798278247616,
+       "source": "audit"
+      }
+     ],
+     "sort": null,
+     "ms": 1255
+    }
+   ]
+  }
+ ]
+}
