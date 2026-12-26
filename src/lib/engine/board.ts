@@ -151,8 +151,7 @@ export function boardToCsv(board: ClassBoard, lang: Lang): string {
     ...board.students.map((s) => [
       s.name,
       ...(mixed ? [s.inClass ? "in class" : "alone"] : []),
-      s.right,
-      s.inClass ? "" : s.total,
+      ...(s.inClass ? ["", ""] : [s.right, s.total]), // as in the grid: a pupil in class has no paper of their own
       ...points.map((p) => (s.inClass && s.marks[p.id] === "unknown" ? "" : s.marks[p.id])),
     ]),
   ];

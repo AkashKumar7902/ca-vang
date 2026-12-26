@@ -138,7 +138,7 @@ describe("boardToCsv", () => {
     expect(csv.slice(1).split("\r\n")).toEqual([
       '"name","taught","Cá Vàng\'s paper: right","Cá Vàng\'s paper: total","bay hơi","ngưng tụ","mưa"',
       '"Bảo","alone","1","3","right","unknown","unknown"',
-      '"Bảo","in class","0","","","wrong",""',
+      '"Bảo","in class","","","","wrong",""',
       "",
     ]);
   });
