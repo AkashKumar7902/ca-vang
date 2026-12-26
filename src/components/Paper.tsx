@@ -3,7 +3,7 @@ import { useState, type CSSProperties } from "react";
 import { penStyle } from "@/components/reveal";
 import { BRAND } from "@/lib/brand";
 import { markWord, ownWordsLabel, remark, t } from "@/lib/i18n/strings";
-import type { CrossedOut, Lang, Lesson, Mark, OwnWords, QuizResult } from "@/lib/types";
+import type { CrossedOut, Lang, Lesson, Mark, OwnWords, QuizResult, QuizRow } from "@/lib/types";
 
 // The teacher's pen. Letters first (Vietnamese teachers write Đ and S), colour second.
 const GLYPH: Record<Lang, Record<Mark, string>> = {
@@ -25,6 +25,7 @@ export function Paper({
   showWho,
   because,
   crossedOut = [],
+  addedLate = [],
   note,
   revealed,
 }: {
@@ -37,14 +38,16 @@ export function Paper({
   showWho?: boolean;
   /** In place of "Because you said:", when the reader is not the one who taught. */
   because?: string;
-  /** Notebook lines the reading before the quiz did not keep. */
+  /** Notebook lines the child took back, or the reading before the quiz did not keep. */
   crossedOut?: CrossedOut[];
+  /** Ideas whose line that reading added. */
+  addedLate?: string[];
   note?: string;
   /** The score has been inked. */
   revealed: boolean;
 }) {
   const own = ownWords ? ownWordsLabel(lang, ownWords) : "";
-  const idk = (pointId: string) => t(lesson.lang, crossedOut.some((c) => c.pointId === pointId) ? "quiz.idk.crossed" : "quiz.idk");
+  const isCrossed = (row: QuizRow) => row.mark === "unknown" && crossedOut.some((c) => c.pointId === row.pointId);
   return (
     <article className="cv-paper" style={penStyle(quiz.rows.length)} data-revealed={revealed || undefined}>
       <header className="cv-paper__head">
@@ -75,7 +78,7 @@ export function Paper({
         </div>
         <div className="cv-paper__box">
           <span className="cv-paper__box-label">{t(lang, "quiz.remark")}</span>
-          <p className="cv-remark cv-hand">{remark(lang, quiz)}</p>
+          <p className="cv-remark cv-hand">{remark(lang, quiz, quiz.rows.filter(isCrossed).length)}</p>
           {own && <p className="cv-paper__own">{own}</p>}
         </div>
       </div>
@@ -90,10 +93,10 @@ export function Paper({
               <p className="cv-q__question">
                 <b>{t(lang, "quiz.q", { i: i + 1 })}</b> {row.question}
               </p>
-              <p className="cv-q__answer cv-hand">{row.answer ?? idk(row.pointId)}</p>
+              <p className="cv-q__answer cv-hand">{row.answer ?? t(lesson.lang, isCrossed(row) ? "quiz.idk.crossed" : "quiz.idk")}</p>
               <div className="cv-q__marking">
                 <p className="cv-q__why">
-                  <strong>{markWord(lang, row.mark)}</strong>
+                  <strong>{isCrossed(row) ? t(lang, "quiz.crossed.mark") : markWord(lang, row.mark)}</strong>
                   {row.quote && (
                     <>
                       {" · "}
@@ -104,6 +107,7 @@ export function Paper({
                     </>
                   )}
                 </p>
+                {addedLate.includes(row.pointId) && <p className="cv-q__added">{t(lang, "quiz.added")}</p>}
                 {row.mark === "wrong" && (
                   <p className="cv-q__truth">
                     {t(lang, "quiz.truth")} {row.truth}
@@ -120,7 +124,7 @@ export function Paper({
           <ul>
             {crossedOut.map((c) => (
               <li key={`${c.pointId} ${c.utteranceId}`}>
-                <q lang={lesson.lang}>{c.quote}</q> {t(lang, "quiz.crossed.why")}
+                <q lang={lesson.lang}>{c.quote}</q> {t(lang, c.takenBack ? "quiz.crossed.told" : "quiz.crossed.why")}
               </li>
             ))}
           </ul>

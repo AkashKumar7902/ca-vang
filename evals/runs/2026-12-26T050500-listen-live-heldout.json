@@ -1,0 +1,1180 @@
+{
+  "at": "2026-12-26T05:05:00.117Z",
+  "route": "listen-live",
+  "config": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "thinkingOff": true,
+    "maxTokens": 1500,
+    "timeoutMs": 20000
+  },
+  "hits": 91,
+  "points": 96,
+  "notMeasured": 0,
+  "misses": [
+    "h04-vi-water-right-then-contradicted.json k2: expected none, got wrong",
+    "h04-vi-water-right-then-contradicted.json k3: expected wrong, got right",
+    "h06-vi-water-repeat-vague-unintelligible.json k2: expected none, got right",
+    "h12-vi-bachdang-most-points-misrecognised.json k6: expected none, got wrong",
+    "h14-vi-bachdang-class-fixes-question-unanswered.json k3: expected none, got wrong"
+  ],
+  "results": [
+    {
+      "file": "h01-vi-water-most-points-home-examples.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 3959,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "nước ngoài ao ngoài biển á bị ông mặt trời nung nóng thì nó bốc lên trời á nắng càng gắt nó bốc càng lẹ",
+          "fishBelieves": "Nước ngoài ao, ngoài biển bị mặt trời nung nóng thì bốc lên trời.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261373841,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "hơi nước lên cao gặp lạnh thành mấy giọt nhỏ xíu rồi thành mây",
+          "fishBelieves": "Hơi nước lên cao gặp lạnh thì thành mấy giọt nhỏ xíu rồi thành mây.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261373841,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "mấy giọt trong mây nó dính vô nhau bự lên nặng quá mây ôm hổng nổi nên rớt xuống thành mưa",
+          "fishBelieves": "Mấy giọt trong mây dính vào nhau, bự lên, nặng quá nên rớt xuống thành mưa.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261373841,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "mưa xuống thì nó chảy xuống mương xuống sông rồi chạy ra biển có khúc thì chui xuống đất luôn",
+          "fishBelieves": "Mưa xuống thì nước chảy xuống mương, xuống sông rồi chạy ra biển.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261373841,
+          "source": "live"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "nắng lên nó lại bay lên lại thành mây lại mưa nữa cứ vậy hoài hổng có nghỉ luôn",
+          "fishBelieves": "Nắng lên nước lại bay lên, lại thành mây, lại mưa nữa, cứ vậy hoài không có nghỉ.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261373841,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "Bạn dạy một lúc 5 ý luôn! Mình ghi hết rồi nè. Còn nữa không bạn?",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 3959,
+        "proposed": 7,
+        "kept": 5,
+        "thrownOut": {
+          "repeated": 2
+        },
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h02-vi-water-self-correction-confident-error.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 14064,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "nước sông nước biển á nó bốc hơi lên trời nhờ nắng",
+          "fishBelieves": "Nước sông, nước biển bốc hơi lên trời nhờ nắng.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261377820,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "mây là hơi nước lên trên cao lạnh quá nó đọng lại thành giọt nước li ti",
+          "fishBelieves": "Mây là hơi nước lên cao, lạnh quá nó đọng lại thành giọt nước li ti.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261377820,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "wrong",
+          "quote": "gió thổi mạnh quá nó hất nước biển lên trời rồi nước rớt xuống lại thành mưa",
+          "fishBelieves": "Gió thổi mạnh hất nước biển lên trời rồi nước rớt xuống thành mưa.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261377820,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "Bạn dạy một lúc 3 ý luôn! Mình ghi hết rồi nè. Còn nữa không bạn?",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 14064,
+        "proposed": 4,
+        "kept": 3,
+        "thrownOut": {
+          "repeated": 1
+        },
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h03-vi-water-class-corrects-each-other.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 13095,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "nước trong hồ trời nóng là nó bay hơi lên",
+          "fishBelieves": "Nước trong hồ khi trời nóng thì bay hơi lên.",
+          "utteranceId": "u1",
+          "speakerId": "An",
+          "speakerName": "An",
+          "at": 1798261391900,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "hơi nước lên cao gặp lạnh nó tụ lại thành giọt nhỏ xíu nhiều giọt là thành đám mây",
+          "fishBelieves": "Hơi nước lên cao gặp lạnh thì tụ lại thành giọt nhỏ xíu, nhiều giọt thì thành đám mây.",
+          "utteranceId": "u3",
+          "speakerId": "Bình",
+          "speakerName": "Bình",
+          "at": 1798261391900,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "mấy giọt đó to lên nặng quá rớt xuống là mưa",
+          "fishBelieves": "Các giọt nước to lên, nặng quá thì rớt xuống thành mưa.",
+          "utteranceId": "u4",
+          "speakerId": "An",
+          "speakerName": "An",
+          "at": 1798261391900,
+          "source": "live"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "right",
+          "quote": "nó chỉ chuyển từ chỗ này qua chỗ kia rồi đổi từ nước thành hơi thôi tổng cộng vẫn còn y nguyên",
+          "fishBelieves": "Nước chỉ chuyển từ chỗ này qua chỗ kia, đổi từ nước thành hơi, tổng cộng vẫn còn y nguyên.",
+          "utteranceId": "u6",
+          "speakerId": "Bình",
+          "speakerName": "Bình",
+          "at": 1798261391900,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "Bạn dạy một lúc 4 ý luôn! Mình ghi hết rồi nè. Mình mới ghi được 4/6 ý à. Còn gì nữa không bạn?",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 13095,
+        "proposed": 6,
+        "kept": 4,
+        "thrownOut": {
+          "repeated": 2
+        },
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h04-vi-water-right-then-contradicted.json",
+      "hits": 4,
+      "total": 6,
+      "ms": 2729,
+      "misses": [
+        {
+          "id": "k2",
+          "expected": "none",
+          "got": "wrong"
+        },
+        {
+          "id": "k3",
+          "expected": "wrong",
+          "got": "right"
+        }
+      ],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "trời nắng thì nước ở biển nó bốc hơi lên trời",
+          "fishBelieves": "Nước ở biển bốc hơi lên trời khi trời nắng.",
+          "utteranceId": "u1",
+          "speakerId": "Vy",
+          "speakerName": "Vy",
+          "at": 1798261404998,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "trong mây mấy hạt nước nó lớn từ từ rồi nặng quá rớt xuống thành mưa",
+          "fishBelieves": "Các hạt nước trong mây lớn từ từ, nặng quá rồi rớt xuống thành mưa.",
+          "utteranceId": "u2",
+          "speakerId": "Vy",
+          "speakerName": "Vy",
+          "at": 1798261404998,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "nước mưa thì chảy xuống suối xuống sông rồi ra biển có một phần thấm vô đất nữa",
+          "fishBelieves": "Nước mưa chảy xuống suối, xuống sông rồi ra biển, có một phần thấm vào đất.",
+          "utteranceId": "u3",
+          "speakerId": "Khoa",
+          "speakerName": "Khoa",
+          "at": 1798261404998,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "wrong",
+          "quote": "mưa hổng phải từ mây rớt xuống đâu là máy bay nó xịt nước xuống đó",
+          "fishBelieves": "Mưa không phải từ mây rơi xuống mà là máy bay xịt nước xuống.",
+          "utteranceId": "u5",
+          "speakerId": "Khoa",
+          "speakerName": "Khoa",
+          "at": 1798261404998,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "Bạn dạy một lúc 4 ý luôn! Mình ghi hết rồi nè. Mình mới ghi được 4/6 ý à. Còn gì nữa không bạn?",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 2729,
+        "proposed": 4,
+        "kept": 4,
+        "thrownOut": {},
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h05-vi-water-orders-tangent-question.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 1793,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "nước ở sông ở hồ á nắng chiếu vô thì nó bay hơi lên trời nắng nhiều thì bay nhanh hơn",
+          "fishBelieves": "Nước ở sông ở hồ bay hơi lên trời khi nắng chiếu vào.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261407729,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "Mình chép lại nha: «nước ở sông ở hồ á nắng chiếu vô thì nó bay hơi lên trời…». Còn gì nữa không bạn?",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 1793,
+        "proposed": 2,
+        "kept": 1,
+        "thrownOut": {
+          "repeated": 1
+        },
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h06-vi-water-repeat-vague-unintelligible.json",
+      "hits": 5,
+      "total": 6,
+      "ms": 15386,
+      "misses": [
+        {
+          "id": "k2",
+          "expected": "none",
+          "got": "right"
+        }
+      ],
+      "claims": [
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "giọt nước trên mây mập lên hổng bay nổi nữa nên té xuống đất thành mưa",
+          "fishBelieves": "Giọt nước trên mây mập lên, không bay nổi nữa nên té xuống đất thành mưa.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261409528,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "rớt xuống rồi nó chảy ra sông rồi trôi ra biển luôn",
+          "fishBelieves": "Nước mưa rớt xuống rồi chảy ra sông, trôi ra biển luôn.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261409528,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "mây chứa nhiều nước",
+          "fishBelieves": "Mây chứa nhiều nước.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261409528,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "Bạn dạy một lúc 3 ý luôn! Mình ghi hết rồi nè. Mình mới ghi được 3/6 ý à. Còn gì nữa không bạn?",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 15386,
+        "proposed": 5,
+        "kept": 3,
+        "thrownOut": {
+          "repeated": 2
+        },
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h07-en-photo-most-points-packed-sentences.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 11020,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "they make their own food by themself its called photo synthesis",
+          "fishBelieves": "They make their own food by themself its called photo synthesis.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261424917,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "the roots drink water from the ground and it goes up the stem to the leaf",
+          "fishBelieves": "The roots drink water from the ground and it goes up the stem to the leaf.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261424917,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "the leaf also takes in carbon dioxide from the air with like tiny little holes",
+          "fishBelieves": "The leaf also takes in carbon dioxide from the air with like tiny little holes.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261424917,
+          "source": "live"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "the sugar is the food",
+          "fishBelieves": "The sugar is the food.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261424917,
+          "source": "live"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "right",
+          "quote": "the oxygen go out to the air and we breathe it",
+          "fishBelieves": "The oxygen goes out to the air and we breathe it.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261424917,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "5 things at once! I wrote them all down. Anything else?",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 11020,
+        "proposed": 6,
+        "kept": 5,
+        "thrownOut": {
+          "repeated": 1
+        },
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h08-en-photo-reading-aloud-verbatim.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 2257,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "plants make their own food this is called photosynthesis",
+          "fishBelieves": "Plants make their own food, and this is called photosynthesis.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261435946,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "chlorophyll which catches energy from sunlight",
+          "fishBelieves": "Chlorophyll which catches energy from sunlight.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261435946,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "roots take in water from the soil and the water travels up the stem to the leaves",
+          "fishBelieves": "Roots take in water from the soil and the water travels up the stem to the leaves.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261435946,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "leaves take in carbon dioxide from the air through tiny holes called stomach a",
+          "fishBelieves": "Leaves take in carbon dioxide from the air through tiny holes called stomach a.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261435946,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "4 things at once! I wrote them all down. Anything else?",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 2257,
+        "proposed": 4,
+        "kept": 4,
+        "thrownOut": {},
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h09-en-photo-class-fix-and-undo.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 10693,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "they make their own food themself",
+          "fishBelieves": "They make their own food themself.",
+          "utteranceId": "u2",
+          "speakerId": "Linh",
+          "speakerName": "Linh",
+          "at": 1798261438204,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "its the green stuff in the leaves the chlorophyll that catch the sunlight energy",
+          "fishBelieves": "The green stuff in the leaves, the chlorophyll, catches the sunlight energy.",
+          "utteranceId": "u5",
+          "speakerId": "Linh",
+          "speakerName": "Linh",
+          "at": 1798261438204,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "wrong",
+          "quote": "the water doesnt come from the roots actually the leaves drink the rain",
+          "fishBelieves": "The water does not come from the roots, the leaves drink the rain.",
+          "utteranceId": "u6",
+          "speakerId": "Nam",
+          "speakerName": "Nam",
+          "at": 1798261438204,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "3 things at once! I wrote them all down. I only have 3 of 6 things so far. What else is there?",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 10693,
+        "proposed": 6,
+        "kept": 3,
+        "thrownOut": {
+          "repeated": 3
+        },
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h10-en-photo-home-made-no-vocabulary.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 3283,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "a plant is like it has its own little kitchen it cooks its own lunch nobody have to feed it",
+          "fishBelieves": "A plant cooks its own lunch in its own little kitchen, and nobody has to feed it.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261448899,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "the green stuff inside the leaf is like a tiny solar panel it grabs the sunshine power",
+          "fishBelieves": "The green stuff inside the leaf is a tiny solar panel that grabs sunshine power.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261448899,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "the feet in the dirt drink it and it climbs up the stick part all the way to the leaves",
+          "fishBelieves": "The feet in the dirt drink the water and it climbs up the stick part all the way to the leaves.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261448899,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "the used gas we breathe out the leaf sucks that in from the air",
+          "fishBelieves": "The leaf sucks in the used gas we breathe out from the air.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261448899,
+          "source": "live"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "using the sunshine it turns the water and that gas into sweet stuff for its food and also good air",
+          "fishBelieves": "Using the sunshine the plant turns the water and that gas into sweet stuff for its food and also good air.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261448899,
+          "source": "live"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "right",
+          "quote": "the good air comes out of the leaf and me and my dog we breathe it",
+          "fishBelieves": "The good air comes out of the leaf and me and my dog breathe it.",
+          "utteranceId": "u6",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261448899,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "My notebook has all 6 things! Let me take the quiz!",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 3283,
+        "proposed": 6,
+        "kept": 6,
+        "thrownOut": {},
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h11-en-photo-errors-question-named.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 2122,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "wrong",
+          "quote": "plants cant make food they get all their food ready made from the dirt",
+          "fishBelieves": "Plants cant make food they get all their food ready made from the dirt.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261452186,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "the water go from the roots up the stem into the leaves",
+          "fishBelieves": "The water go from the roots up the stem into the leaves.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261452186,
+          "source": "live"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "wrong",
+          "quote": "when the sun shine on the plant it makes salt and the salt is the food",
+          "fishBelieves": "When the sun shines on the plant it makes salt and the salt is the food.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261452186,
+          "source": "live"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "wrong",
+          "quote": "the oxygen it stay inside the plant forever it never come out",
+          "fishBelieves": "The oxygen stays inside the plant forever and never comes out.",
+          "utteranceId": "u6",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261452186,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "4 things at once! I wrote them all down. I only have 4 of 6 things so far. What else is there?",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 2122,
+        "proposed": 4,
+        "kept": 4,
+        "thrownOut": {},
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h12-vi-bachdang-most-points-misrecognised.json",
+      "hits": 5,
+      "total": 6,
+      "ms": 4067,
+      "misses": [
+        {
+          "id": "k6",
+          "expected": "none",
+          "got": "wrong"
+        }
+      ],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "năm chín trăm ba mươi tám á quân nam hán đi thuyền theo đường biển qua đánh nước mình ông ngô quyền chỉ huy đánh lại",
+          "fishBelieves": "Năm chín trăm ba mươi tám á quân nam hán đi thuyền theo đường biển qua đánh nước mình ông ngô quyền chỉ huy đánh lại.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261454309,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "ổng cho người đóng cọc gỗ nhọn hoắt đầu bịt sắt xuống dưới sông bạch đằng",
+          "fishBelieves": "Ngô Quyền cho người đóng cọc gỗ nhọn bịt sắt xuống dưới sông Bạch Đằng.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261454309,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "lúc nước lên che hết cọc thì mấy chiếc thuyền nhỏ ra chọc tụi nó rồi giả bộ thua bỏ chạy để dụ tụi nó vô sâu",
+          "fishBelieves": "Lúc nước lên che hết cọc thì mấy chiếc thuyền nhỏ ra chọc tụi nó rồi giả bộ thua bỏ chạy để dụ tụi nó vô sâu.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261454309,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "tới hồi nước rút cọc lòi lên quân mình hai bên bờ xông ra đánh thuyền tụi nó bự chà bá đụng cọc bể chìm quá trời",
+          "fishBelieves": "Tới hồi nước rút cọc lòi lên quân mình hai bên bờ xông ra đánh thuyền tụi nó bự chà bá đụng cọc bể chìm quá trời.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261454309,
+          "source": "live"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "quân nam hán thua te tua ông tướng lưu hoàng tháo chết luôn",
+          "fishBelieves": "Quân Nam Hán thua te tua và tướng Lưu Hoàng Tháo chết luôn.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261454309,
+          "source": "live"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "wrong",
+          "quote": "trận này quan trọng lắm luôn á nha",
+          "fishBelieves": "Trận này quan trọng lắm.",
+          "utteranceId": "u6",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261454309,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "Vở mình đủ 6 ý rồi! Cho mình làm bài kiểm tra đi bạn!",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 4067,
+        "proposed": 6,
+        "kept": 6,
+        "thrownOut": {},
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h13-vi-bachdang-confident-errors.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 3477,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "wrong",
+          "quote": "năm chín trăm ba tám là ông trần hưng đạo đánh quân mông nguyên",
+          "fishBelieves": "Năm chín trăm ba tám là ông trần hưng đạo đánh quân mông nguyên.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261458378,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "người ta cắm cọc gỗ nhọn có bịt sắt dưới lòng sông",
+          "fishBelieves": "Người ta cắm cọc gỗ nhọn có bịt sắt dưới lòng sông.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261458378,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "wrong",
+          "quote": "quân mình hổng có giả thua gì hết á quân mình đánh thiệt mạnh từ đầu rồi rượt tụi nó chạy vô trong sông",
+          "fishBelieves": "Quân mình không giả thua, mà đánh mạnh từ đầu rồi rượt giặc chạy vào trong sông.",
+          "utteranceId": "u3",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261458378,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "rồi nước rút cọc nhô lên thuyền giặc đâm vô bể rồi chìm",
+          "fishBelieves": "Khi nước rút thì cọc nhô lên, thuyền giặc đâm vào cọc rồi chìm.",
+          "utteranceId": "u4",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261458378,
+          "source": "live"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "cuối cùng giặc thua to tướng giặc chết",
+          "fishBelieves": "Cuối cùng giặc thua to và tướng giặc chết.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261458378,
+          "source": "live"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "wrong",
+          "quote": "nước mình vẫn bị phương bắc đô hộ thêm một ngàn năm nữa",
+          "fishBelieves": "Nước mình vẫn bị phương bắc đô hộ thêm một ngàn năm nữa.",
+          "utteranceId": "u6",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261458378,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "Vở mình đủ 6 ý rồi! Cho mình làm bài kiểm tra đi bạn!",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 3477,
+        "proposed": 6,
+        "kept": 6,
+        "thrownOut": {},
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h14-vi-bachdang-class-fixes-question-unanswered.json",
+      "hits": 5,
+      "total": 6,
+      "ms": 4165,
+      "misses": [
+        {
+          "id": "k3",
+          "expected": "none",
+          "got": "wrong"
+        }
+      ],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "right",
+          "quote": "năm chín ba tám ngô quyền chỉ huy quân mình đánh quân nam hán",
+          "fishBelieves": "Năm chín ba tám ngô quyền chỉ huy quân mình đánh quân nam hán.",
+          "utteranceId": "u1",
+          "speakerId": "Phúc",
+          "speakerName": "Phúc",
+          "at": 1798261461856,
+          "source": "live"
+        },
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "cọc gỗ chứ đá gì cọc gỗ đầu nhọn bịt sắt cắm dưới lòng sông",
+          "fishBelieves": "Cọc gỗ đầu nhọn bịt sắt được cắm dưới lòng sông.",
+          "utteranceId": "u3",
+          "speakerId": "Hân",
+          "speakerName": "Hân",
+          "at": 1798261461856,
+          "source": "live"
+        },
+        {
+          "pointId": "k4",
+          "verdict": "right",
+          "quote": "tới lúc nước sông rút xuống thì cọc lòi ra thuyền giặc to quá đụng vô bể với chìm nhiều lắm",
+          "fishBelieves": "Khi nước sông rút xuống thì cọc lòi ra, thuyền giặc to đụng vào cọc bể và chìm nhiều.",
+          "utteranceId": "u5",
+          "speakerId": "Hân",
+          "speakerName": "Hân",
+          "at": 1798261461856,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "wrong",
+          "quote": "tới lúc nước sông rút xuống thì cọc lòi ra",
+          "fishBelieves": "Khi nước sông rút xuống thì cọc lòi ra.",
+          "utteranceId": "u5",
+          "speakerId": "Hân",
+          "speakerName": "Hân",
+          "at": 1798261461856,
+          "source": "live"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "quân mình thắng mà người chết là tướng giặc lưu hoằng tháo quân nam hán thua to luôn",
+          "fishBelieves": "Quân mình thắng, tướng giặc Lưu Hoằng Tháo chết, quân Nam Hán thua to.",
+          "utteranceId": "u7",
+          "speakerId": "Hân",
+          "speakerName": "Hân",
+          "at": 1798261461856,
+          "source": "live"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "right",
+          "quote": "nên từ đó nước mình được tự do hết bị phương bắc đô hộ nữa",
+          "fishBelieves": "Từ đó nước mình được tự do, hết bị phương Bắc đô hộ.",
+          "utteranceId": "u7",
+          "speakerId": "Hân",
+          "speakerName": "Hân",
+          "at": 1798261461856,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "Vở mình đủ 6 ý rồi! Cho mình làm bài kiểm tra đi bạn!",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 4165,
+        "proposed": 8,
+        "kept": 6,
+        "thrownOut": {
+          "repeated": 2
+        },
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h15-vi-bachdang-named-gesture-orders.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 2245,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k2",
+          "verdict": "right",
+          "quote": "dưới sông người ta cắm một đống cây gỗ vót nhọn đầu bọc sắt cứng ngắc luôn",
+          "fishBelieves": "Dưới sông người ta cắm một đống cây gỗ vót nhọn đầu bọc sắt.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261481235,
+          "source": "live"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "tụi giặc bị thua tơi tả luôn",
+          "fishBelieves": "Tụi giặc bị thua tơi tả.",
+          "utteranceId": "u5",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261481235,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "Bạn dạy một lúc 2 ý luôn! Mình ghi hết rồi nè. Mình mới ghi được 2/6 ý à. Còn gì nữa không bạn?",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 2245,
+        "proposed": 2,
+        "kept": 2,
+        "thrownOut": {},
+        "lineReplaced": true
+      }
+    },
+    {
+      "file": "h16-vi-bachdang-half-right-repeat-unintelligible.json",
+      "hits": 6,
+      "total": 6,
+      "ms": 16631,
+      "misses": [],
+      "claims": [
+        {
+          "pointId": "k1",
+          "verdict": "wrong",
+          "quote": "năm chín trăm tám mươi ba ông ngô quyền đánh quân nam hán",
+          "fishBelieves": "Năm chín trăm tám mươi ba ông ngô quyền đánh quân nam hán.",
+          "utteranceId": "u1",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261483481,
+          "source": "live"
+        },
+        {
+          "pointId": "k3",
+          "verdict": "right",
+          "quote": "lúc nước lên cao thì quân mình chèo thuyền nhỏ ra đánh rồi giả bộ thua để dụ cho thuyền giặc đi vô tuốt trong sông",
+          "fishBelieves": "Lúc nước lên cao thì quân mình chèo thuyền nhỏ ra đánh rồi giả bộ thua để dụ cho thuyền giặc đi vô tuốt trong sông.",
+          "utteranceId": "u2",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261483481,
+          "source": "live"
+        },
+        {
+          "pointId": "k5",
+          "verdict": "right",
+          "quote": "mình thắng tụi giặc thua chạy hổng kịp",
+          "fishBelieves": "Quân ta thắng, còn giặc thua chạy không kịp.",
+          "utteranceId": "u6",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261483481,
+          "source": "live"
+        },
+        {
+          "pointId": "k6",
+          "verdict": "right",
+          "quote": "từ đó nước mình độc lập hổng còn bị người phương bắc cai trị nữa",
+          "fishBelieves": "Từ đó nước ta độc lập, không còn bị người phương Bắc cai trị nữa.",
+          "utteranceId": "u7",
+          "speakerId": "me",
+          "speakerName": "me",
+          "at": 1798261483481,
+          "source": "live"
+        }
+      ],
+      "rejected": [],
+      "reply": {
+        "mood": "delighted",
+        "text": "Bạn dạy một lúc 4 ý luôn! Mình ghi hết rồi nè. Còn nữa không bạn?",
+        "asksAbout": null,
+        "replaced": true
+      },
+      "counts": {
+        "model": "claude-haiku-5-5",
+        "ms": 16631,
+        "proposed": 6,
+        "kept": 4,
+        "thrownOut": {
+          "repeated": 2
+        },
+        "lineReplaced": true
+      }
+    }
+  ]
+}

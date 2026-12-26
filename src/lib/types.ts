@@ -97,8 +97,10 @@ export interface Session {
   replies: { afterUtteranceId: string; reply: FishReply }[];
   attempt: number; // 1 for the first try, +1 each time the child teaches again after a quiz
   startedAt: number;
-  /** Lines the child saw in the notebook that the reading before the quiz did not keep (engine/claims.ts). */
+  /** Lines the child saw in the notebook that are gone from it: taken back, or not kept by the reading before the quiz (engine/claims.ts). */
   crossedOut?: CrossedOut[];
+  /** Ideas (point ids) whose line first came in at the reading before the quiz: the goldfish had not written it down while it was taught. */
+  addedLate?: string[];
 }
 
 /** No speaker here: in a room the paper names nobody for such a line. */
@@ -106,6 +108,8 @@ export interface CrossedOut {
   pointId: string;
   quote: string;
   utteranceId: string;
+  /** The child told the goldfish to drop it. Absent: the reading before the quiz did not keep it. */
+  takenBack?: true;
 }
 
 export type Mark = "right" | "wrong" | "unknown";

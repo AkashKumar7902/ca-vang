@@ -952,6 +952,10 @@ p {
 .cv-q__why q {
   font-style: italic;
 }
+.cv-q__added {
+  font-size: 12.5px;
+  color: var(--text);
+}
 .cv-q__truth {
   margin-top: 4px;
   padding-left: 10px;

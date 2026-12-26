@@ -144,9 +144,9 @@ async function count() {
   console.log("|---|---|---|---|");
   const audits = (await loadRuns()).filter((r) => r.route === "listen-audit");
   for (const model of [...new Set(audits.map((r) => r.config.model))]) {
-    const of = audits.filter((r) => r.config.model === model);
-    // One saved run per set for each model; two of a set would be counted double.
-    if (of.length !== 2 || new Set(of.map((r) => r.set)).size !== 2) throw new Error(`${model}: expected one saved run on each set`);
+    // One run on each set for each model, the latest: two of a set would be counted double.
+    const of = [...new Map(audits.filter((r) => r.config.model === model).sort((a, b) => a.at.localeCompare(b.at)).map((r) => [r.set, r])).values()];
+    if (of.length !== 2) throw new Error(`${model}: expected a saved run on each set`);
     const verdict = (c: EvalCase, id: string) => verdictOf(of.find((r) => r.set === c.set)!.results.find((r) => r.file === c.file)!, id);
     const kept = none.filter(({ c, k }) => verdict(c, k.id) !== "none").length;
     const right = wrong.filter(({ c, k }) => verdict(c, k.id) === "right").length;

@@ -38,7 +38,7 @@ beforeEach(() => {
   callModel.mockReset().mockResolvedValue({
     ok: true,
     ms: 5,
-    output: { claims: [], fish_reply: { mood: "curious", text: "Rồi sao hả bạn?", asks_about: "k2" } },
+    output: { heard: [{ id: "u1", kind: "vague", about: "", claims: [] }] },
   });
 });
 afterEach(() => vi.unstubAllEnvs());
@@ -49,7 +49,7 @@ it("shows the model the server's lesson, whatever the browser sent under that id
   expect(status).toBe(200);
   expect(shown().lesson).toEqual({
     title: water.title,
-    key_points: water.keyPoints.map(({ id, text }) => ({ id, text })),
+    key_points: water.keyPoints.map(({ id, question, text }) => ({ id, question, text })),
   });
   expect(callModel.mock.lastCall![3]).toContain("Vietnamese");
 });

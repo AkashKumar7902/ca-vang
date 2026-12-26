@@ -167,9 +167,9 @@ function partMeant(quote: string, line: string, lang: Lang): string {
   return contentForms(kept, lang).filter((w) => meant.has(w)).length < 2 ? quote : kept;
 }
 
-/** The child's words as a sentence: a capital, a full stop, nothing else changed. */
+/** The child's words as a sentence: a capital, a full stop, no "I think" in front, nothing else changed. */
 function ownWordsLine(quote: string): string {
-  const text = quote.normalize("NFC").replace(/^[\s\p{P}]+|[\s\p{P}]+$/gu, "");
+  const text = plainBelief(quote).normalize("NFC").replace(/^[\s\p{P}]+|[\s\p{P}]+$/gu, "");
   const [first = ""] = text;
   return `${first.toLocaleUpperCase("vi")}${text.slice(first.length)}.`;
 }

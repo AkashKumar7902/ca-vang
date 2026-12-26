@@ -3,6 +3,23 @@ import type { Claim, CrossedOut, Lesson, ProposedClaim, RejectedClaim, Session, 
 import { notebookLine } from "./mouth";
 import { findQuote, quoteSpan, words } from "./text";
 
+/**
+ * The live model sometimes cuts one idea in two: "water goes up to the sky" and "the hotter the
+ * faster". Two claims for one idea, marked the same, whose quotes stand side by side in a
+ * sentence are one claim again, or only the second half would be kept and quoted.
+ */
+export function joinHalves(proposed: readonly ProposedClaim[], texts: readonly string[]): ProposedClaim[] {
+  return proposed.reduce<ProposedClaim[]>((out, claim) => {
+    const before = out.find((c) => c.pointId === claim.pointId && c.verdict === claim.verdict);
+    for (const text of before ? texts : []) {
+      const [a, b] = [quoteSpan(before!.quote, text), quoteSpan(claim.quote, text)];
+      if (a && b && b.start >= a.end && words(text.slice(a.end, b.start)).length < 2)
+        return out.map((c) => (c === before ? { ...c, quote: text.slice(a.start, b.end) } : c));
+    }
+    return [...out, claim];
+  }, []);
+}
+
 export function checkClaims(
   lesson: Lesson,
   utterances: readonly Utterance[],
@@ -69,13 +86,19 @@ export function beliefs(session: Pick<Session, "claims">): Map<string, Claim> {
   return new Map(session.claims.map((c) => [c.pointId, c]));
 }
 
-/** `withdrawn`: ideas the child took back in the same words; what was held for them goes before the new claims come in. */
+/** `withdrawn`: ideas the child took back; what was held for them goes before the new claims come in, and the paper will say so. */
 export function addClaims(session: Session, accepted: readonly Claim[], withdrawn: readonly string[] = []): Session {
+  const held = beliefs(session);
+  const dropped = withdrawn.flatMap((id): CrossedOut[] => {
+    const line = held.get(id);
+    return line ? [{ pointId: id, quote: line.quote, utteranceId: line.utteranceId, takenBack: true }] : [];
+  });
+  const before = (session.crossedOut ?? []).filter((c) => !withdrawn.includes(c.pointId));
   return {
     ...session,
     claims: [...session.claims.filter((c) => !withdrawn.includes(c.pointId)), ...accepted],
     // Taught again: the idea has a line once more.
-    crossedOut: session.crossedOut?.filter((c) => !accepted.some((a) => a.pointId === c.pointId)),
+    crossedOut: [...before, ...dropped].filter((c) => !accepted.some((a) => a.pointId === c.pointId)),
   };
 }
 
@@ -83,30 +106,42 @@ export function addClaims(session: Session, accepted: readonly Claim[], withdraw
  * After a successful audit the goldfish believes exactly what the audit found.
  * Earlier claims are dropped, not kept as history, so everything that reads
  * `session.claims` (beliefs, quiz, report, room state, screens) agrees.
- * What the child saw in the notebook and this drops is listed, so that the paper can say so.
+ * What the child saw in the notebook and this drops is listed, and so is what it adds, so that
+ * the paper can say so. A line the child took back does not come in again.
  */
 export function replaceClaims(session: Session, audited: readonly Claim[]): Session {
-  return { ...session, claims: [...audited], crossedOut: crossedOut(session, audited) };
+  const crossed = session.crossedOut ?? [];
+  const claims = audited.filter((c) => !crossed.some((line) => line.takenBack && sameWords(session, line, c)));
+  const held = beliefs(session);
+  const kept = beliefs({ claims });
+  // The idea is held the same way before and after, if only from another sentence of theirs.
+  const sameIdea = (a?: Claim, b?: Claim) => a !== undefined && a.verdict === b?.verdict;
+  // Or the same words are, marked otherwise or moved to an idea that had no line from them.
+  const became = (line: Claim, c: Claim) =>
+    sameWords(session, c, line) && (c.pointId === line.pointId || held.get(c.pointId)?.utteranceId !== c.utteranceId);
+  const gone = [...held.values()].filter((line) => !sameIdea(line, kept.get(line.pointId)) && ![...kept.values()].some((c) => became(line, c)));
+  // A line that stays under its own idea did not become this one, even when their words overlap.
+  const stays = (line: Claim) => sameIdea(line, kept.get(line.pointId)) || sameWords(session, line, kept.get(line.pointId));
+  const added = [...kept.values()].filter(
+    (c) => !sameIdea(c, held.get(c.pointId)) && ![...held.values()].some((line) => became(line, c) && (line.pointId === c.pointId || !stays(line))),
+  );
+  return {
+    ...session,
+    claims,
+    crossedOut: [
+      ...crossed.filter((c) => !kept.has(c.pointId)), // before this reading, and not taught since
+      ...gone.map(({ pointId, quote, utteranceId }) => ({ pointId, quote, utteranceId })),
+    ],
+    addedLate: added.map((c) => c.pointId),
+  };
 }
 
-function crossedOut(session: Session, audited: readonly Claim[]): CrossedOut[] {
-  const held = beliefs(session);
-  const kept = beliefs({ claims: [...audited] });
-  const sameWords = (a: Claim, b: Claim) => {
-    const text = session.utterances.find((u) => u.id === a.utteranceId)?.text;
-    if (text === undefined || a.utteranceId !== b.utteranceId) return false;
-    const [x, y] = [quoteSpan(a.quote, text), quoteSpan(b.quote, text)];
-    return x !== null && y !== null && x.start < y.end && y.start < x.end;
-  };
-  const stands = (line: Claim) =>
-    // The idea is still held the same way, if only from another sentence of theirs.
-    kept.get(line.pointId)?.verdict === line.verdict ||
-    // Or the same words are, marked otherwise or moved to an idea that had no line from them.
-    [...kept.values()].some(
-      (c) => sameWords(c, line) && (c.pointId === line.pointId || held.get(c.pointId)?.utteranceId !== c.utteranceId),
-    );
-  return [
-    ...(session.crossedOut ?? []).filter((c) => !kept.has(c.pointId)), // before an earlier quiz, and not taught since
-    ...[...held.values()].filter((c) => !stands(c)).map(({ pointId, quote, utteranceId }) => ({ pointId, quote, utteranceId })),
-  ];
+type Line = Pick<Claim, "quote" | "utteranceId">;
+
+/** Do two lines quote words that overlap in one sentence? */
+function sameWords(session: Session, a: Line, b?: Line): boolean {
+  const text = session.utterances.find((u) => u.id === a.utteranceId)?.text;
+  if (text === undefined || a.utteranceId !== b?.utteranceId) return false;
+  const [x, y] = [quoteSpan(a.quote, text), quoteSpan(b.quote, text)];
+  return x !== null && y !== null && x.start < y.end && y.start < x.end;
 }

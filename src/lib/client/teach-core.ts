@@ -208,7 +208,8 @@ export class TeachCore extends Store<TeachSnapshot> {
     this.auditFailed = false;
     this.error = null;
     this.lastReply = null; // its old question is stale: the screen now asks for a missing idea
-    this.session = { ...this.session, attempt: this.session.attempt + 1 };
+    // Lines added before that quiz are in the notebook now, for the child to see.
+    this.session = { ...this.session, attempt: this.session.attempt + 1, addedLate: undefined };
     this.schedule(DEBOUNCE_MS); // words the audit missed, if any
     this.emit();
   }

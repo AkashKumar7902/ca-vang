@@ -3,7 +3,8 @@
 // only lesson words in it are the child's own, quoted.
 import type { Claim, FishReply, Lang, ListenRequest } from "../types";
 import { repeats } from "./repeats";
-import { takesBack } from "./takeback";
+import { contentForms, sameForm } from "./mouth";
+import { afterSlip, denies, droppedLines, takesBack } from "./takeback";
 import { normalize } from "./text";
 
 export const MAX_QUOTE_CHARS = 60;
@@ -14,9 +15,10 @@ export const MAX_QUOTE_CHARS = 60;
  */
 export type TeachEvent =
   | { kind: "all" } // the last idea that was missing has just come in; right or wrong plays no part
-  | { kind: "changed"; quote: string }
+  // `line` is what the notebook holds for the quote: a long quote is cut to the words it stands on.
+  | { kind: "changed"; quote: string; line: string }
   | { kind: "taken_back"; quote: string } // a sentence goes from the notebook and none comes in
-  | { kind: "new"; quote: string; ideas: number }
+  | { kind: "new"; quote: string; line: string; ideas: number }
   | { kind: "repeat" }
   | { kind: "nothing" };
 
@@ -26,9 +28,12 @@ type Asked = Pick<ListenRequest, "lesson" | "utterances" | "newUtteranceIds" | "
 /** Beliefs whose words the new sentences take back, apart from those a new claim replaces anyway. */
 export function takenBack({ lesson, utterances, newUtteranceIds, believed }: Asked, kept: readonly Claim[]): Asked["believed"] {
   const fresh = utterances.filter((u) => newUtteranceIds.includes(u.id));
+  const dropped = fresh.flatMap((u) => droppedLines(u.text, believed, lesson.lang));
   return believed.filter(
-    ({ pointId, quote }) =>
-      quote !== undefined && !kept.some((c) => c.pointId === pointId) && fresh.some((u) => takesBack(u.text, quote, lesson.lang)),
+    (b) =>
+      b.quote !== undefined &&
+      !kept.some((c) => c.pointId === b.pointId) &&
+      (dropped.includes(b) || fresh.some((u) => takesBack(u.text, b.quote ?? "", lesson.lang))),
   );
 }
 
@@ -54,15 +59,19 @@ export function teachEvent(asked: Asked, kept: readonly Claim[]): TeachEvent {
     if (old.verdict !== c.verdict) return normalize(sentence) !== normalize(old.said);
     return !repeats(c.quote, old.said, lang) && normalize(c.quote) !== normalize(old.said);
   });
-  if (changed.length > 0) return { kind: "changed", quote: changed[changed.length - 1].quote };
+  const last = (claims: readonly Claim[]) => {
+    const { quote, fishBelieves: line } = claims[claims.length - 1];
+    return { quote, line };
+  };
+  if (changed.length > 0) return { kind: "changed", ...last(changed) };
   if (gone.length > 0) {
     // One sentence out and another in is a change, even when the model files them under two ideas.
     return kept.length > 0
-      ? { kind: "changed", quote: kept[kept.length - 1].quote }
+      ? { kind: "changed", ...last(kept) }
       : { kind: "taken_back", quote: gone[gone.length - 1].quote ?? "" };
   }
   if (isNew.length > 0 && heldAfter(asked, kept).size === lesson.keyPoints.length) return { kind: "all" };
-  if (isNew.length > 0) return { kind: "new", quote: isNew[isNew.length - 1].quote, ideas: isNew.length };
+  if (isNew.length > 0) return { kind: "new", ...last(isNew), ideas: isNew.length };
 
   // The model often stays silent about a repeat, so the new sentences are compared too.
   const fresh = utterances.filter((u) => newUtteranceIds.includes(u.id));
@@ -133,13 +142,43 @@ const MOOD: Record<TeachEvent["kind"], FishReply["mood"]> = {
   nothing: "confused",
 };
 
-/** The child's words without the marks around them, cut between two words when they are long. */
-export function shortQuote(quote: string): string {
-  const text = quote.normalize("NFC").replace(/^[\s\p{P}]+|[\s\p{P}]+$/gu, "");
+const bare = (text: string) => text.normalize("NFC").replace(/^[\s\p{P}]+|[\s\p{P}]+$/gu, "");
+
+/** A later part of a long quote is shown only if it holds this many more words of the notebook line than an earlier one. */
+const CLEARLY = 3;
+
+/**
+ * The child's words without the marks around them. When they are too long for the bubble, only
+ * those the notebook line stands on: never what the child then corrected, and not the beginning
+ * when the idea comes later. Cut between two words.
+ */
+export function shortQuote(quote: string, line: string, lang: Lang): string {
+  const whole = bare(quote);
+  if (whole.length <= MAX_QUOTE_CHARS) return whole;
+  const held = new Set(contentForms(line, lang));
+  const carries = (part: string) => new Set(contentForms(part, lang).filter((w) => held.size === 0 || held.has(w))).size;
+
+  const corrected = bare(afterSlip(whole, lang));
+  const text = carries(corrected) > 1 ? corrected : whole;
   if (text.length <= MAX_QUOTE_CHARS) return text;
-  const room = text.slice(0, MAX_QUOTE_CHARS); // one letter is kept for the ellipsis
-  const space = room.lastIndexOf(" ");
-  return `${room.slice(0, space > 0 ? space : MAX_QUOTE_CHARS - 1).replace(/[\s\p{P}]+$/u, "")}…`;
+
+  const from = (start: number): string => {
+    const room = MAX_QUOTE_CHARS - (start > 0 ? 1 : 0); // a letter for each ellipsis
+    const rest = text.slice(start);
+    const before = start > 0 ? "…" : "";
+    if (rest.length <= room) return before + rest;
+    const space = rest.slice(0, room).lastIndexOf(" ");
+    const cut = rest.slice(0, space > 0 ? space : room - 1);
+    // "…the sunshine, that's how" ends at the comma: what is left of the next part says nothing.
+    const part = /^(.*\S)[,;:.!?]\s+[^,;:.!?]*$/u.exec(cut);
+    if (part && contentForms(cut.slice(part[1].length), lang).length === 0) return before + part[1];
+    return `${before}${cut.replace(/[\s\p{P}]+$/u, "")}…`;
+  };
+  const score = (part: string) => carries(part) - (denies(part, lang) && !denies(line, lang) ? CLEARLY : 0);
+  const starts = [...text.matchAll(/[\p{L}\p{M}\p{N}]+/gu)].filter((w) => held.has(sameForm(normalize(w[0]), lang)));
+  const parts = [0, ...starts.map((w) => w.index)].map(from);
+  const best = Math.max(...parts.map(score));
+  return parts.find((part) => score(part) > best - CLEARLY) ?? parts[0];
 }
 
 export interface LineCount {
@@ -158,9 +197,9 @@ export function fishLine(lang: Lang, event: TeachEvent, { sentences, held, total
     case "all":
       return lines.all(total);
     case "changed":
-      return `${lines.changed(shortQuote(event.quote))}${full ? ` ${lines.all(total)}` : ""}`;
+      return `${lines.changed(shortQuote(event.quote, event.line, lang))}${full ? ` ${lines.all(total)}` : ""}`;
     case "taken_back":
-      return lines.takenBack(shortQuote(event.quote));
+      return lines.takenBack(shortQuote(event.quote, "", lang));
     case "repeat":
     case "nothing": {
       const { says, asks } = event.kind === "repeat" ? lines.repeat : lines.nothing[turn % lines.nothing.length];
@@ -168,9 +207,9 @@ export function fishLine(lang: Lang, event: TeachEvent, { sentences, held, total
     }
     case "new": {
       // One step further after every third line, so that it is not always the same opening that carries the count.
-      const line = lines.one[(turn + Math.floor(turn / 3)) % lines.one.length];
-      const says = event.ideas > 1 ? lines.several.says(event.ideas) : line.says(shortQuote(event.quote));
-      const asks = event.ideas > 1 ? lines.several.asks : line.asks;
+      const opening = lines.one[(turn + Math.floor(turn / 3)) % lines.one.length];
+      const says = event.ideas > 1 ? lines.several.says(event.ideas) : opening.says(shortQuote(event.quote, event.line, lang));
+      const asks = event.ideas > 1 ? lines.several.asks : opening.asks;
       return `${says} ${turn % 3 === 2 ? lines.count(held, total) : asks}`;
     }
   }

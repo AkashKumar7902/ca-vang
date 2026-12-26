@@ -6,7 +6,7 @@ Do the listening prompts mark what a child said the way a person would? Each cas
     scripts/with-key.sh npx tsx scripts/eval-listen.mts --route listen-audit
     scripts/with-key.sh npx tsx scripts/eval-listen.mts --route listen-live --model claude-sonnet-5-6
 
-**Every case is one paid model call.** The script refuses to start when there are no cases, when a case is malformed, or when there is no key. `scripts/with-key.sh` reads the key from `.env.local` at the top of the repository, or from the file named in `CAVANG_KEYFILE`.
+**Every case is one paid model call; on the live route it can be two or three, as in the app.** The script refuses to start when there are no cases, when a case is malformed, or when there is no key. `scripts/with-key.sh` reads the key from `.env.local` at the top of the repository, or from the file named in `CAVANG_KEYFILE`.
 
 ## A case: `evals/cases/<name>.json`
 
@@ -40,9 +40,31 @@ Write the cases **without reading `src/lib/model/prompts.ts`**, or they only tes
 
 ## What is measured
 
-The whole transcript goes in one call, all of it new, and claims pass the same quote check as in the app. A point counts when the checked verdict equals the expected one; a claim thrown out by the quote check therefore counts as `none`. The live route in the app hears a session in several calls, which this does not reproduce. The goldfish's reply is saved in the run but not marked: code writes it (`src/lib/engine/reply.ts`), and `npx tsx scripts/check-mouth.mts` plays the saved transcripts through that code with no model call. Older runs still hold lines the model wrote; nothing uses them.
+The whole transcript goes in one call, all of it new, and claims pass the same quote check as in the app. A point counts when the checked verdict equals the expected one; a claim thrown out by the quote check therefore counts as `none`. The live route in the app hears a session in several calls, which this does not reproduce. The live model is also given the quiz question of each key idea; the script takes it from the built-in lessons, since the cases do not hold it. The goldfish's reply is saved in the run but not marked: code writes it (`src/lib/engine/reply.ts`), and `npx tsx scripts/check-mouth.mts` plays the saved transcripts through that code with no model call. Older runs still hold lines the model wrote; nothing uses them.
 
 Each run is written to `evals/runs/<date and time>-<route>.json` with the model, misses, claims and rejected claims. Cases whose call failed are listed as "not measured" and left out of the total, and the script then exits with 1.
+
+## Any wrong idea about the lesson: `npm run eval:mistakes`
+
+Does the goldfish write down whatever a child claims about the lesson, however childish, and nothing that claims nothing? Each sentence goes alone, in a fresh session, through the function the app's route calls.
+
+    scripts/with-key.sh npm run eval:mistakes                        the tuning set, live listening
+    scripts/with-key.sh npm run eval:mistakes -- path/to/file.json   another file of the same shape
+    scripts/with-key.sh npm run eval:mistakes -- --runs 3            every sentence three times
+    scripts/with-key.sh npm run eval:mistakes -- --audit             through the re-read before the quiz
+
+`evals/mistakes/tuning.json` holds 73 sentences on two lessons: 42 wrong ideas, 15 right ones in odd words, 16 that must earn nothing. Results go to `evals/mistakes/runs`. **This set was in use while the prompt was being changed, so its result is not a fair test.** It says that these sentences work, not how a new one will do. One label was widened after a run: "a plant is like a baby, it just drinks milk from the ground" may be filed under food or under water.
+
+| 26 Dec 2026 | Before the change | After it |
+|---|---|---|
+| Tuning set, live | 116 of 146 (2 runs) | 219 of 219 (3 runs) |
+| Tuning set, re-read | 71 of 73 (file not kept) | 73 of 73 |
+| First set, live | 83 and 82 of 84 | 82 and 84 of 84 |
+| Held-out set, live | 92, 90 and 91 of 96 | 92, 96 and 91 of 96 |
+| First set, re-read | 84 of 84 | 84 of 84 |
+| Held-out set, re-read | 96 of 96 | 96 of 96 |
+
+The first set and the held-out set were also run on wordings tried in between, and those runs were read before the wording was settled. Their files are not kept. So the held-out set is no longer untouched by the live prompt.
 
 ## Check it without a key: `npm run verify`
 

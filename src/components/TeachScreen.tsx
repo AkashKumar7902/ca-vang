@@ -193,7 +193,7 @@ export function TeachScreen({
     line = t(lang, "quiz.marking");
     mood = "thinking";
   } else if (quiz) {
-    const felt = reaction(quiz, teach.session.crossedOut);
+    const felt = reaction(quiz, teach.session);
     // Whoever watches a recording taught nothing, so it is not thanked or asked to look again.
     line = t(lesson.lang, recording ? "fish.recorded" : felt.key, { n: quiz.wrong });
     mood = felt.mood;
@@ -302,6 +302,7 @@ export function TeachScreen({
             ownWords={own.label}
             because={recording && t(lang, "recorded.because")}
             crossedOut={teach.session.crossedOut}
+            addedLate={teach.session.addedLate}
             note={teach.auditFailed ? t(lang, "quiz.audit.failed") : undefined}
             revealed={revealed}
           />

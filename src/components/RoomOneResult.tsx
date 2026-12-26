@@ -98,6 +98,7 @@ export function RoomOneResult({
             taughtBy={rt(lang, "one.taughtBy", { n: taughtIds(session).size })}
             showWho
             crossedOut={session.crossedOut}
+            addedLate={session.addedLate}
             note={room.auditFailed ? t(lang, "quiz.audit.failed") : undefined}
             revealed={revealed}
           />

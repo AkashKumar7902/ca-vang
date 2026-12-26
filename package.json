@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint --no-error-on-unmatched-pattern",
-    "verify": "tsx scripts/verify.mts"
+    "verify": "tsx scripts/verify.mts",
+    "eval:mistakes": "tsx scripts/mistakes.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

@@ -152,6 +152,7 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
               {...roomPaper(lang, state, quiz)}
               showWho
               crossedOut={state.session.crossedOut}
+              addedLate={state.session.addedLate}
               note={room.auditFailed ? t(lang, "quiz.audit.failed") : undefined}
               revealed={revealed}
             />

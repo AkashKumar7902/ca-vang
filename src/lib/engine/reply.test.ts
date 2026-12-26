@@ -108,6 +108,16 @@ describe("fishReply", () => {
     expect(reply(said, [kept("k2", "hơi nước lạnh nên thành mây")], { believed: [...believed, holds("k2", "mây là bông gòn")] }).text).not.toContain("đủ");
   });
 
+  it("takes out the line a child says to forget, in other words than the line's own", () => {
+    const believed = [holds("k1", evaporate), holds("k2", "mây là bông gòn", "wrong")];
+    expect(reply("cái mình nói về mây á, sai rồi, bỏ đi nha", [], { believed }).text).toBe(
+      "Ủa, vậy mình xóa câu này trong vở nha: «mây là bông gòn». Giờ mình ghi sao hả bạn?",
+    );
+    expect(reply("forget what I said about the leaves, I was wrong", [], { believed: [holds("k1", "leaves eat smoke")], lang: "en" }).text).toBe(
+      "Oh, I'll take this out of my notebook: “leaves eat smoke”. What should I write now?",
+    );
+  });
+
   it("never lets a verdict show: right and wrong get the same answer", () => {
     for (const [before, after] of [["right", "wrong"], ["wrong", "right"]] as const) {
       const other = { right: "wrong", wrong: "right" } as const;
@@ -128,10 +138,42 @@ describe("fishReply", () => {
 describe("shortQuote", () => {
   it("cuts between two words, within the limit, and leaves no comma hanging", () => {
     const long = "Trời nắng á, nước ở sông ở biển nó bay hơi lên trời, càng nóng càng bay lẹ";
-    expect(shortQuote(long)).toBe("Trời nắng á, nước ở sông ở biển nó bay hơi lên trời, càng…");
-    expect(shortQuote(`${"a".repeat(50)} trời, càng nóng`)).toMatch(/ trời…$/);
-    for (const text of [long, "a".repeat(80), "ab ".repeat(40)]) expect(shortQuote(text).length).toBeLessThanOrEqual(MAX_QUOTE_CHARS);
-    expect(shortQuote("a".repeat(60))).toBe("a".repeat(60));
-    expect(shortQuote(" “Mây là khói.” ")).toBe("Mây là khói");
+    expect(shortQuote(long, long, "vi")).toBe("Trời nắng á, nước ở sông ở biển nó bay hơi lên trời, càng…");
+    expect(shortQuote(`${"a".repeat(50)} trời, càng nóng`, "", "vi")).toMatch(/ trời…$/);
+    for (const text of [long, "a".repeat(80), "ab ".repeat(40)]) expect(shortQuote(text, text, "vi").length).toBeLessThanOrEqual(MAX_QUOTE_CHARS);
+    expect(shortQuote("a".repeat(60), "", "vi")).toBe("a".repeat(60));
+    expect(shortQuote(" “Mây là khói.” ", "", "vi")).toBe("Mây là khói");
+  });
+
+  it("quotes what the child said in the end, not what they corrected", () => {
+    const said = "Plants don't make their own food, people feed them. Wait no, they do make it, in the leaves";
+    expect(shortQuote(said, "Plants make their own food, in the leaves.", "en")).toBe("they do make it, in the leaves");
+    expect(fishReply({ lesson: { ...lesson, lang: "en" }, utterances: [say("u1", said)], newUtteranceIds: ["u1"], believed: [], sentenceCount: 1 }, [
+      { ...kept("k1", said), fishBelieves: "Plants make their own food, in the leaves." },
+    ]).text).toBe("“they do make it, in the leaves”. That's in my notebook now! And then?");
+    const mây = "mây là khói từ mấy cái ống khói bay lên á à mình nói lộn mây là hơi nước lạnh quá thành giọt nước li ti";
+    expect(shortQuote(mây, "Mây là hơi nước lạnh quá thành giọt nước li ti.", "vi")).toBe("mây là hơi nước lạnh quá thành giọt nước li ti");
+    // A correction that itself carries nothing of the line is no reason to move.
+    expect(shortQuote("Clouds are smoke from all the chimneys in the whole big city, sorry, let me go on", "Clouds are smoke from the chimneys.", "en")).toMatch(/^Clouds are smoke/);
+  });
+
+  it("shows the part the notebook line stands on when it comes late, and keeps the beginning when that says nearly as much", () => {
+    const late = "my big brother says a lot of things about it but I think the green stuff in a leaf catches the sunshine";
+    const cut = shortQuote(late, "The green stuff in a leaf catches the sunshine.", "en");
+    expect(cut).toMatch(/^….*green stuff in a leaf catches the sunshine$/);
+    expect(cut.length).toBeLessThanOrEqual(MAX_QUOTE_CHARS);
+    const denied = "clouds are not smoke or anything like smoke at all of course because clouds are tiny drops of cold water";
+    expect(shortQuote(denied, "Clouds are tiny drops of cold water.", "en")).toContain("tiny drops of cold water");
+    const film = "mấy hạt nước trong mây nó to lên nặng quá thì rớt xuống thành mưa";
+    expect(shortQuote(film, "Các hạt nước trong mây to lên, nặng quá thì rơi xuống thành mưa.", "vi")).toBe("mấy hạt nước trong mây nó to lên nặng quá thì rớt xuống…");
+    const slip = "à không phải khói đâu hơi nước bay lên cao gặp lạnh thì thành mấy hạt nước nhỏ xíu tụ lại thành mây";
+    expect(shortQuote(slip, "Hơi nước bay lên cao gặp lạnh thì thành mấy hạt nước nhỏ xíu tụ lại thành mây.", "vi")).toBe(
+      "…hơi nước bay lên cao gặp lạnh thì thành mấy hạt nước nhỏ…",
+    );
+  });
+
+  it("does not leave the first empty words of the next part hanging", () => {
+    const text = "The green stuff in a leaf catches the sunshine, that's how it gets energy";
+    expect(shortQuote(text, text, "en")).toBe("The green stuff in a leaf catches the sunshine");
   });
 });

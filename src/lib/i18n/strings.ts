@@ -67,6 +67,9 @@ const vi = {
   "quiz.idk.crossed": "Mình không biết. Mình đã gạch dòng về ý này trước khi thi.",
   "quiz.crossed": `${N} gạch đi trước khi thi`,
   "quiz.crossed.why": `Đọc lại vở trước giờ thi, ${N} không giữ dòng này.`,
+  "quiz.crossed.told": "Bạn bảo mình bỏ dòng này.",
+  "quiz.crossed.mark": "Đã gạch",
+  "quiz.added": "Ghi thêm khi đọc lại vở trước giờ thi",
   "quiz.again": `Dạy lại cho ${N}`,
   "quiz.done": "Xong",
   "quiz.sent": "Đã gửi kết quả cho giáo viên. Chỉ gửi chữ, không gửi âm thanh.",
@@ -128,6 +131,9 @@ const vi = {
   "fish.fix": "Câu này mình bị chấm sai nè: “{q}” Bạn dạy lại giùm mình nha!",
   "fish.allright": "Mình làm đúng hết rồi! Cảm ơn bạn đã dạy mình!",
   "fish.wrong": "Hu hu, mình bị sai {n} câu. Mình ghi y chang bạn dạy mà! Bạn coi lại giùm mình nha?",
+  "fish.wrong.added": "Hu hu, mình bị sai {n} câu. Có chỗ đọc lại vở mình mới ghi thêm á! Bạn coi lại giùm mình nha?",
+  "fish.blank.added": "Lúc đọc lại vở mình mới ghi thêm được nữa đó! Còn chỗ trống nè, bạn dạy mình thêm nha!",
+  "fish.allright.added": "Mình làm đúng hết rồi! Có chỗ đọc lại vở mình mới ghi thêm đó. Cảm ơn bạn nha!",
   "fish.blank": "Còn chỗ chưa ai dạy mình hết á. Bạn dạy mình thêm nha!",
   "fish.crossed": "Có dòng mình đã gạch đi trước khi thi. Bạn dạy lại mình nha!",
   "fish.recorded": "Buổi này là Bạn mẫu dạy mình đó. Bạn ấy dạy sao thì mình làm bài y vậy!",
@@ -241,6 +247,9 @@ const en: Record<StringKey, string> = {
   "quiz.idk.crossed": "I don't know. I crossed out my line about this before the quiz.",
   "quiz.crossed": "Crossed out before the quiz",
   "quiz.crossed.why": "Reading its notebook again before the quiz, the goldfish did not keep this line.",
+  "quiz.crossed.told": "You told me to drop this line.",
+  "quiz.crossed.mark": "Crossed out",
+  "quiz.added": "Added when reading the notebook again before the quiz",
   "quiz.again": "Teach it again",
   "quiz.done": "Done",
   "quiz.sent": "Result sent to the teacher. Text only, no audio.",
@@ -302,6 +311,9 @@ const en: Record<StringKey, string> = {
   "fish.fix": "This one was marked wrong: “{q}” Will you teach it to me again?",
   "fish.allright": "I got them all right! Thank you for teaching me!",
   "fish.wrong": "Oh no, {n} marked wrong. But I wrote what you taught me! Will you look again?",
+  "fish.wrong.added": "Oh no, {n} marked wrong. Some of it I only added when I read my notebook again! Will you look again?",
+  "fish.blank.added": "I added something when I read my notebook again! There are still blanks, so teach me more!",
+  "fish.allright.added": "I got them all right! Some of it I only added when I read my notebook again. Thank you!",
   "fish.blank": "There's still something nobody taught me. Teach me more!",
   "fish.crossed": "I crossed something out before the quiz. Teach me that again!",
   "fish.recorded": "The sample pupil taught me this one. I answered with just what I was told!",
@@ -371,15 +383,19 @@ export function ownWordsLabel(lang: Lang, label: OwnWords["label"]): string {
   return t(lang, `own.${label}` as StringKey);
 }
 
-/** The teacher's remark on the paper. Written by code from the counts, never by the model. */
-export function remark(lang: Lang, quiz: QuizResult): string {
-  const { right, wrong, unknown, total } = quiz;
+/**
+ * The teacher's remark on the paper. Written by code from the counts, never by the model.
+ * `crossed`: how many of the unknown rows had a line that was crossed out.
+ */
+export function remark(lang: Lang, quiz: QuizResult, crossed = 0): string {
+  const { right, wrong, total } = quiz;
+  const unknown = quiz.unknown - crossed;
   if (lang === "vi") {
-    const missed = [wrong && `${wrong} câu sai`, unknown && `${unknown} câu chưa ai dạy`].filter(Boolean).join(", ");
+    const missed = [wrong && `${wrong} câu sai`, unknown && `${unknown} câu chưa ai dạy`, crossed && `${crossed} câu đã gạch`].filter(Boolean).join(", ");
     const score = `${N} làm đúng ${right}/${total} câu`;
     return missed ? `${score}, ${missed}.` : `${score}. Bạn dạy rất kĩ!`;
   }
-  const missed = [wrong && `${wrong} wrong`, unknown && `${unknown} never taught`].filter(Boolean).join(", ");
+  const missed = [wrong && `${wrong} wrong`, unknown && `${unknown} never taught`, crossed && `${crossed} crossed out`].filter(Boolean).join(", ");
   const score = `${N} got ${right} of ${total} right`;
   return missed ? `${score}: ${missed}.` : `${score}. You taught it all.`;
 }

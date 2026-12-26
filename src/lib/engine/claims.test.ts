@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addClaims, beliefs, checkClaims, replaceClaims } from "./claims";
+import { addClaims, beliefs, checkClaims, joinHalves, replaceClaims } from "./claims";
 import { lesson, propose, say, session } from "./fixtures";
 import { runQuiz } from "./quiz";
 
@@ -104,5 +104,63 @@ describe("lines crossed out before the quiz", () => {
     const again = addClaims(first, check(propose("k1", "bốc hơi lên")).accepted);
     expect(lines(again)).toEqual([]);
     expect(lines(after(again, propose("k1", "bốc hơi lên"), propose("k2", "nó thành mây")))).toEqual([]);
+  });
+});
+
+describe("lines the child took back", () => {
+  const live = addClaims(session(said), check(propose("k1", "nước ở sông"), propose("k2", "nó thành mây")).accepted);
+  const dropped = addClaims(live, [], ["k2"]);
+
+  it("leave the notebook at once and are listed as the child's own doing", () => {
+    expect([...beliefs(dropped).keys()]).toEqual(["k1"]);
+    expect(dropped.crossedOut).toEqual([{ pointId: "k2", quote: "nó thành mây", utteranceId: "u2", takenBack: true }]);
+  });
+
+  it("are not brought back by the reading before the quiz, and stay on the list", () => {
+    const quiz = replaceClaims(dropped, check(propose("k1", "nước ở sông"), propose("k3", "rồi nó thành mây", "wrong")).accepted);
+    expect([...beliefs(quiz).keys()]).toEqual(["k1"]);
+    expect(quiz.crossedOut).toEqual(dropped.crossedOut);
+    expect(quiz.addedLate).toEqual([]);
+    expect(runQuiz(lesson, quiz)).toMatchObject({ right: 1, unknown: 2 });
+  });
+
+  it("go from the list when the idea is taught again, live or at the reading", () => {
+    expect(addClaims(dropped, check(propose("k2", "bốc hơi lên")).accepted).crossedOut).toEqual([]);
+    expect(replaceClaims(dropped, check(propose("k1", "nước ở sông"), propose("k2", "bốc hơi lên")).accepted).crossedOut).toEqual([]);
+    expect(addClaims(live, check(propose("k2", "bốc hơi lên")).accepted, ["k2"]).crossedOut).toEqual([]);
+  });
+});
+
+describe("lines added by the reading before the quiz", () => {
+  const live = addClaims(session(said), check(propose("k1", "nước ở sông")).accepted);
+  const added = (...p: ReturnType<typeof propose>[]) => replaceClaims(live, check(...p).accepted).addedLate;
+
+  it("lists an idea that had no line while the goldfish was taught", () => {
+    expect(added(propose("k1", "nước ở sông"), propose("k2", "nó thành mây", "wrong"))).toEqual(["k2"]);
+    expect(added(propose("k1", "bốc hơi lên"), propose("k3", "nước ở sông bốc hơi lên"))).toEqual(["k3"]); // a second idea from words that stay where they were
+    expect(added(propose("k1", "nó thành mây", "wrong"))).toEqual(["k1"]); // the other way, from a sentence it had not written down
+  });
+
+  it("is empty when the same idea or the same words were in the notebook", () => {
+    expect(added(propose("k1", "nước ở sông"))).toEqual([]);
+    expect(added(propose("k1", "nó thành mây"))).toEqual([]);
+    expect(added(propose("k1", "ở sông bốc hơi", "wrong"))).toEqual([]);
+    expect(added(propose("k2", "nước ở sông"))).toEqual([]); // moved
+    expect(added()).toEqual([]);
+  });
+});
+
+describe("one idea cut in two by the model", () => {
+  const text = "Trời nắng á, nước ở sông nó bay lên trời, càng nóng càng bay lẹ";
+  const joined = (...p: ReturnType<typeof propose>[]) => joinHalves(p, ["mây là khói", text]).map((c) => c.quote);
+
+  it("is one claim again, quoted from its beginning", () => {
+    expect(joined(propose("k1", "nước ở sông nó bay lên trời"), propose("k1", "càng nóng càng bay lẹ"))).toEqual(["nước ở sông nó bay lên trời, càng nóng càng bay lẹ"]);
+  });
+
+  it("stays two when the ideas or the marks differ, or the words stand apart", () => {
+    const first = propose("k1", "nước ở sông nó bay lên trời");
+    for (const second of [propose("k2", "càng nóng càng bay lẹ"), propose("k1", "càng nóng càng bay lẹ", "wrong"), propose("k1", "bay lẹ"), propose("k1", "Trời nắng á")])
+      expect(joined(first, second)).toEqual([first.quote, second.quote]);
   });
 });

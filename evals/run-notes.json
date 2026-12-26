@@ -3,5 +3,10 @@
   "2026-12-25T182634-listen-live.json": { "group": "earlier", "note": "before one rule was added to the prompt; the rule came from this run's misses" },
   "2026-12-25T201905-listen-live.json": { "group": "reverted", "note": "a wording that was tried and reverted" },
   "2026-12-25T201947-listen-live-heldout.json": { "group": "reverted", "note": "a wording that was tried and reverted" },
-  "2026-12-25T202029-listen-live-heldout.json": { "group": "reverted", "note": "a wording that was tried and reverted" }
+  "2026-12-25T202029-listen-live-heldout.json": { "group": "reverted", "note": "a wording that was tried and reverted" },
+  "2026-12-25T182916-listen-live.json": { "group": "earlier", "note": "the prompt that shipped until any wrong idea about the lesson was written down" },
+  "2026-12-25T183247-listen-live-heldout.json": { "group": "earlier", "note": "the prompt that shipped until any wrong idea about the lesson was written down" },
+  "2026-12-25T202137-listen-live-heldout.json": { "group": "earlier", "note": "the prompt that shipped until any wrong idea about the lesson was written down" },
+  "2026-12-25T210546-listen-live.json": { "group": "earlier", "note": "the prompt that shipped until any wrong idea about the lesson was written down" },
+  "2026-12-25T210624-listen-live-heldout.json": { "group": "earlier", "note": "the prompt that shipped until any wrong idea about the lesson was written down" }
 }

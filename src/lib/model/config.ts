@@ -1,6 +1,6 @@
 // Which model answers which job. Change models and settings here, nowhere else.
 
-export type ModelRoute = "listen-live" | "listen-audit" | "lesson";
+export type ModelRoute = "listen-live" | "listen-again" | "listen-audit" | "lesson";
 
 export interface ModelConfig {
   model: string;
@@ -14,6 +14,8 @@ export interface ModelConfig {
 
 export const MODEL_CONFIG: Record<ModelRoute, ModelConfig> = {
   "listen-live": { model: "claude-haiku-5-5", effort: "low", thinkingOff: true, maxTokens: 1500, timeoutMs: 20_000 },
+  // The same model, given time to think: only for a sentence the first reading found to be about the lesson and wrote nothing down for.
+  "listen-again": { model: "claude-haiku-5-5", effort: "low", maxTokens: 4000, timeoutMs: 20_000 },
   // Room to think over a long transcript; a cut-off answer would fail the whole audit. Billed by use, not by this cap.
   "listen-audit": { model: "claude-opus-5-6", effort: "low", maxTokens: 8000, timeoutMs: 45_000 },
   lesson: { model: "claude-opus-5-6", effort: "medium", maxTokens: 6000, timeoutMs: 90_000 },

@@ -117,7 +117,7 @@ export function fishView(lang: Lang, lesson: Lesson, state: RoomState, revealed:
     line = t(lang, "quiz.marking");
     mood = "thinking";
   } else if (quiz) {
-    const felt = reaction(quiz, session.crossedOut);
+    const felt = reaction(quiz, session);
     line = t(lesson.lang, felt.key, { n: quiz.wrong });
     mood = felt.mood;
   } else if (state.lastReply) {

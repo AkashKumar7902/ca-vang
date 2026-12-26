@@ -7,6 +7,7 @@ import { z } from "zod";
 import { hasKey } from "../src/lib/model/call";
 import { MODEL_CONFIG, withModel } from "../src/lib/model/config";
 import { listen } from "../src/lib/model/listen";
+import { SAMPLE_LESSONS } from "../src/lib/samples/lessons";
 import type { ListenRequest } from "../src/lib/types";
 
 const evals = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "evals");
@@ -64,10 +65,12 @@ let points = 0;
 let hits = 0;
 let failed = 0;
 for (const c of cases) {
+  // The quiz question goes to the live model with each key idea, as in the app. The cases do not hold it.
+  const asked = SAMPLE_LESSONS.find((l) => l.title === c.lesson.title)?.keyPoints;
   const request: ListenRequest = {
     lesson: {
       id: "EVAL-0000", title: c.lesson.title, lang: c.lesson.lang, grade: "", sourceText: "", createdAt: 0, sample: false,
-      keyPoints: c.lesson.keyPoints.map((k) => ({ ...k, question: "", askTonight: "", sourceQuote: "", label: "" })),
+      keyPoints: c.lesson.keyPoints.map((k) => ({ ...k, question: asked?.find((a) => a.id === k.id)?.question ?? "", askTonight: "", sourceQuote: "", label: "" })),
     },
     utterances: c.utterances.map((u, i) => {
       const said = typeof u === "string" ? { text: u } : u;
