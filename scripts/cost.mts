@@ -34,7 +34,7 @@ interface Run {
 
 // ---------- reading the usage ----------
 
-let calls: Call[] = [];
+const calls: Call[] = [];
 const info = console.info.bind(console);
 console.info = (...args: unknown[]) => {
   const m = /^\[model\] (\S+) (\S+) (\S+) \d+ms(?: in=(\d+) out=(\d+))?/.exec(String(args[0]));
@@ -123,7 +123,7 @@ async function classAudit(): Promise<Run["classAudit"]> {
     "cases/vi-water-01-plain.json",
     "cases/vi-water-03-mention-only.json",
   ];
-  const utterances = said(files).map((text, i) => ({ id: `u${i + 1}`, speakerId: `p${i + 1}`, speakerName: `${i + 1}`, text, at: i, source: "typed" as const }));
+  const utterances = said(files).map((text, i) => ({ id: `u${i + 1}`, speakerId: `p${i + 1}`, speakerName: `${i + 1}`, text, at: i }));
   const res = await listen({ lesson: sampleLesson("NUOC-1001")!, utterances, newUtteranceIds: utterances.map((u) => u.id), believed: [], mode: "audit", sentenceCount: utterances.length }, Date.now());
   if (!res.ok) throw new Error(res.message);
   return { files, sentences: utterances.length, calls: taken() };
@@ -137,7 +137,7 @@ async function measureAgain(): Promise<NonNullable<Run["again"]>> {
     if (calls.filter((c) => c.route === "listen-again").length >= 3) break;
     const text = s.say[0].text;
     remarks.push(text);
-    const res = await listen({ lesson: sampleLesson(s.lesson)!, utterances: [{ id: "u1", speakerId: "me", speakerName: "Bạn mẫu", text, at: 0, source: "typed" }], newUtteranceIds: ["u1"], believed: [], mode: "live", sentenceCount: 1 }, Date.now());
+    const res = await listen({ lesson: sampleLesson(s.lesson)!, utterances: [{ id: "u1", speakerId: "me", speakerName: "Bạn mẫu", text, at: 0 }], newUtteranceIds: ["u1"], believed: [], mode: "live", sentenceCount: 1 }, Date.now());
     if (!res.ok) throw new Error(res.message);
   }
   return { remarks, calls: taken() };
