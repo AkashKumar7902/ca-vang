@@ -215,7 +215,8 @@ export class Notes {
     this.front.mesh.scale.setScalar(size);
     this.clip.set(0.44 - 0.28 * tall, 0.835 - 0.045 * tall, this.clip.z);
     this.hangs.x = 0.4 - 0.28 * tall;
-    this.holder.position.copy(this.clip).add(new THREE.Vector3(0, 0.25 * size, -0.03));
+    // By the right-hand corner: in the middle it sat on the words at the top of the paper.
+    this.holder.position.copy(this.clip).add(new THREE.Vector3(0.24 * size, 0.25 * size, -0.03));
   }
 
   get ticketAt() {
