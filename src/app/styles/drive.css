@@ -674,7 +674,8 @@ button.dr-here {
 }
 .dr-tape {
   position: absolute;
-  left: -14px;
+  /* Runs back from the button, away from the note that stands to its right. */
+  right: -18px;
   top: 72%;
   width: max-content;
   padding: 5px 24px 6px;
