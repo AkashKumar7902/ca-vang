@@ -3,12 +3,14 @@
 // page, as browsers demand, and whenever setMuted(true).
 import type { ActorKind, CueName } from "./types";
 
-type Sound = CueName | "stamp";
+type Sound = CueName | "stamp" | "paper" | "rewind";
 
 let context: AudioContext | null = null;
 let out: GainNode | null = null;
 let noise: AudioBuffer | null = null;
 let muted = false;
+let ducked = false;
+const LOUD = 0.55;
 let siren: { stop(): void } | null = null;
 let engine: { gain: GainNode; tones: OscillatorNode[]; filter: BiquadFilterNode } | null = null;
 
@@ -19,7 +21,7 @@ function ready(): AudioContext | null {
       context = new AudioContext();
       const limiter = context.createDynamicsCompressor();
       out = context.createGain();
-      out.gain.value = 0.55;
+      out.gain.value = ducked ? 0.1 : LOUD;
       out.connect(limiter).connect(context.destination);
       noise = context.createBuffer(1, context.sampleRate, context.sampleRate);
       const data = noise.getChannelData(0);
@@ -116,6 +118,14 @@ export function play(name: Sound, who?: ActorKind) {
       tone(audio, { for: 0.2, hz: 150, to: 46, loud: 0.95 });
       hiss(audio, 0, 0.09, "lowpass", 1500, 240, 0.85);
       break;
+    case "paper": // slapped under the wiper
+      hiss(audio, 0, 0.12, "bandpass", 1900, 700, 0.8, 0.8);
+      tone(audio, { for: 0.09, hz: 210, to: 90, loud: 0.4 });
+      break;
+    case "rewind":
+      tone(audio, { for: 0.85, hz: 1300, to: 260, type: "sawtooth", loud: 0.045, soft: 2400 });
+      for (let i = 0; i < 9; i++) hiss(audio, i * 0.09, 0.05, "bandpass", 3200 - i * 220, 1200, 0.16, 3);
+      break;
     case "siren": {
       stopSiren();
       const osc = audio.createOscillator();
@@ -182,6 +192,12 @@ export function motor(effort: number) {
 export function hush() {
   stopSiren();
   if (engine && context) engine.gain.gain.setTargetAtTime(0, context.currentTime, 0.08);
+}
+
+/** Everything steps back while somebody is talking to the goldfish. */
+export function duck(on: boolean) {
+  if (out && context) out.gain.setTargetAtTime(on ? 0.1 : LOUD, context.currentTime, 0.08);
+  ducked = on;
 }
 
 export function setMuted(value: boolean) {

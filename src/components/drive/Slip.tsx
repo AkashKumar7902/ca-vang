@@ -18,34 +18,38 @@ const decree = (lang: Lang, { id }: Fine) =>
 interface Props {
   lang: Lang;
   ride: Ride;
-  /** Someone else's words, not the visitor's. */
-  someone: boolean;
+  /** Someone else's ride, shown to the visitor before their own: no amount and nothing to look up. */
+  example: boolean;
   /** The one button. */
   label: string;
   onPress(): void;
   onReplay(): void;
-  /** Take the keyboard to the button. Not during the pre-roll, which nobody asked for. */
-  focus: boolean;
+  /** What the camera on the pole saw, once the picture can take it. */
+  photo?: string | null;
 }
 
-/** The paper: what the goldfish did, on whose words, the stamp and what it cost. What the law says is one tap further. */
-export function Slip({ lang, ride, someone, label, onPress, onReplay, focus }: Props) {
-  const slip = slipFor(ride);
-  const { fine, law, stamp } = slip;
-  const [open, setOpen] = useState(false);
+/** The ticket. On its face: what the goldfish did, on whose words, and what that costs. On its back: why. */
+export function Slip({ lang, ride, example, label, onPress, onReplay, photo }: Props) {
+  const { fine, law, stamp, quote } = slipFor(ride);
+  const [back, setBack] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (focus) button.current?.focus({ preventScroll: true });
-  }, [focus]);
+    if (!example) button.current?.focus({ preventScroll: true }); // nobody asked for the example
+  }, [example]);
 
   return (
-    <section className="dr-slip" data-stamp={stamp} aria-live="polite">
-      <h2 className="dr-did">{t(lang, `drive.did.${ride.ending}` as StringKey)}</h2>
-      <p className="dr-who">{t(lang, someone ? "drive.someoneSaid" : "drive.youSaid")}</p>
-      <p className="dr-quote cv-hand">{quoted(lang, slip.quote)}</p>
-      {fine && <strong className="dr-cost">{amount(lang, fine)}</strong>}
-      {open && (
-        <div className="dr-law">
+    <section
+      className="dr-slip"
+      data-stamp={stamp}
+      data-example={example || undefined}
+      data-back={back || undefined}
+      aria-live="polite"
+      onClick={(e) => !example && !(e.target as Element).closest("button") && setBack(!back)}
+    >
+      {example && <p className="dr-example">{t(lang, "drive.example")}</p>}
+      {back ? (
+        <div className="dr-law" key="back">
+          <h2>{t(lang, "drive.slip.law")}</h2>
           <p>{lang === "vi" ? `“${law.text.vi}”` : law.text.en}</p>
           <p className="dr-cite">
             {law.cite[lang]} · {t(lang, "drive.slip.lawName")}
@@ -56,20 +60,34 @@ export function Slip({ lang, ride, someone, label, onPress, onReplay, focus }: P
               {fine.points > 0 && ` · ${t(lang, "drive.slip.points", { n: fine.points })}`}
             </p>
           )}
-          <button type="button" className="cv-btn cv-btn--paper dr-round" aria-label={t(lang, "drive.replay")} title={t(lang, "drive.replay")} onClick={onReplay}>
-            <Icon name="replay" size={22} weight={2.2} />
-          </button>
+        </div>
+      ) : (
+        <div className="dr-face" key="face">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a data URL made in the page */}
+          {photo && !example && <img className="dr-photo" src={photo} alt="" />}
+          <h2 className="dr-did">{t(lang, `drive.did.${ride.ending}` as StringKey)}</h2>
+          {!example && <p className="dr-who">{t(lang, "drive.youSaid")}</p>}
+          <p className="dr-quote cv-hand">{quoted(lang, quote)}</p>
+          {fine && !example && <strong className="dr-cost">{amount(lang, fine)}</strong>}
         </div>
       )}
       <div className="dr-slip__row">
         <button ref={button} type="button" className="cv-btn cv-btn--go" onClick={onPress}>
           {label}
         </button>
-        <button type="button" className="dr-more" aria-expanded={open} aria-label={t(lang, "drive.slip.law")} title={t(lang, "drive.slip.law")} onClick={() => setOpen(!open)}>
-          <Icon name="more" size={24} weight={2.2} />
-        </button>
+        {back && (
+          <button type="button" className="cv-btn cv-btn--paper dr-round" aria-label={t(lang, "drive.replay")} title={t(lang, "drive.replay")} onClick={onReplay}>
+            <Icon name="replay" size={22} weight={2.2} />
+          </button>
+        )}
+        {!example && (
+          <button type="button" className="dr-why" aria-expanded={back} onClick={() => setBack(!back)}>
+            {back ? <span className="cv-sr">{t(lang, "drive.slip.face")}</span> : t(lang, "drive.why")}
+            <Icon name="more" size={20} weight={2.4} />
+          </button>
+        )}
       </div>
-      <Stamp kind={stamp} lang={lang} />
+      {!back && <Stamp kind={stamp} lang={lang} />}
     </section>
   );
 }

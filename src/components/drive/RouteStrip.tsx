@@ -24,8 +24,7 @@ interface Props {
   lang: Lang;
   current: SceneId;
   marks: Record<SceneId, Outcome | null>;
-  /** Null while the test drives: then this only says where the goldfish is. */
-  onGo: ((scene: SceneId) => void) | null;
+  onGo(scene: SceneId): void;
   /** The test, once there is something to test. */
   action: { label: string; press(): void } | null;
 }
@@ -46,29 +45,19 @@ export function RouteStrip({ lang, current, marks, onGo, action }: Props) {
       document.removeEventListener("keydown", away);
     };
   }, [open]);
-  const here = (
-    <>
-      <SignIcon scene={current} />
-      {t(lang, `drive.name.${current}`)}
-    </>
-  );
-
   return (
     <nav className="dr-route" ref={box}>
-      {onGo ? (
-        <button type="button" className="dr-here" aria-expanded={open} onClick={() => setOpen(!open)}>
-          {here}
-          <Icon name="more" size={18} weight={2.4} />
-        </button>
-      ) : (
-        <span className="dr-here">{here}</span>
-      )}
+      <button type="button" className="dr-here" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <SignIcon scene={current} />
+        {t(lang, `drive.name.${current}`)}
+        <Icon name="more" size={18} weight={2.4} />
+      </button>
       {action && (
         <button type="button" className="cv-btn dr-test" onClick={action.press}>
           {action.label}
         </button>
       )}
-      {open && onGo && (
+      {open && (
         <div className="dr-places">
           {ROUTE.map((scene) => {
             const mark = marks[scene];

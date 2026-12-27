@@ -4,12 +4,12 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
 import { useSound } from "@/lib/client/blips";
 import { useSpeech } from "@/lib/client/speech";
-import { readStored, writeStored } from "@/lib/client/storage";
+import { readJson, writeStored } from "@/lib/client/storage";
 import { useLang } from "@/lib/i18n/useLang";
 import { chipsFor, introRide, openerFor, recorded } from "./chips";
 import { getHears, postDrive } from "./client";
-import { makeReducer, start, withLead, type Kit, type Machine } from "./machine";
-import type { DriveActions } from "./types";
+import { allPassed, makeReducer, start, withLead, type Kit, type Machine } from "./machine";
+import { RUNGS, type DriveActions, type Rung } from "./types";
 
 const kit: Kit = {
   chipsFor,
@@ -19,18 +19,31 @@ const kit: Kit = {
 };
 const reduce = makeReducer(kit);
 
-const SEEN = "cavang.drive.seen";
-const SHOWN = "cavang.drive.shown";
+/** Everything this device remembers, in one place. */
+const SAVED = "cavang.drive.saved";
 /** The pre-roll: time to read the headline, then the car pulls away. */
 const INTRO_GO_MS = 2200;
+/** Nobody touched its ticket: the visitor's turn begins by itself. */
+const INTRO_END_MS = 6000;
 /** Without a world by now (a slow line, a machine without 3D) the pre-roll begins all the same. */
 const WORLD_MS = 7000;
 const SLOW_MS = 6000;
+/** A pass needs no button: the stamp is seen, and the taxi drives on. */
+const ONWARD_MS = 2000;
+/** Up the street to a new place: the picture's own 3.4 seconds, let run to their end. */
+const ARRIVES_MS = 3500;
+/** How long the street takes to run back to the mark. */
+export const REWIND_MS = 900;
+/** Shorter than this a press on the microphone is a tap, and it listens until it is quiet. */
+const TAP_MS = 350;
 /** The microphone goes off by itself after this much quiet, or when nobody says a word. */
 const QUIET_MS = 2000;
 const SILENT_MS = 8000;
 /** With reduced motion each junction of the test is one still picture, held this long. */
 const STILL_MS = 1600;
+
+const isSaved = (v: unknown): v is { rung: Rung } =>
+  typeof v === "object" && v !== null && "rung" in v && (RUNGS as readonly unknown[]).includes(v.rung);
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const onReduced = (change: () => void) => {
@@ -45,9 +58,14 @@ export const dockOpen = (s: Machine) =>
 
 export interface DriveVoice {
   listening: boolean;
-  /** The words so far, as they will be sent. */
-  heard: string;
+  /** The words so far, as they will be sent; `lead` as Said.lead. */
+  text: string;
+  lead: number;
+  /** On or off, for a key and for a screen reader. */
   press(): void;
+  /** A finger goes down and comes up. `hold`: it was already held long enough to mean it. */
+  down(hold?: boolean): void;
+  up(): void;
 }
 
 export interface Drive {
@@ -62,12 +80,19 @@ export interface Drive {
   muted: boolean;
   /** No sound just now, for whatever reason. */
   quiet: boolean;
+  /** The street is running back to the mark. */
+  rewinding: boolean;
+  /** Driving up to a new place: it does not ask yet. */
+  arriving: boolean;
+  /** Whole seconds the goldfish has waited at the mark, for words or for a reading. */
+  idle: number;
   toggleSound(): void;
   setLang(lang: Machine["lang"]): void;
 }
 
 /** `there`: the world is on screen, so the pre-roll may begin. */
-export function useDrive(there: boolean): Drive {
+export function useDrive(picture: "seat" | "above" | null): Drive {
+  const there = picture !== null;
   const [lang, setLang] = useLang();
   const [state, dispatch] = useReducer(reduce, "vi" as const, (first) => start(kit, first));
   const { muted, toggle } = useSound();
@@ -87,26 +112,71 @@ export function useDrive(there: boolean): Drive {
     };
   }, []);
 
-  /* ---------------- the pre-roll, once a visit */
+  /* ---------------- how far the visitor has come, kept on this device */
 
-  const { phase, runKey, turn, scene } = state;
-  const waiting = phase === "intro" && state.now === null;
+  const { phase, runKey, turn, scene, rung, landed, rewindKey, known } = state;
+  useEffect(() => {
+    // ?fresh=1 starts again; ?rung=6 opens at a rung.
+    const asked = new URLSearchParams(location.search);
+    const number = asked.get("rung");
+    const saved = asked.has("fresh") ? null : readJson(SAVED, isSaved);
+    const from = (number !== null && RUNGS[Number(number)]) || (saved?.rung ?? "arrive");
+    dispatch({ type: "rung", rung: from });
+  }, []);
+  useEffect(() => {
+    if (known) writeStored(SAVED, JSON.stringify({ rung }));
+  }, [known, rung]);
+
+  /* ---------------- the pre-roll, once a device */
+
+  const waiting = known && phase === "intro" && state.now === null;
   useEffect(() => {
     if (!waiting) return;
-    if (readStored(SEEN, "session") === "1") return dispatch({ type: "introEnd" });
     const timer = setTimeout(() => dispatch({ type: "introGo" }), there ? INTRO_GO_MS : WORLD_MS);
     return () => clearTimeout(timer);
   }, [waiting, there]);
+  const shown = phase === "intro" && landed;
   useEffect(() => {
-    if (!waiting) writeStored(SEEN, "1", "session");
-  }, [waiting]);
-
-  // Back from the school's board: what had come into view stays.
-  const { shown } = state;
-  useEffect(() => {
-    if (shown > 0) writeStored(SHOWN, String(shown), "session");
-    else dispatch({ type: "shown", shown: Number(readStored(SHOWN, "session")) || 0 });
+    if (!shown) return;
+    const timer = setTimeout(() => dispatch({ type: "introEnd" }), INTRO_END_MS);
+    return () => clearTimeout(timer);
   }, [shown]);
+
+  /* ---------------- back to the mark, on to the next, and waiting there */
+
+  const [ran, setRan] = useState(0);
+  const rewinding = !still && ran !== rewindKey;
+  useEffect(() => {
+    const timer = setTimeout(() => setRan(rewindKey), still ? 0 : REWIND_MS);
+    return () => clearTimeout(timer);
+  }, [rewindKey, still]);
+
+  // The exam has its own button: it is not something to be driven into.
+  const onward = phase === "verdict" && state.now?.outcome === "pass" && (state.queue.length > 0 || !allPassed(state));
+  useEffect(() => {
+    if (!onward) return;
+    const timer = setTimeout(() => dispatch({ type: "next" }), ONWARD_MS);
+    return () => clearTimeout(timer);
+  }, [onward, runKey]);
+
+  // It drives up to a new place first, and asks once it stands there: one thing at a time.
+  const [stands, setStands] = useState(scene);
+  const arriving = picture === "seat" && !still && stands !== scene && phase === "ready";
+  useEffect(() => {
+    const timer = setTimeout(() => setStands(scene), arriving ? ARRIVES_MS : 0);
+    return () => clearTimeout(timer);
+  }, [scene, arriving]);
+
+  const atMark = !rewinding && !arriving && (phase === "ready" || phase === "reading");
+  const [idle, setIdle] = useState(0);
+  useEffect(() => {
+    if (!atMark) return;
+    const timer = setInterval(() => setIdle((s) => s + 1), 1000);
+    return () => {
+      clearInterval(timer);
+      setIdle(0);
+    };
+  }, [atMark, scene]);
 
   /* ---------------- reading what was said */
 
@@ -143,8 +213,11 @@ export function useDrive(there: boolean): Drive {
   const live = useRef(false);
   const [heard, setHeard] = useState("");
   const finish = useRef<() => void>(() => {});
+  /** When the finger went down; null when nobody is holding. Holding, a pause for thought ends nothing. */
+  const holding = useRef<number | null>(null);
   const hush = (ms: number) => {
     clearTimeout(quiet.current);
+    if (holding.current !== null) return;
     quiet.current = setTimeout(() => finish.current(), ms);
   };
   const speech = useSpeech({
@@ -183,6 +256,7 @@ export function useDrive(there: boolean): Drive {
   const drop = useCallback(() => {
     take.current += 1;
     live.current = false;
+    holding.current = null;
     clearTimeout(quiet.current);
     finals.current = "";
     setHeard("");
@@ -199,6 +273,22 @@ export function useDrive(there: boolean): Drive {
     hush(SILENT_MS);
   }, [listening, listen]);
 
+  const down = useCallback(
+    (hold = false) => {
+      if (listening) return finish.current(); // a second tap
+      holding.current = performance.now() - (hold ? TAP_MS : 0);
+      press();
+    },
+    [listening, press],
+  );
+  const up = useCallback(() => {
+    if (holding.current === null) return;
+    const held = performance.now() - holding.current >= TAP_MS;
+    holding.current = null;
+    if (held) finish.current();
+    else hush(SILENT_MS);
+  }, []);
+
   // The goldfish drove off, or the visitor went to another junction: nobody is dictating any more.
   const open = dockOpen(state);
   useEffect(() => {
@@ -210,6 +300,31 @@ export function useDrive(there: boolean): Drive {
     clearTimeout(quiet.current);
     dispatch({ type: "mic", problem: error === "network" ? "missed" : "blocked" });
   }, [error, listening]);
+
+  // Space is the microphone too, unless it is busy being a space or pressing a button.
+  const canTalk = supported && open && phase !== "intro" && state.hears && !rewinding && !arriving;
+  useEffect(() => {
+    if (!canTalk) return;
+    const free = (e: KeyboardEvent) => e.code === "Space" && !(e.target as Element).closest("input, a, button:not([data-voice])");
+    const onDown = (e: KeyboardEvent) => {
+      if (!free(e)) return;
+      e.preventDefault();
+      if (!e.repeat) down();
+    };
+    const onUp = (e: KeyboardEvent) => {
+      if (!free(e)) return;
+      e.preventDefault(); // or the button under the key would be pressed as well
+      up();
+    };
+    window.addEventListener("keydown", onDown);
+    window.addEventListener("keyup", onUp);
+    window.addEventListener("blur", up);
+    return () => {
+      window.removeEventListener("keydown", onDown);
+      window.removeEventListener("keyup", onUp);
+      window.removeEventListener("blur", up);
+    };
+  }, [canTalk, down, up]);
 
   /* ---------------- what the screen can do */
 
@@ -235,11 +350,14 @@ export function useDrive(there: boolean): Drive {
     state,
     actions,
     endIntro,
-    mic: supported ? { listening, heard: heard && withLead(heard, state.opener).text, press } : null,
+    mic: supported ? { listening, ...withLead(heard, state.opener), press, down, up } : null,
     still,
     muted,
     // The horns behind the goldfish must not be heard as an answer.
     quiet: muted || listening || phase === "sheet",
+    rewinding,
+    arriving,
+    idle,
     toggleSound: toggle,
     setLang,
   };

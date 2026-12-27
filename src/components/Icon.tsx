@@ -3,6 +3,7 @@ const PATHS = {
   copy: "M9 9h10v11H9z M5 15V4h10",
   go: "M5 12h14 M13 6l6 6-6 6",
   more: "M6 9.5l6 6 6-6",
+  keyboard: "M3 7h18v10H3z M7 10.5h.01 M10.5 10.5h.01 M14 10.5h.01 M17 10.5h.01 M8 14h8",
   close: "M6 6l12 12 M18 6L6 18",
   done: "M5 13l4 4L19 7",
   download: "M12 4v11 M7 11l5 5 5-5 M5 20h14",

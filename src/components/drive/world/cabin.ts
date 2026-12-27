@@ -4,12 +4,14 @@ import * as THREE from "three";
 import { Kit } from "./kit";
 import { C, type Look } from "./look";
 import { type Goldfish, makeGoldfish } from "./goldfish";
+import { Notes } from "./notes";
 
 const { PI, sin, cos } = Math;
 const v = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
 /** The middle of the bowl. */
 export const BOWL = v(-0.36, 1.055, -0.02);
+export const MIRROR = v(-0.02, 1.7, -0.42);
 const WHEEL = v(-0.37, 1.0, -0.56);
 
 export interface Cabin {
@@ -20,6 +22,10 @@ export interface Cabin {
   /** Speed 0 to 1 on the dial; which indicator lamp is lit. */
   dials(speed: number, lit: "left" | "right" | null): void;
   mirror: THREE.WebGLRenderTarget;
+  /** One sweep of the wipers. */
+  wipe(): void;
+  tick(dt: number): void;
+  notes: Notes;
   /** Whether the mirror shows the street behind, or only a bit of sky. */
   reflect(on: boolean): void;
   dispose(): void;
@@ -101,7 +107,18 @@ export function makeCabin(look: Look, lite: boolean): Cabin {
   kit.box(1.44, 0.04, 0.16, C.roofLining, 0, top + 0.05, topZ + 0.06).box(1.44, 0.04, 0.7, C.roofLining, 0, top + 0.05, 1.75);
   for (const side of [-1, 1]) kit.box(0.02, 0.05, 2.0, C.piping, side * 0.515, top + 0.045, 0.5);
   // wipers, at rest along the bottom of the glass
-  for (const x of [-0.52, 0.16]) kit.line(v(x, 1.035, -1.2), v(x + 0.46, 1.06, -1.13), 0.008, C.dark, 5);
+  const wipers = [-0.52, 0.16].map((x) => {
+    const lean = new THREE.Group();
+    lean.position.set(x, 1.03, -1.17);
+    lean.rotation.x = 0.69;
+    const arm = new THREE.Group();
+    arm.add(new THREE.Mesh(new Kit().line(v(0, 0, 0), v(0.5, 0, 0), 0.008, C.dark, 5).box(0.36, 0.026, 0.01, C.dark, 0.34, 0.012, 0).build(), look.solid));
+    arm.rotation.z = 0.05;
+    lean.add(arm);
+    node.add(lean);
+    return arm;
+  });
+  let sweeping = 9;
 
   /* the driver's seat, a pile of law books, a belt */
   kit.box(0.52, 0.16, 0.52, C.seat, BOWL.x, 0.56, 0.02).box(0.52, 0.3, 0.12, C.seat, BOWL.x, 0.72, 0.36, { rx: 0.14 });
@@ -120,18 +137,18 @@ export function makeCabin(look: Look, lite: boolean): Cabin {
   kit.box(0.06, 0.11, 0.06, C.cross, -0.12, 0.7, 0.12);
   // gear lever and handbrake between the seats
   kit.box(0.2, 0.3, 0.9, C.dash2, 0.0, 0.42, -0.1);
-  kit.line(v(0, 0.56, -0.34), v(0, 0.76, -0.28), 0.012, C.chrome, 6).ball(0.036, C.cream, 0, 0.79, -0.27, {}, 10);
+  kit.line(v(-0.03, 0.5, -0.2), v(-0.03, 0.61, -0.16), 0.012, C.chrome, 6).ball(0.034, C.cream, -0.03, 0.63, -0.15, {}, 10);
 
   /* the mirror */
-  const back = v(-0.02, 1.7, -0.42);
+  const back = MIRROR;
   kit.rod(0.012, 0.012, 0.13, C.chrome, back.x, back.y + 0.1, back.z - 0.02);
-  kit.add(new THREE.CapsuleGeometry(0.076, 0.33, 4, 14), C.dash1, back.x, back.y, back.z - 0.014, { rz: PI / 2, sz: 0.36 });
+  kit.add(new THREE.CapsuleGeometry(0.096, 0.41, 4, 14), C.dash1, back.x, back.y, back.z - 0.014, { rz: PI / 2, sz: 0.42 });
   const mirror = new THREE.WebGLRenderTarget(lite ? 192 : 384, lite ? 64 : 128, { samples: 0 });
-  const picture = new THREE.PlaneGeometry(0.42, 0.13);
+  const picture = new THREE.PlaneGeometry(0.52, 0.163);
   const uv = picture.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i));
   const reflection = new THREE.Mesh(picture, new THREE.MeshBasicMaterial({ map: mirror.texture, fog: false }));
-  reflection.position.copy(back).add(v(0, 0, 0.018));
+  reflection.position.copy(back).add(v(0, 0, 0.03));
 
   /* the steering wheel, worked with a pair of chopsticks */
   const column = new THREE.Group();
@@ -153,10 +170,11 @@ export function makeCabin(look: Look, lite: boolean): Cabin {
   });
 
   const goldfish = makeGoldfish(look);
+  const notes = new Notes(look);
   goldfish.node.position.copy(BOWL);
   const body = new THREE.Mesh(kit.build(), look.both);
   const lamps = new THREE.Mesh(glow.build(true), look.glow);
-  node.add(body, lamps, dial, reflection, column, goldfish.node);
+  node.add(body, lamps, notes.node, dial, reflection, column, goldfish.node);
 
   const tip = new THREE.Vector3();
   const butt = new THREE.Vector3();
@@ -164,6 +182,16 @@ export function makeCabin(look: Look, lite: boolean): Cabin {
   const cabin: Cabin = {
     node,
     goldfish,
+    notes,
+    wipe() {
+      sweeping = 0;
+    },
+    tick(dt) {
+      notes.tick(dt);
+      sweeping += dt;
+      const u = Math.min(1, sweeping / 1.1);
+      for (const arm of wipers) arm.rotation.z = 0.05 + 1.75 * sin(PI * u) ** 1.2;
+    },
     mirror,
     steer(angle) {
       wheel.rotation.z = -angle;
@@ -191,6 +219,7 @@ export function makeCabin(look: Look, lite: boolean): Cabin {
     },
     dispose() {
       goldfish.dispose();
+      notes.dispose();
       mirror.dispose();
       reflection.material.dispose();
     },

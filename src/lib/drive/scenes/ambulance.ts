@@ -1,4 +1,4 @@
-// An ambulance comes up from behind.
+// An ambulance comes up from behind. It is in the mirror from the first picture, or there would be no question.
 import type { Script } from "../types";
 import { PATHS as P, REST } from "./paths";
 
@@ -18,7 +18,7 @@ export const AMBULANCE = {
         ],
         look: [[0.9, "back"], [1.6, "ahead"], [2.9, "left"], [3.7, "ahead"]],
       },
-      { id: "amb", kind: "ambulance", path: P.AM, stops: [[1, 0], [2.4, 430], [3.4, 770], [4.3, 1100], [5.2, 1500], [5.6, 1680]] },
+      { id: "amb", kind: "ambulance", path: P.AM, stops: [[0, 290], [0.7, 290], [2.4, 430], [3.4, 770], [4.3, 1100], [5.2, 1500], [5.6, 1680]] },
       { id: "c1", kind: "car", path: P.S, stops: [[0.6, 240], [1.8, 470], [2.4, 540], [4.4, 540], [5.6, 880], [7.6, 1520]] },
     ],
     cues: [
@@ -38,7 +38,7 @@ export const AMBULANCE = {
         stops: [[0, 460], [0.2, 460], [1, 520], [2.4, 800], [3.4, 935], [4.2, 985], [9, 985]],
         look: [[4.1, "back"]],
       },
-      { id: "amb", kind: "ambulance", path: P.A0, stops: [[1, 0], [2, 500], [2.6, 780], [3.3, 915], [4.4, 999], [9, 999]] },
+      { id: "amb", kind: "ambulance", path: P.A0, stops: [[0, 290], [0.7, 290], [2, 500], [2.6, 780], [3.3, 915], [4.4, 999], [9, 999]] },
       { id: "c1", kind: "car", path: P.S, stops: [[0.6, 240], [2, 540], [2.7, 640], [9, 640]] },
     ],
     cues: [
@@ -61,7 +61,7 @@ export const AMBULANCE = {
         blink: [{ side: "left", from: 0.9, to: 600 }],
         look: [[3.3, "back"]],
       },
-      { id: "amb", kind: "ambulance", path: P.A0, stops: [[1, 0], [2.2, 420], [3, 590], [3.6, 608], [4.4, 610], [9, 610]] },
+      { id: "amb", kind: "ambulance", path: P.A0, stops: [[0, 290], [0.7, 290], [2.2, 420], [3, 590], [3.6, 608], [4.4, 610], [9, 610]] },
       { id: "c1", kind: "car", path: P.S, stops: [[0.6, 240], [1.8, 470], [2.4, 540], [9, 540]] },
     ],
     cues: [
@@ -83,7 +83,7 @@ export const AMBULANCE = {
         stops: [[0, 460], [0.2, 460], [1, 520], [2.2, 592], [9, 592]],
         look: [[0.9, "back"]],
       },
-      { id: "amb", kind: "ambulance", path: P.A0, stops: [[1, 0], [2.4, 400], [3.4, 585], [4.4, 592], [9, 592]] },
+      { id: "amb", kind: "ambulance", path: P.A0, stops: [[0, 290], [0.7, 290], [2.4, 400], [3.4, 585], [4.4, 592], [9, 592]] },
       { id: "c1", kind: "car", path: P.S, stops: [[0.6, 240], [1.8, 470], [2.4, 540], [9, 540]] },
     ],
     cues: [

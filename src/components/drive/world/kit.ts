@@ -28,7 +28,7 @@ let baked = false;
 export const bakeLight = (on: boolean) => void (baked = on);
 
 export class Kit {
-  private readonly pieces: THREE.BufferGeometry[] = [];
+  protected readonly pieces: THREE.BufferGeometry[] = [];
   private at = new THREE.Matrix4();
 
   /** Everything added inside `build` is placed relative to this spot. */
@@ -56,12 +56,22 @@ export class Kit {
     colour.set(color);
     for (let i = 0; i < count; i++) colours.set([colour.r, colour.g, colour.b], i * 3);
     piece.setAttribute("color", new THREE.BufferAttribute(colours, 3));
-    this.pieces.push(piece);
+    this.keep(piece, local.elements[12], local.elements[14]);
     return this;
+  }
+
+  /** `x`, `z`: where it stands, for a kit that sorts its pieces. */
+  protected keep(piece: THREE.BufferGeometry, ...[]: [x: number, z: number]) {
+    this.pieces.push(piece);
   }
 
   box(w: number, h: number, d: number, color: string, x = 0, y = 0, z = 0, turn?: Turn) {
     return this.add(BOX, color, x, y, z, { ...turn, sx: w, sy: h, sz: d });
+  }
+
+  /** A piece that is already shaped, coloured and in its place. */
+  take(piece: THREE.BufferGeometry) {
+    this.pieces.push(piece);
   }
 
   /** Standing on end unless turned. */
@@ -124,6 +134,24 @@ export class Kit {
   }
 }
 
+/** A kit for a whole street, kept square by square: each is fused on its own, and not drawn when it is behind you. */
+export class Cells extends Kit {
+  private readonly cells = new Map<string, Kit>();
+  constructor(private readonly side: number) {
+    super();
+  }
+  protected keep(piece: THREE.BufferGeometry, x: number, z: number) {
+    const key = `${Math.floor(x / this.side)} ${Math.floor(z / this.side)}`;
+    let cell = this.cells.get(key);
+    if (!cell) this.cells.set(key, (cell = new Kit()));
+    cell.take(piece);
+  }
+  *parts(): Generator<THREE.BufferGeometry> {
+    for (const cell of this.cells.values()) yield cell.build();
+    this.cells.clear();
+  }
+}
+
 const BOX = new THREE.BoxGeometry(1, 1, 1);
 const UP = new THREE.Vector3(0, 1, 0);
 
@@ -143,36 +171,6 @@ export function dice(seed: number) {
     pick: <T>(list: readonly T[]): T => list[Math.floor(roll() * list.length)],
     chance: (p: number) => roll() < p,
   };
-}
-
-/** Cuts a whole street into squares, so that what is behind you is not drawn. */
-export function squares(whole: THREE.BufferGeometry, side: number): THREE.BufferGeometry[] {
-  const flat = whole.index ? whole.toNonIndexed() : whole;
-  const names = Object.keys(flat.attributes);
-  const p = flat.attributes.position;
-  const lists = new Map<string, number[]>();
-  for (let i = 0; i < p.count; i += 3) {
-    const x = p.getX(i) + p.getX(i + 1) + p.getX(i + 2);
-    const z = p.getZ(i) + p.getZ(i + 1) + p.getZ(i + 2);
-    const key = `${Math.floor(x / 3 / side)} ${Math.floor(z / 3 / side)}`;
-    const list = lists.get(key);
-    if (list) list.push(i);
-    else lists.set(key, [i]);
-  }
-  const cut = [...lists.values()].map((list) => {
-      const part = new THREE.BufferGeometry();
-      for (const name of names) {
-        const from = flat.attributes[name].array as Float32Array;
-        const to = new Float32Array(list.length * 9);
-        list.forEach((i, k) => to.set(from.subarray(i * 3, i * 3 + 9), k * 9));
-        part.setAttribute(name, new THREE.BufferAttribute(to, 3));
-      }
-      const made = baked ? mergeVertices(part) : part;
-      made.computeBoundingSphere();
-      return made;
-    });
-  whole.dispose();
-  return cut;
 }
 
 /** Frees everything below a node that is not a shared material. */

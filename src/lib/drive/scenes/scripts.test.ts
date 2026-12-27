@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { route, stage } from "../player";
+import { carryOn, HELD, pace, route, stage, waitingId } from "../player";
 import { ENDINGS, ROUTE, WORLD } from "../types";
 import type { ActorKind, EndingId } from "../types";
 import { SCRIPTS } from "./index";
@@ -133,5 +133,49 @@ describe.each(ids)("%s", (id) => {
     const [at] = ride.frame(script.end).actors.filter((actor) => actor.id === "fish");
     expect(at.speed).toBeLessThan(1);
     expect(at.x < 220 || at.y + 25 < 62).toBe(true);
+  });
+});
+
+describe.each(ids.filter((id) => ENDINGS[id].kind !== "stall" && id !== "crossing.honk_and_go"))("%s goes on from the question", (id) => {
+  const ride = carryOn(SCRIPTS[id])!;
+  const { scene } = ENDINGS[id];
+
+  test("its first picture is the held one", () => {
+    const held = stage(SCRIPTS[waitingId(scene)]).frame(HELD[scene]);
+    const first = ride.frame(ride.from);
+    for (const actor of held.actors.filter((one) => one.shown)) {
+      const now = first.actors.find((one) => one.id === actor.id)!;
+      expect(now.shown, actor.id).toBe(true);
+      expect(Math.hypot(now.x - actor.x, now.y - actor.y), actor.id).toBeLessThan(1);
+    }
+    expect(first.lights?.ns).toBe(held.lights?.ns);
+  });
+
+  test("nobody jumps, and nobody comes closer than the gap", () => {
+    let before = ride.frame(ride.from);
+    let least = { gap: Infinity, at: "" };
+    for (let t = ride.from + 0.02; t < ride.settled; t += 0.02) {
+      const now = ride.frame(t);
+      const live = now.actors.filter((actor) => actor.shown);
+      for (const actor of live) {
+        const was = before.actors.find((one) => one.id === actor.id)!;
+        if (was.shown) expect(Math.hypot(actor.x - was.x, actor.y - was.y), `${actor.id} at ${t.toFixed(2)}`).toBeLessThan(16);
+      }
+      for (let i = 0; i < live.length; i++) {
+        for (let j = i + 1; j < live.length; j++) {
+          const between = gap(corners(live[i], live[i].kind), corners(live[j], live[j].kind));
+          if (between < least.gap) least = { gap: between, at: `${live[i].id} and ${live[j].id} at ${t.toFixed(2)}` };
+        }
+      }
+      before = now;
+    }
+    expect(least.gap, least.at).toBeGreaterThanOrEqual(WORLD.gap);
+  });
+
+  test("the slow moments cost little time", () => {
+    let real = 0;
+    for (let t = 0; t < SCRIPTS[id].end; t += 0.005) real += 0.005 / pace(SCRIPTS[id], t);
+    expect(real - SCRIPTS[id].end).toBeGreaterThan(0.2);
+    expect(real - SCRIPTS[id].end).toBeLessThan(1.6);
   });
 });

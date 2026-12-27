@@ -1,14 +1,15 @@
 // The rig: plays a timeline from inside the car. It owns the renderer, the eye and everyone's moods;
 // what happens and when comes from the script, by way of player.ts.
 import * as THREE from "three";
-import { Crowd } from "@/lib/drive/crowd";
-import type { Staged } from "@/lib/drive/player";
-import { ENDINGS, SCENES, type ActorKind, type Cue, type MapId, type SceneId } from "@/lib/drive/types";
-import { BOWL, type Cabin, makeCabin } from "./cabin";
+import { Crowd, type Rider } from "@/lib/drive/crowd";
+import { stage, waitingId, type Frame, type Staged } from "@/lib/drive/player";
+import { SCRIPTS } from "@/lib/drive/scenes";
+import { ENDINGS, SCENES, type ActorKind, type Anchors, type Cue, type Note, type SceneId, type StampId } from "@/lib/drive/types";
+import { BOWL, MIRROR, type Cabin, makeCabin } from "./cabin";
 import { M, bakeLight, clear } from "./kit";
 import { C, LIGHT, type Look, makeLook } from "./look";
-import { Marks } from "./marks";
-import { type Street, buildStreet } from "./street";
+import { Marks, allMarks } from "./marks";
+import { type Street, raiseStreet } from "./street";
 import { type Extra, Swarm, makeActor } from "./traffic";
 
 const { PI, sin, exp, abs, min, max } = Math;
@@ -19,13 +20,22 @@ const ease = (u: number) => u * u * (3 - 2 * u);
 const toward = (value: number, target: number, rate: number, dt: number) => target + (value - target) * exp(-rate * dt);
 /** A phone or a tablet: fewer motorbikes, and no sharper than its screen needs. */
 const coarse = () => window.matchMedia("(pointer: coarse)").matches;
+/** 0 on a wide screen, 1 on a phone held upright. */
+const upright = (aspect: number) => clamp((1.15 - aspect) / 0.6, 0, 1);
+const all = (job: Generator<unknown>) => {
+  while (!job.next().done);
+};
 const bump = (u: number) => (u <= 0 || u >= 1 ? 0 : sin(PI * u) ** 0.7);
 
 /** Which way the goldfish turns to look at you, in the seat beside and behind it. */
 const TO_YOU = 2.25;
 const ARRIVES = { from: 640, seconds: 3.4 };
-/** It waits a little short of the junction, and rolls these last units while it thinks your words over. */
-const SHORT = 64;
+/** Before it has quite arrived the ride's own clock takes over, so it never stops and starts again. */
+const ROLLS_ON = 0.9;
+/** Milliseconds of every frame that may go into building the streets still to come. */
+const CHORES = 4;
+/** What a frame may cost, in milliseconds, before this machine is given the lighter world, or none. */
+const TOO_SLOW = { full: 45, lite: 85 };
 
 /** Is there a graphics card behind the page, or is the processor painting every point itself? */
 export function software(): boolean {
@@ -43,17 +53,23 @@ export interface Now {
   t: number;
   waiting: boolean;
   thinking: boolean;
+  /** How fast the clock of the ride runs just now; 1 is as it happened. */
+  rate?: number;
+  /** Seconds on the visitor's own clock since the last frame. */
+  real?: number;
   /** A clock that never stops. */
   life: number;
   /** No motion of any kind. */
   still: boolean;
+  /** The street is running back to the mark. */
+  back?: boolean;
+  /** Seconds waited at the mark: the box over the lights counts them down. */
+  idle?: number;
 }
 
 export class World {
   /** 0 to 1: how white the screen is. The page draws it, over everything. */
   flash = 0;
-  /** Called once when this machine cannot keep up even with a coarser picture. */
-  onSlow: (() => void) | null = null;
   /** Set when a motorbike of the crowd had to brake hard for the goldfish. */
   onFright: (() => void) | null = null;
 
@@ -67,9 +83,22 @@ export class World {
   private readonly cabin: Cabin;
   private readonly marks = new Marks();
   private readonly swarm: Swarm;
-  private readonly streets = new Map<MapId, Street>();
+  private readonly streets = new Map<SceneId, Street>();
+  private readonly crowds = new Map<SceneId, Crowd>();
+  /** Every car, bike and walker of every timeline, made once. */
+  private readonly pool = new Map<string, Extra>();
+  /** Streets and crowds still to come, done a little in every frame. */
+  private chores: Generator<unknown>[] = [];
+  private readonly loader = new THREE.Scene();
   private street: Street | null = null;
   private crowd: Crowd | null = null;
+  /** Puts the crowd back as it stood when the ride began. */
+  private restore: (() => void) | null = null;
+  /** Where everybody of the crowd was during the ride, for running the street backwards. */
+  private past: { t: number; riders: Map<number, Rider> }[] = [];
+  private count: number | null = null;
+  private fromRest = false;
+  private tall = 0;
   private place: SceneId | null = null;
   private ride: Staged | null = null;
   private extras = new Map<string, Extra>();
@@ -86,7 +115,8 @@ export class World {
   private wheel = 0;
   private slope = { x: 0, z: 0, vx: 0, vz: 0 };
   private behind = 0;
-  private arriving = 9;
+  private arriving = ARRIVES.seconds;
+  private lived = 0;
   private shake = 0;
   private stare: { id: string; at: number } | null = null;
   private wet = false;
@@ -130,51 +160,205 @@ export class World {
     this.swarm = new Swarm(this.look, lite ? 26 : 96);
     this.scene.add(this.car, this.swarm.node, this.marks.node);
     this.ratio = this.sharpest;
+    this.loader.overrideMaterial = new THREE.MeshBasicMaterial();
+    for (const { tracks } of Object.values(SCRIPTS)) {
+      for (const { id, kind, tint } of tracks) {
+        const key = `${id} ${kind} ${tint}`;
+        if (kind === "fish" || this.pool.has(key)) continue;
+        const extra = makeActor(this.look, kind as Exclude<ActorKind, "fish">, tint);
+        extra.node.visible = false;
+        this.pool.set(key, extra);
+        this.scene.add(extra.node);
+      }
+    }
+  }
+
+  /**
+   * Makes everything the first picture needs, and draws it all once out of sight, so that nothing is
+   * compiled or sent to the graphics card while somebody watches. Says how this machine copes: "good",
+   * or "slow" when it needs less than it has been given.
+   */
+  async open(scene: SceneId): Promise<"good" | "slow"> {
+    const rest = () => new Promise((done) => setTimeout(done));
+    const idle = stage(SCRIPTS[waitingId(scene)]);
+    for (const job of [this.raise(scene), this.gather(scene)]) {
+      for (let until = performance.now() + 20; !job.next().done; ) {
+        if (performance.now() < until) continue;
+        await rest();
+        if (this.gone) return "good";
+        until = performance.now() + 20;
+      }
+    }
+    this.show(scene, idle, true, true);
+    const { renderer } = this;
+    // A browser that has just started sometimes takes the card away for a moment, and gives it back.
+    for (let waited = 0; renderer.getContext().isContextLost() && waited < 40 && !this.gone; waited++) await new Promise((done) => setTimeout(done, 50));
+    for (const texture of allMarks()) renderer.initTexture(texture);
+    // The mirror's picture is written differently from the page's, so it has programs of its own.
+    renderer.setRenderTarget(this.cabin.mirror);
+    await this.compiled(this.rear);
+    if (this.gone) return "good";
+    renderer.setRenderTarget(null);
+    await this.compiled(this.eye);
+    if (this.gone) return "good";
+    const hidden: THREE.Object3D[] = [];
+    const culled: THREE.Object3D[] = [];
+    this.scene.traverse((each) => {
+      if (!each.visible) hidden.push(each);
+      if (each.frustumCulled) culled.push(each);
+      each.visible = true;
+      each.frustumCulled = false;
+    });
+    renderer.setRenderTarget(this.cabin.mirror);
+    renderer.render(this.scene, this.rear);
+    renderer.setRenderTarget(null);
+    renderer.render(this.scene, this.eye);
+    for (const each of hidden) each.visible = false;
+    for (const each of culled) each.frustumCulled = true;
+    await rest();
+
+    /* how long a frame takes here, all the way to the pixels */
+    const took: number[] = [];
+    const point = new Uint8Array(4);
+    const gl = renderer.getContext();
+    for (let i = 0; i < 9 && !this.gone; i++) {
+      const start = performance.now();
+      this.draw({ ride: idle, t: 0, waiting: true, thinking: false, life: 0, still: false }, 0);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, point);
+      if (i) took.push(performance.now() - start);
+      await rest();
+    }
+    took.sort((a, b) => a - b);
+    // The better frames count: whatever else is starting up on the machine is not the picture's doing.
+    return took[2] > (this.lite ? TOO_SLOW.lite : TOO_SLOW.full) ? "slow" : "good";
+  }
+
+  /** Compiled, or given up waiting for: a card that was taken away never answers. */
+  private compiled(camera: THREE.Camera) {
+    return Promise.race([this.renderer.compileAsync(this.scene, camera), new Promise((done) => setTimeout(done, 2500))]);
+  }
+
+  /** The very first picture, as a jpeg: what the page shows until the world is up (still-*.jpg are made with it). */
+  picture(width: number, height: number): string {
+    this.place = null;
+    this.lived = 0;
+    this.resize(width, height);
+    this.cabin.notes.set([]);
+    const idle = stage(SCRIPTS["amber.stall"]);
+    this.show("amber", idle, true, true);
+    for (let i = 0; i < 90; i++) this.draw({ ride: idle, t: 0, waiting: true, thinking: false, life: 0, still: false, idle: 0 }, i < 89 ? 0.0001 : 0);
+    return this.canvas.toDataURL("image/jpeg", 0.82);
+  }
+
+  /** Is there a picture on the canvas? Not while the browser has taken the graphics card away. */
+  get sees() {
+    return !this.renderer.getContext().isContextLost();
+  }
+
+  /** Builds the streets and fills the crowds nobody has asked for yet, a few milliseconds a frame. */
+  ahead() {
+    const scenes = Object.keys(SCENES) as SceneId[];
+    const from = this.place ? scenes.indexOf(this.place) : 0;
+    const route = [...scenes.slice(from + 1), ...scenes.slice(0, from)];
+    // A phone keeps few streets in its memory: this one and the next.
+    const soon = coarse() ? route.slice(0, 1) : route;
+    if (coarse()) {
+      for (const [scene, street] of this.streets) {
+        if (scene === this.place || soon.includes(scene)) continue;
+        street.dispose();
+        clear(street.node);
+        this.streets.delete(scene);
+      }
+    }
+    this.chores = soon.flatMap((scene) => [...(this.streets.has(scene) ? [] : [this.raise(scene)]), ...(this.crowds.has(scene) ? [] : [this.gather(scene)])]);
+  }
+
+  private work() {
+    for (const until = performance.now() + CHORES; this.chores.length && performance.now() < until; ) if (this.chores[0].next().done) this.chores.shift();
+  }
+
+  private *raise(scene: SceneId) {
+    const parts = raiseStreet(this.look, scene);
+    for (;;) {
+      const { value, done } = parts.next();
+      if (done) return void this.streets.set(scene, value);
+      if (value) this.send(value);
+      yield;
+    }
+  }
+
+  private *gather(scene: SceneId) {
+    const crowd = new Crowd(SCENES[scene].map, this.lite ? 20 : coarse() ? 56 : 92);
+    yield* crowd.settling(stage(SCRIPTS[waitingId(scene)]));
+    this.crowds.set(scene, crowd);
+  }
+
+  /** Sends a mesh to the graphics card now, instead of in the frame that first shows it. */
+  private send(mesh: THREE.Object3D) {
+    if (!(mesh instanceof THREE.Mesh)) return;
+    const copy = new THREE.Mesh(mesh.geometry);
+    copy.frustumCulled = false;
+    copy.scale.setScalar(0);
+    this.loader.add(copy);
+    this.renderer.setRenderTarget(this.cabin.mirror);
+    this.renderer.autoClear = false;
+    this.renderer.render(this.loader, this.rear);
+    this.renderer.autoClear = true;
+    this.renderer.setRenderTarget(null);
+    this.loader.remove(copy);
   }
 
   private get sharpest() {
     return this.lite ? 0.6 : min(window.devicePixelRatio || 1, 2);
   }
 
-  /** Puts up a junction. `arrive`: the car comes up the street to it instead of simply being there. */
-  show(scene: SceneId, waiting: Staged, arrive: boolean) {
+  /** Puts up a junction. `arrive`: the car comes up the street to it instead of simply being there; `fromRest`: from standing. */
+  show(scene: SceneId, waiting: Staged, arrive: boolean, fromRest = false) {
     if (this.place === scene) return;
     this.place = scene;
-    const { map } = SCENES[scene];
-    let street = this.streets.get(map);
-    if (!street) this.streets.set(map, (street = buildStreet(this.look, map)));
+    // Not built yet after all: then all of it now.
+    if (!this.streets.has(scene)) all(this.raise(scene));
+    if (!this.crowds.has(scene)) all(this.gather(scene));
+    const street = this.streets.get(scene)!;
     if (this.street !== street) {
       if (this.street) this.scene.remove(this.street.node);
       this.scene.add(street.node);
       this.street = street;
     }
     this.cabin.reflect(!this.lite || scene === "ambulance");
-    this.crowd = new Crowd(map, this.lite ? 20 : coarse() ? 56 : 92);
-    this.crowd.settle(waiting);
-    this.arriving = arrive ? 0 : 9;
-    this.behind = arrive ? ARRIVES.from : SHORT;
+    this.crowd = this.crowds.get(scene)!;
+    this.arriving = arrive ? 0 : ARRIVES.seconds;
+    this.fromRest = fromRest;
+    if (fromRest) this.yaw = -0.15 + 0.02 * upright(this.eye.aspect);
     this.begin(waiting);
+    if (!fromRest) this.ahead();
   }
 
-  /** A ride is about to play from its first frame, or the waiting picture is back. */
+  /** The picture stands as the visitor first sees it. */
+  get arrived() {
+    return this.arriving >= ARRIVES.seconds - ROLLS_ON;
+  }
+
+  /** A ride is about to play, or the waiting picture is back. `again`: from a street that has moved on, so the crowd is set out anew. */
   begin(ride: Staged, again = false) {
+    if (this.ride === ride && !again) return;
     this.marks.clear();
     this.stare = null;
     this.wet = this.glad = false;
     this.flash = 0;
     this.talk = ride.script.ending.endsWith("stall") ? 2.6 : 0;
     if (again) this.crowd?.settle(ride);
-    if (this.ride === ride) return;
+    else this.crowd?.fresh();
+    this.count = null;
+    this.past = [];
+    this.restore = this.crowd?.keep() ?? null;
+    this.cabin.notes.fine(null);
+    this.cabin.notes.fresh();
+    if (ride.script.ending.endsWith("stall")) this.cabin.notes.letGo();
     this.ride = ride;
-    for (const extra of this.extras.values()) clear(extra.node);
+    for (const extra of this.extras.values()) extra.node.visible = false;
     this.extras.clear();
-    for (const { id, kind, tint } of ride.script.tracks) {
-      if (kind === "fish") continue;
-      const extra = makeActor(this.look, kind as Exclude<ActorKind, "fish">, tint);
-      extra.node.visible = false;
-      this.extras.set(id, extra);
-      this.scene.add(extra.node);
-    }
+    for (const { id, kind, tint } of ride.script.tracks) if (kind !== "fish") this.extras.set(id, this.pool.get(`${id} ${kind} ${tint}`)!);
   }
 
   /** The things a cue shows. Sounds are the caller's. */
@@ -187,12 +371,13 @@ export class World {
     const kind = this.ride?.script.tracks.find((track) => track.id === actor)?.kind;
     const over = (up: number) => () => {
       const extra = actor ? this.extras.get(actor) : undefined;
-      return extra?.node.visible ? new THREE.Vector3(extra.node.position.x, up, extra.node.position.z) : null;
+      return extra?.node.visible ? this.inView(new THREE.Vector3(extra.node.position.x, up, extra.node.position.z)) : null;
     };
     if (actor && actor !== "fish" && kind && name !== "question") {
       this.stare = { id: actor, at: 0 };
-      if (name === "horn") this.marks.add("horn", 1.5, 0.8, over(kind === "ambulance" ? 3.5 : 2.3));
+      if (name === "horn") this.marks.add(kind === "bike" ? "TIN TIN!" : kind === "ambulance" ? "TÒ TE!" : "BÍP BÍP!", 1.15, 0.9, over(kind === "ambulance" ? 3.5 : 2.3));
       if (name === "screech") {
+        this.marks.add("KÉÉÉT!", 1.05, 0.8, over(2.4));
         this.shake = 1;
       }
       if (name === "startle") this.marks.add("!", 1.0, 0.9, over(kind === "bike" ? 2.7 : 2.4));
@@ -204,8 +389,71 @@ export class World {
     }
   }
 
-  verdict() {
+  /** Slides a spot just off the picture to its edge; one beside or behind you comes to the edge too. */
+  private inView(spot: THREE.Vector3) {
+    const p = this.eye.worldToLocal(spot.clone());
+    if (p.z > -1) p.y = 99; // behind: up by the mirror
+    p.z = min(p.z, -6); // never so near that it fills the glass
+    const [h, w] = [Math.tan((this.eye.fov * RAD) / 2) * -p.z, Math.tan((this.eye.fov * RAD) / 2) * -p.z * this.eye.aspect];
+    p.x = clamp(p.x, -max(0, w - 1.3), max(0, w - 1.3));
+    p.y = clamp(p.y, -h, h * 0.62);
+    return this.eye.localToWorld(p);
+  }
+
+  verdict(still = false) {
     this.talk = 1.5;
+    const { kind, fine } = ENDINGS[this.ride!.script.ending];
+    if (fine) this.cabin.notes.fine("fine", still);
+    if (kind === "lawful") this.cabin.notes.pass();
+  }
+
+  notes(notes: readonly Note[]) {
+    this.cabin.notes.set(notes);
+  }
+
+  /** The street starts to run back: the note that was driven goes, and what was in the air. */
+  letGo() {
+    this.cabin.notes.letGo();
+    this.marks.clear();
+  }
+
+  /** The screen's word on whether a ticket is under the wiper. */
+  ticket(kind: StampId | null) {
+    this.cabin.notes.fine(kind);
+  }
+
+  /** What the picture is showing that a visitor could read; shop signs are scenery. */
+  get words(): string[] {
+    const { noise } = this.marks;
+    return noise ? [...this.cabin.notes.words, noise] : this.cabin.notes.words;
+  }
+
+  /** Where things stand on the page, in CSS pixels from the picture's top left. */
+  anchors(): Anchors {
+    const [w, h] = [this.canvas.clientWidth, this.canvas.clientHeight];
+    const p = new THREE.Vector3();
+    const { notes, node } = this.cabin;
+    const spot = (at: THREE.Vector3) => {
+      node.localToWorld(p.copy(at)).project(this.eye);
+      return { x: Math.round(((p.x + 1) / 2) * w), y: Math.round(((1 - p.y) / 2) * h) };
+    };
+    const side = spot(notes.clip.clone().setX(notes.clip.x - notes.wide / 2));
+    const clip = spot(notes.clip);
+    return { bowl: spot(BOWL), clip: { ...clip, w: 2 * (clip.x - side.x) }, wiper: spot(notes.ticketAt), mirror: spot(MIRROR) };
+  }
+
+  /** The seconds over the lights only ever go down, until the street is put back at its mark. */
+  private box({ waiting, idle, back }: Now, lights: Frame["lights"]) {
+    if (lights) {
+      let { count } = lights;
+      if (back) count = null;
+      else if (idle !== undefined && count !== null && (waiting || this.ride!.script.ending.endsWith("stall"))) count = Math.max(count, 30 - Math.floor(idle));
+      if (count !== null && this.count !== null) count = min(count, this.count);
+      if (back) this.count = null;
+      else if (count !== null) this.count = count;
+      lights = { ...lights, count };
+    }
+    this.street!.lights(lights);
   }
 
   resize(width: number, height: number) {
@@ -217,7 +465,7 @@ export class World {
 
   /** Draws one frame, `dt` seconds after the last. */
   draw(now: Now, dt: number) {
-    const { ride, t, waiting, thinking, life, still } = now;
+    const { ride, t, waiting, thinking, life, still, back = false, rate = 1, real = dt } = now;
     const { street, crowd } = this;
     if (!street || !crowd || this.gone) return;
     const frame = ride.frame(t);
@@ -225,20 +473,18 @@ export class World {
     const s = fishes.s;
 
     /* the car */
-    if (waiting && this.arriving < ARRIVES.seconds) {
-      this.arriving += dt;
-      const left = max(0, 1 - this.arriving / ARRIVES.seconds);
-      this.behind = SHORT + (ARRIVES.from - SHORT) * left ** 2.2;
-    } else if (still) this.behind = 0;
-    else if (!waiting) this.behind = toward(this.behind, 0, 3.2, dt);
-    else if (thinking) this.behind = max(0, this.behind - (3 + 13 * min(1, this.behind / 30)) * dt);
-    else this.behind = max(this.behind, SHORT * 0.5);
-    const rolling = still || !waiting ? 0 : this.arriving < ARRIVES.seconds ? ((this.behind - SHORT) * 2.2) / max(0.4, ARRIVES.seconds - this.arriving) : thinking && this.behind > 0 ? 14 : 0;
-    const speed = fishes.speed + rolling;
+    // Up the street: quickest at first, or gathering way if it starts from standing.
+    const { arriving } = this;
+    this.lived += dt;
+    this.arriving = still ? ARRIVES.seconds : min(ARRIVES.seconds, arriving + dt * (this.fromRest ? ease(min(1, 0.08 + this.lived / 0.9)) : 1));
+    const comesBy = this.behind;
+    this.behind = ARRIVES.from * (1 - this.arriving / ARRIVES.seconds) ** 2.2;
+    const rolling = dt > 0 && arriving > 0 ? max(0, (comesBy - this.behind) / dt) : 0;
+    const speed = fishes.speed * rate + rolling;
     const v = (at: number) => ((ride.travelled("fish", at + 0.06) ?? s) - (ride.travelled("fish", max(0, at - 0.06)) ?? s)) / (at < 0.06 ? 0.06 + at : 0.12);
-    const pull = still ? 0 : clamp(((v(t + 0.05) - v(max(0, t - 0.09))) / 0.14 / 330) * (waiting ? 0 : 1) - (rolling > 20 && this.arriving > 1 ? 0.35 : 0), -1.6, 1.3);
+    const pull = still || back ? 0 : clamp(((v(t + 0.05) - v(max(0, t - 0.09))) / 0.14 / 330) * (waiting ? 0 : 1) - (rolling > 20 && arriving > 1 ? 0.35 : 0), -1.6, 1.3);
     const bendBy = (ride.spotAt("fish", s + 26)!.heading - ride.spotAt("fish", s - 10)!.heading) / 36;
-    const side = still ? 0 : clamp((speed * speed * bendBy * RAD) / 330, -1.3, 1.3);
+    const side = still || back ? 0 : clamp((speed * speed * bendBy * RAD) / 330, -1.3, 1.3);
 
     this.car.position.set(fishes.x * M, 0, (fishes.y + this.behind) * M);
     this.car.rotation.y = -fishes.heading * RAD;
@@ -250,7 +496,7 @@ export class World {
 
     /* the eye: a passenger thrown about a little, who looks where it matters */
     const wide = this.eye.aspect;
-    const tall = clamp((1.15 - wide) / 0.6, 0, 1);
+    const tall = upright(wide);
     this.headZ = toward(this.headZ, clamp(pull * 0.075, -0.11, 0.07), 6, dt);
     this.headX = toward(this.headX, -side * 0.06, 5, dt);
     this.headY = toward(this.headY, 0, 6, dt);
@@ -262,9 +508,13 @@ export class World {
       0.9 + 0.42 * tall + this.headZ,
     );
     let gaze = -0.15 + 0.02 * tall;
+    // The people about to cross stand to the right, outside a tall screen's view.
+    if (this.place === "crossing" && fishes.s < 640) gaze += 0.08 + 0.13 * tall;
     if (!waiting) gaze += clamp((ride.spotAt("fish", s + 60)!.heading - fishes.heading) * RAD * 0.55, -0.4, 0.5);
     // where the goldfish looks before it goes, you look too
     if (!waiting && t < ride.script.verdictAt && !this.stare) gaze += clamp(frame.fish.turn * RAD, -1.4, 0.95) * 0.34;
+    // On a tall screen, a small turn already takes the goldfish out of the picture.
+    gaze = clamp(gaze, -0.8, 0.5 - 0.22 * tall);
     if (this.stare) {
       this.stare.at += dt;
       const other = this.extras.get(this.stare.id);
@@ -273,12 +523,13 @@ export class World {
         const p = this.car.worldToLocal(other.node.position.clone());
         const bearing = Math.atan2(p.x, -p.z);
         // Someone behind is a matter for the mirror.
-        if (abs(bearing) < 1.45) gaze += (clamp(bearing, -0.75, 0.85) - gaze) * 0.8 * bump(this.stare.at / 1.2);
+        if (abs(bearing) < 1.45) gaze += (clamp(bearing, -0.75, 0.85 - 0.3 * tall) - gaze) * 0.8 * bump(this.stare.at / 1.2);
         else this.stare = null;
       }
     }
     this.yaw = still ? gaze : toward(this.yaw, gaze, 6.5, dt);
     this.eye.rotation.set(-0.075 - 0.01 * tall + this.pitch * 0.4, -this.yaw, -this.roll * 0.5);
+    if (tall !== this.tall) this.cabin.notes.stand((this.tall = tall));
     const fov = wide > 1.15 ? 56 : 56 + 22 * tall;
     if (abs(this.eye.fov - fov) > 0.01) {
       this.eye.fov = fov;
@@ -292,9 +543,11 @@ export class World {
 
     this.drive(now, frame, dt, pull, side);
     this.others(now, frame, dt);
-    street.lights(frame.lights);
+    this.box(now, frame.lights);
+    street.dressing.act(now);
+    this.cabin.tick(dt);
     this.marks.tick(dt);
-    this.flash = max(0, this.flash - dt * (this.flash > 0.6 ? 3 : 2.2));
+    this.flash = max(0, this.flash - real * (this.flash > 0.6 ? 3 : 2.2));
 
     /* the mirror, on every other frame */
     // The lighter world has one only where someone is coming up from behind.
@@ -304,6 +557,7 @@ export class World {
       this.renderer.setRenderTarget(null);
     }
     this.renderer.render(this.scene, this.eye);
+    if (!still && dt > 0) this.work();
   }
 
   /** The goldfish: where it looks, what its face does, and its water. */
@@ -375,13 +629,16 @@ export class World {
   }
 
   /** Everybody else on the road. */
-  private others({ ride, t, waiting, life, still }: Now, frame: ReturnType<Staged["frame"]>, dt: number) {
+  private others({ ride, t, waiting, life, still, back }: Now, frame: ReturnType<Staged["frame"]>, dt: number) {
+    // While the car comes up the street, whoever stands behind it in its lane comes along behind it.
+    const car = frame.actors.find((actor) => actor.kind === "fish")!;
+    const follows = (one: { x: number; y: number }) => (this.behind > 0 && one.y > car.y + 40 && abs(one.x - car.x) < 48 ? this.behind : 0);
     for (const actor of frame.actors) {
       const extra = this.extras.get(actor.id);
       if (!extra) continue;
       extra.node.visible = actor.shown;
       if (!actor.shown) continue;
-      extra.node.position.set(actor.x * M, actor.kind === "walker" || actor.kind === "hat" ? 0 : 0, actor.y * M);
+      extra.node.position.set(actor.x * M, 0, (actor.y + follows(actor)) * M);
       extra.node.rotation.y = -actor.heading * RAD;
       extra.brake.visible = actor.braking;
       extra.left.visible = actor.lit === "left";
@@ -405,36 +662,68 @@ export class World {
       }
     }
     const crowd = this.crowd!;
+    if (back) return this.unwind(t);
     // Long frames are walked through in short steps, so nobody jumps through anybody.
     const steps = Math.ceil(min(dt, 0.4) / 0.05);
-    for (let i = 1; i <= steps && !still; i++) crowd.step(min(dt, 0.4) / steps, ride, waiting ? 0 : max(0, t - (dt * (steps - i)) / steps), waiting);
+    for (let i = 1; i <= steps && !still; i++) crowd.step(min(dt, 0.4) / steps, ride, max(0, t - (dt * (steps - i)) / steps), waiting);
     this.swarm.begin();
     for (const rider of crowd.riders) {
       const idle = rider.speed < 4 ? 0.012 * sin(life * 2 + rider.id) : 0;
-      this.swarm.put(rider.id, rider.x * M, rider.y * M, rider.heading, idle + rider.lean, clamp(rider.push / 5200, -0.14, 0.05));
+      this.swarm.put(rider.id, rider.x * M, (rider.y + follows(rider)) * M, rider.heading, idle + rider.lean, clamp(rider.push / 5200, -0.14, 0.05));
       if (rider.scare === 0 && !waiting) this.onFright?.();
+    }
+    this.swarm.end();
+    if (!waiting && !still && t - (this.past.at(-1)?.t ?? -1) > 0.066) this.past.push({ t, riders: new Map(crowd.riders.map((rider) => [rider.id, { ...rider }])) });
+  }
+
+  /** The crowd, going back the way it came. */
+  private unwind(t: number) {
+    while (this.past.length > 1 && this.past[this.past.length - 2].t >= t) this.past.pop();
+    const after = this.past.at(-1);
+    const before = this.past.at(-2) ?? after;
+    this.swarm.begin();
+    if (before && after) {
+      const u = after.t > before.t ? clamp((t - before.t) / (after.t - before.t), 0, 1) : 0;
+      for (const [id, a] of before.riders) {
+        const b = after.riders.get(id) ?? a;
+        this.swarm.put(id, (a.x + (b.x - a.x) * u) * M, (a.y + (b.y - a.y) * u) * M, a.heading, a.lean, 0);
+      }
     }
     this.swarm.end();
   }
 
-  /** Gives up sharpness before it gives up smoothness, and takes it back when there is time to spare. */
+  /** The street has run back to the question. */
+  rewound(held: Staged) {
+    const { restore } = this;
+    this.begin(held, false);
+    restore?.();
+    this.restore = restore;
+  }
+
+  /** From here on the ride is what a rewind goes back to. */
+  mark() {
+    this.restore = this.crowd?.keep() ?? null;
+  }
+
+  /** One sweep of the wipers. */
+  wipe() {
+    this.cabin.wipe();
+  }
+
+  /** Gives up sharpness before it gives up smoothness, and takes it back when there is time to spare. What is drawn never changes. */
   pace(ms: number) {
     // The first moments belong to loading; a longer gap means the page was away.
-    if (ms > 1500 || (this.paced += ms) < 2500) return;
+    // Nor does building the streets still to come count against the machine.
+    if (ms > 1500 || this.chores.length || (this.paced += ms) < 1500) return;
     const least = this.lite ? 0.42 : 0.6;
-    this.slow = ms > (this.lite ? 45 : 23) ? this.slow + min(4, ms / 23) : max(0, this.slow - 0.5);
-    this.fast = ms < (this.lite ? 24 : 11) ? this.fast + 1 : 0;
+    // Milliseconds of trouble: seconds of it, not a hiccup, change what is drawn.
+    this.slow = ms > (this.lite ? 45 : 30) ? this.slow + ms : max(0, this.slow - 2 * ms);
+    this.fast = ms < (this.lite ? 24 : 19) ? this.fast + ms : 0;
     const before = this.ratio;
-    if (this.slow > 30) {
-      // Far too slow, or as coarse as it may get and still slow: a lighter world is the answer.
-      if (!this.lite && (ms > 90 || this.ratio <= least)) {
-        this.onSlow?.();
-        this.onSlow = null;
-        return;
-      }
-      this.ratio = max(least, this.ratio * 0.82);
+    if (this.slow > 700 && this.ratio > least) {
+      this.ratio = max(least, this.ratio * 0.8);
       this.slow = 0;
-    } else if (this.fast > 400) {
+    } else if (this.fast > 7000 && this.ratio < this.sharpest) {
       this.ratio = min(this.sharpest, this.ratio * 1.12);
       this.fast = 0;
     }
@@ -448,7 +737,10 @@ export class World {
 
   dispose() {
     this.gone = true;
-    for (const street of this.streets.values()) street.dispose();
+    for (const street of this.streets.values()) {
+      street.dispose();
+      clear(street.node);
+    }
     this.cabin.dispose();
     this.look.dispose();
     this.scene.traverse((child) => {

@@ -116,7 +116,7 @@ function Ambulance() {
       <path d="M-24.5 -20 V52 M24.5 -20 V52" stroke="#e5332a" strokeWidth="4" />
       <rect x="-19" y="-24" width="38" height="8" rx="4" fill="#38444b" />
       {(["a", "b"] as const).map((name, i) => (
-        <g key={name} data-p={`beacon-${name}`} className="jn-beacon" transform={`translate(${i ? 11 : -11} -20)`} fill={i ? "#2f6bff" : "#ff2f2f"}>
+        <g key={name} data-p={`beacon-${name}`} className="jn-beacon" transform={`translate(${i ? 11 : -11} -20)`} fill="#ff2f2f">
           <circle r="20" opacity=".32" />
           <rect x="-7" y="-4" width="14" height="8" rx="4" />
         </g>

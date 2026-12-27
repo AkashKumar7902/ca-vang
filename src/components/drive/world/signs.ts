@@ -22,6 +22,8 @@ const SHOPS: readonly (readonly [string, string, string])[] = [
   ["CHÈ", "#2a9d8f", "#fff4dd"],
 ];
 export const SHOP_COUNT = SHOPS.length;
+/** Which board has these words. */
+export const shopNumber = (words: string) => Math.max(0, SHOPS.findIndex(([name]) => name === words));
 const ACROSS = 2;
 const [W, H] = [512, 128];
 

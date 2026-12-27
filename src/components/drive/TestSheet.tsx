@@ -97,7 +97,7 @@ export function TestSheet({ lang, rides, school, onRow, onTeach, onAgain, onClos
               <Icon name="replay" size={22} weight={2.2} />
             </button>
           )}
-          <Link href={school} className="cv-btn cv-btn--paper dr-phone">
+          <Link href={school} className="cv-btn cv-btn--paper">
             {t(lang, "drive.school")}
           </Link>
         </div>

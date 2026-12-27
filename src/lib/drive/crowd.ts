@@ -153,11 +153,38 @@ export class Crowd {
     return this.seed / 2147483647;
   }
 
+  /** The street as it stands, to be put back later. */
+  keep(): () => void {
+    const agents = this.agents.map((agent) => ({ ...agent }));
+    const { seed, born } = this;
+    return () => {
+      this.agents = agents.map((agent) => ({ ...agent }));
+      this.seed = seed;
+      this.born = born;
+      this.rolling = false;
+    };
+  }
+
   /** Empties the street and lets it fill up again round the waiting picture. */
   settle(ride: Staged) {
+    const steps = this.settling(ride);
+    while (!steps.next().done);
+  }
+
+  /** The same a little at a time: stop at any yield and go on later. */
+  *settling(ride: Staged): Generator<void> {
     this.agents = [];
-    for (let i = 0; i < 170; i++) this.step(0.1, ride, 0, true);
+    this.rolling = false;
+    for (let i = 0; i < 170; i++) {
+      this.step(0.1, ride, 0, true);
+      if (i % 4 === 3) yield;
+    }
     for (const agent of this.agents) agent.scare = 9;
+  }
+
+  /** Another ride is about to begin on the street as it stands. */
+  fresh() {
+    this.rolling = false;
   }
 
   /**

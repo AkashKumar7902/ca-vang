@@ -1,7 +1,10 @@
 import { expect, test } from "vitest";
+import { joins, MOMENT } from "./asked";
 import { kit, LAWFUL, reading, ride, UNLAWFUL } from "./fixtures";
-import { makeReducer, marks, offered, SHOWS, start, withLead, type DriveEvent, type Machine } from "./machine";
-import { ROUTE, type SceneId } from "./types";
+import { makeReducer, marks, shows, start, withLead, type DriveEvent, type Machine } from "./machine";
+import { stage } from "./player";
+import { SCRIPTS } from "./scenes";
+import { ENDINGS, ROUTE, type EndingId, type SceneId } from "./types";
 
 const reduce = makeReducer(kit);
 const run = (s: Machine, ...events: DriveEvent[]) => events.reduce(reduce, s);
@@ -137,22 +140,57 @@ test("an answer that names no junction gets the opener in front", () => {
   expect(withLead("ưu tiên xe bên phải", "Ngã tư không đèn thì ").lead).toBe(21);
 });
 
-test("the places, the test and the school come one at a time", () => {
-  const fined = land(run(ready(), chip("amber", "1")));
-  expect(fined.shown).toBe(0);
-  expect(land(run(fined, { type: "replay" })).shown).toBe(0); // watching it again is no second try
-  expect(land(run(fined, { type: "sayAgain" }, chip("amber", "1"))).shown).toBe(SHOWS.places);
-  expect(land(run(ready(), chip("amber", "2"))).shown).toBe(0);
-  let s = land(run(ready(), chip("amber", "3")));
-  expect(s.shown).toBe(SHOWS.places);
-  s = land(run(s, { type: "next" }, chip("red_right", "1")));
-  expect(s.shown).toBe(SHOWS.test);
-  expect(run(s, { type: "startTest" }, { type: "skipTest" }).shown).toBe(SHOWS.school);
+test("the ladder: each rung waits for its event, and what it brings is not there before", () => {
+  let s = start(kit, "vi");
+  const nothing = { places: false, keyboard: false, exam: false, school: false };
+  expect([s.rung, shows(s)]).toEqual(["arrive", nothing]);
+  s = land(run(s, { type: "introGo" }));
+  expect(s.rung).toBe("arrive"); // someone else's ticket is not yours
+  s = run(s, { type: "introEnd" });
+  expect([s.rung, shows(s)]).toEqual(["your_turn", nothing]);
+  expect(land(run(s, chip("amber", "2"))).rung).toBe("your_turn"); // half a rule is no rung
+  s = land(run(s, chip("amber", "1")));
+  expect([s.rung, shows(s)]).toEqual(["your_ticket", nothing]);
+  s = land(run(s, { type: "sayAgain" }, chip("amber", "3")));
+  expect([s.rung, shows(s)]).toEqual(["onward", { ...nothing, places: true, keyboard: true }]);
+  for (const scene of ROUTE.slice(1)) {
+    expect(shows(s).exam).toBe(false);
+    s = land(run(s, { type: "goTo", scene }, chip(scene, "3")));
+  }
+  expect([s.rung, shows(s).exam, shows(s).school]).toEqual(["exam", true, false]);
+  expect(land(run(s, { type: "goTo", scene: "amber" }, chip("amber", "1"))).rung).toBe("exam"); // never down again
+  s = run(s, { type: "startTest" }, { type: "skipTest" });
+  expect([s.rung, shows(s).school]).toEqual(["fare", true]);
+  // A sheet that failed is no licence.
+  const failed = run(land(run(ready(), chip("amber", "1"))), { type: "startTest" }, { type: "skipTest" });
+  expect([failed.phase, failed.rung]).toEqual(["sheet", "your_ticket"]);
 });
 
-test("two ready sentences at a time: the tempting ones first, the whole rule from the second try", () => {
-  const names = (s: Machine) => offered(s).map((c) => c.id.split(".")[2]);
-  expect(names(ready())).toEqual(["1", "2"]);
-  expect(names(run(land(run(ready(), chip("amber", "1"))), { type: "sayAgain" }))).toEqual(["2", "3"]);
-  expect(names(land(run(ready(), chip("amber", "2"))))).toEqual(["a1"]);
+test("a rung from an earlier visit skips the pre-roll; rung 0 plays it", () => {
+  expect(run(start(kit, "vi"), { type: "rung", rung: "onward" })).toMatchObject({ phase: "ready", rung: "onward" });
+  expect(run(start(kit, "vi"), { type: "rung", rung: "arrive" })).toMatchObject({ phase: "intro", rung: "arrive" });
+});
+
+test("saying it again runs the street back; a question already stands at the mark", () => {
+  expect(run(start(kit, "vi"), { type: "introEnd" }).rewindKey).toBe(0); // nothing was driven yet
+  expect(run(start(kit, "vi"), { type: "introGo" }, { type: "introEnd" })).toMatchObject({ rewindKey: 1 });
+  const fined = land(run(ready(), chip("amber", "1")));
+  expect(run(fined, { type: "sayAgain" })).toMatchObject({ rewindKey: 1, phase: "ready" });
+  expect(run(land(run(ready(), chip("amber", "2"))), { type: "sayAgain" }).rewindKey).toBe(0);
+});
+
+test("a refused microphone brings the field; one that heard nothing does not", () => {
+  expect(run(ready(), { type: "mic", problem: "missed" }).typing).toBe(false);
+  expect(run(ready(), { type: "mic", problem: "blocked" }).typing).toBe(true);
+});
+
+test("an answer's ride goes on from the asked moment: the same light, and no sound of it is lost", () => {
+  for (const ending of Object.keys(ENDINGS) as EndingId[]) {
+    const scene = ending.split(".")[0] as SceneId;
+    const at = joins(scene, ending);
+    const ride = stage(SCRIPTS[ending]);
+    expect(ride.script.cues.every((cue) => cue.t > at || cue.name === "question"), ending).toBe(true);
+    expect(at, ending).toBeLessThan(ride.script.verdictAt);
+    if (scene === "amber") expect(ride.frame(at).lights, ending).toEqual(stage(SCRIPTS["amber.stall"]).frame(MOMENT.amber).lights);
+  }
 });

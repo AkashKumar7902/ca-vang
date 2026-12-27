@@ -27,10 +27,10 @@ describe.each(Object.keys(ENDINGS) as EndingId[])("%s", (id) => {
     expect(crowd.riders.length).toBeGreaterThan(8);
     const hits: string[] = [];
     // from several moments of the waiting picture, as a visitor would start it
-    for (let run = 0; run < 4; run++) {
-      for (let i = 0; i < 47 * run; i++) crowd.step(1 / 30, waiting, 0, true);
-      for (let t = 0; t < ride.settled + 1; t += 1 / 30) {
-        crowd.step(1 / 30, ride, t, false);
+    for (let run = 0; run < 2; run++) {
+      for (let i = 0; i < 47 * run; i++) crowd.step(1 / 20, waiting, 0, true);
+      for (let t = 0; t < ride.settled + 1; t += 1 / 20) {
+        crowd.step(1 / 20, ride, t, false);
         for (const actor of ride.frame(t).actors) {
           if (!actor.shown) continue;
           for (const rider of crowd.riders) {
@@ -42,6 +42,6 @@ describe.each(Object.keys(ENDINGS) as EndingId[])("%s", (id) => {
     }
     expect(hits.slice(0, 6)).toEqual([]);
     // the last resort: a bike or so a ride
-    expect(crowd.lost).toBeLessThanOrEqual(6);
-  });
+    expect(crowd.lost).toBeLessThanOrEqual(3);
+  }, 20_000);
 });

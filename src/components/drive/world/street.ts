@@ -2,10 +2,11 @@
 // junction and fused into a handful of meshes; only the lamps change afterwards.
 import * as THREE from "three";
 import type { Frame } from "@/lib/drive/player";
-import type { Lamp, MapId } from "@/lib/drive/types";
-import { Kit, M, dice, squares } from "./kit";
+import { SCENES, type Lamp, type MapId, type SceneId } from "@/lib/drive/types";
+import { Cells, Kit, M, dice } from "./kit";
 import { C, type Look, makeSky } from "./look";
-import { Boards } from "./signs";
+import { PLANS, dress, shady, vacant, type Dressing } from "./city/places";
+import { Boards, shopNumber } from "./signs";
 import { bike, glowAt, standing } from "./traffic";
 
 const { PI } = Math;
@@ -20,6 +21,8 @@ export interface Street {
   lights(state: Frame["lights"]): void;
   /** Where the enforcement camera fires from; null where there is none. */
   camera: THREE.Vector3 | null;
+  /** What makes this place itself: its landmark, its boards, whatever moves there. */
+  dressing: Dressing;
   dispose(): void;
 }
 
@@ -215,9 +218,11 @@ function stall(kit: Kit, glow: Kit, d: Dice, kind: number) {
 /* ------------------------------------------------------------------ a shophouse: narrow, tall, and never plain */
 
 /** Its front stands on z = 0 and faces +z. `near` false leaves out what nobody could see. */
-function house(kit: Kit, glow: Kit, boards: Boards, d: Dice, at: THREE.Matrix4, w: number, near: boolean, deep = 8.5, end = false) {
-  const wall = d.pick(C.walls);
-  const floors = 2 + Math.floor(d.roll() * 3.6);
+function house(kit: Kit, glow: Kit, boards: Boards, d: Dice, at: THREE.Matrix4, w: number, near: boolean, place: SceneId, deep = 8.5, end = false) {
+  const { houses, signs } = PLANS[place];
+  const wall = d.pick(houses.walls);
+  const [low, high] = houses.floors;
+  const floors = low + Math.floor(d.roll() * (high - low + 0.99));
   const [first, rise] = [3.5, 3.05];
   const tall = first + rise * (floors - 1);
   kit.box(w, tall, deep, wall, 0, tall / 2, -deep / 2);
@@ -249,7 +254,7 @@ function house(kit: Kit, glow: Kit, boards: Boards, d: Dice, at: THREE.Matrix4, 
       kit.box(0.3, d.between(0.25, 0.75), 0.3, d.pick(C.goods), x, 0.32 + Math.floor(i / 7) * 0.85, 0.14 + (i < 7 ? 0.22 : 0));
     }
   }
-  if (d.chance(0.72)) {
+  if (d.chance(houses.awnings)) {
     const [a, b] = d.pick(C.awnings);
     const stripes = near ? 10 : 5;
     for (let i = 0; i < stripes; i++) {
@@ -260,12 +265,12 @@ function house(kit: Kit, glow: Kit, boards: Boards, d: Dice, at: THREE.Matrix4, 
   }
   const board = new THREE.Matrix4().makeTranslation(0, first + 0.52, 0.27);
   kit.box(w * 0.92, 0.92, 0.18, C.dark, 0, first + 0.52, 0.16);
-  boards.add(Math.floor(d.roll() * 99), w * 0.9, 0.86, at.clone().multiply(board));
+  boards.add(shopNumber(d.pick(signs)), w * 0.9, 0.86, at.clone().multiply(board));
   // a second sign, hung out over the pavement
   if (d.chance(0.2)) {
     const x = w / 2 - 0.25;
     const y = first + 1.9;
-    const shop = Math.floor(d.roll() * 99);
+    const shop = shopNumber(d.pick(signs));
     kit.box(0.14, 0.62, 1.6, C.dark, x, y, 1.0);
     for (const side of [-1, 1]) {
       boards.add(shop, 1.54, 0.56, at.clone().multiply(new THREE.Matrix4().makeRotationY((side * PI) / 2).setPosition(x + side * 0.08, y, 1.0)));
@@ -313,22 +318,27 @@ function house(kit: Kit, glow: Kit, boards: Boards, d: Dice, at: THREE.Matrix4, 
 }
 
 /** A row of houses along one side of one arm. `ry` turns their fronts to the road. */
-function row(kits: { kit: Kit; glow: Kit; boards: Boards; close: number }, d: Dice, from: number, to: number, place: (along: number) => [x: number, z: number, ry: number], deep?: number) {
+function* row(kits: { kit: Kit; glow: Kit; boards: Boards; close: number; place: SceneId }, plot: readonly [sx: number, sy: number, on: "ns" | "ew"] | null, d: Dice, from: number, to: number, place: (along: number) => [x: number, z: number, ry: number], deep?: number) {
   let s = from * M;
   while (s < to * M) {
     const w = d.between(3.5, 5);
+    if (plot && !vacant(kits.place, ...plot, s / M, (s + w) / M)) {
+      s += w;
+      continue; // a landmark stands here
+    }
     const [x, z, ry] = place(s + w / 2);
     const at = new THREE.Matrix4().makeRotationY(ry).setPosition(x, KERB, z);
     kits.kit.inside(x, KERB, z, ry, () =>
-      kits.glow.inside(x, KERB, z, ry, () => house(kits.kit, kits.glow, kits.boards, d, at, w - 0.08, Math.hypot(x, z) < kits.close, deep, s === from * M)),
+      kits.glow.inside(x, KERB, z, ry, () => house(kits.kit, kits.glow, kits.boards, d, at, w - 0.08, Math.hypot(x, z) < kits.close, kits.place, deep, s === from * M)),
     );
     s += w;
+    yield;
   }
 }
 
 /* ------------------------------------------------------------------ wires: a street here is half made of them */
 
-function wires(kit: Kit, d: Dice, from: number) {
+function* wires(kit: Kit, d: Dice, from: number) {
   const sag = (a: THREE.Vector3, b: THREE.Vector3, drop: number, r: number) => {
     let before = a;
     for (let i = 1; i <= 5; i++) {
@@ -361,6 +371,7 @@ function wires(kit: Kit, d: Dice, from: number) {
         // one or two across the road
         if (side === 1) sag(new THREE.Vector3(x, 7.3, z), new THREE.Vector3(-x, 7.0, z + d.between(-2, 2)), 0.7, 0.016);
         last = top;
+        yield;
       }
     }
   }
@@ -427,49 +438,61 @@ class Countdown {
 
 /* ------------------------------------------------------------------ the whole street */
 
-export function buildStreet(look: Look, map: MapId): Street {
+/** Puts a street up piece by piece: every `yield` is a place to stop and draw a frame. What it yields is ready to be drawn. */
+export function* raiseStreet(look: Look, place: SceneId): Generator<THREE.Object3D | undefined, Street> {
   const { lite } = look;
+  const { map } = SCENES[place];
+  const plan = PLANS[place];
   leafy = lite ? 0 : 1;
   // Without a graphics card the street ends sooner, in thicker haze, and leaves out what nobody would miss.
   const [long, wide, close] = lite ? [1120, 560, 0] : [FAR - 100, SIDE, 46];
-  const d = dice(map === "signal" ? 11 : map === "plain" ? 29 : 47);
+  const d = dice(plan.seed);
   const node = new THREE.Group();
-  const [kit, paint, glow, boards] = [new Kit(), new Kit(), new Kit(), new Boards()];
+  const [kit, paint, glow, boards] = [new Cells(lite ? 15 : 30), new Kit(), new Kit(), new Boards()];
   const heads: Head[] = [];
   const counts: Countdown[] = [];
   const round = map === "roundabout";
   const open = round ? 262 : FRONT;
 
   ground(kit, paint, map, d, lite);
+  yield;
   for (const side of [-1, 1]) {
     for (const way of [-1, 1]) {
-      const kits = { kit, glow, boards, close };
-      row(kits, d, open + (round ? 0 : 5), long, (s) => [side * FRONT * M, way * s, (-side * PI) / 2]);
-      row(kits, d, open + (round ? 0 : 195), wide, (s) => [side * s, way * FRONT * M, way > 0 ? PI : 0]);
+      const kits = { kit, glow, boards, close, place };
+      yield* row(kits, [side, way, "ns"], d, open + (round ? 0 : 5), long, (s) => [side * FRONT * M, way * s, (-side * PI) / 2]);
+      yield* row(kits, [side, way, "ew"], d, open + 195, wide, (s) => [side * s, way * FRONT * M, way > 0 ? PI : 0]);
       // the corner house has shops on both its streets
-      if (!round) row(kits, d, open + 6, open + 150, (s) => [side * s, way * FRONT * M, way > 0 ? PI : 0], 2.6);
+      if (!round) yield* row(kits, [side, way, "ew"], d, open + 6, open + 150, (s) => [side * s, way * FRONT * M, way > 0 ? PI : 0], 2.6);
     }
     // something at the end of the crossing road, so it does not run off into nothing
-    row({ kit, glow, boards, close }, d, 0, lite ? 0 : 700, (s) => [side * (SIDE + 260) * M, s - 350 * M, (-side * PI) / 2]);
+    yield* row({ kit, glow, boards, close, place }, null, d, 0, lite ? 0 : 700, (s) => [side * (SIDE + 260) * M, s - 350 * M, (-side * PI) / 2]);
   }
 
   /* pavement life */
   const clearOf = round ? 300 : 250;
   for (const side of [-1, 1]) {
     for (const way of [-1, 1]) {
-      for (let s = clearOf + d.between(0, 60); s < (lite ? 1000 : 1900); s += d.between(150, 240)) tree(kit, d, side * 108 * M, way * s * M, d.between(6.4, 8.4));
-      for (let s = clearOf + 90; s < (lite ? 500 : 1100); s += d.between(170, 260)) tree(kit, d, side * s * M, way * 108 * M, d.between(6, 7.6));
-      for (let s = clearOf + 30; s < (lite ? 330 : 900); s += d.between(95, 170)) {
+      for (let s = clearOf + d.between(0, 60); s < (lite ? 1000 : 1900); s += d.between(150, 240) / plan.trees) {
+        if (shady(place, side, way, "ns", s)) tree(kit, d, side * 108 * M, way * s * M, d.between(6.4, 8.4));
+        yield;
+      }
+      for (let s = clearOf + 90; s < (lite ? 500 : 1100); s += d.between(170, 260) / plan.trees) {
+        if (shady(place, side, way, "ew", s)) tree(kit, d, side * s * M, way * 108 * M, d.between(6, 7.6));
+        yield;
+      }
+      for (let s = clearOf + 30; s < (lite ? 330 : 900); s += d.between(95, 170) / plan.stalls) {
+        if (!vacant(place, side, way, "ns", s - 60, s + 60)) continue;
         const kind = Math.floor(d.roll() * 4);
         const [x, z] = [side * 150 * M, way * s * M];
         if (kind === 0) kit.inside(x, KERB, z, (-side * PI) / 2, () => glow.inside(x, KERB, z, (-side * PI) / 2, () => stall(kit, glow, d, Math.floor(d.roll() * 9))));
         else if (kind === 1) for (let i = 0; i < 3; i++) kit.inside(x + side * 0.3, KERB, z + i * 0.85, side * 1.2, () => bike(kit, d.pick(C.scooters), null, "none"));
         else if (kind === 2) for (let i = 0; i < 3; i++) pot(kit, d, side * 170 * M, KERB, z + i * 0.7, d.between(1.2, 1.9));
         else kit.inside(side * 126 * M, KERB, z, d.between(0, 6), () => standing(kit, { shirt: d.pick(C.shirts), trousers: d.pick(C.trousers), helmet: "" }, d.chance(0.3)));
+        yield;
       }
     }
   }
-  if (!lite) wires(kit, d, round ? 330 : 270);
+  if (!lite && plan.wires) yield* wires(kit, d, round ? 330 : 270);
 
   /* lights and the camera */
   let camera: THREE.Vector3 | null = null;
@@ -492,13 +515,15 @@ export function buildStreet(look: Look, map: MapId): Street {
       post.add(low);
       // the arm carries a second head over the lane
       const reach = ours ? 97 * M : 88 * M;
-      bones.rod(0.06, 0.08, reach + 0.3, C.casing, -reach / 2, tall + 0.4, -0.3, { rz: PI / 2 }, 7);
+      const arm = ours || axis === "ew";
+      if (arm) bones.rod(0.06, 0.08, reach + 0.3, C.casing, -reach / 2, tall + 0.4, -0.3, { rz: PI / 2 }, 7);
+      // over the lane of those coming towards us there is only the low one: its back would hang in our view
       const high = new THREE.Group();
       high.position.set(-reach, tall, 0);
-      bones.inside(-reach, tall, 0, 0, () => heads.push(head(bones, look, high, axis)));
+      if (arm) bones.inside(-reach, tall, 0, 0, () => heads.push(head(bones, look, high, axis)));
       post.add(high);
       if (ours) {
-        for (const [cx, cy] of [[-reach + 1.15, tall + 0.4], [0, 5.6]]) {
+        for (const [cx, cy] of [[-reach + 1.15, tall + 0.4], [-1.1, 4.2]]) {
           const count = new Countdown();
           bones.box(1.16, 1.16, 0.24, C.casing, cx, cy, -0.02);
           count.mesh.position.set(cx, cy, 0.11);
@@ -533,6 +558,10 @@ export function buildStreet(look: Look, map: MapId): Street {
     }
   }
 
+  const dressing = dress(place, { kit, paint, glow, lite }, dice(plan.seed + 1), look);
+  node.add(dressing.node);
+  yield;
+
   /* the end of the street: towers in the haze */
   const towers = new Kit();
   for (let i = 0; i < 34; i++) {
@@ -548,20 +577,23 @@ export function buildStreet(look: Look, map: MapId): Street {
   }
   const far = new THREE.MeshBasicMaterial({ vertexColors: true, fog: false });
   const signs = boards.build();
-  const meshes = [
-    ...squares(hushed(kit.build(), ISLE[map]), lite ? 15 : 30).map((part) => new THREE.Mesh(part, look.solid)),
-    new THREE.Mesh(paint.build(), look.solid),
-    new THREE.Mesh(glow.build(true), look.glow),
-    new THREE.Mesh(towers.build(true), far),
-    signs,
-  ];
-  for (const mesh of meshes) mesh.matrixAutoUpdate = false;
-  node.add(...meshes, makeSky());
+  const put = (mesh: THREE.Mesh) => {
+    mesh.matrixAutoUpdate = false;
+    node.add(mesh);
+    return mesh;
+  };
+  for (const part of kit.parts()) yield put(new THREE.Mesh(hushed(part, ISLE[map]), look.solid));
+  yield put(new THREE.Mesh(paint.build(), look.solid));
+  yield put(new THREE.Mesh(glow.build(true), look.glow));
+  yield put(new THREE.Mesh(towers.build(true), far));
+  yield put(signs);
+  node.add(makeSky());
 
   let shown = "";
   return {
     node,
     camera,
+    dressing,
     lights(state) {
       const key = state ? `${state.ns} ${state.ew} ${state.count}` : "-";
       if (key === shown || !state) return;
@@ -570,6 +602,7 @@ export function buildStreet(look: Look, map: MapId): Street {
       for (const count of counts) count.show(state.count, C[state.ns]);
     },
     dispose() {
+      dressing.dispose();
       for (const count of counts) count.dispose();
       far.dispose();
       signs.material.map?.dispose();

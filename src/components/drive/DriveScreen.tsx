@@ -1,38 +1,58 @@
 "use client";
 // The one screen. The world fills it; over it float the words the goldfish was told, the place to
-// tell it more, and the paper that says what the words cost. What is out depends only on the
-// phase (machine.ts); drive.css puts it where the road stays in sight, on a wide screen and a phone.
+// tell it more, and the paper that says what the words cost. What is out depends on the phase and
+// on how far the visitor has come (machine.ts); drive.css puts it where the road stays in sight.
+//
+// `data-state` on the root names what the visitor is looking at. scripts/words.mts counts by it.
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { TopBar } from "@/components/TopBar";
-import { FishSays } from "@/components/drive/FishSays";
 import { AskedWorld } from "@/components/drive/AskedWorld";
+import { FishSays } from "@/components/drive/FishSays";
 import { RouteStrip } from "@/components/drive/RouteStrip";
 import { Said } from "@/components/drive/Said";
 import { SayDock } from "@/components/drive/SayDock";
 import { Slip } from "@/components/drive/Slip";
+import { Stamp } from "@/components/drive/Stamp";
 import { TestSheet } from "@/components/drive/TestSheet";
-import { allPassed, marks, offered, SHOWS, taught, type Machine } from "@/lib/drive/machine";
+import { allPassed, marks, shows } from "@/lib/drive/machine";
+import { notesOf } from "@/lib/drive/notes";
 import { DRIVE_LESSON_ID } from "@/lib/drive/types";
 import { dockOpen, useDrive } from "@/lib/drive/useDrive";
 import { t } from "@/lib/i18n/strings";
 
 const SCHOOL = `/board/${DRIVE_LESSON_ID}?key=sample`;
+/** A thumb on the glass is a hold after this long; a shorter touch means nothing. */
+const HOLD_MS = 220;
+const LEAVES_MS = 220;
 
-/** The words in the sky, while the goldfish drives on them. Anywhere else they stand on the paper, or are done with. */
-function wordsOf(s: Machine): { text: string; quote: string | null; lead: number } | null {
-  if (s.phase === "intro") return s.now && !s.landed ? { text: t(s.lang, "drive.introQuote"), quote: s.now.quote, lead: 0 } : null;
-  if (s.phase === "test") return s.now?.quote ? { text: s.now.quote, quote: s.now.quote, lead: 0 } : null;
-  if (s.phase !== "reading" && s.phase !== "driving") return null;
-  const said = s.phase === "reading" ? s.said[s.said.length - 1] : s.now?.sentence != null ? s.said[s.now.sentence] : undefined;
-  return said ? { text: said.text, quote: s.now?.quote ?? null, lead: said.lead } : null;
+/**
+ * For `ref`: what React takes off the screen fades out instead of vanishing. A copy that can be neither
+ * pressed nor read aloud stays behind for the length of the fade.
+ */
+function leaves(node: HTMLElement | null) {
+  const parent = node?.parentElement;
+  if (!node || !parent) return;
+  return () =>
+    queueMicrotask(() => {
+      if (node.isConnected || !parent.isConnected || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const copy = node.cloneNode(true) as HTMLElement;
+      copy.inert = true;
+      copy.dataset.leaving = "";
+      parent.append(copy);
+      const drop = node.classList.contains("dr-slipbox") ? "60px" : "0";
+      copy.animate([{}, { opacity: 0, translate: `0 ${drop}` }], { duration: LEAVES_MS, easing: "ease-in", fill: "forwards" }).onfinish = () => copy.remove();
+    });
 }
 
 export function DriveScreen() {
-  const [there, setThere] = useState(false); // the world has loaded
-  const { state, actions, endIntro, mic, still, muted, quiet, toggleSound } = useDrive(there);
+  /** The picture that is up: from the seat, or the plain one from above where 3D cannot run. */
+  const [picture, setPicture] = useState<"seat" | "above" | null>(null);
+  const [photo, setPhoto] = useState<{ runKey: number; url: string } | null>(null);
+  const { state, actions, endIntro, mic, still, muted, quiet, rewinding, arriving, idle, toggleSound } = useDrive(picture);
   const { phase, lang, scene, now, landed, test } = state;
+  const view = shows(state);
 
   useEffect(() => {
     document.title = t(lang, "drive.title");
@@ -43,43 +63,68 @@ export function DriveScreen() {
       if (["Shift", "Control", "Alt", "Meta"].includes(e.key)) return;
       if (e.key === "Escape" && phase === "sheet") actions.closeSheet();
       else if (e.key === "Escape" && phase === "test") actions.skipTest();
-      // Once its ticket is out, keys belong to the buttons on it.
+      // Once its ticket is out, keys belong to the button on it.
       else if (phase === "intro" && (!landed || e.key === "Escape")) endIntro();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [phase, landed, actions, endIntro]);
 
-  const slip = landed && (phase === "intro" || phase === "verdict") && now && now.outcome !== "ask" && now.outcome !== "untaught" ? now : null;
-  const words = wordsOf(state);
+  const listening = mic?.listening ?? false;
+  const held = phase === "ready" || phase === "reading" || (phase === "verdict" && (now?.outcome === "ask" || now?.outcome === "untaught"));
+  const asking = dockOpen(state) && phase !== "intro" && !rewinding && !arriving;
+  const passed = phase === "verdict" && now?.outcome === "pass";
+  const slip = landed && now && (phase === "intro" || (phase === "verdict" && (now.outcome === "fine" || now.outcome === "wrong"))) ? now : null;
+  const examNext = passed && state.queue.length === 0 && allPassed(state);
+
   const headline = phase === "intro" && !now;
-  // The goldfish speaks when it asks or when something went wrong; otherwise its face does.
-  const asking = dockOpen(state) && phase !== "intro";
-  const held = phase === "ready" || phase === "reading" || (phase === "verdict" && !slip);
-  const waited = phase === "reading" && state.line.key === "fish.wait";
-  /** The junction's name is on screen, so the question need not say it again. */
-  const named = asking && state.shown >= SHOWS.places;
-  const line = named && state.line.key === `q.${scene}` ? { ...state.line, key: "q.here" } : state.line;
-  const wentWrong = now?.outcome === "fine" || now?.outcome === "wrong";
-  const toTest = state.queue.length === 0 && allPassed(state);
-  const main =
-    phase === "intro"
-      ? { label: t(lang, "drive.yourTurn"), press: endIntro }
-      : wentWrong && state.queue.length === 0
-        ? { label: t(lang, "drive.again"), press: actions.sayAgain }
-        : { label: t(lang, toTest ? "drive.test.go" : "drive.next"), press: actions.next };
+
+  /* the papers, and the one of them that is written in the sky where there is no car to hold it */
+  const heard = listening && mic ? mic.text : null;
+  const lead = mic?.lead ?? 0;
+  const notes = useMemo(() => notesOf(state, t(state.lang, "drive.introQuote"), heard === null ? null : { text: heard, lead }), [state, heard, lead]);
+  const said =
+    slip || rewinding || headline || !(phase === "intro" || phase === "driving" || phase === "reading" || listening || passed)
+      ? null
+      : listening || phase === "reading"
+        ? notes.findLast((note) => note.state === "wet")
+        : (notes.find((note) => note.sentence === now?.sentence) ?? notes[0]);
+  // One sentence, one place: the first note waits for the headline to go, and a ticket takes its words off the clip.
+  const onTicket = slip ? (phase === "intro" ? -1 : slip.sentence) : null;
+  const papers = useMemo(() => (headline ? [] : notes.filter((note) => note.sentence !== onTicket)), [headline, notes, onTicket]);
+  const examQuote = phase === "test" ? now?.quote : null;
+  /** The car holds the papers; without it (no 3D here, or a still picture) the words stand in the sky. */
+  const inSky = picture !== "seat" || still;
+
+  /* a thumb on the glass, while it asks */
+  const thumb = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lift = () => {
+    if (thumb.current) clearTimeout(thumb.current);
+    thumb.current = null;
+    mic?.up();
+  };
+
+  // With its name on screen the question need not say it again.
+  const line = view.places && state.line.key === `q.${scene}` ? { ...state.line, key: "q.here" } : state.line;
+  const showing = phase === "intro" ? "first" : phase === "sheet" ? "sheet" : phase === "test" ? "exam" : slip ? "ticket" : passed ? "pass" : arriving ? "onward" : phase === "driving" || rewinding ? "ride" : listening || phase === "reading" ? "speaking" : "waiting";
 
   return (
-    <div
-      className="dr"
-      data-phase={phase}
-      data-slip={slip ? "" : undefined}
-      onClick={endIntro}
-    >
-      <div className="dr-scene">
+    <div className="dr" data-phase={phase} data-state={showing} data-slip={slip ? "" : undefined} data-rung={state.rung} onClick={endIntro}>
+      <div
+        className="dr-scene"
+        onPointerDown={(e) => {
+          if (asking && state.hears && mic && !listening && e.button === 0) thumb.current = setTimeout(() => mic.down(true), HOLD_MS);
+        }}
+        onPointerUp={lift}
+        onPointerCancel={lift}
+        onPointerLeave={lift}
+        onContextMenu={(e) => e.preventDefault()}
+      >
         <AskedWorld
           asking={held}
-          there={there}
+          rewinding={rewinding}
+          arriving={arriving}
+          there={picture !== null}
           scene={scene}
           ending={now?.ending ?? null}
           runKey={state.runKey}
@@ -88,7 +133,13 @@ export function DriveScreen() {
           mode={still ? "still" : "play"}
           muted={quiet}
           label={t(lang, "drive.scene.label", { name: t(lang, `drive.name.${scene}`) })}
-          onWorld={() => setThere(true)}
+          notes={papers}
+          listening={listening}
+          idle={idle}
+          rewindKey={state.rewindKey}
+          ticket={slip ? (slip.outcome === "fine" ? "fine" : "fail") : null}
+          onPhoto={(url) => setPhoto({ runKey: state.runKey, url })}
+          onWorld={(world) => setPicture(world ? "seat" : "above")}
           onVerdict={actions.rideVerdict}
           onDone={actions.rideDone}
         />
@@ -97,7 +148,7 @@ export function DriveScreen() {
       {/* The bar does not end the pre-roll: turning the sound off or reading it in English is no answer. */}
       <div className="dr-top" onClick={(e) => e.stopPropagation()}>
         <TopBar short>
-          {state.shown >= SHOWS.school && asking && (
+          {view.school && asking && (
             <Link href={SCHOOL} className="dr-school">
               {t(lang, "drive.school")}
             </Link>
@@ -116,31 +167,39 @@ export function DriveScreen() {
 
       <h1 className={headline ? "dr-h1 cv-hand" : "cv-sr"}>{t(lang, "drive.h1")}</h1>
 
-      {(phase === "test" || named) && (
+      {view.places && (asking || arriving) && !listening && (
         <RouteStrip
           lang={lang}
           current={scene}
           marks={marks(state)}
-          onGo={phase === "test" ? null : actions.goTo}
-          action={
-            phase === "test"
-              ? { label: t(lang, "drive.test.skip"), press: actions.skipTest }
-              : state.shown >= SHOWS.test && taught(state)
-                ? { label: t(lang, "drive.test.go"), press: actions.startTest }
-                : null
-          }
+          onGo={actions.goTo}
+          action={view.exam ? { label: t(lang, "drive.test.go"), press: actions.startTest } : null}
         />
       )}
+      {phase === "test" && (
+        <button type="button" className="cv-btn dr-skip" onClick={actions.skipTest}>
+          {t(lang, "drive.test.skip")}
+        </button>
+      )}
 
-      {words && (
-        <div className="dr-words">
+      {inSky && (said || examQuote) && (
+        <div ref={leaves} className="dr-words" data-note="">
           {phase === "intro" && <p className="dr-who">{t(lang, "drive.someoneSaid")}</p>}
-          <Said key={words.text} lang={lang} {...words} />
+          {said ? (
+            <Said key={said.sentence} lang={lang} text={said.text} lead={said.lead} quote={said.quote && said.text.slice(...said.quote)} live={listening} />
+          ) : (
+            <Said key={examQuote} lang={lang} text={examQuote!} quote={examQuote} />
+          )}
+        </div>
+      )}
+      {passed && (
+        <div ref={leaves} className="dr-passed" aria-live="polite">
+          <Stamp kind="pass" lang={lang} />
         </div>
       )}
 
-      {(asking || waited) && (
-        <div className="dr-say">
+      {(asking || (phase === "reading" && state.line.key === "fish.wait")) && (
+        <div ref={leaves} className="dr-say" data-listening={listening || undefined}>
           <FishSays line={line} lang={lang} />
           {asking && (
             <SayDock
@@ -149,8 +208,11 @@ export function DriveScreen() {
               hears={state.hears}
               hint={`${state.opener.replace(/[\s,]+$/, "")}…`}
               draft={state.draft}
-              chips={offered(state)}
+              chips={state.chips}
+              folded={state.said.some((x) => x.via !== "chip")}
               mic={mic}
+              typing={state.typing}
+              keyboard={view.keyboard}
               onSay={(text) => actions.say(text, "typed")}
               onTap={actions.tap}
             />
@@ -159,37 +221,34 @@ export function DriveScreen() {
       )}
 
       {phase === "intro" && !slip && (
-        <button type="button" className="cv-btn cv-btn--go dr-takeover" onClick={endIntro}>
+        <button ref={leaves} type="button" className="cv-btn cv-btn--go dr-takeover" onClick={endIntro}>
           {t(lang, "drive.yourTurn")}
         </button>
       )}
+      {examNext && (
+        <button ref={leaves} type="button" className="cv-btn cv-btn--go dr-takeover" onClick={actions.next}>
+          {t(lang, "drive.test.go")}
+        </button>
+      )}
 
-        {slip && (
-          <div className="dr-slipbox" onClick={(e) => e.stopPropagation()}>
-            <Slip
-              key={state.runKey}
-              lang={lang}
-              ride={slip}
-              someone={phase === "intro"}
-              label={main.label}
-              onPress={main.press}
-              onReplay={actions.replay}
-              focus={phase === "verdict"}
-            />
-          </div>
-        )}
+      {slip && (
+        <div ref={leaves} className="dr-slipbox" onClick={(e) => e.stopPropagation()}>
+          <Slip
+            key={state.runKey}
+            lang={lang}
+            ride={slip}
+            example={phase === "intro"}
+            label={t(lang, phase === "intro" ? "drive.yourTurn" : state.queue.length > 0 ? "drive.next" : "drive.again")}
+            onPress={phase === "intro" ? endIntro : state.queue.length > 0 ? actions.next : actions.sayAgain}
+            onReplay={actions.replay}
+            photo={photo?.runKey === state.runKey ? photo.url : null}
+          />
+        </div>
+      )}
 
       {phase === "sheet" && test && (
         <div className="dr-over">
-          <TestSheet
-            lang={lang}
-            rides={test.rides}
-            school={SCHOOL}
-            onRow={actions.goTo}
-            onTeach={actions.closeSheet}
-            onAgain={actions.startTest}
-            onClose={actions.closeSheet}
-          />
+          <TestSheet lang={lang} rides={test.rides} school={SCHOOL} onRow={actions.goTo} onTeach={actions.closeSheet} onAgain={actions.startTest} onClose={actions.closeSheet} />
         </div>
       )}
     </div>

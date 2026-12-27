@@ -1,7 +1,8 @@
 // Turns a timeline into pictures: given a script and a time, where everything is and what it is doing.
 // Pure. It never touches the page, so the same code draws a frame, plays a ride and is tested in Node.
+import { SCRIPTS } from "./scenes";
 import { ENDINGS } from "./types";
-import type { ActorKind, Cue, CueName, EndingId, Lamp, Script, Stop } from "./types";
+import type { ActorKind, Cue, CueName, EndingId, Lamp, SceneId, Script, Stop } from "./types";
 
 /* ------------------------------------------------------------------ along a path */
 
@@ -372,3 +373,135 @@ export const LASTS: Partial<Record<CueName, number>> = { flash: 0.3, horn: 0.5, 
 
 /** The ending whose first frame is the junction's waiting picture. */
 export const waitingId = (scene: string) => `${scene}.stall` as EndingId;
+
+/* ------------------------------------------------------------------ from the question into the ride */
+
+/** The second of each junction's stall at which the road is held while the goldfish asks. */
+export const HELD: Record<SceneId, number> = { amber: 1.68, red_right: 1.72, crossroads: 1.72, roundabout: 1.72, crossing: 2.3, ambulance: 3.1 };
+
+export interface Carried extends Staged {
+  /** The second of the ride at which its goldfish is where the question held it. */
+  from: number;
+}
+
+const STEP = 0.02;
+const carried = new Map<Script, Carried>();
+/** How long the goldfish's car takes to slide over to its own line, in seconds. */
+const EASES = 0.7;
+
+/**
+ * A ride that goes on from the held question instead of starting again up the street. It begins at the
+ * second its goldfish passes the place where it now stands; everybody else waits where they were held
+ * until their own timeline comes by there. Runs backwards just as well, down to `from`. null: this one has to start from its first second.
+ */
+export function carryOn(script: Script): Carried | null {
+  // The people are half across at the question, and this ride needs them still at the kerb.
+  if (script.ending === "crossing.honk_and_go") return null;
+  const known = carried.get(script);
+  if (known) return known;
+  const { scene } = ENDINGS[script.ending];
+  const ride = stage(script);
+  const stall = stage(SCRIPTS[waitingId(scene)]);
+  const held = stall.frame(HELD[scene]);
+  const car = held.actors.find((actor) => actor.kind === "fish")!;
+  const first = script.cues.find((cue) => cue.name !== "siren" && cue.name !== "question")?.t ?? Infinity;
+
+  let from = 0;
+  let least = Infinity;
+  for (let t = 0; t < Math.min(script.verdictAt, first - 0.04, 4); t += STEP) {
+    const now = ride.frame(t);
+    const fish = now.actors.find((actor) => actor.kind === "fish")!;
+    const far = Math.hypot(fish.x - car.x, fish.y - car.y) + (now.lights?.ns === held.lights?.ns ? 0 : 12);
+    if (far < least - 0.5) [least, from] = [far, t];
+  }
+
+  /** When each of the others goes on with its own timeline: the moment that comes nearest to where it stands. */
+  const joins = new Map<string, number>();
+  for (const actor of held.actors) {
+    if (!actor.shown || actor.kind === "fish" || !script.tracks.some((track) => track.id === actor.id)) continue;
+    let [best, when] = [Infinity, from];
+    for (let t = from; t <= ride.settled; t += STEP) {
+      const spot = ride.spot(actor.id, t);
+      const far = spot ? Math.hypot(spot.x - actor.x, spot.y - actor.y) : Infinity;
+      if (far < best - 0.5) [best, when] = [far, t];
+    }
+    joins.set(actor.id, best < 14 ? when : Infinity);
+  }
+  // Someone whose timeline never comes by slides over to it instead.
+  const slides = (id: string) => joins.get(id) === Infinity;
+  const lit = held.lights;
+  const own = lit ? (script.lights ?? []).find(([at, ns]) => at >= from - STEP && ns === lit.ns)?.[0] : undefined;
+  const lightsFrom = lit && ride.frame(from).lights?.ns !== lit.ns ? (own ?? from) : from;
+
+  const between = (a: { x: number; y: number; heading: number }, b: { x: number; y: number; heading: number }, u: number) => ({
+    x: a.x + (b.x - a.x) * u,
+    y: a.y + (b.y - a.y) * u,
+    heading: a.heading + ((((b.heading - a.heading) % 360) + 540) % 360 - 180) * u,
+  });
+  const waits = (id: string, t: number) => !slides(id) && t < (joins.get(id) ?? -1);
+  const standing = new Map(held.actors.map((actor) => [actor.id, actor]));
+  /** Those who are held but have no part in this ride stay where they are. */
+  const extras = stall.script.tracks.filter((track) => standing.get(track.id)?.shown && !script.tracks.some((other) => other.id === track.id));
+  const place = (id: string, t: number, own: Spot): Spot => {
+    const stood = standing.get(id);
+    if (!stood?.shown) return own;
+    if (waits(id, t)) return stood;
+    const since = t - (joins.has(id) && !slides(id) ? joins.get(id)! : from);
+    const over = id === car.id ? EASES : 0.8;
+    return since >= over ? own : between(stood, own, ease(clamp(since / over, 0, 1)));
+  };
+
+  const made: Carried = {
+    ...ride,
+    from,
+    script: extras.length ? { ...script, tracks: [...script.tracks, ...extras] } : script,
+    spot(id, t) {
+      if (extras.some((track) => track.id === id)) return standing.get(id)!;
+      const own = ride.spot(id, t);
+      if (waits(id, t)) return standing.get(id)!;
+      return own && place(id, t, own);
+    },
+    spotAt: (id, s) => ride.spotAt(id, s) ?? stall.spotAt(id, s),
+    travelled(id, t) {
+      const stood = standing.get(id);
+      if (stood && (waits(id, t) || extras.some((track) => track.id === id))) return stood.s;
+      return ride.travelled(id, t);
+    },
+    frame(t) {
+      const now = ride.frame(t);
+      const still = (actor: ActorFrame): ActorFrame => ({ ...actor, speed: 0, braking: true, lit: now.actors.find((other) => other.id === actor.id)?.lit ?? null });
+      return {
+        ...now,
+        lights: lit && t < lightsFrom ? { ...now.lights!, ns: lit.ns, ew: lit.ew } : now.lights,
+        actors: [
+          ...now.actors.map((actor) => (waits(actor.id, t) ? still(standing.get(actor.id)!) : actor.shown ? { ...actor, ...place(actor.id, t, actor) } : actor)),
+          ...extras.map((track) => still(standing.get(track.id)!)),
+        ],
+      };
+    },
+  };
+  carried.set(script, made);
+  return made;
+}
+
+/* ------------------------------------------------------------------ how fast the clock of a ride runs */
+
+/** How slowly the moment of the mistake goes by, and how slowly the beat before the verdict. */
+const SLOW = 0.36;
+const BEAT = 0.12;
+
+/**
+ * The ride keeps its speed, but the moment that decides it gets time: about a second of slow motion
+ * round the flash or the skid, and then a breath before the paper or the stamp. 1 is full speed.
+ */
+export function pace(script: Script, t: number): number {
+  const { kind } = ENDINGS[script.ending];
+  if (kind === "stall") return 1;
+  const dip = (at: number, before: number, after: number, low: number) => {
+    const u = t < at ? (at - t) / before : (t - at) / after;
+    return u >= 1 ? 1 : low + (1 - low) * ease(clamp(u * 1.6 - 0.6, 0, 1));
+  };
+  const skid = script.cues.find((cue) => cue.name === "screech") ?? script.cues.find((cue) => cue.name === "flash");
+  const mistake = kind === "unlawful" && skid ? dip(skid.t + 0.12, 0.2, 0.42, SLOW) : 1;
+  return Math.min(mistake, dip(script.verdictAt, 0.09, 0.09, BEAT));
+}
