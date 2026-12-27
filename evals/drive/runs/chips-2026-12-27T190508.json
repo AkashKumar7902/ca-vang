@@ -1,0 +1,23 @@
+{
+ "flags": [],
+ "visits": [
+  [
+   "crossing.vi.2"
+  ]
+ ],
+ "done": [
+  {
+   "chip": "crossing.vi.2",
+   "recordedAt": "2026-12-27T19:05:08.479Z",
+   "ride": {
+    "scene": "crossing",
+    "ending": "crossing.honk_and_go",
+    "outcome": "fine",
+    "quote": "chạy luôn",
+    "sentence": 0,
+    "ask": null
+   }
+  }
+ ],
+ "wrong": []
+}

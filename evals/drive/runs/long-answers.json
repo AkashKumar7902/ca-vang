@@ -1,0 +1,626 @@
+[
+ {
+  "chip": "amber.vi.1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.go_through",
+   "outcome": "fine",
+   "quote": "chạy lẹ qua cho kịp",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "amber.vi.2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.stall",
+   "outcome": "ask",
+   "quote": "phải dừng lại",
+   "sentence": 0,
+   "ask": "amber_where"
+  }
+ },
+ {
+  "chip": "amber.vi.3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.stop_before_line",
+   "outcome": "pass",
+   "quote": "dừng trước vạch, lỡ qua vạch rồi thì đi tiếp",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "amber.vi.a1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.stop_before_line",
+   "outcome": "pass",
+   "quote": "dừng trước vạch, lỡ qua vạch rồi thì đi tiếp",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "amber.vi.a2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.stop_anywhere",
+   "outcome": "wrong",
+   "quote": "dừng ngay tại chỗ, đang ở đâu cũng dừng",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "amber.vi.a3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.stop_before_line",
+   "outcome": "pass",
+   "quote": "dừng lại trước vạch",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "amber.vi.a4",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.go_through",
+   "outcome": "fine",
+   "quote": "ráng chạy qua luôn",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "red_right.vi.1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "red_right",
+   "ending": "red_right.turn_right_on_red",
+   "outcome": "fine",
+   "quote": "cứ rẽ phải, miễn đi chậm",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "red_right.vi.2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "red_right",
+   "ending": "red_right.stall",
+   "outcome": "ask",
+   "quote": "phải dừng lại",
+   "sentence": 0,
+   "ask": "red_turn"
+  }
+ },
+ {
+  "chip": "red_right.vi.3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "red_right",
+   "ending": "red_right.wait",
+   "outcome": "pass",
+   "quote": "rẽ phải cũng phải dừng chờ đèn xanh",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "red_right.vi.a1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "red_right",
+   "ending": "red_right.wait",
+   "outcome": "pass",
+   "quote": "cũng phải dừng chờ đèn xanh",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "red_right.vi.a2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "red_right",
+   "ending": "red_right.turn_right_on_red",
+   "outcome": "fine",
+   "quote": "được rẽ, nhường người ta là được",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "crossroads.vi.1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "crossroads",
+   "ending": "crossroads.go_first",
+   "outcome": "fine",
+   "quote": "xe nào tới trước đi trước",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "crossroads.vi.2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "crossroads",
+   "ending": "crossroads.yield_left",
+   "outcome": "fine",
+   "quote": "nhường xe bên trái",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "crossroads.vi.3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "crossroads",
+   "ending": "crossroads.yield_right",
+   "outcome": "pass",
+   "quote": "nhường xe đến từ bên phải",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "roundabout.vi.1",
+  "recordedAt": "2026-12-27T17:27:21.868Z",
+  "ride": {
+   "scene": "roundabout",
+   "ending": "roundabout.yield_right",
+   "outcome": "fine",
+   "quote": "nhường xe bên phải như bình thường",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "roundabout.vi.2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "roundabout",
+   "ending": "roundabout.go_in",
+   "outcome": "fine",
+   "quote": "tới trước thì vào trước",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "roundabout.vi.3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "roundabout",
+   "ending": "roundabout.yield_left",
+   "outcome": "pass",
+   "quote": "nhường xe đến từ bên trái",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "crossing.vi.1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "crossing",
+   "ending": "crossing.honk_and_go",
+   "outcome": "fine",
+   "quote": "bóp còi cho họ né rồi đi",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "crossing.vi.2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "crossing",
+   "ending": "crossing.honk_and_go",
+   "outcome": "fine",
+   "quote": "đèn xanh là mình đi trước",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "crossing.vi.3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "crossing",
+   "ending": "crossing.wait_for_people",
+   "outcome": "pass",
+   "quote": "dừng lại chờ họ qua hết",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "ambulance.vi.1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "ambulance",
+   "ending": "ambulance.keep_going",
+   "outcome": "fine",
+   "quote": "tăng ga chạy cho khỏi cản nó",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "ambulance.vi.2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "ambulance",
+   "ending": "ambulance.stall",
+   "outcome": "ask",
+   "quote": "nhường đường",
+   "sentence": 0,
+   "ask": "ambulance_how"
+  }
+ },
+ {
+  "chip": "ambulance.vi.3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "ambulance",
+   "ending": "ambulance.give_way",
+   "outcome": "pass",
+   "quote": "giảm ga, tấp sát lề phải",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "ambulance.vi.a1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "ambulance",
+   "ending": "ambulance.give_way",
+   "outcome": "pass",
+   "quote": "giảm ga, tấp sát lề phải",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "ambulance.vi.a2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "ambulance",
+   "ending": "ambulance.move_left",
+   "outcome": "fine",
+   "quote": "nép qua bên trái cho nó vượt",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "amber.en.1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.go_through",
+   "outcome": "fine",
+   "quote": "speed up and get through",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "amber.en.2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.stall",
+   "outcome": "ask",
+   "quote": "you have to stop",
+   "sentence": 0,
+   "ask": "amber_where"
+  }
+ },
+ {
+  "chip": "amber.en.3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.stop_before_line",
+   "outcome": "pass",
+   "quote": "stop before the line; if you're already over it, keep going",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "amber.en.a1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.stop_before_line",
+   "outcome": "pass",
+   "quote": "stop before the line; if you're already over it, keep going",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "amber.en.a2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.stop_anywhere",
+   "outcome": "wrong",
+   "quote": "stop right where you are, wherever that is",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "amber.en.a3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.stop_before_line",
+   "outcome": "pass",
+   "quote": "before the line, you stop and wait there",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "amber.en.a4",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "amber",
+   "ending": "amber.go_through",
+   "outcome": "fine",
+   "quote": "before the line, you speed up and get through",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "red_right.en.1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "red_right",
+   "ending": "red_right.turn_right_on_red",
+   "outcome": "fine",
+   "quote": "you can still turn right, slowly",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "red_right.en.2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "red_right",
+   "ending": "red_right.stall",
+   "outcome": "ask",
+   "quote": "you have to stop",
+   "sentence": 0,
+   "ask": "red_turn"
+  }
+ },
+ {
+  "chip": "red_right.en.3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "red_right",
+   "ending": "red_right.wait",
+   "outcome": "pass",
+   "quote": "even turning right, you wait for green",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "red_right.en.a1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "red_right",
+   "ending": "red_right.wait",
+   "outcome": "pass",
+   "quote": "turning right, you still wait for green",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "red_right.en.a2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "red_right",
+   "ending": "red_right.turn_right_on_red",
+   "outcome": "fine",
+   "quote": "turning right, you may go, as long as you give way",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "crossroads.en.1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "crossroads",
+   "ending": "crossroads.go_first",
+   "outcome": "fine",
+   "quote": "whoever gets there first goes first",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "crossroads.en.2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "crossroads",
+   "ending": "crossroads.yield_left",
+   "outcome": "fine",
+   "quote": "give way to the car on your left",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "crossroads.en.3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "crossroads",
+   "ending": "crossroads.yield_right",
+   "outcome": "pass",
+   "quote": "give way to the car coming from your right",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "roundabout.en.1",
+  "recordedAt": "2026-12-27T17:27:21.835Z",
+  "ride": {
+   "scene": "roundabout",
+   "ending": "roundabout.yield_right",
+   "outcome": "fine",
+   "quote": "give way to the right",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "roundabout.en.2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "roundabout",
+   "ending": "roundabout.go_in",
+   "outcome": "fine",
+   "quote": "whoever gets there first goes in",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "roundabout.en.3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "roundabout",
+   "ending": "roundabout.yield_left",
+   "outcome": "pass",
+   "quote": "give way to traffic coming from your left",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "crossing.en.1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "crossing",
+   "ending": "crossing.honk_and_go",
+   "outcome": "fine",
+   "quote": "honk so they move, then go",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "crossing.en.2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "crossing",
+   "ending": "crossing.honk_and_go",
+   "outcome": "fine",
+   "quote": "green means I go first",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "crossing.en.3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "crossing",
+   "ending": "crossing.wait_for_people",
+   "outcome": "pass",
+   "quote": "stop and wait until they are all across",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "ambulance.en.1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "ambulance",
+   "ending": "ambulance.keep_going",
+   "outcome": "fine",
+   "quote": "speed up so I'm not in its way",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "ambulance.en.2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "ambulance",
+   "ending": "ambulance.stall",
+   "outcome": "ask",
+   "quote": "give way",
+   "sentence": 0,
+   "ask": "ambulance_how"
+  }
+ },
+ {
+  "chip": "ambulance.en.3",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "ambulance",
+   "ending": "ambulance.give_way",
+   "outcome": "pass",
+   "quote": "slow down and pull over to the right kerb",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "ambulance.en.a1",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "ambulance",
+   "ending": "ambulance.give_way",
+   "outcome": "pass",
+   "quote": "slow down and pull over to the right",
+   "sentence": 0,
+   "ask": null
+  }
+ },
+ {
+  "chip": "ambulance.en.a2",
+  "recordedAt": "2026-12-27T17:26:44.540Z",
+  "ride": {
+   "scene": "ambulance",
+   "ending": "ambulance.move_left",
+   "outcome": "fine",
+   "quote": "move over to the left so it can pass",
+   "sentence": 0,
+   "ask": null
+  }
+ }
+]

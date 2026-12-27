@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { DRIVE_LESSON_ID, ENDINGS, ROUTE, type AskId } from "./types";
+import { DRIVE_LESSON_ID, ENDINGS, ROUTE, type AskId, type RecordedRide } from "./types";
 import { DRIVE } from "../samples/drive";
 import { CHIPS, chipsFor, INTRO_RIDE, introRide, OPENERS, recorded, SAMPLE_TEST, sampleTest, withoutOpener } from "./chips";
 import { slipFor, totals } from "./law";
@@ -49,7 +51,7 @@ it("the first ride is the recorded one, and the sample test adds up as designed"
     expect(sampleTest(lang).map((r) => r.outcome)).toEqual(["fine", "ask", "pass", "fine", "pass", "pass"]);
     expect(totals(sampleTest(lang))).toEqual({ passed: 3, fineMinVnd: 22_000_000, fineMaxVnd: 26_000_000, pointsLost: 4, pointsLeft: 8 });
   }
-  expect(INTRO_RIDE.quote).toBe("chạy lẹ qua cho kịp");
+  expect(INTRO_RIDE.quote).toBe("chạy luôn");
   expect(SAMPLE_TEST).toHaveLength(6);
 });
 
@@ -57,4 +59,30 @@ it("a quote loses the opener and nothing else", () => {
   expect(withoutOpener("Đèn vàng thì chạy lẹ", "amber")).toBe("chạy lẹ");
   expect(withoutOpener("Đèn vàng thì chạy", "amber")).toBe("Đèn vàng thì chạy"); // one word says too little alone
   expect(withoutOpener("Gặp đèn vàng thì chạy lẹ", "amber")).toBe("Gặp đèn vàng thì chạy lẹ");
+});
+
+describe("short answers", () => {
+  it("each reads to the same ending as the long one it replaced", () => {
+    const file = path.join(import.meta.dirname, "../../../evals/drive/runs/long-answers.json");
+    const long: RecordedRide[] = JSON.parse(readFileSync(file, "utf8"));
+    expect(long).toHaveLength(52);
+    for (const { chip, ride } of long) {
+      const { scene, ending, outcome, ask } = ride;
+      expect([chip, recorded(chip)]).toMatchObject([chip, { scene, ending, outcome, ask }]);
+    }
+  });
+  it("three words at most, four for one of them, and eight or nine for the three of a junction", () => {
+    const count = (s: string) => s.split(" ").length;
+    expect(CHIPS.filter((c) => count(c.label) > 3).map((c) => c.id)).toEqual(["amber.en.3"]);
+    for (const scene of ROUTE)
+      for (const lang of ["vi", "en"] as const) expect(chipsFor(scene, lang, null).reduce((n, c) => n + count(c.label), 0)).toBeLessThanOrEqual(9);
+  });
+  it("no two offered together begin with the same word, unless the side is the whole question", () => {
+    for (const scene of ROUTE)
+      for (const lang of ["vi", "en"] as const)
+        for (const open of [null, "amber_where", "amber_before_line", "red_turn", "ambulance_how"] as (AskId | null)[]) {
+          const first = chipsFor(scene, lang, open).map((c) => c.label).filter((l) => !/^(?:nhường|nép) bên |^nép lề /.test(l)).map((l) => l.split(" ")[0]);
+          expect(new Set(first).size, `${scene} ${lang} ${open}`).toBe(first.length);
+        }
+  });
 });

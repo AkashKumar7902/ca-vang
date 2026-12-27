@@ -22,7 +22,7 @@ In `new-exceptions.json` the first reading caught all nine wrong exceptions by i
 
 **Waiting time**, both readings together, the 155 sentences that needed both (`runs/` has every one): half took under 2.9 s, one in ten over 4.8 s, the slowest 8.4 s.
 
-The ready sentences: all 52 give what `chips.ts` says they must.
+The ready sentences were shortened on 28 Dec 2026 to three words at most ("stop before the line" has four). All 52 are recorded, and each gives the same ending as the long one before it (`runs/long-answers.json`; a test compares them). 40 were read in visits that say one thing at each of several junctions (nine of those again on their own, with the same result) and 10 on their own; the ambulance's "nhường đường" / "give way" did not change. "Dừng ngay tại chỗ" was asked about instead of driven, and became "dừng đâu cũng được".
 
     scripts/with-key.sh npx tsx scripts/eval-drive.mts                      paid, about 1.6 US cents a sentence
     npx tsx scripts/eval-drive.mts --replay evals/drive/runs/<time>.json    free: today's code on saved readings

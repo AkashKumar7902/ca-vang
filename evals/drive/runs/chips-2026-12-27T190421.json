@@ -1,0 +1,145 @@
+{
+ "flags": [
+  "--check"
+ ],
+ "visits": [
+  [
+   "amber.vi.a2"
+  ],
+  [
+   "red_right.vi.2"
+  ],
+  [
+   "red_right.vi.3"
+  ],
+  [
+   "roundabout.vi.1"
+  ],
+  [
+   "roundabout.vi.2"
+  ],
+  [
+   "roundabout.vi.3"
+  ],
+  [
+   "red_right.en.2"
+  ],
+  [
+   "red_right.en.3"
+  ],
+  [
+   "roundabout.en.3"
+  ]
+ ],
+ "done": [
+  {
+   "chip": "roundabout.vi.1",
+   "recordedAt": "2026-12-27T19:04:18.226Z",
+   "ride": {
+    "scene": "roundabout",
+    "ending": "roundabout.yield_right",
+    "outcome": "fine",
+    "quote": "nhường bên phải",
+    "sentence": 0,
+    "ask": null
+   }
+  },
+  {
+   "chip": "roundabout.vi.2",
+   "recordedAt": "2026-12-27T19:04:18.235Z",
+   "ride": {
+    "scene": "roundabout",
+    "ending": "roundabout.go_in",
+    "outcome": "fine",
+    "quote": "không nhường ai",
+    "sentence": 0,
+    "ask": null
+   }
+  },
+  {
+   "chip": "red_right.vi.3",
+   "recordedAt": "2026-12-27T19:04:18.323Z",
+   "ride": {
+    "scene": "red_right",
+    "ending": "red_right.wait",
+    "outcome": "pass",
+    "quote": "không được rẽ",
+    "sentence": 0,
+    "ask": null
+   }
+  },
+  {
+   "chip": "amber.vi.a2",
+   "recordedAt": "2026-12-27T19:04:19.294Z",
+   "ride": {
+    "scene": "amber",
+    "ending": "amber.stop_anywhere",
+    "outcome": "wrong",
+    "quote": "dừng đâu cũng được",
+    "sentence": 0,
+    "ask": null
+   }
+  },
+  {
+   "chip": "red_right.vi.2",
+   "recordedAt": "2026-12-27T19:04:19.901Z",
+   "ride": {
+    "scene": "red_right",
+    "ending": "red_right.stall",
+    "outcome": "ask",
+    "quote": "đứng chờ",
+    "sentence": 0,
+    "ask": "red_turn"
+   }
+  },
+  {
+   "chip": "roundabout.vi.3",
+   "recordedAt": "2026-12-27T19:04:20.703Z",
+   "ride": {
+    "scene": "roundabout",
+    "ending": "roundabout.yield_left",
+    "outcome": "pass",
+    "quote": "nhường bên trái",
+    "sentence": 0,
+    "ask": null
+   }
+  },
+  {
+   "chip": "red_right.en.3",
+   "recordedAt": "2026-12-27T19:04:20.723Z",
+   "ride": {
+    "scene": "red_right",
+    "ending": "red_right.wait",
+    "outcome": "pass",
+    "quote": "no right turn",
+    "sentence": 0,
+    "ask": null
+   }
+  },
+  {
+   "chip": "roundabout.en.3",
+   "recordedAt": "2026-12-27T19:04:21.632Z",
+   "ride": {
+    "scene": "roundabout",
+    "ending": "roundabout.yield_left",
+    "outcome": "pass",
+    "quote": "left goes first",
+    "sentence": 0,
+    "ask": null
+   }
+  },
+  {
+   "chip": "red_right.en.2",
+   "recordedAt": "2026-12-27T19:04:21.666Z",
+   "ride": {
+    "scene": "red_right",
+    "ending": "red_right.stall",
+    "outcome": "ask",
+    "quote": "just wait",
+    "sentence": 0,
+    "ask": "red_turn"
+   }
+  }
+ ],
+ "wrong": []
+}

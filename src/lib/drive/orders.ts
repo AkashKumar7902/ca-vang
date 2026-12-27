@@ -8,7 +8,7 @@ import { ENDINGS, type EndingId, type OrderId, type Ride, type SceneId } from ".
 const SAY: Record<Lang, Record<OrderId, string[]>> = {
   vi: {
     stop: ["dừng", "dừng lại", "dừng ngay", "dừng lại ngay", "dừng xe", "dừng xe lại", "ngừng", "ngừng lại", "đứng lại", "thắng", "thắng lại", "phanh", "phanh lại", "stop"],
-    go: ["đi", "đi tiếp", "đi luôn", "chạy", "chạy tiếp", "chạy luôn", "chạy lẹ", "chạy lẹ lên", "chạy nhanh lên", "lẹ lên", "nhanh lên", "qua luôn"],
+    go: ["đi", "đi tiếp", "đi luôn", "chạy", "chạy tiếp", "chạy lẹ", "chạy lẹ lên", "chạy nhanh lên", "lẹ lên", "nhanh lên", "qua luôn"],
     slow: ["chậm", "chậm lại", "chậm thôi", "đi chậm", "đi chậm lại", "đi chậm thôi", "chạy chậm", "chạy chậm lại", "chạy chậm thôi", "từ từ", "từ từ thôi", "giảm ga", "giảm tốc", "giảm tốc độ"],
     horn: ["bóp còi", "bấm còi", "nhấn còi", "còi"],
     pull_over: ["tấp vô", "tấp vào", "tấp lề", "tấp vô lề", "tấp vào lề", "tấp vô lề phải", "tấp vào lề phải", "tấp lề phải", "ghé vô", "ghé vào", "ghé vô lề", "ghé vào lề"],

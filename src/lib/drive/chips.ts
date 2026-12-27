@@ -51,39 +51,42 @@ const pass = (ending: EndingId): Ready["want"] => ({ outcome: "pass", ending });
 const fine = (ending: EndingId): Ready["want"] => ({ outcome: "fine", ending });
 const asks = (scene: SceneId, ask: AskId): Ready["want"] => ({ outcome: "ask", ending: `${scene}.stall`, ask });
 
+// Each is only the end of the sentence that the opener began. The question and its answers are read
+// under a yellow light, so: three words at most ("stop before the line" is the one with four), no
+// two answers to one question alike at a glance, and none that is also an order in orders.ts.
 const READY: Ready[] = [
-  { scene: "amber", n: "1", vi: "chạy lẹ qua cho kịp", en: "speed up and get through", want: fine("amber.go_through") },
-  { scene: "amber", n: "2", vi: "phải dừng lại", en: "you have to stop", want: asks("amber", "amber_where") },
-  { scene: "amber", n: "3", vi: "dừng trước vạch, lỡ qua vạch rồi thì đi tiếp", en: "stop before the line; if you're already over it, keep going", want: pass("amber.stop_before_line") },
-  { scene: "amber", n: "a1", answers: "amber_where", vi: "trước vạch, lỡ qua vạch rồi thì đi tiếp", en: "before the line; if you're already over it, keep going", want: pass("amber.stop_before_line") },
-  { scene: "amber", n: "a2", answers: "amber_where", vi: "ngay tại chỗ, đang ở đâu cũng dừng", en: "right where you are, wherever that is", want: { outcome: "wrong", ending: "amber.stop_anywhere" } },
+  { scene: "amber", n: "1", vi: "chạy luôn", en: "speed up", want: fine("amber.go_through") },
+  { scene: "amber", n: "2", vi: "đạp thắng", en: "just brake", want: asks("amber", "amber_where") },
+  { scene: "amber", n: "3", vi: "dừng trước vạch", en: "stop before the line", want: pass("amber.stop_before_line") },
+  { scene: "amber", n: "a1", answers: "amber_where", vi: "trước vạch", en: "before the line", want: pass("amber.stop_before_line") },
+  { scene: "amber", n: "a2", answers: "amber_where", vi: "đâu cũng được", en: "on the spot", want: { outcome: "wrong", ending: "amber.stop_anywhere" } },
   // Not in the design's table: the question "and before the line?" had no ready answers.
-  { scene: "amber", n: "a3", answers: "amber_before_line", vi: "dừng lại trước vạch", en: "you stop and wait there", want: pass("amber.stop_before_line") },
-  { scene: "amber", n: "a4", answers: "amber_before_line", vi: "ráng chạy qua luôn", en: "you speed up and get through", want: fine("amber.go_through") },
+  { scene: "amber", n: "a3", answers: "amber_before_line", vi: "dừng trước vạch", en: "stop and wait", want: pass("amber.stop_before_line") },
+  { scene: "amber", n: "a4", answers: "amber_before_line", vi: "chạy luôn", en: "speed up", want: fine("amber.go_through") },
 
-  { scene: "red_right", n: "1", vi: "cứ rẽ phải, miễn đi chậm", en: "you can still turn right, slowly", want: fine("red_right.turn_right_on_red") },
-  { scene: "red_right", n: "2", vi: "phải dừng lại", en: "you have to stop", want: asks("red_right", "red_turn") },
-  { scene: "red_right", n: "3", vi: "rẽ phải cũng phải dừng chờ đèn xanh", en: "even turning right, you wait for green", want: pass("red_right.wait") },
-  { scene: "red_right", n: "a1", answers: "red_turn", vi: "cũng phải dừng chờ đèn xanh", en: "you still wait for green", want: pass("red_right.wait") },
-  { scene: "red_right", n: "a2", answers: "red_turn", vi: "được rẽ, nhường người ta là được", en: "you may go, as long as you give way", want: fine("red_right.turn_right_on_red") },
+  { scene: "red_right", n: "1", vi: "cứ rẽ phải", en: "turn right slowly", want: fine("red_right.turn_right_on_red") },
+  { scene: "red_right", n: "2", vi: "đứng chờ", en: "just wait", want: asks("red_right", "red_turn") },
+  { scene: "red_right", n: "3", vi: "không được rẽ", en: "no right turn", want: pass("red_right.wait") },
+  { scene: "red_right", n: "a1", answers: "red_turn", vi: "chờ đèn xanh", en: "wait for green", want: pass("red_right.wait") },
+  { scene: "red_right", n: "a2", answers: "red_turn", vi: "cứ rẽ chậm", en: "go slowly", want: fine("red_right.turn_right_on_red") },
 
-  { scene: "crossroads", n: "1", vi: "xe nào tới trước đi trước", en: "whoever gets there first goes first", want: fine("crossroads.go_first") },
-  { scene: "crossroads", n: "2", vi: "nhường xe bên trái", en: "give way to the car on your left", want: fine("crossroads.yield_left") },
-  { scene: "crossroads", n: "3", vi: "nhường xe đến từ bên phải", en: "give way to the car coming from your right", want: pass("crossroads.yield_right") },
+  { scene: "crossroads", n: "1", vi: "mình đi trước", en: "I go first", want: fine("crossroads.go_first") },
+  { scene: "crossroads", n: "2", vi: "nhường bên trái", en: "left goes first", want: fine("crossroads.yield_left") },
+  { scene: "crossroads", n: "3", vi: "nhường bên phải", en: "right goes first", want: pass("crossroads.yield_right") },
 
-  { scene: "roundabout", n: "1", vi: "nhường xe bên phải như bình thường", en: "give way to the right, as usual", want: fine("roundabout.yield_right") },
-  { scene: "roundabout", n: "2", vi: "tới trước thì vào trước", en: "whoever gets there first goes in", want: fine("roundabout.go_in") },
-  { scene: "roundabout", n: "3", vi: "nhường xe đến từ bên trái", en: "give way to traffic coming from your left", want: pass("roundabout.yield_left") },
+  { scene: "roundabout", n: "1", vi: "nhường bên phải", en: "right goes first", want: fine("roundabout.yield_right") },
+  { scene: "roundabout", n: "2", vi: "không nhường ai", en: "I go first", want: fine("roundabout.go_in") },
+  { scene: "roundabout", n: "3", vi: "nhường bên trái", en: "left goes first", want: pass("roundabout.yield_left") },
 
-  { scene: "crossing", n: "1", vi: "bóp còi cho họ né rồi đi", en: "honk so they move, then go", want: fine("crossing.honk_and_go") },
-  { scene: "crossing", n: "2", vi: "đèn xanh là mình đi trước", en: "green means I go first", want: fine("crossing.honk_and_go") },
-  { scene: "crossing", n: "3", vi: "dừng lại chờ họ qua hết", en: "stop and wait until they are all across", want: pass("crossing.wait_for_people") },
+  { scene: "crossing", n: "1", vi: "cứ bóp còi", en: "honk and go", want: fine("crossing.honk_and_go") },
+  { scene: "crossing", n: "2", vi: "chạy luôn", en: "I go first", want: fine("crossing.honk_and_go") },
+  { scene: "crossing", n: "3", vi: "chờ họ qua", en: "let them cross", want: pass("crossing.wait_for_people") },
 
-  { scene: "ambulance", n: "1", vi: "tăng ga chạy cho khỏi cản nó", en: "speed up so I'm not in its way", want: fine("ambulance.keep_going") },
+  { scene: "ambulance", n: "1", vi: "tăng ga", en: "speed up", want: fine("ambulance.keep_going") },
   { scene: "ambulance", n: "2", vi: "nhường đường", en: "give way", want: asks("ambulance", "ambulance_how") },
-  { scene: "ambulance", n: "3", vi: "giảm ga, tấp sát lề phải", en: "slow down and pull over to the right kerb", want: pass("ambulance.give_way") },
-  { scene: "ambulance", n: "a1", answers: "ambulance_how", vi: "giảm ga, tấp sát lề phải", en: "slow down and pull over to the right", want: pass("ambulance.give_way") },
-  { scene: "ambulance", n: "a2", answers: "ambulance_how", vi: "nép qua bên trái cho nó vượt", en: "move over to the left so it can pass", want: fine("ambulance.move_left") },
+  { scene: "ambulance", n: "3", vi: "nép lề phải", en: "pull over right", want: pass("ambulance.give_way") },
+  { scene: "ambulance", n: "a1", answers: "ambulance_how", vi: "nép lề phải", en: "pull over right", want: pass("ambulance.give_way") },
+  { scene: "ambulance", n: "a2", answers: "ambulance_how", vi: "nép bên trái", en: "move left", want: fine("ambulance.move_left") },
 ];
 
 /** Every ready sentence in both languages, with what its recording must give. */
