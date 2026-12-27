@@ -341,3 +341,11 @@
     min-width: 0;
   }
 }
+
+/* Pupil by pupil is opened when a teacher wants it: the board opens on what to re-teach. */
+.cv-bd__grid > summary {
+  cursor: pointer;
+}
+.cv-bd__grid > summary h2 {
+  display: inline;
+}

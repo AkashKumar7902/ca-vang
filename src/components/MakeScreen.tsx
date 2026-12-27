@@ -358,7 +358,7 @@ export function MakeScreen() {
   if (busy || made) {
     return (
       <div className="cv-page">
-        <TopBar title={t(lang, "make.title")} />
+        <TopBar />
         {made ? <MadeView made={made} onAgain={again} /> : <Working />}
       </div>
     );
@@ -366,12 +366,11 @@ export function MakeScreen() {
 
   return (
     <div className="cv-page">
-      <TopBar title={t(lang, "make.title")} />
+      <TopBar />
       <main className="cv-mk">
         <MyLessons />
         <header className="cv-mk__head">
           <h1>{t(lang, "make.title")}</h1>
-          <p>{tt(lang, "mk.lead")}</p>
         </header>
         <form className="cv-paper cv-mk__form" onSubmit={submit}>
           <fieldset>

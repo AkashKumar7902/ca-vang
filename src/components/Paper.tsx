@@ -29,6 +29,7 @@ export function Paper({
   note,
   revealed,
   penWait = 0,
+  brief = false,
 }: {
   lang: Lang;
   lesson: Lesson;
@@ -44,18 +45,22 @@ export function Paper({
   /** Ideas whose line that reading added. */
   addedLate?: string[];
   note?: string;
+  /** The one-question paper of the first screen: no header lines, no remark. */
+  brief?: boolean;
   /** The score has been inked. */
   revealed: boolean;
   /** Seconds the answers stand alone before the pen comes. Give useRevealed the same. */
   penWait?: number;
 }) {
-  const own = ownWords ? ownWordsLabel(lang, ownWords) : "";
+  // Only reading off the page is worth a teacher's eye; "in own words" is what was asked for.
+  const own = ownWords && ownWords !== "own_words" ? ownWordsLabel(lang, ownWords) : "";
   const isCrossed = (row: QuizRow) => row.mark === "unknown" && crossedOut.some((c) => c.pointId === row.pointId);
   return (
-    <article className="cv-paper" style={penStyle(quiz.rows.length, penWait)} data-revealed={revealed || undefined}>
+    <article className={brief ? "cv-paper cv-paper--brief" : "cv-paper"} style={penStyle(quiz.rows.length, penWait)} data-revealed={revealed || undefined}>
       <header className="cv-paper__head">
-        <p className="cv-paper__grade-line">{lesson.grade}</p>
+        {!brief && <p className="cv-paper__grade-line">{lesson.grade}</p>}
         <h2>{t(lang, "quiz.title")}</h2>
+        {!brief && (
         <dl>
           <div>
             <dt>{t(lang, "quiz.pupil")}</dt>
@@ -70,6 +75,7 @@ export function Paper({
             <dd>{taughtBy}</dd>
           </div>
         </dl>
+        )}
       </header>
 
       <div className="cv-paper__marking">
@@ -79,11 +85,14 @@ export function Paper({
             {quiz.right}/{quiz.total}
           </strong>
         </div>
-        <div className="cv-paper__box">
-          <span className="cv-paper__box-label">{t(lang, "quiz.remark")}</span>
-          <p className="cv-remark cv-hand">{remark(lang, quiz, quiz.rows.filter(isCrossed).length)}</p>
-          {own && <p className="cv-paper__own">{own}</p>}
-        </div>
+        {/* One question: the score has said it all. */}
+        {!brief && (
+          <div className="cv-paper__box">
+            <span className="cv-paper__box-label">{t(lang, "quiz.remark")}</span>
+            <p className="cv-remark cv-hand">{remark(lang, quiz, quiz.rows.filter(isCrossed).length)}</p>
+            {own && <p className="cv-paper__own">{own}</p>}
+          </div>
+        )}
       </div>
 
       <ol className="cv-paper__rows">
@@ -178,7 +187,6 @@ export function ParentCard({
   return (
     <aside className="cv-parent">
       <h3 className="cv-hand">{t(lang, "quiz.parent")}</h3>
-      <p className="cv-parent__lead">{lead}</p>
       <ul>
         {picked.map((q) => (
           <li key={q}>{q}</li>

@@ -17,8 +17,6 @@
   color: var(--chalk-dim);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 .cv-hero h1 {
   margin: 6px 0 14px;
@@ -181,26 +179,6 @@
     transform: translateY(60px);
   }
 }
-.cv-steps {
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  font-size: 23px;
-  line-height: 1.25;
-}
-.cv-steps li {
-  counter-increment: step;
-  padding-top: 10px;
-  border-top: 2px dashed var(--board-line);
-}
-.cv-steps li::before {
-  content: counter(step) ". ";
-  color: var(--gold);
-}
 .cv-home__section {
   margin-top: 44px;
 }
@@ -208,8 +186,6 @@
   margin-bottom: 14px;
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--chalk-dim);
 }
 .cv-home__quiet {
@@ -344,13 +320,6 @@
   outline: 3px solid #fff;
   outline-offset: 3px;
 }
-.cv-foot {
-  margin-top: 56px;
-  padding-top: 16px;
-  border-top: 1px solid var(--board-line);
-  font-size: 13px;
-  color: var(--chalk-dim);
-}
 
 @media (max-width: 860px) {
   .cv-home {
@@ -477,13 +446,8 @@
   .cv-dare .cv-q {
     padding: 10px 0 8px;
   }
-  .cv-steps,
   .cv-labels {
     grid-template-columns: 1fr;
-  }
-  .cv-steps {
-    margin-top: 28px;
-    font-size: 21px;
   }
   .cv-label {
     min-height: 0;

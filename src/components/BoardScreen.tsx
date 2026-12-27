@@ -2,9 +2,9 @@
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Icon } from "@/components/Icon";
 import { ClassLink } from "@/components/MakeScreen";
 import { TopBar } from "@/components/TopBar";
-import { BRAND } from "@/lib/brand";
 import { getBoard, isRouteError } from "@/lib/client/api";
 import { lastAdded, withClassInTab } from "@/lib/client/room/class-to-board";
 import { boardToCsv, neverMentioned, pupilCount } from "@/lib/engine/board";
@@ -84,7 +84,7 @@ function ReteachRow({ board, pointId, place }: { board: ClassBoard; pointId: str
         </h3>
         <p className="cv-bd__counts">
           {counted === 0 && <span>{tt(lang, "bd.class.nobody")}</span>}
-          {(["wrong", "unknown", "right"] as const)
+          {(["wrong", "right"] as const)
             .filter((mark) => count[mark] > 0)
             .map((mark) => (
               <span key={mark} className={`cv-bd__n--${mark}`}>
@@ -101,14 +101,13 @@ function ReteachRow({ board, pointId, place }: { board: ClassBoard; pointId: str
         )}
         {missed.length > 0 && (
           <details>
-            <summary>{tt(lang, "bd.missed")}</summary>
+            <summary>{t(lang, "board.unknown", { n: missed.length })}</summary>
             <p>{missed.join(", ")}</p>
           </details>
         )}
       </div>
       {heard.length > 0 && (
         <div className="cv-bd__said">
-          <p>{t(lang, "board.said")}</p>
           <Said heard={heard.slice(0, shown)} />
           {more.length > 0 && (
             <details>
@@ -165,8 +164,10 @@ function Grid({ board }: { board: ClassBoard }) {
   const comments = useCommentCopy(board, lang);
 
   return (
-    <section className="cv-paper cv-bd__grid" aria-labelledby="cv-grid">
-      <h2 id="cv-grid">{tt(lang, "bd.grid")}</h2>
+    <details className="cv-paper cv-bd__grid">
+      <summary>
+        <h2 id="cv-grid">{tt(lang, "bd.grid")}</h2>
+      </summary>
       <p className="cv-bd__legend">
         {MARKS.map((mark) => (
           <span key={mark}>
@@ -176,7 +177,6 @@ function Grid({ board }: { board: ClassBoard }) {
       </p>
       {board.students.some((s) => s.inClass) && <p className="cv-bd__legend">{tt(lang, "bd.class.key")}</p>}
       <div className="cv-bd__comments">
-        <p>{tt(lang, "bd.cm.note")}</p>
         <button type="button" className="cv-btn cv-btn--paper cv-btn--small" onClick={() => void comments.copy(ALL)}>
           {tt(lang, comments.copied(ALL) ? "bd.cm.copied" : "bd.cm.all")}
         </button>
@@ -226,10 +226,11 @@ function Grid({ board }: { board: ClassBoard }) {
                     <button
                       type="button"
                       className="cv-bd__copy"
+                      title={tt(lang, "bd.cm.copy")}
                       aria-label={tt(lang, comments.copied(s.reportId) ? "bd.cm.copied" : "bd.cm.copy.for", { name: s.name })}
                       onClick={() => void comments.copy(s.reportId)}
                     >
-                      {tt(lang, comments.copied(s.reportId) ? "bd.cm.copied" : "bd.cm.copy")}
+                      <Icon name={comments.copied(s.reportId) ? "done" : "copy"} />
                     </button>
                   </div>
                 </th>
@@ -237,7 +238,6 @@ function Grid({ board }: { board: ClassBoard }) {
                 <td className="cv-bd__paper">
                   {!s.inClass && (
                     <>
-                      <span>{BRAND.name}</span>{" "}
                       <b>
                         {s.right}/{s.total}
                       </b>
@@ -263,7 +263,7 @@ function Grid({ board }: { board: ClassBoard }) {
           </tbody>
         </table>
       </div>
-    </section>
+    </details>
   );
 }
 
@@ -312,8 +312,8 @@ export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: st
             {tt(lang, "bd.room")}
           </Link>
           {!empty && (
-            <button type="button" className="cv-btn" onClick={() => downloadCsv(board, lang)}>
-              {t(lang, "board.csv")}
+            <button type="button" className="cv-btn" aria-label={t(lang, "board.csv")} onClick={() => downloadCsv(board, lang)}>
+              <Icon name="download" /> CSV
             </button>
           )}
         </div>

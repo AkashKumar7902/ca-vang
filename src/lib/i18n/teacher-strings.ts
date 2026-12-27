@@ -5,7 +5,6 @@ import type { Lang, RouteError, SessionTally } from "@/lib/types";
 // strings.ts; Vietnamese addresses the teacher as "thầy cô".
 
 const vi = {
-  "mk.lead": "Đưa nội dung bài vào đây. Máy rút ra các ý chính và câu hỏi kiểm tra. Thầy cô đọc lại rồi gửi đường dẫn cho lớp.",
   "mk.mine": "Bài của thầy cô",
   "mk.mine.note": "Chỉ trình duyệt này nhớ danh sách.",
   "mk.mine.more": "Xem thêm {n} bài",
@@ -65,7 +64,6 @@ const vi = {
   "bd.retry": "Thử lại",
   "bd.allright": "Cả lớp đã dạy đúng mọi ý.",
   "bd.more": "Xem thêm {n} em dạy sai",
-  "bd.missed": "Em nào chưa nhắc tới?",
   "bd.grid": "Từng học sinh",
   "bd.swipe": "Vuốt ngang bảng để xem đủ {n} ý →",
   "bd.key.right": "dạy đúng",
@@ -85,7 +83,6 @@ const vi = {
   "bd.tab": "Lớp mẫu (bịa) + buổi vừa dạy (chỉ lưu trong tab này)",
   "bd.tab.only": "Buổi vừa dạy (chỉ lưu trong tab này)",
 
-  "bd.cm.note": "Ghép từ bài kiểm tra đã chấm của Cá Vàng. Thầy cô sửa lại trước khi dùng.",
   "bd.cm.copy": "Chép nhận xét",
   "bd.cm.copy.for": "Chép nhận xét: {name}",
   "bd.cm.all": "Chép tất cả",
@@ -103,7 +100,6 @@ const vi = {
 export type TeacherKey = keyof typeof vi;
 
 const en: Record<TeacherKey, string> = {
-  "mk.lead": "Put the lesson in here. The key ideas and quiz questions are pulled out. You check them, then send the link to your class.",
   "mk.mine": "Your lessons",
   "mk.mine.note": "Only this browser remembers the list.",
   "mk.mine.more": "Show {n} more",
@@ -163,7 +159,6 @@ const en: Record<TeacherKey, string> = {
   "bd.retry": "Try again",
   "bd.allright": "The whole class taught every idea right.",
   "bd.more": "Show {n} more who taught it wrong",
-  "bd.missed": "Who never mentioned it?",
   "bd.grid": "Pupil by pupil",
   "bd.swipe": "Swipe the table sideways to see all {n} ideas →",
   "bd.key.right": "taught it right",
@@ -183,7 +178,6 @@ const en: Record<TeacherKey, string> = {
   "bd.tab": "Sample class (made-up) + the session just taught (kept in this tab only)",
   "bd.tab.only": "The session just taught (kept in this tab only)",
 
-  "bd.cm.note": "Assembled from the goldfish's marked paper. Edit before use.",
   "bd.cm.copy": "Copy comment",
   "bd.cm.copy.for": "Copy comment: {name}",
   "bd.cm.all": "Copy all",

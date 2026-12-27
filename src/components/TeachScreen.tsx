@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Bowl, type PebbleTone } from "@/components/Bowl";
 import { Notebook } from "@/components/Notebook";
@@ -115,7 +116,7 @@ function TryTray({ sentences, used, onSay }: { sentences: string[]; used: Set<st
   return (
     <div className="cv-try" role="group" aria-labelledby="cv-try-label">
       <p className="cv-try__label">
-        <b id="cv-try-label">{t(lang, "try.label")}</b> · {t(lang, "try.hint")}
+        <b id="cv-try-label">{t(lang, "try.label")}</b>
       </p>
       <ul className="cv-try__row" ref={row}>
         {sentences.map((text) => (
@@ -355,8 +356,14 @@ export function TeachScreen({
   return (
     <div className="cv-page cv-page--fit">
       <TopBar title={lesson.title}>
-        <button type="button" className="cv-btn cv-btn--small" aria-pressed={!sound.muted} onClick={sound.toggle}>
-          {t(lang, sound.muted ? "teach.sound.on" : "teach.sound.off")}
+        <button
+          type="button"
+          className="cv-btn cv-btn--small cv-btn--icon"
+          aria-label={t(lang, sound.muted ? "teach.sound.on" : "teach.sound.off")}
+          title={t(lang, sound.muted ? "teach.sound.on" : "teach.sound.off")}
+          onClick={sound.toggle}
+        >
+          <Icon name={sound.muted ? "soundOff" : "soundOn"} />
         </button>
       </TopBar>
       {banner}
@@ -425,6 +432,8 @@ export function TeachScreen({
               </p>
             )}
             {micProblem && !recording && <p className="cv-tray__note">{t(lang, micProblem)}</p>}
+            {/* Said where the microphone is pressed, because it is a child's voice. */}
+            {speech.supported && !recording && !micProblem && <p className="cv-tray__note">{t(lang, "teach.mic.privacy")}</p>}
           </div>
         </section>
         <aside className="cv-side">

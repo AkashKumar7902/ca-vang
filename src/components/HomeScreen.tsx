@@ -12,7 +12,6 @@ import { NAME_KEY } from "@/components/TeachGate";
 import { useBowl } from "@/lib/client/bowl";
 import { clearIfMarked } from "@/lib/client/session";
 import { readStored } from "@/lib/client/storage";
-import { BRAND } from "@/lib/brand";
 import { canHear, readSentence } from "@/lib/dare/ask";
 import { carry } from "@/lib/dare/carry";
 import { DARE } from "@/lib/dare/config";
@@ -38,15 +37,13 @@ function Remembered() {
   const byLesson = new Map<string, Memory[]>();
   for (const m of bowl.memories) byLesson.set(m.lessonId, [...(byLesson.get(m.lessonId) ?? []), m]);
 
+  if (bowl.memories.length === 0) return null; // nothing to say until a lesson has been taught
+
   return (
     <section className="cv-home__section" aria-labelledby="cv-remembered">
       <h2 id="cv-remembered" className="cv-home__h2">
         {t(lang, "home.bowl")}
       </h2>
-      {bowl.memories.length === 0 ? (
-        <p className="cv-home__quiet">{t(lang, "home.bowl.empty")}</p>
-      ) : (
-        <>
           {[...byLesson].map(([lessonId, memories]) => {
             const due = memories.some((m) => bowl.stateOf(m) !== "bright");
             return (
@@ -82,8 +79,6 @@ function Remembered() {
               onChange={(e) => bowl.setTimeShiftDays(Number(e.target.value))}
             />
           </label>
-        </>
-      )}
     </section>
   );
 }
@@ -278,7 +273,7 @@ function Dare({ title, startTry, first }: { title: StringKey; startTry(): void; 
         )}
         {marked && quiz ? (
           <div className="cv-dare__result" ref={result} data-revealed={revealed || undefined} tabIndex={-1} role="group" aria-label={t(lang, "quiz.title")}>
-            <Paper lang={lang} lesson={marked.lesson} quiz={quiz} taughtBy={t(lang, "teach.defaultName")} revealed={revealed} penWait={PEN_WAIT} />
+            <Paper brief lang={lang} lesson={marked.lesson} quiz={quiz} taughtBy={t(lang, "teach.defaultName")} revealed={revealed} penWait={PEN_WAIT} />
             <p className="cv-sr" role="status">
               {revealed && row && `${markWord(lang, row.mark)}. ${t(lang, "quiz.because")} ${row.quote}. ${row.mark === "wrong" ? `${t(lang, "quiz.truth")} ${row.truth}` : ""}`}
             </p>
@@ -336,7 +331,6 @@ function Dare({ title, startTry, first }: { title: StringKey; startTry(): void; 
                 ))}
               </ul>
             </div>
-            {hears && <p className="cv-dare__small">{sentences(t(lang, "home.dare.small"))}</p>}
           </>
         )}
         {/* Under a paper there are two ways on already; it is a third only when no new sentence can be read. */}
@@ -389,12 +383,6 @@ export function HomeScreen() {
           </section>
         )}
 
-        <ol className="cv-steps cv-hand">
-          <li>{t(lang, "home.how1")}</li>
-          <li>{t(lang, "home.how2")}</li>
-          <li>{t(lang, "home.how3")}</li>
-        </ol>
-
         <section className="cv-home__section" aria-labelledby="cv-pick">
           <h2 id="cv-pick" className="cv-home__h2">
             {t(lang, "home.pick")}
@@ -405,9 +393,6 @@ export function HomeScreen() {
                 <Link href={`/teach/${lesson.id}`} className="cv-label">
                   <span className="cv-label__grade">{lesson.grade}</span>
                   <span className="cv-label__title cv-hand">{lesson.title}</span>
-                  <span className="cv-label__code">
-                    {lesson.id} · {t(lang, "home.sample")}
-                  </span>
                 </Link>
               </li>
             ))}
@@ -435,7 +420,6 @@ export function HomeScreen() {
           <h2 id="cv-teachers" className="cv-home__h2">
             {t(lang, "home.teachers")}
           </h2>
-          <p className="cv-home__quiet">{t(lang, "home.teachers.lead")}</p>
           <div className="cv-home__row">
             <Link href="/make" className="cv-btn">
               {t(lang, "make.title")}
@@ -448,13 +432,6 @@ export function HomeScreen() {
             </Link>
           </div>
         </section>
-
-        <footer className="cv-foot">
-          <p>{t(lang, "home.foot")}</p>
-          <p>
-            {BRAND.name} · {t(lang, "home.credits")}
-          </p>
-        </footer>
       </main>
     </div>
   );

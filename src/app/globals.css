@@ -1051,10 +1051,6 @@ p {
   font-weight: 400;
   color: var(--ink);
 }
-.cv-parent__lead {
-  font-size: 13px;
-  color: var(--muted);
-}
 .cv-parent ul {
   margin: 8px 0 12px;
   padding-left: 18px;
@@ -1359,4 +1355,27 @@ p {
   text-align: center;
   color: var(--chalk-dim);
   font-size: 13px;
+}
+
+/* A button that is only its icon keeps a finger's width. */
+.cv-btn--icon {
+  min-width: 44px;
+  justify-content: center;
+}
+.cv-btn svg {
+  vertical-align: -3px;
+}
+
+/* The one-question paper: the score alone, in the middle, with no table around it. */
+.cv-paper--brief .cv-paper__marking {
+  grid-template-columns: auto;
+  justify-content: center;
+  border: 0;
+}
+.cv-paper--brief .cv-paper__box {
+  border: 0;
+  text-align: center;
+}
+.cv-paper--brief .cv-paper__box-label {
+  display: none;
 }
