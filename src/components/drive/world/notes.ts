@@ -6,7 +6,7 @@ import type { Note, StampId } from "@/lib/drive/types";
 import { Kit } from "./kit";
 import { C, type Look } from "./look";
 
-const PAPER = { cream: "#fffdf6", edge: "#e8dfc8", ink: "#3f2f9a", other: "#4d4a57", gold: "#ffb52e", seal: "#d1202f", pass: "#1f8f5f" };
+const PAPER = { cream: "#fffdf6", edge: "#e8dfc8", ink: "#3f2f9a", other: "#4d4a57", said: "#1f1a1e", gold: "#ffb52e", seal: "#d1202f", pass: "#1f8f5f" };
 const [W, H] = [768, 560];
 /** Metres across the note on the clip; on an upright screen a little less, so that all of it is in the picture. */
 const WIDE = 0.66;
@@ -51,11 +51,11 @@ function paint(pen: Pen, note: Note, stamp: number) {
   pen.lineWidth = 8;
   pen.strokeRect(4, 4, W - 8, H - 8);
   const someone = note.hand === "someone";
-  const top = someone ? 86 : 30;
+  const top = someone ? 124 : 30;
   if (someone) {
-    pen.fillStyle = "#8a8172";
-    pen.font = `400 60px ${family}`;
-    pen.fillText(t(lang(), "drive.someoneSaid"), 40, 72);
+    pen.fillStyle = PAPER.said;
+    pen.font = `400 96px ${family}`;
+    pen.fillText(t(lang(), "drive.someoneSaid"), 40, 104);
   }
   const pale = note.state === "pale" ? 0.24 : note.state === "struck" ? 0.55 : 1;
   const { size, runs } = layout(pen, note.text, W - 76, H - top - 26, family);

@@ -5,7 +5,7 @@ import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState } from "rea
 import { carryOn, due, HELD, onward, stage, waitingId, type Staged } from "@/lib/drive/player";
 import { SCRIPTS } from "@/lib/drive/scenes";
 import { ENDINGS, type EndingId, type SceneId } from "@/lib/drive/types";
-import { duck, goBy, hush, listen, motor, moveSiren, play, setMuted } from "@/lib/drive/sound";
+import { duck, goBy, hush, listen, motor, moveSiren, play, rain, setMuted } from "@/lib/drive/sound";
 import type { Anchors, Note, WorldProps } from "@/lib/drive/types";
 import tallStill from "./world/still-tall.jpg";
 import wideStill from "./world/still-wide.jpg";
@@ -33,6 +33,10 @@ const HEARD_FIRST = 0.2;
 const HEEDS = 1.5;
 /** The clock all but stands while it does. */
 const STANDS = 0.05;
+/** The passenger gets out: seconds after the verdict at which the taxi begins to pull up, and how gently. */
+const PULLS_UP = { after: 0.3, rate: 2.2 };
+/** How much of the camera's flash fills the car. The burst is on its pole; the note must stay readable. */
+const GLARE = 0.07;
 const NONE: readonly Note[] = [];
 
 export interface JunctionExtras {
@@ -40,6 +44,8 @@ export interface JunctionExtras {
   at?: number;
   /** `at` is the very second to show (the timeline page's slider). */
   exact?: boolean;
+  /** The exam is near: its yard may be built. */
+  yardSoon?: boolean;
   /** The picture is up; null when it is the one from above. */
   onWorld?(world: World | null): void;
 }
@@ -100,6 +106,13 @@ function Seat({
   rewindKey = 0,
   ticket,
   quality = "full",
+  light: hour = "afternoon",
+  sky = "clear",
+  rider = null,
+  halt = null,
+  alights = null,
+  yardSoon = false,
+  onHalt,
   onAnchors,
   onWords,
   at,
@@ -118,6 +131,10 @@ function Seat({
   const first = useEffectEvent(() => scene);
 
   /* the world, once */
+  const halted = useEffectEvent((step: "sat" | "off") => {
+    if (step === "sat") play("door", undefined, 0.6);
+    onHalt?.(step);
+  });
   const tell = useEffectEvent((made: World) => onWorld?.(made));
   useEffect(() => {
     let made: World | null = null;
@@ -146,6 +163,8 @@ function Seat({
         });
         watch.observe(node);
         made.onPass = goBy;
+        made.onHalt = halted;
+        made.onOut = () => play("door", undefined, 0.6);
         setWorld(made);
         tell(made);
       })
@@ -174,7 +193,7 @@ function Seat({
   const cue = useEffectEvent((moment: ReturnType<typeof due>[number], run: number) => {
     if (moment.what === "verdict") {
       world?.verdict(still);
-      if (ENDINGS[ending!].fine && !still) play("paper");
+      if (ENDINGS[ending!].fine && !still && rider !== "teacher") play("paper");
       onVerdict?.(run);
     } else if (moment.what === "done") {
       play("siren_off");
@@ -186,7 +205,7 @@ function Seat({
       onCue?.(name, actor);
     }
   });
-  const live = useEffectEvent(() => ({ thinking, speed, at, idle, exact }));
+  const live = useEffectEvent(() => ({ thinking, speed, at, idle, exact, rider, alights }));
   /** What the picture says in letters, and where things stand in it: told only when it changes. */
   const said = useRef("");
   const stood = useRef("");
@@ -225,10 +244,34 @@ function Seat({
   /* one run, or one wait: whatever is on screen moves on into it */
   const waiting = ending === null;
   /** What is on screen, kept outside the loop: the next picture starts from there. */
-  const stands = useRef<{ scene: SceneId; ending: EndingId | null; ride: Staged; t: number; run: number; speed: number } | null>(null);
+  const stands = useRef<{ scene: SceneId | "kerb" | "yard"; ending: EndingId | null; ride: Staged; t: number; run: number; speed: number } | null>(null);
   const wound = useRef(rewindKey);
   useEffect(() => {
     if (!world) return;
+    if (halt && !still) {
+      // The taxi stands for somebody: the picture has its own clock, and no ride plays.
+      const idling = stage(SCRIPTS["amber.stall"]);
+      if (stands.current) melt();
+      world.halt(halt, idling);
+      if (halt === "parked") world.seat(live().rider);
+      stands.current = { scene: halt === "fare" ? "kerb" : "yard", ending: null, ride: idling, t: 0, run: runKey, speed: 1 };
+      wound.current = rewindKey;
+      let [then, frame] = [0, 0];
+      const tick = (now: number) => {
+        const real = then ? Math.min(LONGEST, (now - then) / 1000) : 0;
+        if (then) world.pace(now - then);
+        then = now;
+        const picture: Now = { ride: idling, t: 0, waiting: true, thinking: false, life: now / 1000, still: false, real };
+        world.draw(picture, real);
+        again.current = () => world.draw({ ...picture, real: 0 }, 0);
+        report();
+        canvas.current?.toggleAttribute("data-ready", world.sees);
+        motor(halt === "parked" ? 0 : 0.12);
+        frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(frame);
+    }
     const held = stage(SCRIPTS[waitingId(scene)]);
     const asks = waiting || ENDINGS[ending].kind === "stall";
     const before = stands.current;
@@ -247,7 +290,7 @@ function Seat({
       world.begin(ride, before !== null);
     } else if (!here) {
       // Another place: the car is already on its way up the street to it.
-      if (before) melt();
+      if (before && !(before.scene === "kerb" && scene === "amber")) melt();
       if (before && approach === "wipe") world.wipe();
       world.show(scene, held, approach === "street", before === null);
       world.begin(held);
@@ -273,6 +316,8 @@ function Seat({
       world.begin(ride, !way && here.t > 0.05);
     }
 
+    world.seat(live().rider);
+
     let from = -1;
     // What happened before the question is over: only its sounds would come again.
     if (!asks && t > 0) from = t - 0.001;
@@ -290,11 +335,11 @@ function Seat({
       canvas.current?.toggleAttribute("data-ready", world.sees);
       if (!white.current) return;
       const flash = still ? 0 : world.flash;
-      white.current.style.opacity = String(flash * 0.45);
+      white.current.style.opacity = String(flash * GLARE);
       white.current.style.display = flash > 0 ? "block" : "none";
     };
     const tick = (now: number) => {
-      const { thinking, speed, at, idle, exact } = live();
+      const { thinking, speed, at, idle, exact, alights } = live();
       const real = then ? Math.min(LONGEST, (now - then) / 1000) : 0;
       if (then && !still) world.pace(now - then);
       then = now;
@@ -312,6 +357,7 @@ function Seat({
         return;
       }
       if (gathers > 0) speeds = Math.min(speeds, STANDS);
+      else if (alights && !asks && t > ride.script.verdictAt + PULLS_UP.after) speeds *= Math.exp(-PULLS_UP.rate * real);
       else speeds += (speed - speeds) * (1 - Math.exp(-EAGER * real));
       gathers -= real;
       let rate = speeds;
@@ -333,9 +379,9 @@ function Seat({
         world.mark();
       }
       stands.current = { scene, ending, ride, t, run: runKey, speed: speeds };
-      show({ ride, t, waiting, thinking, idle, life, still, rate, real }, still ? 1 : real * rate);
+      show({ ride, t, waiting, thinking, idle, life, still, rate, real, stands: alights !== null && speeds < 0.06 }, still ? 1 : real * rate);
       if (!still) {
-        const slow = asks || real === 0 || speeds === 0 ? 1 : rate / speeds;
+        const slow = asks || real === 0 || speeds < 0.02 ? 1 : rate / speeds;
         const soon = asks ? 0 : ride.frame(t + HEARD_FIRST).actors[0].speed * slow * (gathers > HEARD_FIRST ? 0 : speed);
         const busy = !asks && ride.script.cues.some((cue) => cue.t > t && cue.t < t + HEEDS);
         motor(asks ? (thinking ? 0.3 : 0.05) : Math.min(1, soon / 300), slow, busy);
@@ -351,13 +397,23 @@ function Seat({
       window.clearTimeout(later);
       play("siren_off");
     };
-  }, [world, scene, ending, runKey, waiting, still, approach, rewindKey]);
+  }, [world, scene, ending, runKey, waiting, still, approach, rewindKey, halt]);
+
+  // After the effect above: what melts away keeps the light it had.
+  useEffect(() => world?.weather(hour, sky), [world, hour, sky, scene, halt]);
+  useEffect(() => rain(sky === "rain"), [sky]);
+  useEffect(() => {
+    if (alights) world?.alight(alights === "glad");
+  }, [world, alights]);
+  useEffect(() => {
+    if (yardSoon) world?.expect();
+  }, [world, yardSoon, scene]);
 
   /* the streets still to come, once the first one is up */
   useEffect(() => world?.ahead(), [world]);
 
   return (
-    <div ref={root} className={`jn ${className ?? ""}`} role="img" aria-label={label}>
+    <div ref={root} className={`jn ${className ?? ""}`} data-light={hour} role="img" aria-label={label}>
       <Still />
       <canvas key={String(lite)} ref={canvas} className="jn-canvas" data-ready={world ? "" : undefined} />
       <canvas ref={last} className="jn-last" />

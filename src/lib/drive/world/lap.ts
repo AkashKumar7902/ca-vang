@@ -70,8 +70,9 @@ function lightOf(day: number, lap: number, drive: Drive): Light {
  * After that a shower starts somewhere on the lap, one place further on each time.
  */
 function raining(day: number, lap: number, drive: Drive, place: PlaceId): boolean {
-  if (lap < 2 || drive === "exam" || place === "yard") return false;
-  const first = (day * 2 + lap) % ROUTE.length;
-  const along = (ROUTE.indexOf(place) - first + ROUTE.length) % ROUTE.length;
-  return along < SHOWER;
+  if (drive === "exam" || place === "yard") return false;
+  const here = ROUTE.indexOf(place);
+  /** Places since the shower of that lap began; one that starts late goes on into the next lap. */
+  const since = (of: number) => (lap - of) * ROUTE.length + here - ((day * 2 + of) % ROUTE.length);
+  return [lap, lap - 1].some((of) => of >= 2 && since(of) >= 0 && since(of) < SHOWER);
 }

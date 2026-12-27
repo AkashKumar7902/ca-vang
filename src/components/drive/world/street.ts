@@ -423,6 +423,7 @@ class Countdown {
     this.texture = new THREE.CanvasTexture(canvas);
     this.texture.colorSpace = THREE.SRGBColorSpace;
     this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 1.05), new THREE.MeshBasicMaterial({ map: this.texture }));
+    this.mesh.userData.shines = true;
   }
   show(count: number | null, color: string) {
     const { pen } = this;
@@ -541,8 +542,11 @@ export function* raiseStreet(look: Look, place: SceneId): Generator<THREE.Object
       const tall = 5.5;
       bones.rod(0.09, 0.13, tall + 0.7, C.casing, 0, (tall + 0.7) / 2, -0.3, {}, 9);
       const low = new THREE.Group();
-      low.position.set(0, 3.5, 0);
-      bones.inside(0, 3.5, 0, 0, () => heads.push(head(bones, look, low, axis)));
+      // Ours stands in from its post, towards the road: an upright phone sees no further to the side.
+      const [aside, up] = ours ? [-1.35, 3.1] : [0, 3.5];
+      low.position.set(aside, up, 0);
+      bones.inside(aside, up, 0, 0, () => heads.push(head(bones, look, low, axis)));
+      if (ours) for (const y of [2.6, 3.7]) bones.box(1.4, 0.07, 0.07, C.casing, aside / 2, y, -0.3);
       post.add(low);
       // the arm carries a second head over the lane
       const reach = ours ? 97 * M : 88 * M;
@@ -554,7 +558,7 @@ export function* raiseStreet(look: Look, place: SceneId): Generator<THREE.Object
       if (arm) bones.inside(-reach, tall, 0, 0, () => heads.push(head(bones, look, high, axis)));
       post.add(high);
       if (ours) {
-        for (const [cx, cy] of [[-reach + 1.15, tall + 0.4], [-1.1, 4.2]]) {
+        for (const [cx, cy] of [[-reach + 1.15, tall + 0.4], [-2.45, 3.4]]) {
           const count = new Countdown();
           bones.box(1.16, 1.16, 0.24, C.casing, cx, cy, -0.02);
           count.mesh.position.set(cx, cy, 0.11);

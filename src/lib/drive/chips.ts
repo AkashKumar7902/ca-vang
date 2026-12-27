@@ -1,6 +1,7 @@
 // The ready sentences, the words that open each junction and each question, and the rides
 // recorded for them. The sentences are written here; what each one drives is not: that comes
 // from the real reading, through scripts/capture-drive.mts, into recorded/chips.json.
+import { en, vi } from "../i18n/drive-strings";
 import type { Lang } from "../types";
 import recordings from "./recorded/chips.json";
 import { ROUTE, type AskId, type Both, type Chip, type EndingId, type Outcome, type RecordedRide, type Ride, type SceneId } from "./types";
@@ -137,6 +138,9 @@ export const introRide = (lang: Lang): Ride => ({
   sentence: 0,
   ask: null,
 });
+
+/** What the passenger in a hurry says. Said again from the front seat it is an order, and the goldfish obeys it. */
+export const hurry = (lang: Lang): string => (lang === "vi" ? vi : en)["drive.hurry"];
 
 /** Someone else's six rules, for the test before anything was taught. */
 const SAMPLE = { amber: "1", red_right: "2", crossroads: "3", roundabout: "1", crossing: "3", ambulance: "3" } as const satisfies Record<SceneId, string>;

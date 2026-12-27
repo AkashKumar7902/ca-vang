@@ -8,7 +8,7 @@ import { ENDINGS, ORDERS, ROUTE, type OrderId } from "./types";
 
 it.each<[string, OrderId]>([
   ["Dừng!", "stop"], ["Dừng lại đi!", "stop"], ["dung lai", "stop"], ["Dừng! Dừng lại!", "stop"], ["Cá vàng ơi, dừng lại giùm", "stop"], ["Stop!", "stop"], ["Please stop.", "stop"],
-  ["Đi!", "go"], ["Đi đi", "go"], ["di di", "go"], ["Chạy đi nha", "go"], ["Go, go!", "go"],
+  ["Đi!", "go"], ["Đi đi", "go"], ["di di", "go"], ["Chạy đi nha", "go"], ["Go, go!", "go"], ["Chạy lẹ đi em!", "go"], ["chay le di em", "go"], ["Hurry up, please!", "go"],
   ["Chậm lại!", "slow"], ["đi chậm thôi nha", "slow"], ["Slow down please", "slow"],
   ["Bóp còi!", "horn"], ["bop coi di", "horn"], ["Honk!", "horn"],
   ["Tấp vô lề!", "pull_over"], ["tấp vào lề phải đi", "pull_over"], ["Pull over", "pull_over"],

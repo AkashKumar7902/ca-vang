@@ -377,7 +377,7 @@ export const waitingId = (scene: string) => `${scene}.stall` as EndingId;
 /* ------------------------------------------------------------------ from the question into the ride */
 
 /** The second of each junction's stall at which the road is held while the goldfish asks. */
-export const HELD: Record<SceneId, number> = { amber: 1.68, red_right: 1.72, crossroads: 1.72, roundabout: 1.72, crossing: 2.3, ambulance: 3.1 };
+export const HELD: Record<SceneId, number> = { amber: 1.68, red_right: 1.72, crossroads: 1.95, roundabout: 2.3, crossing: 2.3, ambulance: 3.1 };
 
 export interface Carried extends Staged {
   /** The second of the ride at which its goldfish is where the question held it. */

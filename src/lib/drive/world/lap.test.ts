@@ -34,14 +34,17 @@ test("the light follows the drive, and the first lap of a day is dry", () => {
   for (let day = 1; day < 9; day++) for (const place of ROUTE) expect(air({ day, lap: 1, drive: "lesson", place }).sky).toBe("clear");
 });
 
-test("from the second lap it rains over three places in a row, never in the yard or an exam", () => {
+test("from the second lap showers come, each over three places or more in a row, never in the yard or an exam", () => {
   for (let day = 1; day < 5; day++) {
-    for (let lap = 2; lap < 9; lap++) {
+    const laps = [2, 3, 4, 5, 6, 7, 8, 9];
+    const wetness = laps.flatMap((lap) => ROUTE.map((place) => (air({ day, lap, drive: "shift", place }).sky === "rain" ? "r" : "-")));
+    const showers = wetness.join("").split("-").filter(Boolean);
+    for (const shower of showers.slice(0, -1)) expect(shower.length).toBeGreaterThanOrEqual(3);
+    expect(showers.length).toBeGreaterThan(5);
+    for (const lap of laps) {
       const wet = (drive: Drive) => ROUTE.map((place) => air({ day, lap, drive, place }).sky === "rain");
-      const line = wet("lesson");
-      expect(line.filter(Boolean)).toHaveLength(3);
-      // one shower: it starts once and stops once round the lap
-      expect(line.filter((on, i) => on !== line[(i + 1) % line.length])).toHaveLength(2);
+      expect(wet("lesson").some(Boolean)).toBe(true);
+      expect(wet("lesson").every(Boolean)).toBe(false);
       expect(wet("exam").some(Boolean)).toBe(false);
       expect(air({ day, lap, drive: "lesson", place: "yard" }).sky).toBe("clear");
     }

@@ -85,7 +85,7 @@ export function buildYard(look: Look): Yard {
   }
   wall(0, SOUTH, WIDE * 2, 0);
   paint.box(2 * GATE + 1.1, 1.0, 0.24, "#1f7a66", 0, 5.0 - 0.7, NORTH).box(2 * GATE + 1.4, 0.12, 0.4, C.trim, 0, 4.86, NORTH);
-  hang(6.4, 0.8, 0, 4.3, NORTH + 0.14, 0, words("DẠY LÁI XE", { ground: "#1f7a66", ink: "#fff4dd" }));
+  for (const s of [1, -1]) hang(6.4, 0.8, 0, 4.3, NORTH + 0.14 * s, s > 0 ? 0 : PI, words("DẠY LÁI XE", { ground: "#1f7a66", ink: "#fff4dd" }));
 
   /* the shed along the east wall: a tin roof on posts, workbench, tyres, models of signs */
   const shed = { x: WIDE - 2.7, from: -6.5, to: 9.5 };

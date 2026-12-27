@@ -115,6 +115,10 @@
   line-height: 1.08;
   white-space: pre-line;
 }
+/* Where no car holds the first note, it is written under the headline, never over it. */
+.dr-h1 ~ .dr-words {
+  top: 190px;
+}
 .dr-who {
   font-size: 15px;
   font-weight: 600;
@@ -646,6 +650,80 @@ button.dr-here {
   background: var(--glass);
 }
 
+/* ---------- the exam: tape over the microphone ---------- */
+
+/* Where the microphone always is. */
+.dr-taped {
+  position: absolute;
+  z-index: 4;
+  left: 39vw;
+  bottom: 172px;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  animation: dr-in 0.2s both;
+}
+.dr-taped .dr-mic {
+  filter: saturate(0.6) brightness(0.9);
+}
+.dr-tape {
+  position: absolute;
+  left: -14px;
+  top: 72%;
+  width: max-content;
+  padding: 5px 24px 6px;
+  background: linear-gradient(rgba(255, 255, 255, 0.28), transparent 30%), #e8cf8f;
+  color: var(--ink);
+  font-size: 21px;
+  line-height: 1.15;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  /* torn by hand at both ends */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 20%, 100% 40%, calc(100% - 6px) 62%, 100% 80%, calc(100% - 4px) 100%, 0 100%, 6px 82%, 0 60%, 5px 40%, 0 22%);
+  transform: translateY(-50%) rotate(-5deg);
+  animation: dr-tape 0.3s 0.25s cubic-bezier(0.3, 1.3, 0.6, 1) both;
+}
+@keyframes dr-tape {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) rotate(9deg) scale(1.7);
+  }
+}
+
+/* ---------- somebody in the back ---------- */
+
+/* Out of the mirror, where they are seen. */
+.dr-back {
+  position: absolute;
+  z-index: 5;
+  left: 35%;
+  top: 27%;
+  width: max-content;
+  max-width: 340px;
+  padding: 9px 16px 10px;
+  border-radius: 18px 18px 18px 5px;
+  background: #ffe9b8;
+  color: #3a2208;
+  font-size: 24px;
+  line-height: 1.2;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  animation: dr-rise 0.24s 0.3s both;
+}
+/* They have to get out first. */
+.dr-back[data-late] {
+  animation-delay: 1.7s;
+}
+@media (min-width: 821px) {
+  .dr-back[data-late] {
+    left: 20%;
+  }
+}
+.dr-tip {
+  margin-top: 2px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
 /* ---------- the test sheet ---------- */
 
 .dr-over {
@@ -880,6 +958,9 @@ button.dr-here {
   .dr-h1 {
     font-size: 34px;
   }
+  .dr-h1 ~ .dr-words {
+    top: 152px;
+  }
   .dr-said {
     font-size: 25px;
   }
@@ -912,6 +993,25 @@ button.dr-here {
   .dr .dr-skip.cv-btn {
     right: 12px;
     top: 58px;
+  }
+  .dr-taped {
+    left: auto;
+    right: 42px;
+    bottom: 112px;
+  }
+  .dr-tape {
+    left: auto;
+    right: -26px;
+    animation: dr-in 0.2s 0.25s both;
+  }
+  .dr-back {
+    left: 24px;
+    top: 41%;
+    max-width: calc(100vw - 48px);
+    font-size: 22px;
+  }
+  .dr-back[data-late] {
+    top: 27%;
   }
   .dr[data-phase="test"] .dr-words {
     top: 112px;

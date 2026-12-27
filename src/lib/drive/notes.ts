@@ -16,12 +16,13 @@ export function notesOf(s: Machine, intro: string, heard: { text: string; lead: 
   if (s.phase === "intro") {
     return [{ sentence: -1, scene: "amber", text: intro, lead: 0, quote: s.now && span(intro, s.now.quote, 0), hand: "someone", state: s.landed ? "struck" : "clipped" }];
   }
+  // In the exam nothing is given away: the note stays as it is until the sheet.
   const reading = s.phase === "reading" ? s.said.length - 1 : -1;
   const notes = s.said.map((said, sentence): Note => {
     const base = { sentence, text: said.text, lead: said.lead, hand: "you" as const };
     if (sentence === reading) return { ...base, scene: s.scene, quote: null, state: "wet", written: 1 };
     if (s.now?.sentence === sentence) {
-      return { ...base, scene: s.now.scene, quote: span(said.text, s.now.quote, said.lead), state: s.landed ? after(s.now.outcome) : "clipped" };
+      return { ...base, scene: s.now.scene, quote: span(said.text, s.now.quote, said.lead), state: s.landed && s.phase !== "test" ? after(s.now.outcome) : "clipped" };
     }
     // A sentence can hold several junctions; it is kept as long as one of them passes on it.
     const rides = ROUTE.flatMap((scene) => (s.held[scene]?.sentence === sentence ? [s.held[scene]!] : []));

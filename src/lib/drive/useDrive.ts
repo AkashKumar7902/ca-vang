@@ -6,9 +6,9 @@ import { useSound } from "@/lib/client/blips";
 import { useSpeech } from "@/lib/client/speech";
 import { readJson, writeStored } from "@/lib/client/storage";
 import { useLang } from "@/lib/i18n/useLang";
-import { chipsFor, introRide, openerFor, recorded } from "./chips";
+import { chipsFor, hurry, introRide, openerFor, recorded } from "./chips";
 import { getHears, postDrive } from "./client";
-import { allPassed, makeReducer, start, withLead, type Kit, type Machine } from "./machine";
+import { allPassed, makeReducer, start, withLead, working, type Kit, type Machine } from "./machine";
 import { RUNGS, type DriveActions, type Rung, type SceneId } from "./types";
 
 const kit: Kit = {
@@ -16,6 +16,7 @@ const kit: Kit = {
   opener: (scene, lang, open) => openerFor(scene, open, lang),
   recorded,
   intro: introRide,
+  hurry,
 };
 const reduce = makeReducer(kit);
 
@@ -30,6 +31,8 @@ const WORLD_MS = 7000;
 const SLOW_MS = 6000;
 /** A pass needs no button: the stamp is seen, and the taxi drives on. */
 const ONWARD_MS = 2000;
+/** The passenger has arrived: the taxi comes to a stand, they get out and say so. */
+const FAREWELL_MS = 5200;
 /** Up the street to a new place, before it asks there. */
 const ARRIVES_MS = 3500;
 /** Its light is green for this long yet, and "yellow light" would be untrue. */
@@ -88,6 +91,8 @@ export interface Drive {
   rewinding: boolean;
   /** Driving up to a new place: it does not ask yet. */
   arriving: boolean;
+  /** Whoever was waited for sits in the back. */
+  boarded(): void;
   /** Whole seconds the goldfish has waited at the mark, for words or for a reading. */
   idle: number;
   toggleSound(): void;
@@ -156,12 +161,21 @@ export function useDrive(picture: "seat" | "above" | null): Drive {
   }, [rewindKey, still]);
 
   // The exam has its own button: it is not something to be driven into.
-  const onward = phase === "verdict" && state.now?.outcome === "pass" && (state.queue.length > 0 || !allPassed(state));
+  const onward = phase === "verdict" && state.now?.outcome === "pass" && (state.queue.length > 0 || !allPassed(state) || working(state));
+  const arrived = state.trip?.over ?? false;
   useEffect(() => {
     if (!onward) return;
-    const timer = setTimeout(() => dispatch({ type: "next" }), ONWARD_MS);
+    const timer = setTimeout(() => dispatch({ type: "next" }), arrived ? FAREWELL_MS : ONWARD_MS);
     return () => clearTimeout(timer);
-  }, [onward, runKey]);
+  }, [onward, arrived, runKey]);
+
+  // Where the picture cannot show somebody getting in, it is over after a moment.
+  const boarding = phase === "boarding";
+  useEffect(() => {
+    if (!boarding || (picture === "seat" && !still)) return;
+    const timer = setTimeout(() => dispatch({ type: "boarded" }), picture === null && !still ? WORLD_MS : STILL_MS);
+    return () => clearTimeout(timer);
+  }, [boarding, picture, still]);
 
   // It drives up to a new place first, and asks once it stands there: one thing at a time.
   const [stands, setStands] = useState<SceneId | null>(null);
@@ -169,9 +183,10 @@ export function useDrive(picture: "seat" | "above" | null): Drive {
   const takes = !arriving ? 0 : picture === null ? WORLD_MS : stands === null ? OPENS_MS : ARRIVES_MS + (scene === "amber" ? TURNS_MS : 0);
   useEffect(() => {
     if (!known) return;
-    const timer = setTimeout(() => setStands(scene), takes);
+    // From the kerb it sets off anew, wherever it stood before.
+    const timer = setTimeout(() => setStands(boarding ? null : scene), takes);
     return () => clearTimeout(timer);
-  }, [known, scene, takes]);
+  }, [known, scene, takes, boarding]);
 
   const atMark = !rewinding && !arriving && (phase === "ready" || phase === "reading");
   const [idle, setIdle] = useState(0);
@@ -350,12 +365,14 @@ export function useDrive(picture: "seat" | "above" | null): Drive {
     }),
     [],
   );
+  const boarded = useCallback(() => dispatch({ type: "boarded" }), []);
   const endIntro = useCallback(() => dispatch({ type: "introEnd" }), []);
 
   return {
     state,
     actions,
     endIntro,
+    boarded,
     mic: supported ? { listening, ...withLead(heard, state.opener), press, down, up } : null,
     still,
     muted,

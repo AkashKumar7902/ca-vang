@@ -5,6 +5,7 @@
 // the events, then `reduce`, one case per event.
 import type { Lang, Mood, RouteError } from "@/lib/types";
 import { namesJunction } from "./gates";
+import { orderOf, orderRide } from "./orders";
 import {
   DRIVE_LIMITS,
   ENDINGS,
@@ -21,7 +22,9 @@ import {
   type SceneId,
   type Rung,
   type StallId,
+  type RiderId,
   type TestRun,
+  type Trip,
 } from "./types";
 
 /** The ready-made data the machine needs, passed in so the tests can bring their own. */
@@ -31,6 +34,8 @@ export interface Kit {
   opener(scene: SceneId, lang: Lang, open: AskId | null): string;
   recorded(chipId: string, sentence: number): Ride;
   intro(lang: Lang): Ride;
+  /** The passenger's words at the yellow light. */
+  hurry(lang: Lang): string;
 }
 
 export interface Machine extends DriveState {
@@ -39,6 +44,12 @@ export interface Machine extends DriveState {
   landed: boolean;
   /** The highest rung reached; saved on the device. What a rung brings into view is in `shows`. */
   rung: Rung;
+  /** Which lap of the ward this is: the light and the weather go by it. */
+  lap: number;
+  /** Who sits in the back. */
+  rider: RiderId | null;
+  /** The passenger's way, while there is one. */
+  trip: Trip | null;
   /** The device has been asked how far the visitor had come. */
   known: boolean;
   /** Typing is offered: the microphone was refused. */
@@ -74,6 +85,7 @@ export const shows = (s: Machine) => ({
 
 export type DriveEvent =
   | { type: "introGo" } // the pre-roll's car pulls away
+  | { type: "boarded" } // whoever was waited for sits in the back
   | { type: "rung"; rung: Rung } // reached on an earlier visit, or asked for in the address
   | { type: "introEnd" } // any tap or key
   | { type: "hears"; hears: boolean }
@@ -96,6 +108,23 @@ export type DriveEvent =
 
 const none = <T,>(): Record<SceneId, T | null> =>
   Object.fromEntries(ROUTE.map((scene) => [scene, null])) as Record<SceneId, T | null>;
+
+/* ------------------------------------------------------------------ passengers */
+
+/** Where a passenger is driven: the light at which they are in a hurry, then the school they are late for. */
+export const TRIP: readonly SceneId[] = ["amber", "crossing"];
+/** The first lap with passengers. The one before it was the lesson's. */
+const SHIFT_LAP = 2;
+/** The two answers under the passenger's plea: their words, and your own rule. */
+const ECHO = "trip.echo";
+const MINE = "trip.mine";
+
+/** The licence is earned: from here on the taxi takes passengers. */
+export const working = (s: Machine) => reached(s, "fare");
+/** The passenger is asking for speed, and it is for you to say. */
+export const tempted = (s: Machine) => s.trip !== null && !s.trip.over && s.scene === TRIP[0] && s.open === null;
+/** Nothing was fined on the way. */
+export const smooth = (trip: Trip) => trip.rides.every((ride) => ride.outcome === "pass");
 
 /* ------------------------------------------------------------------ small questions about a state */
 
@@ -215,6 +244,9 @@ export function start(kit: Kit, lang: Lang): Machine {
     queue: [],
     unseen: [],
     rung: "arrive",
+    lap: 1,
+    rider: null,
+    trip: null,
     known: false,
     typing: false,
     rewindKey: 0,
@@ -237,12 +269,20 @@ export function makeReducer(kit: Kit) {
   const dock = (s: Machine): Machine => ({
     ...s,
     opener: kit.opener(s.scene, s.lang, s.open),
-    chips: kit.chipsFor(s.scene, s.lang, s.open),
+    chips: tempted(s) ? temptation(s) : kit.chipsFor(s.scene, s.lang, s.open),
   });
+
+  /** The passenger's words, or your own: what you taught, and if nothing yet, the ready rule. */
+  const temptation = (s: Machine): Chip[] => {
+    const [scene, words] = [TRIP[0], kit.hurry(s.lang)];
+    const mine = s.held[scene];
+    const own: Chip[] = mine?.outcome === "pass" && mine.quote ? [{ id: MINE, scene, lang: s.lang, label: mine.quote, say: mine.quote }] : kit.chipsFor(scene, s.lang, null).slice(-1);
+    return [{ id: ECHO, scene, lang: s.lang, label: words, say: words }, ...own];
+  };
 
   /** The goldfish waits at a junction. A question left open there is still open. */
   const wait = (s: Machine, scene: SceneId, open: AskId | null): Machine =>
-    dock({ ...s, phase: "ready", scene, open, line: asks(scene, open), now: null, landed: false, queue: [], unseen: [], test: null, note: null, failed: null, draft: null });
+    dock({ ...s, phase: "ready", scene, open, line: s.trip?.rides.length === 0 && scene === TRIP[0] && !open ? line("fish.passenger", "curious") : asks(scene, open), now: null, landed: false, queue: [], unseen: [], test: null, note: null, failed: null, draft: null });
 
   /** The street runs back along the ride on screen. A ride that ended in a question already stands at the mark. */
   const rewind = (s: Machine): Machine =>
@@ -267,11 +307,37 @@ export function makeReducer(kit: Kit) {
   /** Drives the next junction the newest sentence spoke about. */
   const drive = (s: Machine, queue: SceneId[]): Machine => ride({ ...s, queue: queue.slice(1) }, s.held[queue[0]]!);
 
+  /** The taxi stands, and somebody gets into the back. */
+  const board = (s: Machine): Machine => ({ ...s, phase: "boarding", now: null, landed: false, queue: [], unseen: [], open: null, note: null, failed: null, draft: null, rider: null, trip: null });
+
+  /** The exam. The teacher gets in first; for a second try they are still there. */
   const test = (s: Machine): Machine => {
     if (!taught(s)) return s;
-    const rides = heldRides(s);
-    return ride({ ...s, queue: [], unseen: [], open: null, test: { sample: false, rides, at: 0 } }, rides[0], "test");
+    const run: TestRun = { sample: false, rides: heldRides(s), at: 0 };
+    return s.phase === "sheet" ? ride({ ...board(s), rider: "teacher", test: run }, run.rides[0], "test") : { ...board(s), test: run };
   };
+
+  /** Somebody at the kerb raises a hand. */
+  const pickUp = (s: Machine): Machine => ({ ...board(s), scene: TRIP[0], test: null });
+
+  /** At work: on to the next place of the ward, and at its first a new passenger. */
+  const goOn = (s: Machine): Machine => {
+    const scene = ROUTE[(ROUTE.indexOf(s.scene) + 1) % ROUTE.length];
+    const free: Machine = { ...s, rider: null, trip: null };
+    return scene === TRIP[0] ? pickUp({ ...free, lap: s.lap + 1 }) : wait(free, scene, openAt(free, scene));
+  };
+
+  /** With a passenger: straight to their next place, and through it on the rule it holds. */
+  const carry = (s: Machine, trip: Trip): Machine => {
+    if (trip.over) return goOn(s);
+    const at = trip.at + 1;
+    const scene = TRIP[at];
+    const on: Machine = { ...s, queue: [], trip: { ...trip, at } };
+    return s.held[scene]?.outcome === "pass" ? ride({ ...on, scene, open: null, unseen: [scene] }, s.held[scene]!) : wait(on, scene, openAt(s, scene));
+  };
+
+  /** «Chạy lẹ đi em!», from the front seat: driven at once, and quoted. It teaches nothing. */
+  const obey = (s: Machine, words: string): Machine => ride({ ...s, queue: [], unseen: [], note: null }, orderRide(TRIP[0], "go", words)!);
 
   /** Six passed on one sheet: it can drive the ward on the learner's words alone. */
   const sheet = (s: Machine, run: TestRun): Machine => {
@@ -299,8 +365,13 @@ export function makeReducer(kit: Kit) {
         return s.phase === "intro" && !s.now ? ride(s, kit.intro(s.lang), "intro") : s;
       case "rung": {
         const at = { ...s, rung: e.rung, known: true };
-        return s.phase === "intro" && e.rung !== "arrive" ? wait(at, "amber", null) : at;
+        if (s.phase !== "intro" || e.rung === "arrive") return at;
+        return working(at) ? pickUp({ ...at, lap: SHIFT_LAP }) : wait(at, "amber", null);
       }
+      case "boarded":
+        if (s.phase !== "boarding") return s;
+        if (s.test) return ride({ ...s, rider: "teacher" }, s.test.rides[0], "test");
+        return wait({ ...s, rider: "student", trip: { at: 0, rides: [], over: false } }, TRIP[0], null);
       case "introEnd":
         return s.phase === "intro" ? climb(wait(rewind(s), "amber", null), "your_turn") : s;
 
@@ -318,6 +389,7 @@ export function makeReducer(kit: Kit) {
       case "say": {
         const text = e.text.trim();
         if (!text || s.phase === "reading") return s;
+        if (tempted(s) && orderOf(text, s.lang) === "go") return obey(s, text);
         const sentence: Said = { ...withLead(text, s.opener), via: e.via };
         const undo = { said: s.said, open: s.open, waived: s.waived };
         if (sentence.text.length > DRIVE_LIMITS.chars) {
@@ -351,7 +423,9 @@ export function makeReducer(kit: Kit) {
         for (const scene of ROUTE) if (rides[scene].outcome !== "untaught") held[scene] = rides[scene];
         const spokeOf = ROUTE.filter((scene) => rides[scene].outcome !== "untaught" && rides[scene].sentence === newest);
         // Route order, but a question comes last: it needs an answer, and must not cut off a ride.
-        const queue = [...spokeOf.filter((x) => rides[x].outcome !== "ask"), ...spokeOf.filter((x) => rides[x].outcome === "ask")];
+        const all = [...spokeOf.filter((x) => rides[x].outcome !== "ask"), ...spokeOf.filter((x) => rides[x].outcome === "ask")];
+        // A passenger is going somewhere: what was said of other places waits until the taxi comes to them.
+        const queue = s.trip ? all.filter((x) => x === s.scene) : all;
         const next: Machine = { ...s, held, note, undo: null, unseen: queue };
         if (queue.length > 0) return drive(next, queue);
         return ride(next, { ...untaught(s.scene), outcome: "ask", ask: "unclear", sentence: newest });
@@ -364,13 +438,15 @@ export function makeReducer(kit: Kit) {
 
       case "tap": {
         if (s.phase === "reading") return s;
+        if (e.chip.id === ECHO) return obey(s, e.chip.say);
+        if (e.chip.id === MINE) return ride({ ...s, queue: [], unseen: [], note: null }, s.held[e.chip.scene]!);
         const next = add(s, { text: e.chip.say, via: "chip", lead: 0 });
         const now = kit.recorded(e.chip.id, next.said.length - 1);
         return ride({ ...next, held: { ...next.held, [now.scene]: now }, queue: [], unseen: [now.scene] }, now);
       }
 
       case "goTo":
-        return s.phase === "reading" ? s : wait(s, e.scene, openAt(s, e.scene));
+        return s.phase === "reading" ? s : wait({ ...s, rider: null, trip: null }, e.scene, openAt(s, e.scene));
       case "sayAgain":
         return s.phase === "reading" ? s : wait(rewind(s), s.scene, null);
       case "replay":
@@ -378,7 +454,9 @@ export function makeReducer(kit: Kit) {
 
       case "next": {
         if (s.phase === "reading") return s;
+        if (s.trip && s.now?.outcome === "pass") return carry(s, s.trip);
         if (s.queue.length > 0) return drive(s, s.queue);
+        if (working(s)) return goOn(s);
         const scene = nextUnpassed(s, s.scene);
         return scene ? wait(s, scene, openAt(s, scene)) : test(s);
       }
@@ -386,10 +464,11 @@ export function makeReducer(kit: Kit) {
       case "startTest":
         return s.phase === "reading" ? s : test(s);
       case "skipTest":
-        return s.phase === "test" && s.test ? sheet(s, s.test) : s;
+        return (s.phase === "test" || s.phase === "boarding") && s.test ? sheet(s, s.test) : s;
       case "closeSheet": {
-        const scene = firstUnpassed(s);
-        return wait(s, scene, openAt(s, scene));
+        const [scene, lap] = [firstUnpassed(s), s.lap + 1];
+        if (s.test?.rides.every((ride) => ride.outcome === "pass")) return pickUp({ ...s, lap });
+        return wait({ ...s, lap, rider: null }, scene, openAt(s, scene));
       }
 
       case "verdict": {
@@ -398,7 +477,8 @@ export function makeReducer(kit: Kit) {
         if (s.phase === "test") return { ...s, landed: true };
         if (s.phase !== "driving") return s;
         const { scene, outcome, ask } = s.now;
-        const seen: Machine = { ...s, phase: "verdict", landed: true, unseen: s.unseen.filter((x) => x !== scene) };
+        const trip = s.trip && ENDINGS[s.now.ending].kind !== "stall" ? { ...s.trip, rides: [...s.trip.rides, s.now], over: outcome === "pass" && s.trip.at === TRIP.length - 1 } : s.trip;
+        const seen: Machine = { ...s, trip, phase: "verdict", landed: true, unseen: s.unseen.filter((x) => x !== scene) };
         const landed =
           outcome === "pass" ? climb(seen, allPassed(seen) ? "exam" : "onward") : outcome === "fine" || outcome === "wrong" ? climb(seen, "your_ticket") : seen;
         return ENDINGS[s.now.ending].kind === "stall" ? dock({ ...landed, line: stallLine(s, s.now), open: outcome === "untaught" ? "untaught" : (ask ?? "unclear") }) : landed;

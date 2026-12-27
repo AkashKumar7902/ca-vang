@@ -311,11 +311,12 @@ export interface RecordedRide {
  * ready    the goldfish waits at the start mark and asks; the say-dock is open.
  * reading  the words are being read; the goldfish thinks at the start mark.
  * driving  a ride is playing; the say-dock is away and the junction has the screen.
+ * boarding somebody gets into the back: the teacher for the exam (`test` is set), or a passenger.
  * verdict  the ride is over: the slip is out (pass, fine, wrong) or the goldfish has asked (ask, untaught).
  * test     the six junctions are driven back to back.
  * sheet    the test sheet is up.
  */
-export type Phase = "intro" | "ready" | "reading" | "driving" | "verdict" | "test" | "sheet";
+export type Phase = "intro" | "ready" | "reading" | "driving" | "verdict" | "boarding" | "test" | "sheet";
 
 /** What the goldfish says now: a key under "drive.fish." in the strings, written by code. */
 export interface FishLine {
@@ -481,6 +482,12 @@ export interface WorldProps extends JunctionProps {
   rewindKey?: number;
   /** Who sits in the back, seen in the mirror. */
   rider?: RiderId | null;
+  /** Set while the taxi stands somewhere for somebody; no ending is played then. */
+  halt?: HaltId | null;
+  /** The passenger gets out where this ride ends: glad, or shaken by it. */
+  alights?: "glad" | "shaken" | null;
+  /** "sat": whoever was waited for sits in the back. "off": the taxi may drive on. */
+  onHalt?(step: "sat" | "off"): void;
   /** An order heard during this ride, and the second of the ride it was heard at. */
   order?: { id: OrderId; at: number } | null;
   /** A ticket is under the wiper. */
@@ -500,6 +507,23 @@ export interface Anchors {
   clip: { x: number; y: number; w: number };
   wiper: { x: number; y: number };
   mirror: { x: number; y: number };
+}
+
+/**
+ * The taxi stands and somebody gets in or out, instead of coming to a junction.
+ * exam: into the school's yard, where the teacher gets in.   parked: in the yard, the sheet being read.
+ * fare: at the kerb before the yellow light, where a passenger gets in.
+ */
+export type HaltId = "exam" | "parked" | "fare";
+
+/** One passenger's way: where they get in, the places they pass, and what was driven with them in the back. */
+export interface Trip {
+  /** Index into TRIP (machine.ts). */
+  at: number;
+  /** Rides that drove, right or wrong, in order. */
+  rides: Ride[];
+  /** They have arrived. */
+  over: boolean;
 }
 
 /** The ladder of section 1.4. DriveState gains `rung: Rung`, the highest reached; it is saved on the device. */

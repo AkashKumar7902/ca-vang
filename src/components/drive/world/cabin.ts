@@ -27,7 +27,7 @@ export interface Cabin {
   tick(dt: number): void;
   notes: Notes;
   /** Whether the mirror shows the street behind, or only a bit of sky. */
-  reflect(on: boolean): void;
+  reflect(on: boolean, sky?: THREE.Color): void;
   dispose(): void;
 }
 
@@ -212,9 +212,9 @@ export function makeCabin(look: Look, lite: boolean): Cabin {
       arrows[0].visible = lit === "left";
       arrows[1].visible = lit === "right";
     },
-    reflect(on) {
+    reflect(on, sky) {
       reflection.material.map = on ? mirror.texture : null;
-      reflection.material.color.set(on ? C.white : C.skyMiddle);
+      reflection.material.color.set(on ? C.white : (sky ?? C.skyMiddle));
       reflection.material.needsUpdate = true;
     },
     dispose() {

@@ -3,6 +3,7 @@ import * as THREE from "three";
 import type { ActorKind } from "@/lib/drive/types";
 import { Kit, dice } from "./kit";
 import { C, type Look } from "./look";
+import { bikeLights, carLights } from "./air";
 import { child, rider, sitting, standing, walker, type Seated } from "./people";
 
 export { standing };
@@ -154,6 +155,8 @@ export interface Extra {
   node: THREE.Group;
   /** What tips over in a bend or dives under braking; its shadow does not. */
   body: THREE.Group;
+  /** Head and tail lights, after dark. */
+  lights: THREE.Object3D | null;
   brake: THREE.Object3D;
   left: THREE.Object3D;
   right: THREE.Object3D;
@@ -177,7 +180,7 @@ export function makeActor(look: Look, kind: Exclude<ActorKind, "fish">, tint?: s
   const body = new THREE.Group();
   node.add(body, shadow(look, ...SHADOWS[kind]));
   const kit = new Kit();
-  const extra: Extra = { node, body, brake: new THREE.Group(), left: new THREE.Group(), right: new THREE.Group(), beacons: [], legs: [] };
+  const extra: Extra = { node, body, lights: null, brake: new THREE.Group(), left: new THREE.Group(), right: new THREE.Group(), beacons: [], legs: [] };
   if (kind === "car") {
     car(kit, tint === "grey" ? C.carGrey : C.carBlue, tint !== "grey");
     extra.brake = lamp(look, [[-0.7, 0.8, 2.12], [0.7, 0.8, 2.12]], C.brake, 0.14, 1.1);
@@ -195,6 +198,12 @@ export function makeActor(look: Look, kind: Exclude<ActorKind, "fish">, tint?: s
     body.add(made.body);
     extra.legs = made.legs;
   }
+  if (kind !== "walker" && kind !== "hat") {
+    extra.lights = new THREE.Mesh(kind === "bike" ? bikeLights() : carLights(), look.beam);
+    extra.lights.renderOrder = 3;
+    extra.lights.visible = false;
+    node.add(extra.lights);
+  }
   body.add(new THREE.Mesh(kit.build(), look.solid), extra.brake, extra.left, extra.right, ...extra.beacons);
   return extra;
 }
@@ -207,6 +216,7 @@ export class Swarm {
   readonly node = new THREE.Group();
   private readonly kinds: THREE.InstancedMesh[];
   private readonly shades: THREE.InstancedMesh;
+  private readonly lights: THREE.InstancedMesh;
   private readonly used: number[];
   private readonly matrix = new THREE.Matrix4();
   private readonly place = new THREE.Vector3();
@@ -229,7 +239,17 @@ export class Swarm {
     this.shades.frustumCulled = false;
     this.shades.renderOrder = 1;
     this.node.add(this.shades);
+    this.lights = new THREE.InstancedMesh(bikeLights(), look.beam, most);
+    this.lights.frustumCulled = false;
+    this.lights.renderOrder = 3;
+    this.lights.visible = false;
+    this.node.add(this.lights);
     this.used = this.kinds.map(() => 0);
+  }
+
+  /** Everybody has their lights on. */
+  lamps(on: boolean) {
+    this.lights.visible = on;
   }
 
   begin() {
@@ -244,6 +264,7 @@ export class Swarm {
     this.euler.set(dip, (-heading * PI) / 180, lean);
     this.matrix.compose(this.place.set(x, bounce, z), this.turn.setFromEuler(this.euler), this.one);
     this.kinds[k].setMatrixAt(this.used[k]++, this.matrix);
+    if (this.lights.visible) this.lights.setMatrixAt(this.count, this.matrix);
     this.euler.set(0, (-heading * PI) / 180, 0);
     this.matrix.compose(this.place.set(x + 0.1, 0.03, z + 0.08), this.turn.setFromEuler(this.euler), this.one);
     this.shades.setMatrixAt(this.count++, this.matrix);
@@ -255,6 +276,8 @@ export class Swarm {
       mesh.visible = mesh.count > 0;
       mesh.instanceMatrix.needsUpdate = true;
     });
+    this.lights.count = this.count;
+    if (this.lights.visible) this.lights.instanceMatrix.needsUpdate = true;
     this.shades.count = this.count;
     this.shades.instanceMatrix.needsUpdate = true;
   }

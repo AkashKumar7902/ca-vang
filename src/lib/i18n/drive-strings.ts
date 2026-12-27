@@ -3,7 +3,7 @@
 export const vi = {
   "drive.brand": "Cá Vàng học lái",
   "drive.title": "Cá Vàng học lái",
-  "drive.h1": "Dạy Cá Vàng\nluật giao thông",
+  "drive.h1": "Cá lái xe.\nBạn dạy luật.",
   "drive.introQuote": "Đèn vàng thì chạy luôn",
   "drive.go": "Lái thử",
   "drive.mic.start": "Giữ để nói",
@@ -48,7 +48,7 @@ export const vi = {
   "drive.stamp.fail": "KHÔNG ĐẠT",
   "drive.again": "Sửa lời dặn",
   "drive.next": "Ngã tiếp theo",
-  "drive.yourTurn": "Tới lượt bạn",
+  "drive.yourTurn": "Dạy Cá Vàng",
   "drive.replay": "Xem lại",
 
   "drive.sheet.title": "Phiếu thi thử",
@@ -105,12 +105,20 @@ export const vi = {
   "drive.fish.remember": "Nhớ rồi.",
   "drive.fish.passenger": "Mình chỉ nghe ghế trước.",
   "drive.exam.tape": "Thi: không nhắc bài",
+
+  // A passenger in a hurry.
+  "drive.shift.go": "Đón khách",
+  "drive.hurry": "Chạy lẹ đi em!",
+  "drive.gasp": "Trời ơi!",
+  "drive.thanks": "Cảm ơn em!",
+  "drive.phew": "Hú hồn!",
+  "drive.tip": "Tiền thưởng: {n} đồng",
 } as const;
 
 export const en: Record<keyof typeof vi, string> = {
   "drive.brand": "Cá Vàng học lái",
   "drive.title": "Cá Vàng học lái",
-  "drive.h1": "Teach the goldfish\nroad rules",
+  "drive.h1": "The fish drives.\nYou teach it the rules.",
   "drive.introQuote": "On yellow, speed up",
   "drive.go": "Drive it",
   "drive.mic.start": "Hold to talk",
@@ -155,7 +163,7 @@ export const en: Record<keyof typeof vi, string> = {
   "drive.stamp.fail": "FAIL",
   "drive.again": "Fix it",
   "drive.next": "Next junction",
-  "drive.yourTurn": "Your turn",
+  "drive.yourTurn": "Teach the fish",
   "drive.replay": "Watch again",
 
   "drive.sheet.title": "Mock test",
@@ -210,4 +218,11 @@ export const en: Record<keyof typeof vi, string> = {
   "drive.fish.remember": "Got it.",
   "drive.fish.passenger": "I only listen to the front seat.",
   "drive.exam.tape": "Exam: no prompting",
+
+  "drive.shift.go": "Pick someone up",
+  "drive.hurry": "Hurry up, please!",
+  "drive.gasp": "Oh no!",
+  "drive.thanks": "Thank you!",
+  "drive.phew": "That was close!",
+  "drive.tip": "Tip: {n} dong",
 };

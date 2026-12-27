@@ -4,7 +4,7 @@
 // Silent until the person has touched the page, as browsers demand, and whenever setMuted(true).
 import type { ActorKind, CueName } from "./types";
 
-type Sound = CueName | "stamp" | "paper" | "rewind";
+type Sound = CueName | "stamp" | "paper" | "rewind" | "door" | "tape";
 
 /** All of it, and what is left while somebody is talking to the goldfish. */
 const LOUD = 0.55;
@@ -36,6 +36,8 @@ let up = false;
 let siren: { stop(): void; side: StereoPannerNode | null } | null = null;
 let engine: { gain: GainNode; tones: OscillatorNode[]; filter: BiquadFilterNode } | null = null;
 let bed: GainNode | null = null;
+let shower: GainNode | null = null;
+let rains = false;
 let halted = false;
 let nextFar = 0;
 let lastCue = -9;
@@ -230,6 +232,16 @@ export function play(name: Sound, who?: ActorKind, side = 0) {
       hiss(to, here, { for: 0.12, kind: "bandpass", hz: 1900, to: 700, loud: 0.6, q: 0.8 });
       tone(to, here, { for: 0.09, hz: 210, to: 90, loud: 0.4 });
       break;
+    case "door": // thin old metal, and the whole car behind it
+      tone(to, here, { for: 0.16, hz: 130, to: 52, loud: 0.6 });
+      hiss(to, here, { for: 0.08, kind: "bandpass", hz: 900, to: 380, loud: 0.5, q: 1.4 });
+      tone(to, here, { at: 0.05, for: 0.05, hz: 1500, to: 900, loud: 0.05, type: "triangle" });
+      break;
+    case "tape": // pulled off its roll, torn, and pressed down
+      hiss(to, here, { for: 0.34, kind: "bandpass", hz: 1500, to: 4200, loud: 0.3, q: 2.4, rise: 0.06 });
+      hiss(to, here, { at: 0.36, for: 0.05, kind: "highpass", hz: 3000, to: 5000, loud: 0.35 });
+      tone(to, here, { at: 0.42, for: 0.08, hz: 190, to: 90, loud: 0.35 });
+      break;
     case "rewind":
       tone(to, here, { for: 0.85, hz: 1300, to: 260, type: "sawtooth", loud: 0.045, soft: 2400 });
       for (let i = 0; i < 9; i++) hiss(to, here, { at: i * 0.09, for: 0.05, kind: "bandpass", hz: 3200 - i * 220, to: 1200, loud: 0.16, q: 3 });
@@ -333,6 +345,44 @@ function layBed(to: Desk): GainNode {
   return all;
 }
 
+/** Rain on a canvas roof: a soft roar, a hiss on the road, and drops that drum at no fixed beat. It lies under the street and falls silent with it. */
+function layRain({ audio, noise, street }: Desk): GainNode {
+  const all = audio.createGain();
+  all.gain.value = 0;
+  all.connect(street);
+  for (const [kind, hz, q, loud, rate] of [["bandpass", 480, 0.6, 0.1, 0.7], ["highpass", 3800, 0.5, 0.022, 1]] as const) {
+    const [source, filter, gain] = [audio.createBufferSource(), audio.createBiquadFilter(), audio.createGain()];
+    source.buffer = noise;
+    source.loop = true;
+    source.playbackRate.value = rate;
+    filter.type = kind;
+    filter.frequency.value = hz;
+    filter.Q.value = q;
+    gain.gain.value = loud;
+    source.connect(filter).connect(gain).connect(all);
+    source.start();
+  }
+  // three seconds of single drops, over and over
+  const drops = audio.createBuffer(1, audio.sampleRate * 3, audio.sampleRate);
+  const data = drops.getChannelData(0);
+  for (let i = 0; i < 90; i++) {
+    const [from, hz, loud] = [Math.floor(Math.random() * (data.length - 2400)), between(260, 760), between(0.2, 1)];
+    for (let k = 0; k < 2400; k++) data[from + k] += loud * Math.exp(-k / 260) * Math.sin((2 * Math.PI * hz * k) / audio.sampleRate);
+  }
+  const [patter, soft] = [audio.createBufferSource(), audio.createGain()];
+  patter.buffer = drops;
+  patter.loop = true;
+  soft.gain.value = 0.05;
+  patter.connect(soft).connect(all);
+  patter.start();
+  return all;
+}
+
+/** It rains, or no longer. Heard while the street is. */
+export function rain(on: boolean) {
+  rains = on;
+}
+
 const CLEAR = 18000;
 /** How dull the street sounds, in Hz, while its clock runs at `slow` of full speed. */
 export function dull(slow: number): number {
@@ -372,6 +422,8 @@ export function motor(effort: number, slow = 1, busy = false) {
     street.gain.setTargetAtTime(1, now, RISES / 3);
     nextFar = Math.max(nextFar, now + between(2, 5));
   }
+  if (rains) shower ??= layRain(to);
+  shower?.gain.setTargetAtTime(rains ? 1 : 0, now, 0.9);
   const hz = 34 + 62 * effort;
   engine.tones[0].frequency.setTargetAtTime(hz, now, 0.07);
   engine.tones[1].frequency.setTargetAtTime(hz * 0.5, now, 0.07);

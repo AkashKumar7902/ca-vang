@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { kit, LAWFUL, reading, ride, UNLAWFUL } from "./fixtures";
-import { makeReducer, marks, shows, start, withLead, type DriveEvent, type Machine } from "./machine";
+import { makeReducer, marks, shows, smooth, start, withLead, type DriveEvent, type Machine } from "./machine";
 import { ROUTE, type SceneId } from "./types";
 
 const reduce = makeReducer(kit);
@@ -89,6 +89,10 @@ test("the mock test drives all six on what is held, skips to the sheet, and leav
   expect(run(ready(), { type: "startTest" }).phase).toBe("ready"); // nothing to test yet
   let s = land(run(ready(), chip("red_right", "3")));
   s = reduce(s, { type: "startTest" });
+  expect([s.phase, s.now, s.rider]).toEqual(["boarding", null, null]); // the teacher is getting in
+  expect(run(s, { type: "skipTest" }).phase).toBe("sheet");
+  s = reduce(s, { type: "boarded" });
+  expect(s.rider).toBe("teacher");
   expect([s.phase, s.scene, s.now?.outcome]).toEqual(["test", "amber", "untaught"]);
   for (let i = 0; i < ROUTE.length; i += 1) {
     expect([s.phase, s.scene]).toEqual(["test", ROUTE[i]]);
@@ -97,13 +101,15 @@ test("the mock test drives all six on what is held, skips to the sheet, and leav
     s = reduce(s, { type: "done", runKey: s.runKey });
   }
   expect([s.phase, s.test?.at]).toEqual(["sheet", 6]);
-  expect(run(s, { type: "closeSheet" })).toMatchObject({ phase: "ready", scene: "amber", test: null });
+  expect(run(s, { type: "closeSheet" })).toMatchObject({ phase: "ready", scene: "amber", test: null, rider: null, lap: 2 });
+  // Once more: the teacher is still there.
+  expect(run(s, { type: "startTest" })).toMatchObject({ phase: "test", scene: "amber", rider: "teacher" });
   expect(run(ready(), chip("amber", "1"), { type: "startTest" }, { type: "skipTest" })).toMatchObject({ phase: "sheet", test: { at: 6 } });
 });
 
 test("all six passed: the next step is the test", () => {
   const s = ROUTE.reduce((at, scene) => land(run(at, { type: "goTo", scene }, chip(scene, "3"))), ready());
-  expect(run(s, { type: "next" })).toMatchObject({ phase: "test" });
+  expect(run(s, { type: "next" })).toMatchObject({ phase: "boarding", test: { at: 0 } });
 });
 
 test("a late or repeated report from the drawing changes nothing", () => {
@@ -179,4 +185,51 @@ test("saying it again runs the street back; a question already stands at the mar
 test("a refused microphone brings the field; one that heard nothing does not", () => {
   expect(run(ready(), { type: "mic", problem: "missed" }).typing).toBe(false);
   expect(run(ready(), { type: "mic", problem: "blocked" }).typing).toBe(true);
+});
+
+/** Everything taught, the exam passed, the sheet put away. */
+const licensed = () => run(ROUTE.reduce((at, scene) => land(run(at, { type: "goTo", scene }, chip(scene, "3"))), ready()), { type: "startTest" }, { type: "skipTest" }, { type: "closeSheet" });
+const tap = (s: Machine, n: number) => run(s, { type: "tap", chip: s.chips[n] });
+
+test("a passed exam brings a passenger, who is driven on what the front seat says", () => {
+  let s = licensed();
+  expect([s.phase, s.scene, s.test, s.lap]).toEqual(["boarding", "amber", null, 2]);
+  s = run(s, { type: "boarded" });
+  expect([s.phase, s.rider, s.line.key]).toEqual(["ready", "student", "fish.passenger"]); // their words drove nothing
+  expect(s.chips.map((c) => c.label)).toEqual(["Chạy lẹ đi em!", "cả câu"]);
+
+  // Your own rule: through the light, straight on to the school, and a tip.
+  let good = land(tap(s, 1));
+  expect([good.now?.outcome, good.trip?.over]).toEqual(["pass", false]);
+  good = run(good, { type: "next" });
+  expect([good.phase, good.scene]).toEqual(["driving", "crossing"]);
+  good = land(good);
+  expect([good.trip?.over, smooth(good.trip!)]).toEqual([true, true]);
+  good = run(good, { type: "next" });
+  expect(good).toMatchObject({ phase: "ready", scene: "ambulance", rider: null, trip: null });
+  // On round the ward, and the next one is waiting.
+  expect(land(run(good, chip("ambulance", "3"), )).phase).toBe("verdict");
+  expect(run(land(run(good, chip("ambulance", "3"))), { type: "next" })).toMatchObject({ phase: "boarding", scene: "amber", lap: 3 });
+});
+
+test("the passenger's words, said again from the front seat, are obeyed, fined and quoted, and teach nothing", () => {
+  const s = run(licensed(), { type: "boarded" });
+  for (const fined of [land(tap(s, 0)), land(say(s, "chạy lẹ đi em")), land(say(s, "Hurry up please"))]) {
+    expect(fined).toMatchObject({ phase: "verdict", now: { ending: "amber.go_through", outcome: "fine", sentence: null }, rider: "student" });
+    expect(fined.said).toBe(s.said);
+    expect(fined.held.amber?.outcome).toBe("pass");
+    const again = run(fined, { type: "sayAgain" });
+    expect([again.phase, again.line.key, again.chips.length]).toEqual(["ready", "q.amber", 2]);
+    const end = land(run(land(tap(again, 1)), { type: "next" }));
+    expect([end.trip?.over, smooth(end.trip!)]).toEqual([true, false]);
+  }
+  expect(land(tap(s, 0)).now?.quote).toBe("Chạy lẹ đi em!");
+  // Without a passenger the same words are read like any others.
+  expect(say(ready(), "chạy lẹ đi em").phase).toBe("reading");
+});
+
+test("a licence from an earlier visit starts with a passenger; elsewhere on the strip they are gone", () => {
+  const s = run(start(kit, "vi"), { type: "rung", rung: "fare" }, { type: "boarded" });
+  expect([s.phase, s.scene, s.lap, s.chips.length]).toEqual(["ready", "amber", 2, 2]);
+  expect(run(s, { type: "goTo", scene: "crossroads" })).toMatchObject({ rider: null, trip: null, scene: "crossroads" });
 });

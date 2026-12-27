@@ -152,7 +152,9 @@ export function makeLook(lite = false) {
     vertexColors: true,
     fog: false,
   });
-  const all = [solid, both, glow, flat, shade, halo];
+  /** What lamps throw after dark: turned up and down as one. */
+  const beam = halo.clone();
+  const all = [solid, both, glow, flat, shade, halo, beam];
   return {
     lite,
     solid,
@@ -161,6 +163,7 @@ export function makeLook(lite = false) {
     flat,
     shade,
     halo,
+    beam,
     gradientMap,
     tint: (color: string) => {
       const material = new THREE.MeshToonMaterial({ color, gradientMap });
@@ -202,18 +205,19 @@ export function makeSky(): THREE.Mesh {
       middle: { value: new THREE.Color(C.skyMiddle) },
       low: { value: new THREE.Color(C.skyLow) },
       sun: { value: new THREE.Color(C.sun) },
+      halo: { value: 0.55 },
       from: { value: new THREE.Vector3(...LIGHT.sunFrom).setY(0.3).normalize() },
     },
     vertexShader: "varying vec3 way; void main() { way = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
     fragmentShader: `
-      varying vec3 way; uniform vec3 top, middle, low, sun, from;
+      varying vec3 way; uniform vec3 top, middle, low, sun, from; uniform float halo;
       void main() {
         vec3 d = normalize(way);
         float h = max(d.y, 0.0);
         vec3 c = mix(low, middle, smoothstep(0.0, 0.24, h));
         c = mix(c, top, smoothstep(0.2, 0.85, h));
         float s = max(dot(d, from), 0.0);
-        c = mix(c, sun, smoothstep(0.9935, 0.9945, s) + 0.55 * pow(s, 24.0));
+        c = mix(c, sun, smoothstep(0.9935, 0.9945, s) + halo * pow(s, 24.0));
         gl_FragColor = vec4(c, 1.0);
         #include <colorspace_fragment>
       }`,

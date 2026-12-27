@@ -8,7 +8,7 @@ import { ENDINGS, type EndingId, type OrderId, type Ride, type SceneId } from ".
 const SAY: Record<Lang, Record<OrderId, string[]>> = {
   vi: {
     stop: ["dừng", "dừng lại", "dừng ngay", "dừng lại ngay", "dừng xe", "dừng xe lại", "ngừng", "ngừng lại", "đứng lại", "thắng", "thắng lại", "phanh", "phanh lại", "stop"],
-    go: ["đi", "đi tiếp", "đi luôn", "chạy", "chạy tiếp", "chạy lẹ", "chạy lẹ lên", "chạy nhanh lên", "lẹ lên", "nhanh lên", "qua luôn"],
+    go: ["đi", "đi tiếp", "đi luôn", "chạy", "chạy tiếp", "chạy lẹ", "chạy lẹ lên", "chạy nhanh lên", "lẹ lên", "nhanh lên", "lẹ đi", "nhanh đi", "chạy nhanh", "qua luôn"],
     slow: ["chậm", "chậm lại", "chậm thôi", "đi chậm", "đi chậm lại", "đi chậm thôi", "chạy chậm", "chạy chậm lại", "chạy chậm thôi", "từ từ", "từ từ thôi", "giảm ga", "giảm tốc", "giảm tốc độ"],
     horn: ["bóp còi", "bấm còi", "nhấn còi", "còi"],
     pull_over: ["tấp vô", "tấp vào", "tấp lề", "tấp vô lề", "tấp vào lề", "tấp vô lề phải", "tấp vào lề phải", "tấp lề phải", "ghé vô", "ghé vào", "ghé vô lề", "ghé vào lề"],
@@ -16,7 +16,7 @@ const SAY: Record<Lang, Record<OrderId, string[]>> = {
   },
   en: {
     stop: ["stop", "stop now", "stop here", "stop the car", "brake", "halt"],
-    go: ["go", "go now", "go on", "go ahead", "go faster", "drive", "drive on", "keep going", "faster"],
+    go: ["go", "go now", "go on", "go ahead", "go faster", "drive", "drive on", "keep going", "faster", "hurry", "hurry up", "step on it"],
     slow: ["slow", "slow down", "slower", "go slow", "go slower", "easy"],
     horn: ["honk", "honk the horn", "horn", "sound the horn", "beep"],
     pull_over: ["pull over", "pull over here", "pull in", "pull in here"],
@@ -25,7 +25,7 @@ const SAY: Record<Lang, Record<OrderId, string[]>> = {
 };
 
 /** Said around an order and no part of it. "Đi" is one only after another order: alone it is "go". */
-const AFTER = new Set(["đi", "nha", "nhé", "nghe", "nè", "giùm", "dùm", "please"]);
+const AFTER = new Set(["đi", "em", "cá", "nha", "nhé", "nghe", "nè", "giùm", "dùm", "please"]);
 const BEFORE = /^(?:(?:cá vàng|cá|em) ơi|please) /;
 
 const MOST_WORDS = 4;

@@ -4,7 +4,11 @@ import * as THREE from "three";
 import { Crowd, type Rider } from "@/lib/drive/crowd";
 import { stage, waitingId, type Frame, type Staged } from "@/lib/drive/player";
 import { SCRIPTS } from "@/lib/drive/scenes";
-import { ENDINGS, SCENES, type ActorKind, type Anchors, type Cue, type Note, type SceneId, type StampId } from "@/lib/drive/types";
+import { ENDINGS, SCENES, type ActorKind, type Anchors, type Cue, type HaltId, type Light, type Note, type RiderId, type SceneId, type Sky, type StampId } from "@/lib/drive/types";
+import { airOf, Lamps, ownLights } from "./air";
+import { buildYard, type Yard } from "./city/yard";
+import { Riders, standAt } from "./halt";
+import { Rain, WIPES } from "./rain";
 import { BOWL, MIRROR, type Cabin, makeCabin } from "./cabin";
 import { M, bakeLight, clear } from "./kit";
 import { C, LIGHT, type Look, makeLook } from "./look";
@@ -47,6 +51,11 @@ const TO_YOU = 2.25;
 const ARRIVES = { from: 640, seconds: 3.4 };
 /** Before it has quite arrived the ride's own clock takes over, so it never stops and starts again. */
 const ROLLS_ON = 0.9;
+/**
+ * While the goldfish asks, a tall screen turns a little to what the question is about, or it would stand
+ * outside the picture: radians to the right. The people at the zebra have a turn of their own in draw().
+ */
+const ASKS_ABOUT: Partial<Record<SceneId, number>> = { amber: 0.05, red_right: 0.05, crossroads: 0.24, roundabout: -0.07 };
 /** Milliseconds of every frame that may go into building the streets still to come. */
 const CHORES = 4;
 /** What a frame may cost, in milliseconds, before this machine is given the lighter world, or none. */
@@ -80,6 +89,8 @@ export interface Now {
   back?: boolean;
   /** Seconds waited at the mark: the box over the lights counts them down. */
   idle?: number;
+  /** The taxi has pulled up for its passenger to get out: the ride's clock stands, the street's does not. */
+  stands?: boolean;
 }
 
 /**
@@ -102,6 +113,11 @@ export class World {
   /** A motorbike of the crowd goes by, near enough to be heard: on which side, -1 to 1, and how near, 0 to 1. */
   onPass: ((side: number, near: number) => void) | null = null;
 
+  /** The taxi stands somewhere and somebody gets in: "sat" when the door shuts behind them, "off" when it may go. */
+  onHalt: ((step: "sat" | "off") => void) | null = null;
+  /** The passenger opens the door to get out. */
+  onOut: (() => void) | null = null;
+
   private readonly renderer: THREE.WebGLRenderer;
   private readonly look: Look;
   private readonly scene = new THREE.Scene();
@@ -110,6 +126,27 @@ export class World {
   private readonly car = new THREE.Group();
   private readonly hull = new THREE.Group();
   private readonly cabin: Cabin;
+  private readonly sun = new THREE.DirectionalLight(LIGHT.sun, LIGHT.sunPower);
+  private readonly dome = new THREE.HemisphereLight(LIGHT.sky, LIGHT.ground, LIGHT.ambient);
+  private readonly riders: Riders;
+  private readonly lamps: Lamps;
+  private readonly rain: Rain;
+  private readonly headlights: THREE.Mesh;
+  private yard: Yard | null = null;
+  /** The taxi stands somewhere for somebody, for so many seconds now. */
+  private halting: { id: HaltId; t: number; told: "sat" | "off" | null } | null = null;
+  /** What `weather` was last asked for, and the air it made. */
+  private weathers = "afternoon clear";
+  private air = airOf("afternoon", false);
+  private rains = false;
+  private wetness = 0;
+  private swept = 9;
+  /** Units pulled in to the kerb. */
+  private aside = 0;
+  private pacing = 0;
+  private reflects: boolean | null = null;
+  private readonly seen = new THREE.Vector3();
+  private dip = 9;
   private readonly marks = new Marks();
   private readonly swarm: Swarm;
   private readonly streets = new Map<SceneId, Street>();
@@ -183,15 +220,26 @@ export class World {
     this.look = makeLook(lite);
     this.scene.fog = new THREE.Fog(C.haze, lite ? 20 : LIGHT.hazeFrom, lite ? 54 : LIGHT.hazeTo);
     this.scene.background = new THREE.Color(C.skyLow);
-    const sun = new THREE.DirectionalLight(LIGHT.sun, LIGHT.sunPower);
-    sun.position.set(...LIGHT.sunFrom);
-    this.scene.add(new THREE.HemisphereLight(LIGHT.sky, LIGHT.ground, LIGHT.ambient), sun);
+    this.sun.position.set(...LIGHT.sunFrom);
+    this.scene.add(this.dome, this.sun);
     this.cabin = makeCabin(this.look, lite);
     this.hull.add(this.cabin.node, this.eye);
     this.car.add(this.hull, this.rear);
     this.rear.position.set(0, 1.75, 1.7);
     this.rear.rotation.y = PI;
     this.eye.layers.enable(1);
+    // Whoever sits in the back is seen in the mirror and nowhere else.
+    this.rear.layers.enable(2);
+    this.riders = new Riders(this.look, this.scene, this.car);
+    this.lamps = new Lamps(this.look, lite);
+    this.lamps.node.visible = false;
+    this.rain = new Rain(this.look, lite);
+    this.hull.add(this.rain.inside);
+    this.headlights = new THREE.Mesh(ownLights(), this.look.beam);
+    this.headlights.renderOrder = 3;
+    this.headlights.visible = false;
+    this.car.add(this.headlights);
+    this.scene.add(this.lamps.node, this.rain.out);
     this.eye.rotation.order = "YXZ";
     this.swarm = new Swarm(this.look, lite ? 26 : 96);
     this.scene.add(this.car, this.swarm.node, this.marks.node);
@@ -309,6 +357,24 @@ export class World {
     this.chores = soon.flatMap((scene) => [...(this.streets.has(scene) ? [] : [this.raise(scene)]), ...(this.crowds.has(scene) ? [] : [this.gather(scene)])]);
   }
 
+  /** The exam is near: its yard and the teacher are made ready while the taxi drives. */
+  expect() {
+    if (!this.yard) this.chores.push(this.build());
+  }
+
+  private *build() {
+    if (this.yard) return;
+    this.riders.prepare("teacher");
+    yield;
+    const yard = buildYard(this.look);
+    yield;
+    for (const each of yard.node.children) {
+      this.send(each);
+      yield;
+    }
+    this.yard = yard;
+  }
+
   private work() {
     for (const until = performance.now() + CHORES; this.chores.length && performance.now() < until; ) if (this.chores[0].next().done) this.chores.shift();
   }
@@ -350,7 +416,18 @@ export class World {
 
   /** Puts up a junction. `arrive`: the car comes up the street to it instead of simply being there; `fromRest`: from standing. */
   show(scene: SceneId, waiting: Staged, arrive: boolean, fromRest = false) {
+    if (this.halting?.id === "fare" && this.place === scene) {
+      // From the kerb on up the street, in one go.
+      this.halting = null;
+      this.arriving = this.lived = 0;
+      this.fromRest = true;
+      return;
+    }
     if (this.place === scene) return;
+    this.halting = null;
+    this.aside = 0;
+    this.riders.gone();
+    if (this.yard) this.scene.remove(this.yard.node);
     this.place = scene;
     // Not built yet after all: then all of it now.
     if (!this.streets.has(scene)) all(this.raise(scene));
@@ -361,13 +438,103 @@ export class World {
       this.scene.add(street.node);
       this.street = street;
     }
-    this.cabin.reflect(!this.lite || scene === "ambulance");
+    this.lamps.set(SCENES[scene].map === "roundabout");
+    this.colour(street.node);
     this.crowd = this.crowds.get(scene)!;
     this.arriving = arrive ? 0 : ARRIVES.seconds;
     this.fromRest = fromRest;
     if (fromRest) [this.yaw, this.swing] = [-0.15 + 0.02 * upright(this.eye.aspect), 0];
     this.begin(waiting);
     if (!fromRest) this.ahead();
+  }
+
+  /** The taxi goes to stand somewhere for somebody: at the kerb before the yellow light, or in the school's yard. */
+  halt(id: HaltId, waiting: Staged) {
+    if (this.halting?.id === id) return;
+    if (id === "fare") {
+      this.place = null;
+      this.show("amber", waiting, true, true);
+      this.riders.seat(null);
+    } else {
+      this.riders.gone();
+      if (!this.yard) all(this.build());
+      if (this.street) this.scene.remove(this.street.node);
+      this.street = null;
+      this.place = null;
+      this.scene.add(this.yard!.node);
+      this.colour(this.yard!.node);
+      for (const extra of this.extras.values()) extra.node.visible = false;
+      this.swarm.begin();
+      this.swarm.end();
+      this.cabin.notes.fine(null);
+      this.cabin.notes.letGo();
+    }
+    this.halting = { id, t: 0, told: null };
+    this.pacing = 0;
+    this.yaw = -0.05;
+    this.swing = 0;
+    this.lit();
+  }
+
+  /** Who sits in the back. */
+  seat(who: RiderId | null) {
+    if (this.halting?.id !== "exam" && this.halting?.id !== "fare") this.riders.seat(who);
+  }
+
+  /** They get out here, glad or shaken, as soon as the taxi stands. */
+  alight(glad: boolean) {
+    this.riders.alight(glad);
+  }
+
+  /** The time of day and the weather, from this picture on. The rain itself takes a moment to come. */
+  weather(light: Light, sky: Sky) {
+    const wants = `${light} ${sky}`;
+    if (wants === this.weathers) return;
+    this.weathers = wants;
+    this.rains = sky === "rain";
+    const air = airOf(light, this.rains);
+    this.air = air;
+    const { look, lite } = this;
+    const fog = this.scene.fog as THREE.Fog;
+    fog.color.copy(air.haze);
+    [fog.near, fog.far] = lite ? [min(20, air.from), 0.45 * air.to] : [air.from, air.to];
+    (this.scene.background as THREE.Color).copy(air.low);
+    this.dome.color.copy(air.above);
+    this.dome.groundColor.copy(air.below);
+    this.dome.intensity = air.ambient;
+    this.sun.color.copy(air.beam);
+    this.sun.intensity = air.power;
+    if (lite) for (const material of [look.solid, look.both]) material.color.copy(air.baked);
+    look.beam.opacity = air.lamps;
+    if (this.street) this.colour(this.street.node);
+    if (this.yard) this.colour(this.yard.node);
+    this.reflects = null;
+    this.lit();
+  }
+
+  /** Which lamps are on. */
+  private lit() {
+    const on = this.air.lamps > 0;
+    this.lamps.node.visible = on && this.street !== null;
+    this.headlights.visible = on;
+    this.swarm.lamps(on);
+    for (const { lights } of this.pool.values()) if (lights) lights.visible = on;
+  }
+
+  /** What shines by its own colour in daylight, the sky, the far towers and the painted boards, follows the hour. */
+  private colour(node: THREE.Object3D) {
+    const { air, look } = this;
+    node.traverse((each) => {
+      if (!(each instanceof THREE.Mesh) || each.userData.shines) return;
+      const { material } = each;
+      if (material instanceof THREE.ShaderMaterial && material.uniforms.middle) {
+        for (const name of ["top", "middle", "low", "sun"] as const) material.uniforms[name].value.copy(air[name]);
+        material.uniforms.halo.value = air.halo;
+      } else if (material instanceof THREE.MeshBasicMaterial && !Object.values(look).includes(material as never) && (material.map || !material.fog)) {
+        material.userData.day ??= material.color.clone();
+        material.color.copy(material.userData.day).multiply(air.dim);
+      }
+    });
   }
 
   /** The picture stands as the visitor first sees it. */
@@ -468,6 +635,9 @@ export class World {
   verdict(still = false) {
     this.talk = 1.5;
     const { kind, fine } = ENDINGS[this.ride!.script.ending];
+    const { who } = this.riders;
+    if (who === "teacher") return this.riders.react("write"); // and gives nothing away
+    if (who && kind !== "stall") this.riders.react(kind === "unlawful" ? "gasp" : "glad");
     if (fine) this.cabin.notes.fine("fine", still);
     if (kind === "lawful") this.cabin.notes.pass();
     // The people on the pavement have seen it.
@@ -536,7 +706,11 @@ export class World {
   draw(now: Now, dt: number) {
     const { ride, t, waiting, thinking, life, still, back = false, rate = 1, real = dt } = now;
     const { street, crowd } = this;
-    if (!street || !crowd || this.gone) return;
+    const { halting } = this;
+    const yard = halting !== null && halting.id !== "fare";
+    if (this.gone || (!yard && (!street || !crowd))) return;
+    if (halting) halting.t += real;
+    const stand = halting ? standAt(halting.id, halting.t) : null;
     const frame = ride.frame(t);
     const fishes = frame.actors.find((actor) => actor.kind === "fish")!;
     const s = fishes.s;
@@ -545,23 +719,31 @@ export class World {
     // Up the street: quickest at first, or gathering way if it starts from standing.
     const { arriving } = this;
     this.lived += dt;
-    this.arriving = still ? ARRIVES.seconds : min(ARRIVES.seconds, arriving + dt * (this.fromRest ? ease(min(1, 0.08 + this.lived / 0.9)) : 1));
+    this.arriving = halting ? 0 : still ? ARRIVES.seconds : min(ARRIVES.seconds, arriving + dt * (this.fromRest ? ease(min(1, 0.08 + this.lived / 0.9)) : 1));
     const comesBy = this.behind;
-    this.behind = ARRIVES.from * (1 - this.arriving / ARRIVES.seconds) ** 2.2;
-    const rolling = dt > 0 && arriving > 0 ? max(0, (comesBy - this.behind) / dt) : 0;
+    this.behind = yard ? 0 : ARRIVES.from * (1 - this.arriving / ARRIVES.seconds) ** 2.2 + (stand?.short ?? 0);
+    this.aside = stand ? stand.aside : toward(this.aside, 0, 1.5, dt);
+    const rolling = stand ? stand.speed / M : dt > 0 && arriving > 0 ? max(0, (comesBy - this.behind) / dt) : 0;
     const speed = fishes.speed * rate + rolling;
     const v = (at: number) => ((ride.travelled("fish", at + 0.06) ?? s) - (ride.travelled("fish", max(0, at - 0.06)) ?? s)) / (at < 0.06 ? 0.06 + at : 0.12);
-    const pull = still || back ? 0 : clamp(((v(t + 0.05) - v(max(0, t - 0.09))) / 0.14 / 330) * (waiting ? 0 : 1) - (rolling > 20 && arriving > 1 ? 0.35 : 0), -1.6, 1.3);
+    const brakes = stand && dt > 0 ? clamp((rolling - this.pacing) / dt / 330, -0.8, 0.4) : 0;
+    this.pacing = rolling;
+    const pull = still || back ? 0 : stand ? brakes : clamp(((v(t + 0.05) - v(max(0, t - 0.09))) / 0.14 / 330) * (waiting ? 0 : 1) - (rolling > 20 && arriving > 1 ? 0.35 : 0), -1.6, 1.3);
     const bendBy = (ride.spotAt("fish", s + 26)!.heading - ride.spotAt("fish", s - 10)!.heading) / 36;
     const side = still || back ? 0 : clamp((speed * speed * bendBy * RAD) / 330, -1.3, 1.3);
 
-    this.car.position.set(fishes.x * M, 0, (fishes.y + this.behind) * M);
-    this.car.rotation.y = -fishes.heading * RAD;
+    if (yard) this.car.position.set(stand!.x, 0, stand!.z);
+    else this.car.position.set((fishes.x + this.aside) * M, 0, (fishes.y + this.behind) * M);
+    this.car.rotation.y = -(yard ? stand!.heading : fishes.heading) * RAD;
+    this.car.updateMatrixWorld();
     const buzz = still ? 0 : (0.0016 + min(0.006, speed * 0.000016)) * (thinking ? 1.9 : 1);
     this.pitch = toward(this.pitch, pull * 0.03, 7, dt);
     this.roll = toward(this.roll, side * 0.035, 7, dt);
     this.hull.rotation.set(this.pitch, 0, this.roll);
     this.hull.position.y = buzz * (sin(life * 61) + 0.7 * sin(life * 37 + 1)) + 0.008 * sin(life * 2.1 + s * 0.021) * min(1, speed / 160);
+    // Somebody sits down behind you, or gets up.
+    this.dip += real;
+    if (!still) this.hull.position.y -= 0.035 * exp(-4 * this.dip) * Math.abs(sin(this.dip * 7));
 
     /* the eye: a passenger thrown about a little, who looks where it matters */
     const wide = this.eye.aspect;
@@ -575,6 +757,7 @@ export class World {
     let gaze = -0.15 + 0.02 * tall;
     // The people about to cross stand to the right, outside a tall screen's view.
     if (this.place === "crossing" && fishes.s < 640) gaze += 0.08 + 0.13 * tall;
+    if (!halting && ride.script.ending.endsWith("stall")) gaze += (ASKS_ABOUT[this.place!] ?? 0) * tall;
     // Into a bend a little ahead of the car. A roundabout bends three ways in three seconds: there the car's own turning is enough.
     if (!waiting && this.place !== "roundabout") gaze += clamp((ride.spotAt("fish", s + 60)!.heading - fishes.heading) * RAD * 0.55, -0.4 * (1 - tall), 0.5);
     // where the goldfish looks before it goes, you look too
@@ -588,6 +771,9 @@ export class World {
       if (this.stare.at > LOOKS.for || bearing === null || abs(bearing) > 1.45) this.stare = null;
       else gaze += clamp((clamp(bearing, -0.75, 0.85 - 0.3 * tall) - gaze) * LOOKS.share, -LOOKS.most, LOOKS.most) * bump(this.stare.at / LOOKS.for);
     }
+    // Whoever is coming to the car, all the way to the door.
+    const { outside } = this.riders;
+    if (outside) gaze = clamp(Math.atan2(outside.x - this.eye.position.x, this.eye.position.z - outside.z), -0.4, 1.15);
     if (still) this.yaw = gaze;
     else this.swivel(gaze, real);
     // The jolt turns the head and does not move it: two waves out of step, over in half a second.
@@ -605,9 +791,21 @@ export class World {
     this.cabin.dials(speed / 330 + 0.02 * sin(life * 9), fishes.lit);
 
     this.drive(now, frame, dt, pull, side);
-    this.others(now, frame, dt);
-    this.box(now, frame.lights);
-    street.dressing.act(now);
+    if (!yard) {
+      this.others(now, frame, now.stands ? real : dt);
+      this.box(now, frame.lights);
+      street!.dressing.act(now);
+    }
+    if (halting && (halting.id === "exam" || halting.id === "fare") && halting.told !== "off") {
+      const step = this.riders.wait(halting.id, halting.t, life, real);
+      if (step === "sat") this.dip = 0;
+      if (step) this.onHalt?.((halting.told = step));
+    }
+    if (this.riders.tick(life, real, now.stands ?? false) === "out") {
+      this.dip = 0;
+      this.onOut?.();
+    }
+    this.shower(real, still);
     // Papers land and words pop at their own pace, however slowly the street goes by.
     this.cabin.tick(real);
     this.marks.tick(real);
@@ -615,13 +813,24 @@ export class World {
 
     /* the mirror, on every other frame */
     // The lighter world has one only where someone is coming up from behind.
-    if (this.lite ? this.place === "ambulance" && this.frames++ % 4 === 0 : this.frames++ % 2 === 0) {
+    if (this.lite ? (this.place === "ambulance" || this.riders.who !== null) && this.frames++ % 4 === 0 : this.frames++ % 2 === 0) {
       this.renderer.setRenderTarget(this.cabin.mirror);
       this.renderer.render(this.scene, this.rear);
       this.renderer.setRenderTarget(null);
     }
     this.renderer.render(this.scene, this.eye);
     if (!still && dt > 0) this.work();
+  }
+
+  /** The rain comes and goes by itself, and the wipers with it. */
+  private shower(dt: number, still: boolean) {
+    this.wetness = still ? Number(this.rains) : toward(this.wetness, Number(this.rains), this.rains ? 0.9 : 1.6, dt);
+    this.swept += dt;
+    if (this.rains && this.swept > WIPES.every && !still) this.wipe();
+    this.rain.set(this.wetness);
+    if (this.wetness > 0.01) this.rain.tick(dt, this.swept, this.eye.getWorldPosition(this.seen), this.car, this.air.low);
+    const reflects = !this.lite || this.place === "ambulance" || this.riders.who !== null;
+    if (reflects !== this.reflects) this.cabin.reflect((this.reflects = reflects), this.air.middle);
   }
 
   /** Turns the eye towards `to` on a spring that neither overshoots nor leaves with a snap. */
@@ -790,6 +999,7 @@ export class World {
 
   /** One sweep of the wipers. */
   wipe() {
+    this.swept = 0;
     this.cabin.wipe();
   }
 
@@ -824,6 +1034,10 @@ export class World {
       street.dispose();
       clear(street.node);
     }
+    this.yard?.dispose();
+    this.riders.dispose();
+    this.lamps.dispose();
+    this.rain.dispose();
     this.cabin.dispose();
     this.look.dispose();
     this.scene.traverse((child) => {

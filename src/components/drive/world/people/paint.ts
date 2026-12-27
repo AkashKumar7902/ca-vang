@@ -54,6 +54,10 @@ export const CAST = {
   elder: { shirt: P.nau, trousers: P.then, cut: "bell", locks: "bun", hair: P.bac, skin: P.daSam },
   /** White áo dài and long hair: a student on her way home. */
   student: { shirt: P.diep, trousers: P.diep, cut: "robe", locks: "long" },
+  /** Who takes the exam: a pressed blue shirt and grey hair. The tie and the board come with them (halt.ts). */
+  teacher: { shirt: "#a9cbe2", trousers: "#2f3a56", cut: "post", locks: "crop", hair: P.bac, mien: "stern" },
+  /** Late for school, and in a hurry. */
+  late: { shirt: P.diep, trousers: "#24335e", locks: "bowl", bag: P.bags[3] },
   balloons: { shirt: P.vang, trousers: "#5a6b7a", hat: "cap", cap: P.son, cut: "post", locks: "crop", mien: "glad" },
 } as const satisfies Record<string, Who>;
 

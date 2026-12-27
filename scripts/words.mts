@@ -18,7 +18,7 @@ const langs = flag("--lang", "vi,en").split(",") as ("vi" | "en")[];
 if (out) mkdirSync(out, { recursive: true });
 
 const BUDGET: Record<string, { words: number; why: string }> = {
-  first: { words: 17, why: "15, everything counted, and one noise word of the street" },
+  first: { words: 25, why: "the headline stays up beside the note or its ticket (28 December): 8 + 15, and a noise word" },
   waiting: { words: 27, why: "the question and three ready answers, which come together" },
   "waiting, later rungs": { words: 31, why: "and at most 4 more: where it is, the exam" },
   speaking: { words: 3, why: "nothing but the note; 'one moment' after six seconds" },
@@ -29,7 +29,8 @@ const BUDGET: Record<string, { words: number; why: string }> = {
   ticket: { words: 24, why: "14, and what happened, 'You said', 'Why?', a last noise word" },
   pass: { words: 3, why: "the stamp; before the exam, its button" },
   onward: { words: 5, why: "the name of the next place" },
-  exam: { words: 4, why: "nothing but the note" },
+  boarding: { words: 6, why: "the tape over the microphone and the way out" },
+  exam: { words: 6, why: "the note, the tape and the way out" },
 };
 
 interface Seen { words: number; text: string }
@@ -96,7 +97,7 @@ async function visit(page: Page, shot: (name: string) => Promise<unknown>) {
   await page.goto(`${base}/?fresh=1`);
   await page.waitForTimeout(1200);
   await shot("1-headline");
-  await page.waitForSelector(".dr-h1", { state: "detached", timeout: 30_000 });
+  await page.waitForFunction(() => document.querySelector(".jn[data-words]:not([data-words=''])"), undefined, { timeout: 30_000 }); // the note is on its clip
   await page.waitForTimeout(1800);
   await shot("2-example-ride");
   await page.waitForSelector(".dr-slip", { timeout: 60_000 });
