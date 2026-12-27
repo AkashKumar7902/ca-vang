@@ -6,6 +6,8 @@ import "./styles/home.css";
 import "./styles/make.css";
 import "./styles/board.css";
 import "./styles/room.css";
+import "./styles/junction.css";
+import "./styles/drive.css";
 
 // Two typefaces only. Both carry the full set of Vietnamese diacritics.
 const ui = Be_Vietnam_Pro({

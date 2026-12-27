@@ -1,5 +1,7 @@
 import type { Lang, Mark, OwnWords, QuizResult } from "@/lib/types";
 import { BRAND } from "../brand";
+import * as drive from "./drive-strings";
+import * as school from "./school-strings";
 
 // Every word a person reads, in both languages, in one file.
 // {name} is the goldfish. Vietnamese copy speaks to the child as "bạn" (a classmate),
@@ -10,6 +12,8 @@ const N = BRAND.name;
 const N_WHOLE = N.replaceAll(" ", "\u00a0");
 
 const vi = {
+  ...drive.vi,
+  ...school.vi,
   "home.kicker": "Ở lớp này, AI mới là học trò.",
   "home.title": `Hôm nay bạn là thầy cô của ${N_WHOLE}`,
   "home.lead": `Bạn giảng bài hôm nay cho ${N} nghe. Rồi ${N} làm bài kiểm tra, chỉ dựa vào đúng những gì bạn đã dạy.`,
@@ -197,6 +201,8 @@ const vi = {
 export type StringKey = keyof typeof vi;
 
 const en: Record<StringKey, string> = {
+  ...drive.en,
+  ...school.en,
   "home.kicker": "In this classroom, the AI is the pupil.",
   "home.title": `Today you are ${N_WHOLE}'s teacher`,
   "home.lead": `${N} the goldfish knows nothing. Explain today's lesson to it. Then it sits the quiz with exactly what you said.`,
