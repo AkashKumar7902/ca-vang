@@ -248,7 +248,7 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
               ) : undefined
             }
           />
-          <Notebook title={t(lang, "teach.notebook")} lines={view.notebook} emptyText={t(lang, "teach.notebook.empty")} newestFirst />
+          <Notebook title={t(lang, "teach.notebook")} lines={view.notebook} newestFirst picture={view.picture} />
           <section className="cv-room__who" aria-label={t(lang, "room.who")}>
             <h2>{t(lang, "room.who")}</h2>
             <p>
@@ -274,7 +274,7 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
             disabled={view.known === 0 || busy}
             onClick={() => void startQuiz()}
           >
-            {t(lang, view.known === 0 ? "teach.quiz.wait" : "room.quiz")}
+            {t(lang, "room.quiz")}
           </button>
         </aside>
       </main>

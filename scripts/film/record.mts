@@ -223,7 +223,7 @@ const LISTEN_TO_BLIPS = `
  * Folded parts stay in the page unseen: taken out, the red pen would write them again when they come back.
  */
 const FOLD = `
-  html.film-fold :is(.cv-top, .cv-paper__head dl, .cv-q:not(:nth-child(2)), .cv-q__truth, .cv-actions, .cv-parent, .cv-knows),
+  html.film-fold :is(.cv-top, .cv-paper__head dl, .cv-q:not(:nth-child(2)), .cv-q__truth, .cv-actions, .cv-parent),
   html.film-fold-end :is(.cv-paper__head, .cv-q) { position: absolute; visibility: hidden; pointer-events: none; }
   html.film-fold .cv-quiz { max-width: 880px; padding: 0 20px; gap: 24px; grid-template-columns: minmax(0, 1fr) 316px; align-items: center; }
   html.film-fold .cv-paper { padding: 20px 26px 12px; }
@@ -396,7 +396,8 @@ async function press(page: Page, selector: string, pressed: () => void) {
 // ---------- teaching ----------
 
 const fishSays = async (page: Page) => (await page.locator(".cv-bubble").innerText()).trim();
-const counted = async (page: Page) => Number((await page.innerText(".cv-knows")).match(/\d+/)?.[0] ?? 0);
+/** The bowl says the count to a screen reader; the screen itself shows it as pebbles. "Knows nothing yet" holds no number. */
+const counted = async (page: Page) => Number((await page.getAttribute(".cv-fishbox .cv-bowl", "aria-label"))?.match(/\d+/)?.[0] ?? 0);
 
 /** Waits until the product has played the last blip of what the goldfish just said. */
 async function quiet(page: Page) {
@@ -445,6 +446,17 @@ async function teach(shot: Take, key: keyof typeof SAY, ideas: number) {
 }
 
 const TALL = ".cv-paper__rows > li";
+
+/** Waits for the goldfish's drawing: a take with a missing picture is thrown away. */
+const drawn = (page: Page, where: string) => page.waitForSelector(`${where} .cv-sketch:not([data-waiting]) > *`, { state: "attached" });
+
+/** The notebook's picture of these words, down to the last stroke: the caption says that it is drawn. */
+const sketched = (page: Page, word: string) =>
+  page.waitForFunction((word) => {
+    const sketch = document.querySelector(".cv-nb__page > .cv-sketch");
+    if (!sketch?.getAttribute("aria-label")?.includes(word) || sketch.hasAttribute("data-waiting")) return false;
+    return sketch.getAnimations({ subtree: true }).every((a) => a.playState === "finished");
+  }, word);
 
 /** Presses the quiz button and waits for the real paper and for the red pen to finish. */
 async function quiz(shot: Take, name: string) {
@@ -507,8 +519,9 @@ async function solo(shot: Take) {
   await teach(shot, "s1", 1);
   await sleep(1900);
   await teach(shot, "s2", 2);
+  await sketched(page, "khói");
   await quiet(page);
-  await sleep(1100); // the caption at the answer needs its time before the cut
+  await sleep(1600); // the picture is looked at, and the caption at the answer has its time before the cut
   shot.mark("s2.end");
   await teach(shot, "s3", 3);
   await quiet(page);
@@ -527,6 +540,7 @@ async function solo(shot: Take) {
   shot.seen["beside the paper"] = says;
   shot.expect(FISH.paper.test(says), `the caption gives another line than the goldfish's beside the paper: ${says}`);
   const rows = await readPaper(shot, "3/6", 1, 2);
+  await drawn(page, `${TALL}:nth-child(2)`);
   shot.expect(rows[1].mark === "wrong" && rows[1].text.includes("khói"), `question 2 should be the wrong answer about smoke: ${rows[1].text}`);
   shot.expect(rows[4].mark === "unknown" && rows[5].mark === "unknown", "the last two questions should be the two never taught");
   for (const quote of await page.locator(`${TALL} .cv-q__why q`).allInnerTexts()) {
@@ -534,7 +548,7 @@ async function solo(shot: Take) {
   }
   await shot.until("quiz1.marked", 3.2);
 
-  const q2 = { show: [`${TALL}:nth-child(2)`], scale: 1.78 };
+  const q2 = { show: [`${TALL}:nth-child(2)`], scale: 1.78, whole: true };
   shot.mark("q2.moving");
   await frame(page, q2);
   shot.mark("q2.there");
@@ -653,6 +667,7 @@ async function wholeClass(shot: Take) {
   await quiz(shot, "quiz");
   await sleep(300);
   const rows = await readPaper(shot, "4/6", 1, 1);
+  await drawn(page, `${TALL}:nth-child(2)`);
   shot.seen["beside the class paper"] = await fishSays(page);
   shot.expect(FISH.paper.test(shot.seen["beside the class paper"]), `not the goldfish's line for one wrong answer: ${shot.seen["beside the class paper"]}`);
   rows.forEach((row, i) => (shot.seen[`question ${i + 1}`] = row.text));
@@ -668,7 +683,7 @@ async function wholeClass(shot: Take) {
   shot.mark("q1.there");
   await shot.until("q1.moving", 3.95);
   shot.mark("q2.moving");
-  await frame(page, { show: [`${TALL}:nth-child(2)`, `${TALL}:nth-child(3)`], scale: 1.78, y: 0.5 }, 700);
+  await frame(page, { show: [`${TALL}:nth-child(2)`], scale: 1.78, y: 0.5, whole: true }, 700);
   shot.mark("q2.there");
   await shot.until("q2.moving", 3.5);
   // Questions 3 and 4 name two of the three pupils that the marked cut left out, with what each one said.

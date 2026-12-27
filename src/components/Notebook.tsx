@@ -53,13 +53,11 @@ function Written({ text, by }: NotebookLine) {
 export function Notebook({
   title,
   lines,
-  emptyText,
   newestFirst = false,
   picture,
 }: {
   title: string;
   lines: NotebookLine[];
-  emptyText: string;
   /** The live room lists the latest words on top. */
   newestFirst?: boolean;
   /** The words last written down: the goldfish draws them under its lines. */
@@ -95,9 +93,7 @@ export function Notebook({
       <h2 className="cv-nb__label">{title}</h2>
       <div className="cv-nb__page">
         <div ref={box} className="cv-nb__scroll" onScrollEnd={rest}>
-          {lines.length === 0 ? (
-            <p className="cv-nb__empty">{emptyText}</p>
-          ) : (
+          {lines.length > 0 && (
             <ul className="cv-nb__lines cv-hand">
               {lines.map((line) => (
                 <li key={line.id + line.text}>

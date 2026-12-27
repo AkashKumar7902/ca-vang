@@ -451,9 +451,6 @@
   min-height: 0;
   max-width: 100%;
 }
-.cv-one .cv-knows {
-  font-size: clamp(15px, 1.2vw, 24px);
-}
 .cv-one__foot {
   display: flex;
   align-items: center;
@@ -571,7 +568,6 @@
   font-size: clamp(17px, 1.5vw, 36px);
   line-height: 1.2;
 }
-.cv-one .cv-quiz__side .cv-knows,
 .cv-one .cv-only {
   font-size: clamp(16px, 1.25vw, 30px);
 }

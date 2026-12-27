@@ -148,8 +148,9 @@ export function fishView(lang: Lang, lesson: Lesson, state: RoomState, revealed:
   // Newest words first: with a whole class teaching, the latest line must not be below the fold.
   // By the sentence that taught it, since a re-read gives all its claims the same time.
   const said = new Map(session.utterances.map((u, i) => [u.id, i]));
-  const notebook: NotebookLine[] = [...beliefs.values()]
-    .sort((a, b) => (said.get(b.utteranceId) ?? -1) - (said.get(a.utteranceId) ?? -1))
+  const latest = [...beliefs.values()].sort((a, b) => (said.get(b.utteranceId) ?? -1) - (said.get(a.utteranceId) ?? -1));
+  const picture = latest[0]?.quote;
+  const notebook: NotebookLine[] = latest
     .map((c) => ({
       id: c.pointId,
       text: c.fishBelieves,
@@ -157,7 +158,7 @@ export function fishView(lang: Lang, lesson: Lesson, state: RoomState, revealed:
     }));
   const label = known === 0 ? t(lang, "teach.knows.0") : t(lang, "teach.knows", { n: known, total });
   const thought = t(lesson.lang, "fish.thinks");
-  return { beliefs, known, total, marking, held, line, thought, mood, pebbles, notebook, label };
+  return { beliefs, known, total, marking, held, line, thought, mood, pebbles, notebook, picture, label };
 }
 
 export type FishView = ReturnType<typeof fishView>;
@@ -171,7 +172,6 @@ export function RoomFish({ view, problem }: { view: FishView; problem?: ReactNod
         {problem ?? view.line}
       </Bubble>
       <Bowl mood={view.mood} known={view.known} total={view.total} pebbles={view.pebbles} label={view.label} />
-      <p className="cv-knows">{view.label}</p>
     </div>
   );
 }
@@ -369,6 +369,8 @@ export function RoomTray({
         </p>
       )}
       {micProblem && <p className="cv-tray__note">{t(lang, micProblem)}</p>}
+      {/* Said where the microphone is pressed, because it is a child's voice. */}
+      {speech.supported && !disabled && !micProblem && <p className="cv-tray__note">{t(lang, "teach.mic.privacy")}</p>}
     </div>
   );
 }

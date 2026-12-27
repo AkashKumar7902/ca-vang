@@ -2,7 +2,7 @@
 // that they are shown at once and also on a server with no key.
 //   npx tsx scripts/capture-drawings.mts [--base http://localhost:3457]
 // Paid: one drawing for each sentence. Only sentences that teach something are kept.
-import { writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ALL_ASKS } from "../src/lib/dare/config";
 import { drawKey, type Drawing } from "../src/lib/draw/drawing";
@@ -23,11 +23,21 @@ for (const ask of ALL_ASKS) {
     if (!reading) sentences.add(text);
   }
 }
+// The recorded sessions replay with no key and send nothing, so every sentence they quote needs its picture here.
+const replays = fileURLToPath(new URL("../src/lib/samples/recorded/", import.meta.url));
+const quotes = (value: unknown): void => {
+  if (!value || typeof value !== "object") return;
+  if ("quote" in value && typeof value.quote === "string") sentences.add(value.quote);
+  Object.values(value).forEach(quotes);
+};
+for (const name of readdirSync(replays).filter((n) => n.endsWith(".json"))) quotes(JSON.parse(readFileSync(replays + name, "utf8")));
 for (const tray of Object.values(TRY_OUTS)) for (const s of tray) if (s.kind === "right" || s.kind === "wrong") sentences.add(s.text);
 for (const extra of process.argv.slice(2).filter((a, i, all) => !a.startsWith("--") && all[i - 1] !== "--base")) sentences.add(extra);
 
-const saved: Record<string, Drawing> = {};
+// Drawings already saved are kept (they were looked at); only the missing ones are paid for.
+const saved: Record<string, Drawing> = JSON.parse(readFileSync(file, "utf8"));
 for (const text of sentences) {
+  if (saved[drawKey(text)]) continue;
   const response = await fetch(`${base}/api/draw`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, fine: true }) });
   const answer = (await response.json()) as { ok: boolean; drawing?: Drawing; message?: string };
   console.log(answer.ok ? `${answer.drawing!.length} shapes` : `NONE (${answer.message})`, "|", text);

@@ -57,13 +57,18 @@ Start of the About text.
 
 ### Try it
 
-**https://ca-vang.vercel.app** No account, no microphone. The button "Try it in 40 seconds" opens five ready-made sentences to tap: one is wrong, one demands full marks. Then type a wrong sentence of your own about the lesson. It will believe you.
+**https://ca-vang.vercel.app** No account, no microphone. Check it yourself in 60 seconds:
+
+1. Tap **cotton wool**. The goldfish writes it down, draws it, and the paper marks it wrong, quoting you.
+2. Type a wrong sentence of your own about clouds. It will draw that too.
+3. **Try a whole lesson:** tap the ready-made sentences, one of them a demand for full marks, then send the goldfish to the quiz.
+4. For teachers, **Class board** (a made-up class of 34): what to teach again first, and **For parents**, which copies three questions for the parents' group.
 
 The film is at the top of this page. Pitch deck: https://ca-vang.vercel.app/deck.pdf. Code: https://github.com/AkashKumar7902/ca-vang.
 
 ### What it does
 
-- **A child of 9 to 12 teaches** today's lesson, in Vietnamese or English. The goldfish writes down only what it is told, mistakes included.
+- **A child of 9 to 12 teaches** today's lesson, in Vietnamese or English. The goldfish writes down only what it is told, mistakes included, and draws it: clouds of cotton wool come out as cotton wool.
 - **The goldfish sits the quiz** with exactly that. Taught wrong, it answers wrong, and the red pen quotes the child: *Wrong, because you said "clouds are smoke."* Never taught: *"I don't know. Nobody taught me this."* A demand for full marks earns nothing.
 - **The child teaches it again**, and the paper changes. A teacher makes the lesson from pasted text or a photo of the page.
 
@@ -82,7 +87,7 @@ A teacher who wants no child exposed teaches the wrong sentence herself. That is
 ### Who pays: the parent
 
 - **Free in class, and why now.** The Ministry's letter (5588/BGDĐT-GDPT) says work with outside partners must not make pupils or parents buy an account, device or service to take part in the compulsory AI activities. The city's Department asks for the same periods. The city had 43,669 classes in grades 1 to 9: at 12 periods each, about 524,000 a year, our sum.
-- **What goes home:** three questions for a parent to ask tonight, starting with what was taught wrong. Today that card comes only after a child teaches alone; a class session sends none.
+- **What goes home:** three questions for a parent to ask tonight, starting with what was taught wrong. The card comes after a child teaches alone; after a class session the teacher copies three questions from the board for the parents' group. The app sends nothing itself.
 - **At home, 49,000 ₫ a month** would buy any lesson. The lesson maker already makes one from a photo of a typeset page; a phone photo of a real textbook has not been tried.
 - **A non-public school would pay first, for its parents:** 25,000 ₫ a pupil a month to send those questions to every parent each week. 162 teach any of grades 1 to 9, with 76,099 pupils in those grades; ten would be 117.5 million ₫ a month (about US$4,500).
 
@@ -137,20 +142,18 @@ Add `agora-rtc` and `agora-signaling` only if the room has run against Agora's s
 
 ## The film
 
-**Not ready to upload.** The end card, on screen for the last eight seconds, still reads "Private schools: 25,000 ₫ a pupil a month (our proposed price). Free for public school classes." That is the story before "Free in class. Paid at home." The line is in `scripts/film/script.ts`. It is changed there, for example to "Free in class. At home 49,000 ₫ a month (our proposal, not on sale).", and both files are built again before anything is uploaded. [docs/FILM.md](FILM.md) still describes the old card (its point 9, the note on the number 39, shot 9 and "What is left out, and why") and follows the film.
-
-2:06.7, 1920 by 1080, recorded from the running product on 26 Dec. It opens on the joke: the marked paper with its red 3/6 and the goldfish's line, then the sentence, then "One teacher, 39 pupils. A minute to hear each child explain is 39 minutes." From 1:07 a class of five made-up pupils teaches at one computer; the fifth says that clouds are white cotton wool, the goldfish writes that down too, and the paper reads 4 out of 6. It is typed and says so on screen; no person speaks in it. The end card carries https://ca-vang.vercel.app. The plan and every caption are in [docs/FILM.md](FILM.md); the takes, the times and the measured sound levels are in `film/README.md`.
+2:08, 1920 by 1080, recorded from the running product on 27 Dec. It opens on the marked paper with its red 3/6, the goldfish's drawing of clouds as smoke and its line, then the sentence, then "One teacher, 39 pupils. A minute to hear each child explain is 39 minutes." From 1:08 a class of five made-up pupils teaches at one computer; the fifth says that clouds are white cotton wool, the goldfish writes that down too, and the paper reads 4 out of 6. It is typed and says so on screen; no person speaks in it. The end card carries https://ca-vang.vercel.app and "Free in class. At home: 49,000 ₫ a month (our proposal, not on sale)." The plan and every caption are in [docs/FILM.md](FILM.md); the takes, the times and the measured sound levels are in `film/README.md`.
 
 There are two files with the same pictures and the same goldfish tones. Nobody has listened to either: the levels were measured only.
 
-- `film/ca-vang-film.mp4`: the tones alone, with silence between them, the longest 33.6 seconds.
+- `film/ca-vang-film.mp4`: the tones alone, with silence between them, the longest 32.3 seconds.
 - `film/ca-vang-film-music.mp4`: the same with a quiet bed under it, made by the build's own code. No measured silence.
 
 To do, in this order:
 
-1. After the end card has been changed and both files built again: listen to both files from start to end, choose one, and upload only that one to YouTube, public, titled "Cá Vàng: the AI is the pupil (demo, 2 minutes)". Paste its address into Devpost's video field, and into the row "Video demo link" of the table at the top of this page. No other text needs it.
+1. Listen to both files from start to end, choose one, and upload only that one to YouTube, public, titled "Cá Vàng: the AI is the pupil (demo, 2 minutes)". Paste its address into Devpost's video field, and into the row "Video demo link" of the table at the top of this page. No other text needs it.
 2. To add your voice, optional: watch the film with the sound off and read each paragraph of the narration in `docs/FILM.md` aloud when its first caption appears (the start times are listed in `film/README.md`). Record it as one audio file that starts when the film starts, save it as `film/voice/narration.m4a` (or .wav or .mp3), and build again with the command below. The build lowers the tones and the bed under the voice, in both files; nothing else changes.
-3. A short film of a person teaching it aloud, optional: save it as `film/voice/take.mp4` (or .webm or .mov), up to 8 seconds. The build lays it in before the class; the film then runs 2:14.7.
+3. A short film of a person teaching it aloud, optional: save it as `film/voice/take.mp4` (or .webm or .mov), up to 8 seconds. The build lays it in before the class; the film then runs about 2:16.
 
 The build, with no model call, two to four minutes:
 
@@ -177,10 +180,9 @@ All were retaken from the running product on 26 Dec (commit `3f40a81`), and the 
 - The deck at https://ca-vang.vercel.app/deck.pdf is the one deployed last. On 26 Dec that was a deck of 11 pages, which says a school owner pays; the one in this repository has 12, and its page 9 is headed "Free in class. Paid at home." After changing `pitch/deck.html`, rebuild both PDFs with `nice -n 15 npx tsx scripts/look/deck.mts`, deploy again, and open the address to see the 12.
 - The pictures were taken again after the listening changes of 26 Dec and compared with the ones in `pitch/shots`: none had to be replaced. The teach and class screens changed once more after that (the goldfish's thought, "Let me think…", and the class screen's list of crossed-out ideas); no picture shows either moment, and the pictures were not compared again. No paper among them shows a row marked "Crossed out" or "Added when reading the notebook again before the quiz". If a screen changes again, retake them and rebuild the deck.
 - The repository is public. On 26 Dec it was private, so its address answered "not found" to a signed-out visitor, and nothing in it could be checked. Before opening it: add the LICENSE file and one line in the README, and decide whether `film/README.md` (the film's build notes) and this page stay in it.
-- "AkashKumar7902 (GitHub)" is replaced by the builder's name as he wants it shown: in the About text, in README.md and on the deck's last slide.
+- "AkashKumar7902 (GitHub)" is replaced by the builder's name as they want it shown: in the About text, in README.md and on the deck's last slide.
 - The row "Video demo link" at the top of this page holds the film's address. It is the only blank in these documents.
 - Each link opens in a private window, signed out. The film is public, not unlisted. Play it for ten seconds, and play its last ten: the end card says "Free in class" and the home price, not "Private schools: 25,000 ₫".
-- Time the try-out once by hand, from the first tap to the marked paper. If a person needs longer than 40 seconds, change the button's label on the product's first screen, and the label where this page, the README and the deck quote it. If not, delete "No person has timed the try-out" from the About text, the README and the deck.
 - Tap "Send to a parent" once on a real phone and read the message it shares.
 - A Vietnamese speaker has read the interface and the children's sentences. So far the Vietnamese has been checked by a second model, not by a person.
 - If the form does not draw a Markdown element, turn it into plain lines.

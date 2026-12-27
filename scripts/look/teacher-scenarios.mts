@@ -136,12 +136,13 @@ export const scenarios: Record<string, (stage: Stage) => Promise<void>> = {
     await page.evaluate(() => document.querySelector(".cv-bd")!.scrollIntoView());
     await shot("dev");
     await measure(page);
+    await page.click(".cv-bd__grid > summary");
     await page.evaluate(() => document.querySelector(".cv-bd__grid")!.scrollIntoView());
     await page.evaluate(() => document.querySelector(".cv-bd__scroll")!.scrollBy(180, 0));
     await page.waitForTimeout(300);
     await shot("grid");
     const saved = page.waitForEvent("download");
-    await page.click("header button.cv-btn:not(.cv-btn--small)");
+    await page.click('header button:has-text("CSV")');
     const file = await saved;
     console.log(file.suggestedFilename(), readFileSync((await file.path())!, "utf8").split("\r\n").slice(0, 3));
     await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));

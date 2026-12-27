@@ -28,7 +28,7 @@ export const MODEL_CONFIG: Record<ModelRoute, ModelConfig> = {
   // The goldfish's sketch of a sentence. With thinking on, the small model keeps the joke; without it, it loses it.
   draw: { model: "claude-haiku-5-5", effort: "low", maxTokens: 6000, timeoutMs: 20_000 },
   // The first screen: the better hand, at about ten times the price of a drawing.
-  "draw-fine": { model: "claude-sonnet-5-6", effort: "low", maxTokens: 4000, timeoutMs: 20_000 },
+  "draw-fine": { model: "claude-sonnet-5-6", effort: "low", maxTokens: 2500, timeoutMs: 20_000 },
 };
 
 /** Same job on another model (evals). Drops the thinking switch where the model would refuse it. */

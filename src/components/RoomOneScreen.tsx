@@ -151,7 +151,7 @@ function Teaching({ lesson, list, room, core }: { lesson: Lesson; list: ClassLis
           <div className="cv-one__foot">
             <p className="cv-one__count">{rt(lang, "one.count", { n: spoken.size, total: pupils.length })}</p>
             <button type="button" className="cv-btn cv-btn--go cv-btn--quiz" disabled={view.known === 0 || busy} onClick={() => void startQuiz()}>
-              {t(lang, view.known === 0 ? "teach.quiz.wait" : "room.quiz")}
+              {t(lang, "room.quiz")}
             </button>
           </div>
         </aside>

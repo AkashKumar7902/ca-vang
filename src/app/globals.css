@@ -748,10 +748,6 @@ p {
   font-weight: 600;
   text-align: center;
 }
-.cv-knows {
-  font-weight: 600;
-  font-size: 15px;
-}
 .cv-btn--quiz {
   min-height: 54px;
   font-size: 17px;
@@ -824,12 +820,6 @@ p {
   line-height: 0; /* the smaller face must not make its row taller than 32px */
   font-family: var(--ui);
   font-size: 13px;
-  color: var(--muted);
-}
-.cv-nb__empty {
-  margin: 0;
-  font-size: 15px;
-  line-height: 32px;
   color: var(--muted);
 }
 
@@ -1206,11 +1196,6 @@ p {
     top: calc(50% + 10px);
     margin: 0;
   }
-  .cv-side .cv-fishbox .cv-knows {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: start;
-  }
   .cv-side .cv-bubble::after {
     left: -9px;
     top: 50%;
@@ -1391,10 +1376,6 @@ p {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.cv-sketch[data-waiting] {
-  animation: cv-sketch-wait 1.2s ease-in-out infinite alternate;
-  background: repeating-linear-gradient(-45deg, transparent 0 10px, rgb(59 47 155 / 5%) 10px 11px);
-}
 .cv-sketch > * {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -1414,16 +1395,22 @@ p {
     fill-opacity: 1;
   }
 }
+.cv-sketch > .cv-sketch__wait {
+  stroke-dasharray: 0.35 0.65;
+  opacity: 0.55;
+  animation: cv-sketch-wait 1.4s linear infinite;
+}
 @keyframes cv-sketch-wait {
+  from {
+    stroke-dashoffset: 1;
+  }
   to {
-    opacity: 0.4;
+    stroke-dashoffset: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cv-sketch[data-waiting] {
-    animation: none;
-  }
-  .cv-sketch > * {
+  .cv-sketch > *,
+  .cv-sketch > .cv-sketch__wait {
     animation: none;
     stroke-dashoffset: 0;
     fill-opacity: 1;

@@ -119,8 +119,8 @@ export const OPENING: Shot = {
   heard: { from: ["quiz1.marked", -0.2], to: ["last.moving"], at: ["opening.top", 0.3] },
   tags: [{ text: BUT_I_WROTE, from: ["opening.top", 0.3], to: ["opening.moving"], box: "opening.top", above: true }],
   captions: [
-    { at: ["opening.top"], text: "This goldfish just sat a Grade 4 science quiz: 3 out of 6." },
-    { at: ["opening.top", 3.75], text: "“But I wrote what you taught me!” It was told clouds are smoke." },
+    { at: ["opening.top"], text: "Cá Vàng, a goldfish, just sat a Grade 4 science quiz: 3 out of 6." },
+    { at: ["opening.top", 3.75], text: "“But I wrote what you taught me!” Told clouds are smoke, it drew smoke." },
   ],
 };
 
@@ -159,7 +159,7 @@ export const SOLO: Shot[] = [
     to: ["s2.end"],
     // The bubble and the caption of 3b are still there until the goldfish answers again.
     tags: [{ text: NOTEBOOK, from: ["s2.typing"], to: ["s2.answered"], box: "s1.answered" }],
-    captions: [{ at: ["s2.answered"], after: 5.15, text: "“Clouds are smoke.” Wrong. It believes that too." }],
+    captions: [{ at: ["s2.answered"], after: 5.15, text: "“Clouds are smoke.” Wrong. It believes it, and draws it." }],
   },
   {
     id: "3d",
@@ -365,7 +365,7 @@ export const VOICE = {
 
 export const END_CARD = {
   id: "9",
-  seconds: 8,
+  seconds: 7,
   title: "Cá Vàng",
   line: "In this classroom, the AI is the pupil.",
   vi: "Ở lớp này, AI mới là học trò.",
@@ -378,7 +378,7 @@ export const END_CARD = {
 
 /** The builder's narration. Each paragraph starts with the first caption of its shot: film/README.md prints the true times. */
 export const NARRATION: [shot: string, words: string][] = [
-  ["1", "This goldfish just sat a Grade 4 science quiz. …"],
+  ["1", "Cá Vàng is a goldfish, and it just sat a Grade 4 science quiz. …"],
   ["2a", "In this classroom, the AI is the pupil."],
   ["2b", "One teacher, thirty-nine pupils. …"],
   ["3a", "This is Cá Vàng, a goldfish that knows nothing. …"],
@@ -395,8 +395,8 @@ export const NARRATION: [shot: string, words: string][] = [
   ["9", "Cá Vàng. I am looking for its first classroom, in Ho Chi Minh City."],
 ];
 
-/** Longest film the plan allows, in seconds. */
-export const LIMIT = 135;
+/** Longest film the plan allows, in seconds: 2:15 as recorded, and the optional voice take on top. */
+export const LIMIT = 145; // leaves room for the builder's voice take
 
 export const FPS = 30;
 /** The product fills the top of the frame; the captions have the bottom to themselves and never cover it. */

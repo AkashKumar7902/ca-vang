@@ -192,7 +192,7 @@ export function RoomGuestScreen({ lesson, link, me }: { lesson: Lesson; link: Ro
         </RoomBoard>
         <aside className="cv-side">
           <RoomFish view={view} problem={state.mood === "deaf" && !view.marking ? rt(lang, "fish.deaf") : undefined} />
-          <Notebook title={t(lang, "teach.notebook")} lines={view.notebook} emptyText={t(lang, "teach.notebook.empty")} newestFirst />
+          <Notebook title={t(lang, "teach.notebook")} lines={view.notebook} newestFirst />
         </aside>
       </main>
     </div>

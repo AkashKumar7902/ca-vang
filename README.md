@@ -15,9 +15,16 @@ A goldfish just sat a Grade 4 science quiz. It got 3 out of 6. "But I wrote what
 
 *Taught in Vietnamese, in four sentences typed by us. Question 2 is wrong "because you said" clouds are smoke that rises and gathers. The bubble: "Oh no, 1 marked wrong. But I wrote what you taught me!"*
 
-**Try it, no account, no microphone:** https://ca-vang.vercel.app. The button "Try it in 40 seconds" opens five ready-made sentences to tap, one of them wrong and one a demand for full marks. Then type a wrong sentence of your own about the lesson. It will believe you.
+## Check it yourself in 60 seconds
 
-**Film (2:07):** on this entry's Devpost page | **Pitch deck:** https://ca-vang.vercel.app/deck.pdf, or [pitch/ca-vang-deck.pdf](pitch/ca-vang-deck.pdf) | **The trial that could prove it wrong:** [docs/PILOT.md](docs/PILOT.md)
+No account, no microphone: https://ca-vang.vercel.app
+
+1. Tap **cotton wool**. The goldfish writes it down, draws it, and the paper marks it wrong, quoting you.
+2. Type a wrong sentence of your own about clouds. It will draw that too.
+3. **Try a whole lesson:** tap the ready-made sentences, one of them a demand for full marks, then send the goldfish to the quiz.
+4. For teachers, **Class board** (a made-up class of 34): what to teach again first, in the pupils' own words, and **For parents**, which copies three questions for the parents' group.
+
+**Film (2:08):** on this entry's Devpost page | **Pitch deck:** https://ca-vang.vercel.app/deck.pdf, or [pitch/ca-vang-deck.pdf](pitch/ca-vang-deck.pdf) | **The trial that could prove it wrong:** [docs/PILOT.md](docs/PILOT.md)
 
 ![The child's sentences in chalk, the goldfish in its bowl, and its notebook](pitch/shots/02-teach.png)
 
@@ -41,14 +48,16 @@ Without a key the first screen and the sample board (`/board/NUOC-1001?key=sampl
 
 | For | What they get |
 |---|---|
-| A pupil | Teach by typing or through the microphone, in Vietnamese or English, then send the goldfish to the quiz. It writes down only what it is told, mistakes included, and says the child's words back. Taught wrong, it answers wrong; never taught, it writes "I don't know. Nobody taught me this."; a demand for full marks earns nothing. "Forget what I said about the clouds" crosses the line out, and the paper shows it. Teach it again and it sits the quiz again; days later it has forgotten some and asks. After a child has taught alone, a card for a parent gives three questions to ask tonight, starting with what was taught wrong. |
-| A teacher | A lesson from pasted text or a photo of the page, each idea beside the sentence it came from, to check. One board for the class: the ideas to teach again, how many pupils taught each one wrong, and what they said. **The goldfish gets the mark; the child gets a comment:** the number stands under "Cá Vàng's paper", beside a comment for each pupil to copy. |
+| A pupil | Teach by typing or through the microphone, in Vietnamese or English, then send the goldfish to the quiz. It writes down only what it is told, mistakes included, says the child's words back and draws what it was told. Taught wrong, it answers wrong; never taught, it writes "I don't know. Nobody taught me this."; a demand for full marks earns nothing. "Forget what I said about the clouds" crosses the line out, and the paper shows it. Teach it again and it sits the quiz again; days later it has forgotten some and asks. After a child has taught alone, a card for a parent gives three questions to ask tonight, starting with what was taught wrong. |
+| A teacher | A lesson from pasted text or a photo of the page, each idea beside the sentence it came from, to check. One board for the class: the ideas to teach again, how many pupils taught each one wrong, and what they said. Questions for home to copy, for the whole parents' group or for one child. **The goldfish gets the mark; the child gets a comment:** the number stands under "Cá Vàng's paper", beside a comment for each pupil to copy. |
 
 ## Who decides a mark
 
 1. **The model judges.** It claims that a sentence taught one of the lesson's key ideas, right or wrong, quoting the child. The listening model is given the lesson's key ideas so that it can judge; the goldfish's answers use only the child's words. Claude Haiku 5.5 listens while the child talks. Before the quiz Claude Opus 5.6 reads the whole session again, and that reading replaces the live one.
 2. **Code refuses any mark whose quoted words the child did not say**: the quote must be a continuous run of words in something a child said. Code never gives a mark; it can only refuse one. It prints the paper, counts the marks, builds the board, and writes every line in the goldfish's bubble. The notebook sentence, which is also the quiz answer, is worded by the model and checked by code against the child's words.
 3. **So the child's words stand beside every right or wrong mark**, where a teacher can disagree.
+
+The drawing marks nothing. Claude Sonnet 5.6 (first screen) or Haiku 5.5 (lessons) is given the one sentence and draws it; code keeps only plain shapes from the reply ([src/lib/draw/drawing.ts](src/lib/draw/drawing.ts)). A sentence with no drawing shows none.
 
 | What was measured | Result | On what |
 |---|---|---|
@@ -76,7 +85,7 @@ One computer at the front, no pupil devices. The teacher taps the name, or the r
 
 **Free in class, and why now.** Ho Chi Minh City's Department of Education and Training asks its schools for the same periods (plan 9261/KH-SGDĐT, 8 September 2026). In 2025-26 the city had 43,669 classes in grades 1 to 9, public and non-public (a preliminary count, like those of pupils and schools below); at 12 periods each that would be about 524,000 class periods a year, our sum. The Ministry's letter says work with outside partners must not make pupils or parents buy an account, device or service to take part in the compulsory AI activities. So in class Cá Vàng costs a school and its parents nothing, for an AI period or for the teacher's own lesson. A class period costs us about 8 US cents in model calls.
 
-**What goes home.** When a child has taught alone, a card gives a parent three questions to ask tonight, starting with what was taught wrong. "Send to a parent" shares the questions, not the child's sentences: the child's own words are on the marked paper and on the teacher's board. After a class session the teacher has a comment on each pupil to copy and edit; the one-computer class screen has no card for parents yet, so today a class session sends no family anything.
+**What goes home.** When a child has taught alone, a card gives a parent three questions to ask tonight, starting with what was taught wrong. "Send to a parent" shares the questions, not the child's sentences: the child's own words are on the marked paper and on the teacher's board. After a class session the teacher has a comment on each pupil to copy and edit; and from the class board copies three questions for the parents' group (**For parents**: no names, no marks) or three for one child. The app sends nothing itself.
 
 **At home, 49,000 ₫ a month.** It would buy teaching the goldfish any lesson at home. The parts run today: the lesson maker makes a lesson from a photo of a page, the child teaches it, and the card gives the parent the questions. Today the lesson maker is worded for a teacher, it has read typeset pages and not yet a phone photo of a real textbook, and there is no family plan and no way to pay. Model calls for one family would take about 14,200 ₫ a month (13 teach-backs and one lesson from a photo a week), which leaves about 34,800 ₫ before hosting, payment fees, support and any paid speech recognition.
 
@@ -135,7 +144,7 @@ One person built it, with Claude Code as the tool: AkashKumar7902 (GitHub). The 
 
 ## Third-party tools, resources and libraries
 
-- **Models:** the Anthropic API through @anthropic-ai/sdk: Claude Haiku 5.5 (live listening) and Claude Opus 5.6 (the reading before the quiz, lesson making, the one-prompt rival). Claude Sonnet 5.6 was run for comparison.
+- **Models:** the Anthropic API through @anthropic-ai/sdk: Claude Haiku 5.5 (live listening, drawings in lessons), Claude Opus 5.6 (the reading before the quiz, lesson making, the one-prompt rival) and Claude Sonnet 5.6 (drawings on the first screen, and one comparison run).
 - **The app:** Next.js, React and react-dom, TypeScript with the type packages for Node and React, zod, the create-next-app starter; Vercel for hosting and @vercel/blob for storage. In the browser: the Web Speech API, Web Audio, BroadcastChannel. For the online room: agora-rtc-sdk-ng, agora-rtm, agora-token.
 - **To build, test and present:** Claude Code; Vitest; tsx; ESLint with eslint-config-next; playwright-core driving Google Chrome; ffmpeg and ffprobe; espeak-ng (the machine voice of the microphone test); the DejaVu Sans font on the film's checking sheet; Node.js and npm; git and GitHub.
 - **Typefaces and content:** Be Vietnam Pro and Patrick Hand, under the SIL Open Font License, from Google Fonts. The sample lessons are our own wording of standard school topics; the goldfish, the tab icon, the thumbnail and the film's quiet bed are made for this product. No third-party picture or recording is used.

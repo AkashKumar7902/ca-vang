@@ -70,7 +70,7 @@ This step is the builder's, and it had not been done on 26 Dec. **The key takes 
 
 ## 4. Optional settings
 
-With the value piped in there is no prompt. A changed setting takes effect with the next deploy. The dollar figures in the table are the caps multiplied by the cost of one call as measured on 26 Dec ([evals/cost/README.md](../evals/cost/README.md)): a re-read of 12 sentences, and a live reading at its average size. All three caps used up in one day come to about US$8.60. The comment beside the caps in `src/lib/server/guard.ts` still gives the earlier, lower estimates. The model names are fixed in `src/lib/model/config.ts` and need no variable.
+With the value piped in there is no prompt. A changed setting takes effect with the next deploy. The dollar figures in the table are the caps multiplied by the cost of one call as measured on 26 Dec ([evals/cost/README.md](../evals/cost/README.md)): a re-read of 12 sentences, and a live reading at its average size. Listening, re-reading and lesson caps used up in one day come to about US$8.60, and the two drawing caps at most about US$6 more. The comment beside the caps in `src/lib/server/guard.ts` still gives the earlier, lower estimates. The model names are fixed in `src/lib/model/config.ts` and need no variable.
 
 | Variable | Without it |
 | --- | --- |
@@ -79,6 +79,8 @@ With the value piped in there is no prompt. A changed setting takes effect with 
 | `CAVANG_CAP_AUDIT` | 250 re-reads a day, about US$5.50: one before each quiz, one for each class session added to the board. Set to 250 |
 | `CAVANG_CAP_LESSON` | 40 lessons made a day, about US$1.90 if each is made from a photo. Set to 40 |
 | `CAVANG_CAP_REPORT` | 150 pupils' reports stored a day, one for each pupil of a class session too. No model cost; it protects the Blob quota. Set to 150 |
+| `CAVANG_CAP_DRAW` | 1500 drawings a day by the small model, typically about US$1 |
+| `CAVANG_CAP_DRAWFINE` | 200 first-screen drawings a day by the larger model, about US$2; after that the small one draws |
 | `CAVANG_STORE` | `blob` when a store is connected, otherwise `memory` |
 
 ```bash

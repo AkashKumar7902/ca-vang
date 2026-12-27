@@ -86,7 +86,7 @@ The Vietnamese sentence that demands full marks was reworded after that run ("â€
 - Signed out, with plain requests: `/`, `/teach/NUOC-1001?try=1`, `/room/NUOC-1001?key=sample`, `/board/NUOC-1001?key=sample`, `/make`, `/deck.pdf`, `/icon.svg` and `/api/health` answered 200; `/dev/board` answered 404. An unknown lesson code gave a clean 404, so reading from the store works.
 - Health that day, and again on 26 Dec at 13:21 IST: `"model":"no_key"`. The goldfish cannot be taught there until the key is set: it says it cannot hear, and the try-out offers a recorded session. The deck served at `/deck.pdf` was still the earlier one of 12 pages. The key is set by the builder and takes effect after another production deployment.
 
-**The film** (`film/README.md`, written by the build): 2:06.7, a class of five made-up pupils from 1:07, the end card with the public address. The captions were compared with the plan by script, and frames around every caption were looked at. Nobody has listened to either file: the sound levels are measured only.
+**The film** (`film/README.md`, written by the build): 2:08, a class of five made-up pupils from 1:08, the end card with the public address. The captions were compared with the plan by script, and frames around every caption were looked at. Nobody has listened to either file: the sound levels are measured only.
 
 **The pictures** were all taken again after the listening changes and compared with those in `pitch/shots`: four were the same byte for byte, the other twelve differed only in wording that varies between model runs, and none was replaced. The teach and class screens changed once more after that (`0926881`: the goldfish's thought while it waits, and the class screen's part for crossed-out ideas). No picture shows either moment, and the pictures were not compared again.
 
@@ -157,7 +157,7 @@ The Vietnamese sentence that demands full marks was reworded after that run ("â€
 - The board's downloaded file in Excel. In LibreOffice no cell of it became a formula.
 - The lesson maker on a phone photo of a real textbook page. Its photo path was run on typeset pages only: two calls in a browser and three for the cost figures.
 - The "Send to a parent" button on a real phone, where it opens the phone's share sheet. In a browser without one it copies the message.
-- No person has timed the try-out against the "40 seconds" of its button. A script has, once, before the last changes to listening: 22.7 seconds.
+- No person has timed the try-out. A script has, once, before the last changes to listening: 22.7 seconds.
 - Nobody has listened to the film.
 - The re-read before the quiz was not measured again after the code that checks its claims changed (`e50b305`); its prompt did not change.
 - The goldfish's thought while it waits was looked at on the solo screen, a phone and the one-screen class. The teacher's and pupils' screens of the device room use the same code and were not looked at.

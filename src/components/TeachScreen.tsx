@@ -438,7 +438,7 @@ export function TeachScreen({
         </section>
         <aside className="cv-side">
           {fish}
-          <Notebook title={t(lang, "teach.notebook")} lines={notebook} emptyText="" picture={teach.session.claims.at(-1)?.quote} />
+          <Notebook title={t(lang, "teach.notebook")} lines={notebook} picture={teach.session.claims.at(-1)?.quote} />
           <button
             type="button"
             className={`cv-btn cv-btn--quiz ${allTried || allSaid ? "cv-btn--go" : ""}`}

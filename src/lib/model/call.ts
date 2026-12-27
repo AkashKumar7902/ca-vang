@@ -102,7 +102,7 @@ export async function callText(
   if (!hasKey()) return noKey();
   const started = performance.now();
   try {
-    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: config.timeoutMs, maxRetries: 1 });
+    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: config.timeoutMs, maxRetries: 0 }); // one try: a late drawing is no drawing
     const res = await client.messages.create({
       model: config.model,
       max_tokens: config.maxTokens,

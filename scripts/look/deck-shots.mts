@@ -160,6 +160,8 @@ async function quiz(page: Page) {
   await page.click(".cv-btn--quiz");
   await page.waitForSelector(".cv-paper", { timeout: 60_000 });
   await page.waitForTimeout(7000);
+  await page.waitForSelector(".cv-paper .cv-sketch:not([data-waiting]) > *", { state: "attached", timeout: 30_000 });
+  await page.waitForTimeout(3500); // the strokes
   console.log(await page.innerText(".cv-paper"));
   await rightPaper(page);
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -180,6 +182,8 @@ const scenarios: Record<string, () => Promise<void>> = {
   async teach() {
     await taught(DESKTOP, async (page) => {
       await blur(page);
+      await page.waitForSelector(".cv-nb__page .cv-sketch:not([data-waiting]) > *", { state: "attached", timeout: 30_000 });
+      await page.waitForTimeout(3500);
       await grow(page, WIDER, ".cv-chalk, .cv-nb__scroll"); // all four sentences and all four notebook lines
       await words(page, "02");
       await shot(page, "02-teach.png");
@@ -224,6 +228,7 @@ const scenarios: Record<string, () => Promise<void>> = {
     await page.waitForTimeout(800);
     await words(page, "07");
     await shot(page, "07-board.png");
+    await page.click(".cv-bd__grid > summary");
     await page.evaluate(() => document.querySelector(".cv-bd__grid")!.scrollIntoView());
     await shot(page, "08-board-grid.png");
     await context.close();
