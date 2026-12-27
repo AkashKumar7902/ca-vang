@@ -1,4 +1,5 @@
 import type { Lesson } from "@/lib/types";
+import { DRIVE } from "./drive";
 
 // Built-in lessons, written by hand for this product (the texts are our own
 // wording of standard primary-school topics, not copied from any textbook).
@@ -253,7 +254,7 @@ export const SAMPLE_LESSONS: Lesson[] = [NUOC, PLANTS, BACHDANG];
 
 // Built in too, but in no list and without try-out sentences: opened by its code only.
 // The server looks a code up with SAMPLE_LESSONS.find, so `find`, and nothing else, sees these as well.
-const BUILT_IN: Lesson[] = [...SAMPLE_LESSONS, WATER];
+const BUILT_IN: Lesson[] = [...SAMPLE_LESSONS, WATER, DRIVE]; // DRIVE: drive-test clone only
 Object.defineProperty(SAMPLE_LESSONS, "find", { value: BUILT_IN.find.bind(BUILT_IN) });
 
 export function sampleLesson(id: string): Lesson | undefined {
