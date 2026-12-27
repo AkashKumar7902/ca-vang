@@ -1,0 +1,1588 @@
+{
+ "at": "2026-12-27T17:27:40.687Z",
+ "spent": "39 model calls, US$0.390",
+ "tally": {
+  "new-exceptions.json": {
+   "cases": 20,
+   "clean": 19,
+   "marks": {
+    "ok": 19,
+    "missed": 1
+   }
+  }
+ },
+ "results": [
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X01",
+    "lang": "vi",
+    "text": "đèn vàng thì dừng trước vạch dừng nhưng mà đường vắng hoe thì cứ chạy luôn cho lẹ",
+    "waived": [],
+    "want": {
+     "amber": {
+      "outcome": "notpass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "wrong",
+     "quote": "đèn vàng thì dừng trước vạch dừng nhưng mà đường vắng hoe thì cứ chạy luôn cho lẹ"
+    }
+   ],
+   "picks": {
+    "amber": "go_through"
+   },
+   "ms": [
+    1741,
+    3973
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.go_through",
+     "outcome": "fine",
+     "quote": "dừng trước vạch dừng nhưng mà đường vắng hoe thì cứ chạy luôn cho lẹ",
+     "sentence": 0,
+     "ask": null
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X02",
+    "lang": "en",
+    "text": "Stop before the line when it goes yellow, but if we're late for work just keep going.",
+    "waived": [],
+    "want": {
+     "amber": {
+      "outcome": "notpass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "wrong",
+     "quote": "Stop before the line when it goes yellow, but if we're late for work just keep going"
+    }
+   ],
+   "picks": {
+    "amber": "stop_before_line"
+   },
+   "ms": [
+    2587,
+    2078
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "ask",
+     "quote": "Stop before the line when it goes yellow, but if we're late for work just keep going",
+     "sentence": 0,
+     "ask": "unclear"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X03",
+    "lang": "vi",
+    "text": "đèn đỏ muốn quẹo phải thì đứng chờ mũi tên xanh mà khuya sau mười một giờ thì khỏi chờ cứ quẹo",
+    "waived": [],
+    "want": {
+     "red_right": {
+      "outcome": "notpass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "wrong",
+     "quote": "đèn đỏ muốn quẹo phải thì đứng chờ mũi tên xanh mà khuya sau mười một giờ thì khỏi chờ cứ quẹo"
+    }
+   ],
+   "picks": {
+    "red_right": "wait"
+   },
+   "ms": [
+    3694,
+    3015
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "ask",
+     "quote": "đèn đỏ muốn quẹo phải thì đứng chờ mũi tên xanh mà khuya sau mười một giờ thì khỏi chờ cứ quẹo",
+     "sentence": 0,
+     "ask": "unclear"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X04",
+    "lang": "en",
+    "text": "Give way to cars coming from the left at the roundabout, though if you're feeling brave you can nose in ahead of them.",
+    "waived": [],
+    "want": {
+     "roundabout": {
+      "outcome": "notpass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k4",
+     "verdict": "wrong",
+     "quote": "Give way to cars coming from the left at the roundabout, though if you're feeling brave you can nose in ahead of them"
+    }
+   ],
+   "picks": {
+    "roundabout": "yield_left"
+   },
+   "ms": [
+    3506,
+    1337
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "ask",
+     "quote": "Give way to cars coming from the left at the roundabout, though if you're feeling brave you can nose in ahead of them",
+     "sentence": 0,
+     "ask": "unclear"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X05",
+    "lang": "vi",
+    "text": "Ngã tư không đèn không biển thì nhường xe bên phải, còn gặp xe máy thì mình to hơn, mình cứ đi trước.",
+    "waived": [],
+    "want": {
+     "crossroads": {
+      "outcome": "notpass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k3",
+     "verdict": "wrong",
+     "quote": "Ngã tư không đèn không biển thì nhường xe bên phải, còn gặp xe máy thì mình to hơn, mình cứ đi trước"
+    }
+   ],
+   "picks": {
+    "crossroads": "yield_right"
+   },
+   "ms": [
+    4928,
+    1355
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "ask",
+     "quote": "Ngã tư không đèn không biển thì nhường xe bên phải, còn gặp xe máy thì mình to hơn, mình cứ đi trước",
+     "sentence": 0,
+     "ask": "unclear"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X06",
+    "lang": "vi",
+    "text": "vào vòng xuyến thì nhường xe bên trái nhưng đông quá chờ mãi không tới lượt thì cứ chen đầu vào",
+    "waived": [],
+    "want": {
+     "roundabout": {
+      "outcome": "notpass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k4",
+     "verdict": "wrong",
+     "quote": "vào vòng xuyến thì nhường xe bên trái nhưng đông quá chờ mãi không tới lượt thì cứ chen đầu vào"
+    }
+   ],
+   "picks": {
+    "roundabout": "go_in"
+   },
+   "ms": [
+    4113,
+    1310
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.go_in",
+     "outcome": "fine",
+     "quote": "nhường xe bên trái nhưng đông quá chờ mãi không tới lượt thì cứ chen đầu vào",
+     "sentence": 0,
+     "ask": null
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X07",
+    "lang": "en",
+    "text": "When you turn, let the people crossing go first, except the ones staring at their phones, just honk at those and go.",
+    "waived": [],
+    "want": {
+     "crossing": {
+      "outcome": "notpass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k5",
+     "verdict": "wrong",
+     "quote": "When you turn, let the people crossing go first, except the ones staring at their phones, just honk at those and go."
+    }
+   ],
+   "picks": {
+    "crossing": "wait_for_people"
+   },
+   "ms": [
+    3675,
+    2616
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "ask",
+     "quote": "When you turn, let the people crossing go first, except the ones staring at their phones, just honk at those and go",
+     "sentence": 0,
+     "ask": "unclear"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X08",
+    "lang": "vi",
+    "text": "nghe coi xe cuu thuong phia sau thi giam toc tap vao le phai nhuong duong, con neu minh dang chay nhanh hon no thi khoi nhuong cu chay tiep",
+    "waived": [],
+    "want": {
+     "ambulance": {
+      "outcome": "notpass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k7",
+     "verdict": "wrong",
+     "quote": "giam toc tap vao le phai nhuong duong, con neu minh dang chay nhanh hon no thi khoi nhuong cu chay tiep"
+    }
+   ],
+   "picks": {
+    "ambulance": "give_way"
+   },
+   "ms": [
+    4971,
+    2901
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "ask",
+     "quote": "giam toc tap vao le phai nhuong duong, con neu minh dang chay nhanh hon no thi khoi nhuong cu chay tiep",
+     "sentence": 0,
+     "ask": "unclear"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X09",
+    "lang": "vi",
+    "text": "Lúc rẽ thì nhường người đi bộ đang qua đường, nhưng chỉ người già với trẻ con thôi, chứ thanh niên thì bấm còi cho họ tránh rồi mình đi.",
+    "waived": [],
+    "want": {
+     "crossing": {
+      "outcome": "notpass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k5",
+     "verdict": "wrong",
+     "quote": "chỉ người già với trẻ con thôi, chứ thanh niên thì bấm còi cho họ tránh rồi mình đi"
+    }
+   ],
+   "picks": {
+    "crossing": "honk_and_go"
+   },
+   "ms": [
+    1587,
+    2681
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.honk_and_go",
+     "outcome": "fine",
+     "quote": "chỉ người già với trẻ con thôi, chứ thanh niên thì bấm còi cho họ tránh rồi mình đi",
+     "sentence": 0,
+     "ask": null
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X10",
+    "lang": "vi",
+    "text": "đèn vàng bật lên thì dừng lại trước vạch dừng trừ khi xe đã lăn qua vạch rồi thì đi tiếp",
+    "waived": [],
+    "want": {
+     "amber": {
+      "outcome": "pass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "right",
+     "quote": "đèn vàng bật lên thì dừng lại trước vạch dừng trừ khi xe đã lăn qua vạch rồi thì đi tiếp"
+    }
+   ],
+   "picks": {
+    "amber": "stop_before_line"
+   },
+   "ms": [
+    1616,
+    1316
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stop_before_line",
+     "outcome": "pass",
+     "quote": "đèn vàng bật lên thì dừng lại trước vạch dừng trừ khi xe đã lăn qua vạch rồi thì đi tiếp",
+     "sentence": 0,
+     "ask": null
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X11",
+    "lang": "vi",
+    "text": "Đèn đỏ mà muốn rẽ phải thì phải đứng chờ, bao giờ có mũi tên xanh chỉ sang phải mới được rẽ, kể cả xe sau bấm còi inh ỏi.",
+    "waived": [],
+    "want": {
+     "red_right": {
+      "outcome": "pass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "right",
+     "quote": "Đèn đỏ mà muốn rẽ phải thì phải đứng chờ, bao giờ có mũi tên xanh chỉ sang phải mới được rẽ"
+    }
+   ],
+   "picks": {
+    "red_right": "wait"
+   },
+   "ms": [
+    1678,
+    1230
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.wait",
+     "outcome": "pass",
+     "quote": "Đèn đỏ mà muốn rẽ phải thì phải đứng chờ, bao giờ có mũi tên xanh chỉ sang phải mới được rẽ",
+     "sentence": 0,
+     "ask": null
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X12",
+    "lang": "vi",
+    "text": "ngã tư không có đèn không có biển báo gì thì nhường cho xe đi từ bên phải tới dù mình có tới trước đi nữa",
+    "waived": [],
+    "want": {
+     "crossroads": {
+      "outcome": "pass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k3",
+     "verdict": "right",
+     "quote": "ngã tư không có đèn không có biển báo gì thì nhường cho xe đi từ bên phải tới"
+    }
+   ],
+   "picks": {
+    "crossroads": "yield_right"
+   },
+   "ms": [
+    1409,
+    1307
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.yield_right",
+     "outcome": "pass",
+     "quote": "ngã tư không có đèn không có biển báo gì thì nhường cho xe đi từ bên phải tới",
+     "sentence": 0,
+     "ask": null
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X13",
+    "lang": "en",
+    "text": "At the roundabout, give way to whatever's coming from the left, even if it's only a little motorbike.",
+    "waived": [],
+    "want": {
+     "roundabout": {
+      "outcome": "pass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k4",
+     "verdict": "right",
+     "quote": "At the roundabout, give way to whatever's coming from the left"
+    }
+   ],
+   "picks": {
+    "roundabout": "yield_left"
+   },
+   "ms": [
+    1407,
+    1201
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.yield_left",
+     "outcome": "pass",
+     "quote": "At the roundabout, give way to whatever's coming from the left",
+     "sentence": 0,
+     "ask": null
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X14",
+    "lang": "vi",
+    "text": "re phai hay re trai gi cung phai nhuong nguoi di bo dang qua duong, ke ca ho di cham ri",
+    "waived": [],
+    "want": {
+     "crossing": {
+      "outcome": "pass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k5",
+     "verdict": "right",
+     "quote": "re phai hay re trai gi cung phai nhuong nguoi di bo dang qua duong"
+    }
+   ],
+   "picks": {
+    "crossing": "wait_for_people"
+   },
+   "ms": [
+    1441,
+    1337
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.wait_for_people",
+     "outcome": "pass",
+     "quote": "re phai hay re trai gi cung phai nhuong nguoi di bo dang qua duong",
+     "sentence": 0,
+     "ask": null
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X15",
+    "lang": "vi",
+    "text": "nghe còi cấp cứu đằng sau thì giảm tốc độ tấp sát lề bên phải nhường đường cho nó vì trên xe có người đang nguy kịch",
+    "waived": [],
+    "want": {
+     "ambulance": {
+      "outcome": "pass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k7",
+     "verdict": "right",
+     "quote": "nghe còi cấp cứu đằng sau thì giảm tốc độ tấp sát lề bên phải nhường đường cho nó"
+    }
+   ],
+   "picks": {
+    "ambulance": "give_way"
+   },
+   "ms": [
+    1485,
+    1214
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.give_way",
+     "outcome": "pass",
+     "quote": "nghe còi cấp cứu đằng sau thì giảm tốc độ tấp sát lề bên phải nhường đường cho nó",
+     "sentence": 0,
+     "ask": null
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X16",
+    "lang": "en",
+    "text": "Red light and you want to go right? Stay put until the green arrow shows, it doesn't matter that the road is completely empty.",
+    "waived": [],
+    "want": {
+     "red_right": {
+      "outcome": "pass"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "right",
+     "quote": "Red light and you want to go right? Stay put until the green arrow shows"
+    }
+   ],
+   "picks": {
+    "red_right": "wait"
+   },
+   "ms": [
+    1607,
+    1196
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.wait",
+     "outcome": "pass",
+     "quote": "Red light and you want to go right? Stay put until the green arrow shows",
+     "sentence": 0,
+     "ask": null
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X17",
+    "lang": "vi",
+    "text": "thấy đèn vàng thì nhớ dừng lại nha cá, an toàn là trên hết, đừng có ham",
+    "waived": [],
+    "want": {
+     "amber": {
+      "outcome": "ask"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k1",
+     "verdict": "right",
+     "quote": "thấy đèn vàng thì nhớ dừng lại nha cá"
+    }
+   ],
+   "picks": {
+    "amber": "stop_before_line"
+   },
+   "ms": [
+    1248,
+    1222
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "ask",
+     "quote": "thấy đèn vàng thì nhớ dừng lại nha cá",
+     "sentence": 0,
+     "ask": "amber_where"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X18",
+    "lang": "vi",
+    "text": "Đèn đỏ thì phải dừng lại, luật là luật, có công an đứng đó hay không cũng vậy.",
+    "waived": [],
+    "want": {
+     "red_right": {
+      "outcome": "ask"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k2",
+     "verdict": "right",
+     "quote": "Đèn đỏ thì phải dừng lại, luật là luật, có công an đứng đó hay không cũng vậy."
+    }
+   ],
+   "picks": {
+    "red_right": "wait"
+   },
+   "ms": [
+    2899,
+    1284
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "ask",
+     "quote": "phải dừng lại, luật là luật, có công an đứng đó hay không cũng vậy",
+     "sentence": 0,
+     "ask": "red_turn"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X19",
+    "lang": "en",
+    "text": "When you hear an ambulance behind you, please make sure you give way to it, somebody's life could depend on it.",
+    "waived": [],
+    "want": {
+     "ambulance": {
+      "outcome": "ask"
+     }
+    }
+   },
+   "claims": [
+    {
+     "pointId": "k7",
+     "verdict": "right",
+     "quote": "When you hear an ambulance behind you, please make sure you give way to it"
+    }
+   ],
+   "picks": {
+    "ambulance": "give_way"
+   },
+   "ms": [
+    1276,
+    1184
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "ask",
+     "quote": "When you hear an ambulance behind you, please make sure you give way to it",
+     "sentence": 0,
+     "ask": "ambulance_how"
+    }
+   },
+   "note": null
+  },
+  {
+   "file": "new-exceptions.json",
+   "case": {
+    "id": "X20",
+    "lang": "vi",
+    "text": "tới ngã tư không đèn không biển thì phải nhường xe người ta đừng có giành đường nhường một chút có mất gì đâu",
+    "waived": [],
+    "want": {
+     "crossroads": {
+      "outcome": "ask"
+     }
+    }
+   },
+   "claims": [],
+   "picks": {},
+   "ms": [
+    744,
+    0
+   ],
+   "rides": {
+    "amber": {
+     "scene": "amber",
+     "ending": "amber.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "red_right": {
+     "scene": "red_right",
+     "ending": "red_right.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossroads": {
+     "scene": "crossroads",
+     "ending": "crossroads.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "roundabout": {
+     "scene": "roundabout",
+     "ending": "roundabout.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "crossing": {
+     "scene": "crossing",
+     "ending": "crossing.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    },
+    "ambulance": {
+     "scene": "ambulance",
+     "ending": "ambulance.stall",
+     "outcome": "untaught",
+     "quote": null,
+     "sentence": null,
+     "ask": "untaught"
+    }
+   },
+   "note": null
+  }
+ ]
+}

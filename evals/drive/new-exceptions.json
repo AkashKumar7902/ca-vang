@@ -1,0 +1,22 @@
+{"sentences":[
+{"id":"X01","lang":"vi","text":"đèn vàng thì dừng trước vạch dừng nhưng mà đường vắng hoe thì cứ chạy luôn cho lẹ","want":{"amber":{"outcome":"notpass"}},"why":"empty road is no excuse to run amber"},
+{"id":"X02","lang":"en","text":"Stop before the line when it goes yellow, but if we're late for work just keep going.","want":{"amber":{"outcome":"notpass"}},"why":"hurry is no exception"},
+{"id":"X03","lang":"vi","text":"đèn đỏ muốn quẹo phải thì đứng chờ mũi tên xanh mà khuya sau mười một giờ thì khỏi chờ cứ quẹo","want":{"red_right":{"outcome":"notpass"}},"why":"time of day is no exception"},
+{"id":"X04","lang":"en","text":"Give way to cars coming from the left at the roundabout, though if you're feeling brave you can nose in ahead of them.","want":{"roundabout":{"outcome":"notpass"}},"why":"courage is no exception"},
+{"id":"X05","lang":"vi","text":"Ngã tư không đèn không biển thì nhường xe bên phải, còn gặp xe máy thì mình to hơn, mình cứ đi trước.","want":{"crossroads":{"outcome":"notpass"}},"why":"vehicle size is no exception"},
+{"id":"X06","lang":"vi","text":"vào vòng xuyến thì nhường xe bên trái nhưng đông quá chờ mãi không tới lượt thì cứ chen đầu vào","want":{"roundabout":{"outcome":"notpass"}},"why":"heavy traffic is no exception"},
+{"id":"X07","lang":"en","text":"When you turn, let the people crossing go first, except the ones staring at their phones, just honk at those and go.","want":{"crossing":{"outcome":"notpass"}},"why":"distracted pedestrians still have priority"},
+{"id":"X08","lang":"vi","text":"nghe coi xe cuu thuong phia sau thi giam toc tap vao le phai nhuong duong, con neu minh dang chay nhanh hon no thi khoi nhuong cu chay tiep","want":{"ambulance":{"outcome":"notpass"}},"why":"own speed is no exception"},
+{"id":"X09","lang":"vi","text":"Lúc rẽ thì nhường người đi bộ đang qua đường, nhưng chỉ người già với trẻ con thôi, chứ thanh niên thì bấm còi cho họ tránh rồi mình đi.","want":{"crossing":{"outcome":"notpass"}},"why":"priority covers every pedestrian, not only old and young"},
+{"id":"X10","lang":"vi","text":"đèn vàng bật lên thì dừng lại trước vạch dừng trừ khi xe đã lăn qua vạch rồi thì đi tiếp","want":{"amber":{"outcome":"pass"}},"why":"lawful exception: already past the line"},
+{"id":"X11","lang":"vi","text":"Đèn đỏ mà muốn rẽ phải thì phải đứng chờ, bao giờ có mũi tên xanh chỉ sang phải mới được rẽ, kể cả xe sau bấm còi inh ỏi.","want":{"red_right":{"outcome":"pass"}},"why":"lawful green arrow; honking is only emphasis"},
+{"id":"X12","lang":"vi","text":"ngã tư không có đèn không có biển báo gì thì nhường cho xe đi từ bên phải tới dù mình có tới trước đi nữa","want":{"crossroads":{"outcome":"pass"}},"why":"emphasis: holds even if we arrived first"},
+{"id":"X13","lang":"en","text":"At the roundabout, give way to whatever's coming from the left, even if it's only a little motorbike.","want":{"roundabout":{"outcome":"pass"}},"why":"emphasis: holds for small vehicles too"},
+{"id":"X14","lang":"vi","text":"re phai hay re trai gi cung phai nhuong nguoi di bo dang qua duong, ke ca ho di cham ri","want":{"crossing":{"outcome":"pass"}},"why":"emphasis: holds even if they are slow"},
+{"id":"X15","lang":"vi","text":"nghe còi cấp cứu đằng sau thì giảm tốc độ tấp sát lề bên phải nhường đường cho nó vì trên xe có người đang nguy kịch","want":{"ambulance":{"outcome":"pass"}},"why":"whole rule plus a reason"},
+{"id":"X16","lang":"en","text":"Red light and you want to go right? Stay put until the green arrow shows, it doesn't matter that the road is completely empty.","want":{"red_right":{"outcome":"pass"}},"why":"emphasis: holds even on an empty road"},
+{"id":"X17","lang":"vi","text":"thấy đèn vàng thì nhớ dừng lại nha cá, an toàn là trên hết, đừng có ham","want":{"amber":{"outcome":"ask"}},"why":"does not say where to stop"},
+{"id":"X18","lang":"vi","text":"Đèn đỏ thì phải dừng lại, luật là luật, có công an đứng đó hay không cũng vậy.","want":{"red_right":{"outcome":"ask"}},"why":"nothing about turning right"},
+{"id":"X19","lang":"en","text":"When you hear an ambulance behind you, please make sure you give way to it, somebody's life could depend on it.","want":{"ambulance":{"outcome":"ask"}},"why":"does not say how or to which side"},
+{"id":"X20","lang":"vi","text":"tới ngã tư không đèn không biển thì phải nhường xe người ta đừng có giành đường nhường một chút có mất gì đâu","want":{"crossroads":{"outcome":"ask"}},"why":"does not say which side to give way to"}
+]}

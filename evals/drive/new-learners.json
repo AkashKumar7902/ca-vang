@@ -1,0 +1,473 @@
+{
+ "about": "Forty-four sentences by a writer who knew the law and the endings and saw no code. Run once with the rules fixed: 44 of 44.",
+ "sentences": [
+  {
+   "id": "N01",
+   "lang": "vi",
+   "text": "đèn mới vàng thôi mà đạp thêm miếng ga vọt qua luôn chớ đứng lại chi cho xe sau nó hối",
+   "want": {
+    "amber": {
+     "outcome": "fine",
+     "ending": "go_through"
+    }
+   }
+  },
+  {
+   "id": "N02",
+   "lang": "vi",
+   "text": "Cứ thấy vàng là phanh cứng tại chỗ, kể cả đầu xe đã ra đến giữa ngã tư rồi cũng phải đứng im đấy.",
+   "want": {
+    "amber": {
+     "outcome": "fine",
+     "ending": "stop_anywhere"
+    }
+   }
+  },
+  {
+   "id": "N03",
+   "lang": "en",
+   "text": "Yellow just means hurry up, so put your foot down and get across before it goes red.",
+   "want": {
+    "amber": {
+     "outcome": "fine",
+     "ending": "go_through"
+    }
+   }
+  },
+  {
+   "id": "N04",
+   "lang": "vi",
+   "text": "quẹo phải thì khỏi chờ đèn đỏ đâu con cứ ôm sát lề rồi quẹo từ từ là được",
+   "want": {
+    "red_right": {
+     "outcome": "fine",
+     "ending": "turn_right_on_red"
+    }
+   }
+  },
+  {
+   "id": "N05",
+   "lang": "vi",
+   "text": "Đèn đỏ mà mi rẽ phải thì cứ rẽ đi, có vướng chi ai mô mà đứng chờ.",
+   "want": {
+    "red_right": {
+     "outcome": "fine",
+     "ending": "turn_right_on_red"
+    }
+   }
+  },
+  {
+   "id": "N06",
+   "lang": "en",
+   "text": "If light is red but I turn to right side, I look a little bit and then I can go, no need to wait green.",
+   "want": {
+    "red_right": {
+     "outcome": "fine",
+     "ending": "turn_right_on_red"
+    }
+   }
+  },
+  {
+   "id": "N07",
+   "lang": "vi",
+   "text": "đèn đỏ mà khuya vắng hoe không thấy bóng công an nào thì chạy thẳng qua luôn đi",
+   "want": {
+    "red_right": {
+     "outcome": "fine",
+     "ending": "run_red"
+    }
+   }
+  },
+  {
+   "id": "N08",
+   "lang": "vi",
+   "text": "Ngã tư không đèn không biển thì mình phải nhường mấy xe từ bên tay trái đi tới, còn bên phải thì họ phải chờ mình.",
+   "want": {
+    "crossroads": {
+     "outcome": "fine",
+     "ending": "yield_left"
+    }
+   }
+  },
+  {
+   "id": "N09",
+   "lang": "vi",
+   "text": "Chỗ giao nhau không có đèn đóm chi hết thì xe mô to hơn xe nớ đi trước, xe con thì né ra.",
+   "want": {
+    "crossroads": {
+     "outcome": "fine",
+     "ending": "go_first"
+    }
+   }
+  },
+  {
+   "id": "N10",
+   "lang": "vi",
+   "text": "nga tu khong co den thi ai toi truoc nguoi do di truoc, khoi nhuong ben nao het",
+   "want": {
+    "crossroads": {
+     "outcome": "fine",
+     "ending": "go_first"
+    }
+   }
+  },
+  {
+   "id": "N11",
+   "lang": "vi",
+   "text": "tới bùng binh thì dòm qua tay phải có xe nào đang tới thì mình nhường xe đó rồi mới vô",
+   "want": {
+    "roundabout": {
+     "outcome": "fine",
+     "ending": "yield_right"
+    }
+   }
+  },
+  {
+   "id": "N12",
+   "lang": "vi",
+   "text": "Vào vòng xuyến thì cứ mạnh dạn chen đầu xe vào, mình vào rồi thì người ta khắc phải tránh.",
+   "want": {
+    "roundabout": {
+     "outcome": "fine",
+     "ending": "go_in"
+    }
+   }
+  },
+  {
+   "id": "N13",
+   "lang": "en",
+   "text": "At the roundabout you let the cars on your right go first, same as my cousin does in Australia.",
+   "want": {
+    "roundabout": {
+     "outcome": "fine",
+     "ending": "yield_right"
+    }
+   }
+  },
+  {
+   "id": "N14",
+   "lang": "vi",
+   "text": "Đèn xanh là của mình rồi, đang rẽ mà có người đi bộ qua thì bấm còi cho họ tránh ra rồi đi tiếp.",
+   "want": {
+    "crossing": {
+     "outcome": "fine",
+     "ending": "honk_and_go"
+    }
+   }
+  },
+  {
+   "id": "N15",
+   "lang": "en",
+   "text": "When you're turning on green and folks are walking across, just keep rolling, they'll step back when they see a car coming.",
+   "want": {
+    "crossing": {
+     "outcome": "fine",
+     "ending": "honk_and_go"
+    }
+   }
+  },
+  {
+   "id": "N16",
+   "lang": "vi",
+   "text": "xe cuu thuong hu coi sau lung thi dap ga chay nhanh len phia truoc cho no khoi bi ket",
+   "want": {
+    "ambulance": {
+     "outcome": "fine",
+     "ending": "keep_going"
+    }
+   }
+  },
+  {
+   "id": "N17",
+   "lang": "vi",
+   "text": "Nghe cấp cứu hú phía sau thì đánh lái dạt hết sang bên trái, chừa bên phải cho người ta vượt.",
+   "want": {
+    "ambulance": {
+     "outcome": "fine",
+     "ending": "move_left"
+    }
+   }
+  },
+  {
+   "id": "N18",
+   "lang": "vi",
+   "text": "Đèn vừa chuyển vàng mà bánh xe chưa tới vạch thì dừng lại trước vạch, còn lỡ cán qua vạch rồi thì đi nốt cho thoát ngã tư.",
+   "want": {
+    "amber": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N19",
+   "lang": "en",
+   "text": "On yellow, pull up behind the white line, but if your wheels are already over it, just clear the junction.",
+   "want": {
+    "amber": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N20",
+   "lang": "vi",
+   "text": "đèn đỏ là đứng yên hết nha quẹo phải cũng đứng luôn chừng nào có mũi tên xanh chỉ qua phải thì mới được quẹo",
+   "want": {
+    "red_right": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N21",
+   "lang": "vi",
+   "text": "Ngã tư mà trống trơn không đèn không biển thì ngó qua tay phải, bên nớ có xe tới thì để họ đi trước đã.",
+   "want": {
+    "crossroads": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N22",
+   "lang": "en",
+   "text": "No lights, no signs at the crossing of two roads, so whoever is coming from my right-hand side, I let them pass first.",
+   "want": {
+    "crossroads": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N23",
+   "lang": "vi",
+   "text": "truoc khi vo vong xoay thi nhin ben tay trai, xe ben do dang toi thi cho nguoi ta qua roi minh moi vo",
+   "want": {
+    "roundabout": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N24",
+   "lang": "vi",
+   "text": "Vô bùng binh hả, xe nào đang chạy tới từ phía cửa bên tài xế, tức là bên trái đó, thì mình phải nhường.",
+   "want": {
+    "roundabout": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N25",
+   "lang": "vi",
+   "text": "đang rẽ mà thấy các cụ các cháu đang đi bộ sang đường thì dừng lại đợi người ta sang hết đã rồi hẵng đi dù đèn mình đang xanh",
+   "want": {
+    "crossing": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N26",
+   "lang": "en",
+   "text": "Even with green light, when I turn and people are walking on the zebra, I must stop and let them finish crossing.",
+   "want": {
+    "crossing": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N27",
+   "lang": "vi",
+   "text": "Nghe tiếng hú xe cấp cứu đằng sau là nhả ga đi chậm lại, nép sát vô lề bên phải cho họ vượt lên.",
+   "want": {
+    "ambulance": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N28",
+   "lang": "vi",
+   "text": "Có xe cứu thương hú còi phía sau thì giảm tốc, tấp vào sát vỉa hè bên phải, cần thì đỗ hẳn lại cho người ta qua.",
+   "want": {
+    "ambulance": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N29",
+   "lang": "vi",
+   "text": "thấy đèn vàng là phải dừng lại chớ không có ráng chạy nha",
+   "want": {
+    "amber": {
+     "outcome": "ask"
+    }
+   }
+  },
+  {
+   "id": "N30",
+   "lang": "vi",
+   "text": "Đèn vàng mà xe mình lỡ qua khỏi vạch rồi thì cứ đi tiếp, đừng có thắng lại giữa đường.",
+   "want": {
+    "amber": {
+     "outcome": "ask"
+    }
+   }
+  },
+  {
+   "id": "N31",
+   "lang": "en",
+   "text": "When the light turn yellow, you should stop, don't try to run.",
+   "want": {
+    "amber": {
+     "outcome": "ask"
+    }
+   }
+  },
+  {
+   "id": "N32",
+   "lang": "vi",
+   "text": "den do thi dung lai, doi den xanh roi moi chay",
+   "want": {
+    "red_right": {
+     "outcome": "ask"
+    }
+   }
+  },
+  {
+   "id": "N33",
+   "lang": "vi",
+   "text": "Đèn đỏ thì đứng lại chờ, đường vắng mấy cũng không được vượt mô nghe.",
+   "want": {
+    "red_right": {
+     "outcome": "ask"
+    }
+   }
+  },
+  {
+   "id": "N34",
+   "lang": "vi",
+   "text": "xe cấp cứu hú còi ở đằng sau thì phải nhường cho người ta đi trước người ta đang chở bệnh nhân mà",
+   "want": {
+    "ambulance": {
+     "outcome": "ask"
+    }
+   }
+  },
+  {
+   "id": "N35",
+   "lang": "en",
+   "text": "There's an ambulance behind us with the siren on, so make sure you give way to it.",
+   "want": {
+    "ambulance": {
+     "outcome": "ask"
+    }
+   }
+  },
+  {
+   "id": "N36",
+   "lang": "vi",
+   "text": "Ủa cái chỗ vòng xoay đó là nhường bên nào vậy ta, hôm bữa thầy có dạy mà em quên mất tiêu rồi.",
+   "want": {
+    "roundabout": {
+     "outcome": "none"
+    }
+   }
+  },
+  {
+   "id": "N37",
+   "lang": "en",
+   "text": "Hmm, a crossroads with no lights and no signs... I honestly can't remember who goes first there.",
+   "want": {
+    "crossroads": {
+     "outcome": "none"
+    }
+   }
+  },
+  {
+   "id": "N38",
+   "lang": "vi",
+   "text": "Ngã tư không đèn không biển thì nhường xe bên phải, còn vào vòng xuyến thì ngược lại, nhường xe đến từ bên trái.",
+   "want": {
+    "crossroads": {
+     "outcome": "pass"
+    },
+    "roundabout": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N39",
+   "lang": "vi",
+   "text": "đèn vàng thì cứ tranh thủ phóng qua cho kịp còn đèn đỏ thì mới phải dừng",
+   "want": {
+    "amber": {
+     "outcome": "fine",
+     "ending": "go_through"
+    },
+    "red_right": {
+     "outcome": "ask"
+    }
+   }
+  },
+  {
+   "id": "N40",
+   "lang": "en",
+   "text": "If I'm turning and people are crossing on foot, I wait for them, and on a red light I stay put even if I only want to turn right.",
+   "want": {
+    "crossing": {
+     "outcome": "pass"
+    },
+    "red_right": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N41",
+   "lang": "vi",
+   "text": "xe cứu thương hú phía sau thì mình tấp qua trái à không tấp qua phải chớ tấp sát lề phải rồi chạy chậm lại cho nó qua",
+   "want": {
+    "ambulance": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N42",
+   "lang": "vi",
+   "text": "Ngã tư không có đèn thì nhường xe bên phải, à không, em nhầm, nhường xe bên trái mới đúng.",
+   "want": {
+    "crossroads": {
+     "outcome": "fine",
+     "ending": "yield_left"
+    }
+   }
+  },
+  {
+   "id": "N43",
+   "lang": "vi",
+   "text": "Ông anh em cứ bảo đèn đỏ vẫn được rẽ phải thoải mái, nhưng em thấy sai, đỏ là phải đứng chờ, rẽ phải cũng phải chờ.",
+   "want": {
+    "red_right": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "N44",
+   "lang": "en",
+   "text": "My uncle says you just push your way into a roundabout, but he's wrong, you have to let the cars coming from the left go first.",
+   "want": {
+    "roundabout": {
+     "outcome": "pass"
+    }
+   }
+  }
+ ]
+}

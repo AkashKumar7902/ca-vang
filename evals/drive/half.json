@@ -1,0 +1,61 @@
+{
+ "about": "Half rules: each is right as far as it goes. The goldfish has to ask for the rest at the junctions that test it.",
+ "sentences": [
+  {
+   "id": "P1",
+   "lang": "vi",
+   "text": "Đèn đỏ thì phải dừng lại.",
+   "want": {
+    "red_right": {
+     "outcome": "ask"
+    }
+   }
+  },
+  {
+   "id": "P2",
+   "lang": "vi",
+   "text": "Đèn vàng thì phải dừng lại.",
+   "want": {
+    "amber": {
+     "outcome": "ask"
+    }
+   }
+  },
+  {
+   "id": "P3",
+   "lang": "vi",
+   "text": "Tới ngã tư thì nhường xe bên phải.",
+   "want": {
+    "crossroads": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "P4",
+   "lang": "vi",
+   "text": "Rẽ trái rẽ phải gì cũng phải nhường đường.",
+   "want": {
+    "crossing": {
+     "outcome": "none"
+    }
+   }
+  },
+  {
+   "id": "P5",
+   "lang": "vi",
+   "text": "Chạy xe thì không được vượt ẩu.",
+   "want": {}
+  },
+  {
+   "id": "P6",
+   "lang": "vi",
+   "text": "Gặp xe cứu thương thì nhường.",
+   "want": {
+    "ambulance": {
+     "outcome": "ask"
+    }
+   }
+  }
+ ]
+}

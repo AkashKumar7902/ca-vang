@@ -1,0 +1,29 @@
+{
+ "done": [
+  {
+   "chip": "roundabout.en.1",
+   "recordedAt": "2026-12-27T17:27:21.835Z",
+   "ride": {
+    "scene": "roundabout",
+    "ending": "roundabout.yield_right",
+    "outcome": "fine",
+    "quote": "give way to the right",
+    "sentence": 0,
+    "ask": null
+   }
+  },
+  {
+   "chip": "roundabout.vi.1",
+   "recordedAt": "2026-12-27T17:27:21.868Z",
+   "ride": {
+    "scene": "roundabout",
+    "ending": "roundabout.yield_right",
+    "outcome": "fine",
+    "quote": "nhường xe bên phải như bình thường",
+    "sentence": 0,
+    "ask": null
+   }
+  }
+ ],
+ "wrong": []
+}

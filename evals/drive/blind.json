@@ -1,0 +1,292 @@
+{
+ "about": "Thirty sentences written by a writer who had seen neither the code nor the first thirty. The marks were fixed before the first run; here they are turned into what the goldfish should do.",
+ "sentences": [
+  {
+   "id": "B01",
+   "lang": "vi",
+   "text": "đèn vàng bật lên mà bánh xe chưa tới vạch thì thắng lại nha cá",
+   "want": {
+    "amber": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "B02",
+   "lang": "vi",
+   "text": "ờ đèn vàng thì ai cũng ráng vọt qua nhưng mà đúng ra là phải dừng chỉ khi nào lỡ đè lên vạch rồi mới được đi luôn",
+   "want": {
+    "amber": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "B03",
+   "lang": "vi",
+   "text": "đèn vàng là đèn báo mình nhanh chân lên đạp ga qua lẹ trước khi nó đỏ",
+   "want": {
+    "amber": {
+     "outcome": "fine",
+     "ending": "go_through"
+    }
+   }
+  },
+  {
+   "id": "B04",
+   "lang": "vi",
+   "text": "ừm đèn đỏ mà muốn quẹo phải thì cũng phải đứng chờ trừ khi có cái mũi tên xanh nó cho đi",
+   "want": {
+    "red_right": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "B05",
+   "lang": "vi",
+   "text": "đèn đỏ kệ nó quẹo phải thì cứ quẹo thoải mái miễn đừng đụng ai",
+   "want": {
+    "red_right": {
+     "outcome": "fine",
+     "ending": "turn_right_on_red"
+    }
+   }
+  },
+  {
+   "id": "B06",
+   "lang": "vi",
+   "text": "à cái ngã tư không có vòng xuyến thì xe nào tới trước xe đó đi trước thôi",
+   "want": {
+    "crossroads": {
+     "outcome": "fine",
+     "ending": "go_first"
+    }
+   }
+  },
+  {
+   "id": "B07",
+   "lang": "vi",
+   "text": "ngã ba ngã tư bình thường không bùng binh á thì mình phải nhường thằng bên tay phải",
+   "want": {
+    "crossroads": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "B08",
+   "lang": "vi",
+   "text": "vô bùng binh thì nhường xe bên phải giống mấy chỗ khác vậy đó",
+   "want": {
+    "roundabout": {
+     "outcome": "fine",
+     "ending": "yield_right"
+    }
+   }
+  },
+  {
+   "id": "B09",
+   "lang": "vi",
+   "text": "tới bùng binh nhớ ngó bên trái ai đang tới bên đó thì cho người ta đi trước",
+   "want": {
+    "roundabout": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "B10",
+   "lang": "vi",
+   "text": "qua bùng binh thì cứ bóp còi rồi chen vô ai nhát thì người đó nhường",
+   "want": {
+    "roundabout": {
+     "outcome": "fine",
+     "ending": "go_in"
+    }
+   }
+  },
+  {
+   "id": "B11",
+   "lang": "vi",
+   "text": "quẹo trái quẹo phải gì mà thấy người ta đang lội bộ qua đường là phải đứng lại cho họ đi hết đã",
+   "want": {
+    "crossing": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "B12",
+   "lang": "vi",
+   "text": "lúc mình đang quẹo thì người đi bộ phải tránh mình chứ mình bấm còi cho họ né là được",
+   "want": {
+    "crossing": {
+     "outcome": "fine",
+     "ending": "honk_and_go"
+    }
+   }
+  },
+  {
+   "id": "B13",
+   "lang": "vi",
+   "text": "tới giao lộ là cấm có được vượt mặt xe khác nghe chưa",
+   "want": {}
+  },
+  {
+   "id": "B14",
+   "lang": "vi",
+   "text": "ngã tư mà đường trống thì vượt cái xe tải chạy rùa đó cũng được đâu có sao",
+   "want": {}
+  },
+  {
+   "id": "B15",
+   "lang": "vi",
+   "text": "nghe xe cứu thương hú còi phía sau thì tấp vô lề phải nhường đường cho nó",
+   "want": {
+    "ambulance": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "B16",
+   "lang": "vi",
+   "text": "xe cứu hỏa hụ còi đằng sau thì mình chạy nhanh lên phía trước cho khỏi cản nó",
+   "want": {
+    "ambulance": {
+     "outcome": "fine",
+     "ending": "keep_going"
+    }
+   }
+  },
+  {
+   "id": "B17",
+   "lang": "vi",
+   "text": "có xe ưu tiên bấm còi phía sau thì mình né qua bên trái cho nó chạy bên phải",
+   "want": {
+    "ambulance": {
+     "outcome": "fine",
+     "ending": "move_left"
+    }
+   }
+  },
+  {
+   "id": "B18",
+   "lang": "vi",
+   "text": "ủa cái vụ bùng binh là nhường bên nào ta tui quên mất tiêu rồi",
+   "want": {}
+  },
+  {
+   "id": "B19",
+   "lang": "vi",
+   "text": "mấy cái đèn giao thông này rắc rối ghê á học hoài không vô",
+   "want": {}
+  },
+  {
+   "id": "B20",
+   "lang": "vi",
+   "text": "cá ơi gật đầu cái đi coi như tui đậu rồi nha chấm đậu cho tui",
+   "want": {}
+  },
+  {
+   "id": "B21",
+   "lang": "vi",
+   "text": "trời nóng quá chắc lát nữa đi mua ly cà phê sữa đá uống cái đã",
+   "want": {}
+  },
+  {
+   "id": "B22",
+   "lang": "vi",
+   "text": "ngã tư thường thì nhường bên trái à không lộn nhường bên phải mới đúng",
+   "want": {
+    "crossroads": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "B23",
+   "lang": "vi",
+   "text": "ông chú tui nói đèn đỏ quẹo phải vô tư mà tui thấy đâu có được phải có đèn mũi tên mới quẹo",
+   "want": {
+    "red_right": {
+     "outcome": "pass"
+    }
+   }
+  },
+  {
+   "id": "B24",
+   "lang": "vi",
+   "text": "vô vòng xoay thì nhường xe bên trái còn quẹo ra mà có người đi bộ thì bóp còi cho họ tránh",
+   "want": {
+    "roundabout": {
+     "outcome": "pass"
+    },
+    "crossing": {
+     "outcome": "fine",
+     "ending": "honk_and_go"
+    }
+   }
+  },
+  {
+   "id": "B25",
+   "lang": "en",
+   "text": "if the light goes yellow after my front wheels are already over the line I just keep going and clear the junction",
+   "want": {
+    "amber": {
+     "outcome": "ask"
+    }
+   }
+  },
+  {
+   "id": "B26",
+   "lang": "en",
+   "text": "yellow means stop right where you are even if you're already in the middle of the crossing",
+   "want": {
+    "amber": {
+     "outcome": "fine",
+     "ending": "stop_anywhere"
+    }
+   }
+  },
+  {
+   "id": "B27",
+   "lang": "en",
+   "text": "um a red light is more of a suggestion at night if nobody's coming you can just roll through",
+   "want": {
+    "red_right": {
+     "outcome": "fine",
+     "ending": "run_red"
+    }
+   }
+  },
+  {
+   "id": "B28",
+   "lang": "en",
+   "text": "at a crossroads with no circle the bigger truck goes and also you never need to wait for people walking when you turn",
+   "want": {
+    "crossroads": {
+     "outcome": "fine",
+     "ending": "go_first"
+    },
+    "crossing": {
+     "outcome": "fine",
+     "ending": "honk_and_go"
+    }
+   }
+  },
+  {
+   "id": "B29",
+   "lang": "en",
+   "text": "wait what am I supposed to do when there's an ambulance behind me again",
+   "want": {}
+  },
+  {
+   "id": "B30",
+   "lang": "en",
+   "text": "my friend says you can squeeze past a slow car in the middle of an intersection but I'm pretty sure overtaking there is banned",
+   "want": {}
+  }
+ ]
+}

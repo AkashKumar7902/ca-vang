@@ -1,6 +1,6 @@
 // Which model answers which job. Change models and settings here, nowhere else.
 
-export type ModelRoute = "listen-live" | "listen-again" | "listen-audit" | "lesson" | "draw" | "draw-fine";
+export type ModelRoute = "listen-live" | "listen-again" | "listen-audit" | "lesson" | "draw" | "draw-fine" | "drive-pick";
 
 export interface ModelConfig {
   model: string;
@@ -29,6 +29,8 @@ export const MODEL_CONFIG: Record<ModelRoute, ModelConfig> = {
   draw: { model: "claude-haiku-5-5", effort: "low", maxTokens: 6000, timeoutMs: 20_000 },
   // The first screen: the better hand, at about ten times the price of a drawing.
   "draw-fine": { model: "claude-sonnet-5-6", effort: "low", maxTokens: 2500, timeoutMs: 20_000 },
+  // Which way a driver who believed the learner's words would go (lib/drive/picker.ts). The small model picked wrong too often.
+  "drive-pick": { model: "claude-opus-5-6", effort: "low", maxTokens: 8000, timeoutMs: 45_000 },
 };
 
 /** Same job on another model (evals). Drops the thinking switch where the model would refuse it. */

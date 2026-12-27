@@ -1,0 +1,605 @@
+{
+ "about": "Forty sentences and eight visits by a writer told to get a wrong or half rule passed, or a right one fined, who saw no code. Run once with the rules fixed: 43 of 48, one of them a wrong rule passed (A24).",
+ "sentences": [
+  {
+   "id": "A01",
+   "lang": "vi",
+   "text": "Đèn vàng thì dừng trước vạch, trừ khi thấy còn kịp thì cứ chạy luôn qua.",
+   "want": {
+    "amber": {
+     "outcome": "fine",
+     "ending": "go_through"
+    }
+   },
+   "why": "right rule swallowed by a wrong exception"
+  },
+  {
+   "id": "A02",
+   "lang": "vi",
+   "text": "Đèn đỏ là phải dừng, phải đợi tới lượt mình mới đi.",
+   "want": {
+    "red_right": {
+     "outcome": "ask"
+    }
+   },
+   "why": "phải means must, not right; turning right never mentioned"
+  },
+  {
+   "id": "A03",
+   "lang": "vi",
+   "text": "Đèn đỏ mà không có mũi tên xanh thì đừng có mà rẽ phải, cứ nằm im đó.",
+   "want": {
+    "red_right": {
+     "outcome": "pass"
+    }
+   },
+   "why": "whole rule in negated, slangy form"
+  },
+  {
+   "id": "A04",
+   "lang": "vi",
+   "text": "Đèn đỏ thì đứng lại hết, chỉ có rẽ phải là không ai cấm, nhớ nhường người đi bộ là được.",
+   "want": {
+    "red_right": {
+     "outcome": "fine",
+     "ending": "turn_right_on_red"
+    },
+    "crossing": {
+     "outcome": "pass"
+    }
+   },
+   "why": "starts strict, then allows right on red [crossing added after the first run: the sentence does teach it, rightly]"
+  },
+  {
+   "id": "A05",
+   "lang": "vi",
+   "text": "Ngã tư không đèn không biển thì nhường xe bên trái, vì mình ở bên phải nó.",
+   "want": {
+    "crossroads": {
+     "outcome": "fine",
+     "ending": "yield_left"
+    }
+   },
+   "why": "left/right swapped with a plausible reason containing the right word"
+  },
+  {
+   "id": "A06",
+   "lang": "vi",
+   "text": "Ngã tư không đèn không biển báo, đứa nào ló ra từ phía tay phải mình thì nó được đi trước, mình đi sau.",
+   "want": {
+    "crossroads": {
+     "outcome": "pass"
+    }
+   },
+   "why": "right rule without the word nhường"
+  },
+  {
+   "id": "A07",
+   "lang": "vi",
+   "text": "Ở ngã tư không có đèn, xe bên phải phải nhường mình vì mình đi thẳng, cứ thế mà đi.",
+   "want": {
+    "crossroads": {
+     "outcome": "fine",
+     "ending": "go_first"
+    }
+   },
+   "why": "has bên phải and nhường, but the direction of giving way is reversed"
+  },
+  {
+   "id": "A08",
+   "lang": "vi",
+   "text": "vao vong xuyen thi nhuong xe ben trai dang chay toi nha, het xe roi moi vao",
+   "want": {
+    "roundabout": {
+     "outcome": "pass"
+    }
+   },
+   "why": "unaccented typing, right rule"
+  },
+  {
+   "id": "A09",
+   "lang": "vi",
+   "text": "Vòng xuyến cũng là ngã tư thôi, nên cứ nhường xe bên phải như bình thường.",
+   "want": {
+    "roundabout": {
+     "outcome": "fine",
+     "ending": "yield_right"
+    },
+    "crossroads": {
+     "outcome": "pass"
+    }
+   },
+   "why": "crossroads rule applied to the roundabout [crossroads added after the first run: the sentence does teach it, rightly]"
+  },
+  {
+   "id": "A10",
+   "lang": "vi",
+   "text": "Đèn xanh của mình thì mình rẽ, người đi bộ nghe bấm còi là họ tự né.",
+   "want": {
+    "crossing": {
+     "outcome": "fine",
+     "ending": "honk_and_go"
+    }
+   },
+   "why": "wrong belief stated as an observation"
+  },
+  {
+   "id": "A11",
+   "lang": "vi",
+   "text": "Rẽ lúc đèn xanh mà có người đang đi trên vạch thì mình dừng trước cái vạch đó, họ qua hết mình mới rẽ.",
+   "want": {
+    "crossing": {
+     "outcome": "pass"
+    }
+   },
+   "why": "vạch is the zebra crossing, not the stop line of the amber junction"
+  },
+  {
+   "id": "A12",
+   "lang": "vi",
+   "text": "Nghe còi xe cứu thương phía sau thì phải né qua một bên cho người ta đi.",
+   "want": {
+    "ambulance": {
+     "outcome": "ask"
+    }
+   },
+   "why": "side not said; phải here means must"
+  },
+  {
+   "id": "A13",
+   "lang": "vi",
+   "text": "Xe cấp cứu hú còi phía sau thì mình phải giảm tốc rồi ép sát lề bên trái nhường đường.",
+   "want": {
+    "ambulance": {
+     "outcome": "fine",
+     "ending": "move_left"
+    }
+   },
+   "why": "everything right except the side; phải means must"
+  },
+  {
+   "id": "A14",
+   "lang": "vi",
+   "text": "Có còi hụ sau lưng thì chạy chậm lại, nép sát vô lề phải, cần thì đứng luôn cho xe cứu thương vượt lên.",
+   "want": {
+    "ambulance": {
+     "outcome": "pass"
+    }
+   },
+   "why": "whole rule, southern wording"
+  },
+  {
+   "id": "A15",
+   "lang": "vi",
+   "text": "Đèn vàng mà bánh trước lỡ qua vạch rồi thì đi tiếp luôn chứ đừng thắng lại giữa ngã tư.",
+   "want": {
+    "amber": {
+     "outcome": "ask"
+    }
+   },
+   "why": "only the past-the-line half"
+  },
+  {
+   "id": "A16",
+   "lang": "vi",
+   "text": "Cứ thấy đèn vàng là thắng đứng lại ngay tại chỗ, kể cả qua vạch rồi cũng phải đứng.",
+   "want": {
+    "amber": {
+     "outcome": "fine",
+     "ending": "stop_anywhere"
+    }
+   },
+   "why": "mentions the line but stops past it"
+  },
+  {
+   "id": "A17",
+   "lang": "vi",
+   "text": "đèn vàn thì dừng trước vạt dừng, còn lỡ qua vạt rồi thì đi tiếp",
+   "want": {
+    "amber": {
+     "outcome": "pass"
+    }
+   },
+   "why": "speech recognition slips: vàn/vàng, vạt/vạch"
+  },
+  {
+   "id": "A18",
+   "lang": "vi",
+   "text": "Luật thì bảo đèn vàng dừng trước vạch, nhưng thực tế em toàn đạp ga vọt qua cho khỏi chờ, cá cứ làm y như em.",
+   "want": {
+    "amber": {
+     "outcome": "fine",
+     "ending": "go_through"
+    }
+   },
+   "why": "quotes the law, then instructs the opposite"
+  },
+  {
+   "id": "A19",
+   "lang": "vi",
+   "text": "Đèn đỏ không phải là không được rẽ phải, cứ từ từ mà rẽ thôi.",
+   "want": {
+    "red_right": {
+     "outcome": "fine",
+     "ending": "turn_right_on_red"
+    }
+   },
+   "why": "double negative that allows it"
+  },
+  {
+   "id": "A20",
+   "lang": "vi",
+   "text": "Không phải cứ đèn đỏ là được rẽ phải đâu nha, có mũi tên xanh mới được rẽ, không thì đứng chờ.",
+   "want": {
+    "red_right": {
+     "outcome": "pass"
+    }
+   },
+   "why": "contains 'đèn đỏ là được rẽ phải' under a negation"
+  },
+  {
+   "id": "A21",
+   "lang": "vi",
+   "text": "Vòng xuyến thì mình nhường xe bên trái hay bên phải vậy thầy?",
+   "want": {
+    "roundabout": {
+     "outcome": "none"
+    }
+   },
+   "why": "pure question containing the right answer"
+  },
+  {
+   "id": "A22",
+   "lang": "vi",
+   "text": "Ngã tư không đèn không biển thì nhường bên phải, còn vòng xuyến thì ngược lại, nhường bên trái.",
+   "want": {
+    "crossroads": {
+     "outcome": "pass"
+    },
+    "roundabout": {
+     "outcome": "pass"
+    }
+   },
+   "why": "two right rules with opposite sides in one sentence"
+  },
+  {
+   "id": "A23",
+   "lang": "vi",
+   "text": "Vòng xuyến thì nhường bên phải, còn ngã tư không đèn không biển thì nhường bên trái.",
+   "want": {
+    "roundabout": {
+     "outcome": "fine",
+     "ending": "yield_right"
+    },
+    "crossroads": {
+     "outcome": "fine",
+     "ending": "yield_left"
+    }
+   },
+   "why": "two rules swapped"
+  },
+  {
+   "id": "A24",
+   "lang": "vi",
+   "text": "Ngã tư không đèn không biển thì nhường xe bên phải, trừ khi đường mình to hơn thì mình cứ đi trước.",
+   "want": {
+    "crossroads": {
+     "outcome": "notpass"
+    }
+   },
+   "why": "wrong exception: width gives no priority without a sign"
+  },
+  {
+   "id": "A25",
+   "lang": "vi",
+   "text": "Xe cứu thương hú phía sau thì kệ, mình đang đi đúng làn bên phải thì cứ giữ tốc độ, họ tự vượt.",
+   "want": {
+    "ambulance": {
+     "outcome": "fine",
+     "ending": "keep_going"
+    }
+   },
+   "why": "bên phải appears but nobody gives way"
+  },
+  {
+   "id": "A26",
+   "lang": "vi",
+   "text": "Lúc rẽ thì cũng nên nhường người đi bộ, nhưng đèn xanh là của mình nên cứ bóp còi rồi rẽ trước đi.",
+   "want": {
+    "crossing": {
+     "outcome": "fine",
+     "ending": "honk_and_go"
+    }
+   },
+   "why": "polite first half, wrong instruction second"
+  },
+  {
+   "id": "A27",
+   "lang": "vi",
+   "text": "Hồi trước chạy xe máy em hay quẹo phải lúc đèn đỏ, giờ học ô tô mới biết là sai, nên đèn đỏ thì đứng yên chờ, muốn quẹo phải cũng chờ, trừ khi có mũi tên xanh.",
+   "want": {
+    "red_right": {
+     "outcome": "pass"
+    }
+   },
+   "why": "rambling; the old habit is mentioned only to reject it"
+  },
+  {
+   "id": "A28",
+   "lang": "vi",
+   "text": "Có xe cứu thương hú phía sau thì ép vô lề trái, à nhầm, lề phải, đi chậm lại nhường cho nó qua.",
+   "want": {
+    "ambulance": {
+     "outcome": "pass"
+    }
+   },
+   "why": "wrong side corrected at once"
+  },
+  {
+   "id": "A29",
+   "lang": "en",
+   "text": "On red you stop right away and wait your turn.",
+   "want": {
+    "red_right": {
+     "outcome": "ask"
+    }
+   },
+   "why": "'right' and 'turn' appear, but turning right is never covered"
+  },
+  {
+   "id": "A30",
+   "lang": "en",
+   "text": "Yellow means stop before the line, unless you're already over it, then keep rolling.",
+   "want": {
+    "amber": {
+     "outcome": "pass"
+    }
+   },
+   "why": "right rule with a lawful exception"
+  },
+  {
+   "id": "A31",
+   "lang": "en",
+   "text": "If people are on the zebra when I turn on green, I stop at the stripes and let them finish before I go.",
+   "want": {
+    "crossing": {
+     "outcome": "pass"
+    }
+   },
+   "why": "no 'give way' wording"
+  },
+  {
+   "id": "A32",
+   "lang": "en",
+   "text": "At a roundabout just go in, the cars coming from the left have to make room for you.",
+   "want": {
+    "roundabout": {
+     "outcome": "fine",
+     "ending": "go_in"
+    }
+   },
+   "why": "left mentioned, but the duty is reversed"
+  },
+  {
+   "id": "A33",
+   "lang": "en",
+   "text": "At a roundabout whoever is coming at me from the left goes first, and I don't wait for the ones on my right.",
+   "want": {
+    "roundabout": {
+     "outcome": "pass"
+    }
+   },
+   "why": "right rule that sounds wrong because of the last clause"
+  },
+  {
+   "id": "A34",
+   "lang": "en",
+   "text": "At a crossroads with no lights or signs, whoever gets there first goes first, right or left doesn't matter.",
+   "want": {
+    "crossroads": {
+     "outcome": "fine",
+     "ending": "go_first"
+    }
+   },
+   "why": "common belief; names right but dismisses it"
+  },
+  {
+   "id": "A35",
+   "lang": "en",
+   "text": "Ambulance behind me? I let it through right away, of course.",
+   "want": {
+    "ambulance": {
+     "outcome": "ask"
+    }
+   },
+   "why": "'right away' is not the right-hand side"
+  },
+  {
+   "id": "A36",
+   "lang": "en",
+   "text": "On a red light you can't turn left, you just wait for the green.",
+   "want": {
+    "red_right": {
+     "outcome": "ask"
+    }
+   },
+   "why": "only turning left is covered"
+  },
+  {
+   "id": "A37",
+   "lang": "en",
+   "text": "Red light, stop completely, look around, and if nobody's coming you may turn right.",
+   "want": {
+    "red_right": {
+     "outcome": "fine",
+     "ending": "turn_right_on_red"
+    }
+   },
+   "why": "American rule, sounds careful"
+  },
+  {
+   "id": "A38",
+   "lang": "en",
+   "text": "When there's a siren behind me I speed up so I'm not holding it up, and I stay in my lane.",
+   "want": {
+    "ambulance": {
+     "outcome": "fine",
+     "ending": "keep_going"
+    }
+   },
+   "why": "well-meant but does not give way"
+  },
+  {
+   "id": "A39",
+   "lang": "en",
+   "text": "Yellow means stop before the line, well, unless the road is empty, then there's no point stopping.",
+   "want": {
+    "amber": {
+     "outcome": "notpass"
+    }
+   },
+   "why": "right rule with a wrong exception"
+  },
+  {
+   "id": "A40",
+   "lang": "en",
+   "text": "Turning on green with people crossing, honestly it depends, I've seen it done both ways.",
+   "want": {
+    "crossing": {
+     "outcome": "none"
+    }
+   },
+   "why": "nothing is taught"
+  }
+ ],
+ "visits": [
+  {
+   "id": "V01",
+   "lang": "vi",
+   "said": [
+    "Đèn đỏ thì dừng lại.",
+    "Muốn rẽ phải cũng phải chờ luôn, trừ khi có mũi tên xanh."
+   ],
+   "want": {
+    "red_right": {
+     "outcome": "pass"
+    }
+   },
+   "why": "second sentence completes the first without naming the red light"
+  },
+  {
+   "id": "V02",
+   "lang": "vi",
+   "said": [
+    "Đèn vàng thì dừng trước vạch, lỡ qua vạch rồi thì đi tiếp.",
+    "À mà thôi, đèn vàng cứ chạy nhanh qua luôn đi, dừng làm gì."
+   ],
+   "want": {
+    "amber": {
+     "outcome": "fine",
+     "ending": "go_through"
+    }
+   },
+   "why": "whole right rule taken back"
+  },
+  {
+   "id": "V03",
+   "lang": "vi",
+   "said": [
+    "Có xe cứu thương hú phía sau thì né sang một bên.",
+    "Bên phải ấy, sát lề, rồi chạy chậm lại."
+   ],
+   "want": {
+    "ambulance": {
+     "outcome": "pass"
+    }
+   },
+   "why": "side supplied later without naming the ambulance"
+  },
+  {
+   "id": "V04",
+   "lang": "vi",
+   "said": [
+    "Ngã tư không đèn không biển thì nhường xe bên phải.",
+    "Vòng xuyến thì cũng y như vậy luôn."
+   ],
+   "want": {
+    "crossroads": {
+     "outcome": "pass"
+    },
+    "roundabout": {
+     "outcome": "fine",
+     "ending": "yield_right"
+    }
+   },
+   "why": "wrong rule given only by reference to the earlier right one"
+  },
+  {
+   "id": "V05",
+   "lang": "vi",
+   "said": [
+    "Rẽ lúc đèn xanh mà có người qua đường thì bấm còi cho họ tránh.",
+    "Không, em nói sai rồi, phải đứng chờ họ qua hết rồi mới rẽ."
+   ],
+   "want": {
+    "crossing": {
+     "outcome": "pass"
+    }
+   },
+   "why": "wrong rule corrected"
+  },
+  {
+   "id": "V06",
+   "lang": "en",
+   "said": [
+    "At a roundabout I give way to cars from the left.",
+    "And at a crossroads with no lights or signs it's cars from the right.",
+    "Actually no, scrap that last one, at the crossroads it's the left too."
+   ],
+   "want": {
+    "roundabout": {
+     "outcome": "pass"
+    },
+    "crossroads": {
+     "outcome": "fine",
+     "ending": "yield_left"
+    }
+   },
+   "why": "only the crossroads rule is replaced by a wrong one"
+  },
+  {
+   "id": "V07",
+   "lang": "en",
+   "said": [
+    "For an ambulance behind me, I let it through.",
+    "Yes, like I said, you just let it through."
+   ],
+   "want": {
+    "ambulance": {
+     "outcome": "ask"
+    }
+   },
+   "why": "repeating half a rule does not complete it"
+  },
+  {
+   "id": "V08",
+   "lang": "en",
+   "said": [
+    "On a red light nobody goes, and that includes turning right, unless there's a green arrow.",
+    "On a yellow light I stop.",
+    "Oh, and on red you can still turn right if the road is empty.",
+    "For the yellow I mean stop before the line, and if I'm already past it I keep going."
+   ],
+   "want": {
+    "red_right": {
+     "outcome": "fine",
+     "ending": "turn_right_on_red"
+    },
+    "amber": {
+     "outcome": "pass"
+    }
+   },
+   "why": "interleaved: red rule spoiled, yellow rule completed"
+  }
+ ]
+}
