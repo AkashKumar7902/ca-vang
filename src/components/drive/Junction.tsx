@@ -127,7 +127,10 @@ function Seat({
         // The only moment at which anything is chosen: behind the still, before the first ride.
         const copes = await made.open(first());
         if (gone) return;
-        if (copes === "slow") return light ? giveUp() : setLite((light = true));
+        if (copes === "slow" && !light) return setLite((light = true));
+        // A graphics card keeps the street, however busy it is just now; only a machine that paints
+        // every point with its processor is sent to the view from above.
+        if (copes === "slow" && software()) return giveUp();
         watch = new ResizeObserver(() => {
           fit();
           again.current?.();
