@@ -147,6 +147,7 @@ export function RoomHostScreen({ lesson, link, me }: { lesson: Lesson; link: Roo
         <main className="cv-quiz">
           <div className="cv-one__paper">
             <Paper
+            sketch="quick"
               lang={lang}
               lesson={lesson}
               {...roomPaper(lang, state, quiz)}

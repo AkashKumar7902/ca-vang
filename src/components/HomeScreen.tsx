@@ -273,7 +273,7 @@ function Dare({ title, startTry, first }: { title: StringKey; startTry(): void; 
         )}
         {marked && quiz ? (
           <div className="cv-dare__result" ref={result} data-revealed={revealed || undefined} tabIndex={-1} role="group" aria-label={t(lang, "quiz.title")}>
-            <Paper brief lang={lang} lesson={marked.lesson} quiz={quiz} taughtBy={t(lang, "teach.defaultName")} revealed={revealed} penWait={PEN_WAIT} />
+            <Paper brief sketch="fine" lang={lang} lesson={marked.lesson} quiz={quiz} taughtBy={t(lang, "teach.defaultName")} revealed={revealed} penWait={PEN_WAIT} />
             <p className="cv-sr" role="status">
               {revealed && row && `${markWord(lang, row.mark)}. ${t(lang, "quiz.because")} ${row.quote}. ${row.mark === "wrong" ? `${t(lang, "quiz.truth")} ${row.truth}` : ""}`}
             </p>

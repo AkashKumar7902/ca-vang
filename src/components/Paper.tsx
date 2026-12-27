@@ -1,4 +1,5 @@
 "use client";
+import { Sketch } from "@/components/Sketch";
 import { useState, type CSSProperties } from "react";
 import { penStyle } from "@/components/reveal";
 import { BRAND } from "@/lib/brand";
@@ -30,6 +31,7 @@ export function Paper({
   revealed,
   penWait = 0,
   brief = false,
+  sketch,
 }: {
   lang: Lang;
   lesson: Lesson;
@@ -47,6 +49,8 @@ export function Paper({
   note?: string;
   /** The one-question paper of the first screen: no header lines, no remark. */
   brief?: boolean;
+  /** Draw what the goldfish pictured beside a wrong answer: "fine" on the first screen, every row there. */
+  sketch?: "fine" | "quick";
   /** The score has been inked. */
   revealed: boolean;
   /** Seconds the answers stand alone before the pen comes. Give useRevealed the same. */
@@ -106,6 +110,7 @@ export function Paper({
                 <b>{t(lang, "quiz.q", { i: i + 1 })}</b> {row.question}
               </p>
               <p className="cv-q__answer cv-hand">{row.answer ?? t(lesson.lang, isCrossed(row) ? "quiz.idk.crossed" : "quiz.idk")}</p>
+              {sketch && row.quote && (sketch === "fine" || row.mark === "wrong") && <Sketch text={row.quote} fine={sketch === "fine"} />}
               <div className="cv-q__marking">
                 <p className="cv-q__why">
                   <strong>{isCrossed(row) ? t(lang, "quiz.crossed.mark") : markWord(lang, row.mark)}</strong>

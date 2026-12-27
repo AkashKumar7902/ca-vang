@@ -8,7 +8,7 @@ import type { Store } from "./store";
  * What is counted, each on its own: a re-read costs about twenty live readings, and a
  * report costs no model money but uses up storage operations.
  */
-type CappedKind = "live" | "audit" | "lesson" | "report";
+type CappedKind = "live" | "audit" | "lesson" | "report" | "draw";
 /** "lookup" (opening a lesson by its code) has an allowance per caller only: counting it would cost what it protects. */
 export type CallKind = CappedKind | "lookup";
 
@@ -18,6 +18,8 @@ export const CALLER_LIMITS = {
   // address, and in the live room the teacher's browser makes every call for the class.
   listen: { capacity: 300, refillMs: 10 * 60_000 },
   lesson: { capacity: 6, refillMs: 60 * 60_000 },
+  // A class at one computer, a drawing for each sentence written down.
+  draw: { capacity: 120, refillMs: 10 * 60_000 },
   // A class of 50 behind one address, with retakes.
   report: { capacity: 120, refillMs: 10 * 60_000 },
   // Every unknown code costs two reads of the store.
@@ -30,12 +32,14 @@ export const DAILY_CAPS: Record<CappedKind, number> = {
   audit: 250, // the re-read before the quiz, about US$0.015 each
   lesson: 40, // about US$0.03 each
   report: 150, // one write to the store each; docs/DEPLOY.md has the monthly quota
+  draw: 500, // at most about US$0.01 each, on the first screen
 };
 const CAP_VARIABLES: Record<CappedKind, string> = {
   live: "CAVANG_CAP_LIVE",
   audit: "CAVANG_CAP_AUDIT",
   lesson: "CAVANG_CAP_LESSON",
   report: "CAVANG_CAP_REPORT",
+  draw: "CAVANG_CAP_DRAW",
 };
 
 /** Today's cap for one kind of call. 0 switches that kind off; anything that is not a whole number is ignored. */

@@ -1,4 +1,5 @@
 import { useEffect, useRef, type UIEvent } from "react";
+import { Sketch } from "@/components/Sketch";
 
 export interface NotebookLine {
   id: string;
@@ -54,12 +55,15 @@ export function Notebook({
   lines,
   emptyText,
   newestFirst = false,
+  picture,
 }: {
   title: string;
   lines: NotebookLine[];
   emptyText: string;
   /** The live room lists the latest words on top. */
   newestFirst?: boolean;
+  /** The words last written down: the goldfish draws them under its lines. */
+  picture?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const seen = useRef(new Map<string, string>());
@@ -103,6 +107,7 @@ export function Notebook({
             </ul>
           )}
         </div>
+        {picture && <Sketch text={picture} />}
       </div>
     </section>
   );

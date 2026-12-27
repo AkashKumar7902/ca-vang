@@ -88,6 +88,7 @@ export function RoomOneResult({
       <main className="cv-quiz">
         <div className="cv-one__paper">
           <Paper
+            sketch="quick"
             lang={lang}
             lesson={lesson}
             quiz={classPaper(lang, quiz, (row) => {

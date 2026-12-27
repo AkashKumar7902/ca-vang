@@ -91,3 +91,30 @@ export async function callModel<S extends z.ZodType>(
     return routeError("model_failed", "The model call failed.");
   }
 }
+
+/** A reply in plain text, for the one job with no schema: the goldfish's drawing. */
+export async function callText(
+  route: ModelRoute,
+  config: ModelConfig,
+  system: string,
+  content: string,
+): Promise<{ ok: true; text: string } | RouteError> {
+  if (!hasKey()) return noKey();
+  const started = performance.now();
+  try {
+    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: config.timeoutMs, maxRetries: 1 });
+    const res = await client.messages.create({
+      model: config.model,
+      max_tokens: config.maxTokens,
+      system,
+      messages: [{ role: "user", content }],
+      output_config: { effort: config.effort },
+    });
+    console.info(`[model] ${route} ${config.model} ${res.stop_reason} ${Math.round(performance.now() - started)}ms in=${res.usage.input_tokens} out=${res.usage.output_tokens}`);
+    if (res.stop_reason !== "end_turn") return routeError("model_failed", `The model gave no usable answer (${res.stop_reason}).`);
+    return { ok: true, text: res.content.map((b) => (b.type === "text" ? b.text : "")).join("") };
+  } catch (e) {
+    console.error(`[model] ${route}`, e instanceof Anthropic.APIError ? `${e.status} ${e.type}` : e);
+    return routeError("model_failed", "The model call failed.");
+  }
+}

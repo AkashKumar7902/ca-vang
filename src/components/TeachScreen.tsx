@@ -308,6 +308,7 @@ export function TeachScreen({
         {banner}
         <main className="cv-quiz">
           <Paper
+            sketch="quick"
             lang={lang}
             lesson={lesson}
             quiz={quiz}
@@ -438,7 +439,7 @@ export function TeachScreen({
         </section>
         <aside className="cv-side">
           {fish}
-          <Notebook title={t(lang, "teach.notebook")} lines={notebook} emptyText={t(lang, "teach.notebook.empty")} />
+          <Notebook title={t(lang, "teach.notebook")} lines={notebook} emptyText="" picture={teach.session.claims.at(-1)?.quote} />
           <button
             type="button"
             className={`cv-btn cv-btn--quiz ${allTried || allSaid ? "cv-btn--go" : ""}`}

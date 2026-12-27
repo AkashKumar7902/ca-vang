@@ -1,6 +1,6 @@
 // Which model answers which job. Change models and settings here, nowhere else.
 
-export type ModelRoute = "listen-live" | "listen-again" | "listen-audit" | "lesson";
+export type ModelRoute = "listen-live" | "listen-again" | "listen-audit" | "lesson" | "draw" | "draw-fine";
 
 export interface ModelConfig {
   model: string;
@@ -25,6 +25,10 @@ export const MODEL_CONFIG: Record<ModelRoute, ModelConfig> = {
   // Room to think over a long transcript; a cut-off answer would fail the whole audit. Billed by use, not by this cap.
   "listen-audit": { model: "claude-opus-5-6", effort: "low", maxTokens: 8000, timeoutMs: 45_000 },
   lesson: { model: "claude-opus-5-6", effort: "medium", maxTokens: 6000, timeoutMs: 90_000 },
+  // The goldfish's sketch of a sentence. With thinking on, the small model keeps the joke; without it, it loses it.
+  draw: { model: "claude-haiku-5-5", effort: "low", maxTokens: 6000, timeoutMs: 20_000 },
+  // The first screen: the better hand, at about ten times the price of a drawing.
+  "draw-fine": { model: "claude-sonnet-5-6", effort: "low", maxTokens: 4000, timeoutMs: 20_000 },
 };
 
 /** Same job on another model (evals). Drops the thinking switch where the model would refuse it. */

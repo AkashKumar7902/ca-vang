@@ -1379,3 +1379,72 @@ p {
 .cv-paper--brief .cv-paper__box-label {
   display: none;
 }
+
+/* The goldfish's drawing: its box is kept while it is being drawn, so nothing below jumps. */
+.cv-sketch {
+  display: block;
+  width: min(240px, 100%);
+  aspect-ratio: 3 / 2;
+  margin: 6px 0;
+  stroke: #3b2f9b;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cv-sketch[data-waiting] {
+  animation: cv-sketch-wait 1.2s ease-in-out infinite alternate;
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, rgb(59 47 155 / 5%) 10px 11px);
+}
+.cv-sketch > * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+  animation:
+    cv-sketch-line 0.35s ease-out forwards,
+    cv-sketch-fill 0.3s ease-out forwards;
+  animation-delay: calc(var(--i) * 0.11s), calc(var(--i) * 0.11s + 0.25s);
+}
+@keyframes cv-sketch-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cv-sketch-fill {
+  to {
+    fill-opacity: 1;
+  }
+}
+@keyframes cv-sketch-wait {
+  to {
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-sketch[data-waiting] {
+    animation: none;
+  }
+  .cv-sketch > * {
+    animation: none;
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+/* In the notebook the picture stands beside the lines, so that neither is cut off. */
+.cv-nb__page:has(> .cv-sketch) {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.cv-nb__page:has(> .cv-sketch) > .cv-nb__scroll {
+  flex: 1;
+  min-width: 0;
+}
+.cv-nb__page > .cv-sketch {
+  flex: none;
+  width: min(156px, 38%);
+  margin: 0 0 8px;
+}
+.cv-paper--brief .cv-sketch {
+  width: min(300px, 100%);
+  margin: 4px auto;
+}
