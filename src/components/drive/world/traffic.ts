@@ -3,40 +3,16 @@ import * as THREE from "three";
 import type { ActorKind } from "@/lib/drive/types";
 import { Kit, dice } from "./kit";
 import { C, type Look } from "./look";
+import { child, rider, sitting, standing, walker, type Seated } from "./people";
+
+export { standing };
 
 const { PI } = Math;
 
 export type Load = "none" | "friend" | "box" | "tree" | "balloons" | "sacks" | "child";
 
-interface Person {
-  shirt: string;
-  trousers: string;
-  helmet: string;
-}
-
-/** Head, helmet, body and arms of someone sitting; hip at (0, y, z). */
-function sitting(kit: Kit, who: Person, y: number, z: number, reach: number, mask = false) {
-  kit.add(new THREE.CapsuleGeometry(0.17, 0.3, 3, 9), who.shirt, 0, y + 0.3, z - 0.05, { rx: -0.16, sx: 1.15, sz: 0.82 });
-  kit.ball(0.125, C.skin, 0, y + 0.74, z - 0.12);
-  if (mask) kit.ball(0.1, "#a7d3e8", 0, y + 0.69, z - 0.17);
-  kit.add(new THREE.SphereGeometry(0.17, 12, 7, 0, 2 * PI, 0, PI * 0.56), who.helmet, 0, y + 0.76, z - 0.1);
-  kit.box(0.2, 0.02, 0.1, C.dark, 0, y + 0.765, z - 0.27, { rx: 0.2 });
-  for (const side of [-1, 1]) {
-    const shoulder = new THREE.Vector3(side * 0.2, y + 0.48, z - 0.06);
-    const elbow = new THREE.Vector3(side * 0.29, y + 0.27, z - 0.06 - reach * 0.45);
-    const hand = new THREE.Vector3(side * 0.27, y + 0.24, z - 0.06 - reach);
-    kit.line(shoulder, elbow, 0.055, who.shirt, 6).line(elbow, hand, 0.042, C.skin, 6);
-    // thigh out along the seat, shin down to the footboard
-    const hip = new THREE.Vector3(side * 0.1, y, z);
-    const knee = new THREE.Vector3(side * 0.17, y - 0.03, z - 0.4);
-    const foot = new THREE.Vector3(side * 0.15, y - 0.43, z - 0.34);
-    kit.line(hip, knee, 0.078, who.trousers, 6).line(knee, foot, 0.06, who.trousers, 6);
-    kit.box(0.09, 0.06, 0.2, C.dark, side * 0.15, y - 0.45, z - 0.39);
-  }
-}
-
 /** `who` null: parked, on its stand. */
-export function bike(kit: Kit, paint: string, who: Person | null, load: Load, seed = 1) {
+export function bike(kit: Kit, paint: string, who: Seated | null, load: Load, seed = 1) {
   const { pick, between } = dice(seed);
   for (const z of [-0.68, 0.62]) {
     kit.add(new THREE.TorusGeometry(0.215, 0.062, 6, 14), C.tyre, 0, 0.275, z, { ry: PI / 2 });
@@ -63,11 +39,7 @@ export function bike(kit: Kit, paint: string, who: Person | null, load: Load, se
   if (load === "friend" || load === "child") {
     const friend = { shirt: pick(C.shirts), trousers: pick(C.trousers), helmet: pick(C.helmets) };
     if (load === "friend") sitting(kit, friend, 0.9, 0.52, 0.28);
-    else kit.inside(0, 0.36, -0.22, 0, () => {
-      kit.add(new THREE.CapsuleGeometry(0.12, 0.2, 3, 8), friend.shirt, 0, 0.32, 0.02);
-      kit.ball(0.11, C.skin, 0, 0.62, 0);
-      kit.add(new THREE.SphereGeometry(0.145, 10, 6, 0, 2 * PI, 0, PI * 0.55), friend.helmet, 0, 0.63, 0.01);
-    });
+    else kit.inside(0, 0.36, -0.22, 0, () => child(kit, friend));
   }
   if (load === "box") {
     kit.box(0.52, 0.5, 0.5, pick(["#f07b1d", "#1f9e6a", "#e0b13c"]), 0, 1.08, 0.78);
@@ -156,26 +128,6 @@ export function ambulance(kit: Kit) {
   kit.box(0.42, 0.15, 0.03, C.white, 0, 0.5, -2.58);
 }
 
-export function standing(kit: Kit, who: Person, hat: boolean) {
-  kit.add(new THREE.CapsuleGeometry(0.18, 0.36, 3, 10), who.shirt, 0, 1.12, 0, { sx: 1.12, sz: 0.78 });
-  kit.ball(0.13, C.skin, 0, 1.55, 0);
-  if (hat) {
-    kit.rod(0.0, 0.33, 0.25, C.leafHat, 0, 1.73, 0, {}, 18);
-    kit.add(new THREE.TorusGeometry(0.325, 0.012, 4, 20), "#b89a55", 0, 1.61, 0, { rx: PI / 2 });
-    // a shoulder pole with two baskets
-    kit.rod(0.02, 0.02, 1.7, "#a87b45", 0.16, 1.4, 0, { rx: PI / 2 });
-    for (const z of [-0.8, 0.8]) {
-      for (const a of [0, 2.1, 4.2]) kit.line(new THREE.Vector3(0.16, 1.4, z), new THREE.Vector3(0.16 + Math.cos(a) * 0.22, 0.72, z + Math.sin(a) * 0.22), 0.008, "#a87b45", 3);
-      kit.rod(0.25, 0.17, 0.17, "#c99a5a", 0.16, 0.66, z, {}, 12);
-      for (let i = 0; i < 7; i++) kit.ball(0.075, i % 2 ? "#ff9d1c" : "#7fbf3f", 0.16 + Math.cos(i) * 0.12, 0.78, z + Math.sin(i * 1.7) * 0.12, {}, 6);
-    }
-  } else {
-    kit.add(new THREE.SphereGeometry(0.145, 12, 8, 0, 2 * PI, 0, PI * 0.6), C.hair, 0, 1.57, 0.02);
-    kit.box(0.3, 0.34, 0.14, "#e4572e", 0, 1.16, 0.2);
-  }
-  for (const side of [-1, 1]) kit.line(new THREE.Vector3(side * 0.22, 1.34, 0), new THREE.Vector3(side * 0.27, 0.86, -0.06), 0.048, who.shirt, 6);
-}
-
 /* ------------------------------------------------------------------ one actor of a timeline */
 
 /** A lamp that is on or off, with its glow. */
@@ -232,23 +184,16 @@ export function makeActor(look: Look, kind: Exclude<ActorKind, "fish">, tint?: s
     extra.left = lamp(look, [[-0.92, 0.7, -1.95], [-0.92, 0.7, 2.02]], C.blink, 0.09, 0.8);
     extra.right = lamp(look, [[0.92, 0.7, -1.95], [0.92, 0.7, 2.02]], C.blink, 0.09, 0.8);
   } else if (kind === "bike") {
-    bike(kit, C.scooters[0], { shirt: C.shirts[0], trousers: C.trousers[0], helmet: C.helmets[0] }, "none", 2);
+    bike(kit, C.scooters[0], rider(2), "none", 2);
     extra.brake = lamp(look, [[0, 0.62, 0.93]], C.brake, 0.09, 0.7);
   } else if (kind === "ambulance") {
     ambulance(kit);
     extra.brake = lamp(look, [[-0.86, 0.9, 2.58], [0.86, 0.9, 2.58]], C.brake, 0.16, 1.2);
     extra.beacons = [lamp(look, [[-0.48, 2.66, -0.9]], C.red, 0.2, 3.2), lamp(look, [[0.48, 2.66, -0.9]], C.red, 0.2, 3.2)];
   } else {
-    standing(kit, { shirt: kind === "hat" ? "#7d4f9e" : "#3f86d8", trousers: C.trousers[0], helmet: "" }, kind === "hat");
-    for (const side of [-1, 1]) {
-      const leg = new THREE.Group();
-      const bones = new Kit();
-      bones.rod(0.075, 0.055, 0.78, C.trousers[side < 0 ? 0 : 0], 0, -0.38, 0, {}, 7).box(0.1, 0.07, 0.24, C.dark, 0, -0.78, -0.05);
-      leg.add(new THREE.Mesh(bones.build(), look.solid));
-      leg.position.set(side * 0.1, 0.82, 0);
-      extra.legs.push(leg);
-      body.add(leg);
-    }
+    const made = walker(look, kind);
+    body.add(made.body);
+    extra.legs = made.legs;
   }
   body.add(new THREE.Mesh(kit.build(), look.solid), extra.brake, extra.left, extra.right, ...extra.beacons);
   return extra;
@@ -271,10 +216,9 @@ export class Swarm {
   private count = 0;
 
   constructor(look: Look, private readonly most: number) {
-    const { pick } = dice(77);
     this.kinds = LOADS.map((load, i) => {
       const kit = new Kit();
-      bike(kit, C.scooters[i % C.scooters.length], { shirt: pick(C.shirts), trousers: pick(C.trousers), helmet: C.helmets[(i * 5) % C.helmets.length] }, load, i + 3);
+      bike(kit, C.scooters[i % C.scooters.length], rider(i), load, i + 3);
       const mesh = new THREE.InstancedMesh(kit.build(), look.solid, most);
       mesh.frustumCulled = false;
       this.node.add(mesh);

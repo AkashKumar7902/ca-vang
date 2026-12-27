@@ -7,7 +7,8 @@ import { Cells, Kit, M, dice } from "./kit";
 import { C, type Look, makeSky } from "./look";
 import { PLANS, dress, shady, vacant, type Dressing } from "./city/places";
 import { Boards, shopNumber } from "./signs";
-import { bike, glowAt, standing } from "./traffic";
+import { bike, glowAt } from "./traffic";
+import { Folk, HAWKER, passer, perched } from "./people";
 
 const { PI } = Math;
 /** Where the shopfronts stand, in timeline units from the middle of the road. */
@@ -23,6 +24,8 @@ export interface Street {
   camera: THREE.Vector3 | null;
   /** What makes this place itself: its landmark, its boards, whatever moves there. */
   dressing: Dressing;
+  /** A horn or a squeal of brakes: whoever stands near gives a start. */
+  startle(): void;
   dispose(): void;
 }
 
@@ -208,9 +211,9 @@ function stall(kit: Kit, glow: Kit, d: Dice, kind: number) {
     const z = -0.5 + i * 0.75;
     kit.rod(0.15, 0.19, 0.32, C.stool[(i + kind) % 3], x, KERB * 0 + 0.16, z, {}, 8);
     if (i < 2) {
-      kit.add(new THREE.CapsuleGeometry(0.17, 0.3, 3, 8), d.pick(C.shirts), x, 0.66, z);
-      kit.ball(0.125, C.skin, x, 1.07, z).add(new THREE.SphereGeometry(0.14, 9, 6, 0, 2 * PI, 0, 1.7), C.hair, x, 1.09, z);
-      kit.box(0.3, 0.13, 0.4, d.pick(C.trousers), x, 0.4, z + 0.2).box(0.26, 0.3, 0.12, d.pick(C.trousers), x, 0.17, z + 0.38);
+      // three throws, as before: the rest of the street stays where it was
+      const [who] = [Math.floor(d.roll() * HAWKER), d.roll(), d.roll()];
+      kit.inside(x, 0, z, PI, () => perched(kit, passer(who)));
     }
   }
 }
@@ -451,6 +454,7 @@ export function* raiseStreet(look: Look, place: SceneId): Generator<THREE.Object
   const [kit, paint, glow, boards] = [new Cells(lite ? 15 : 30), new Kit(), new Kit(), new Boards()];
   const heads: Head[] = [];
   const counts: Countdown[] = [];
+  const folk = new Folk(look, lite ? 4 : 12, QUIET);
   const round = map === "roundabout";
   const open = round ? 262 : FRONT;
 
@@ -487,7 +491,11 @@ export function* raiseStreet(look: Look, place: SceneId): Generator<THREE.Object
         if (kind === 0) kit.inside(x, KERB, z, (-side * PI) / 2, () => glow.inside(x, KERB, z, (-side * PI) / 2, () => stall(kit, glow, d, Math.floor(d.roll() * 9))));
         else if (kind === 1) for (let i = 0; i < 3; i++) kit.inside(x + side * 0.3, KERB, z + i * 0.85, side * 1.2, () => bike(kit, d.pick(C.scooters), null, "none"));
         else if (kind === 2) for (let i = 0; i < 3; i++) pot(kit, d, side * 170 * M, KERB, z + i * 0.7, d.between(1.2, 1.9));
-        else kit.inside(side * 126 * M, KERB, z, d.between(0, 6), () => standing(kit, { shirt: d.pick(C.shirts), trousers: d.pick(C.trousers), helmet: "" }, d.chance(0.3)));
+        else {
+          // four throws, as before: the rest of the street stays where it was
+          const [turn, who, , hawker] = [d.between(0, 6), Math.floor(d.roll() * HAWKER), d.roll(), d.chance(0.3)];
+          folk.add(hawker ? HAWKER : who, side * 126 * M, KERB, z, turn);
+        }
         yield;
       }
     }
@@ -559,7 +567,12 @@ export function* raiseStreet(look: Look, place: SceneId): Generator<THREE.Object
   }
 
   const dressing = dress(place, { kit, paint, glow, lite }, dice(plan.seed + 1), look);
-  node.add(dressing.node);
+  node.add(dressing.node, folk.node);
+  const act = dressing.act;
+  dressing.act = (beat) => {
+    act(beat);
+    folk.tick(beat.life, beat.still);
+  };
   yield;
 
   /* the end of the street: towers in the haze */
@@ -601,7 +614,9 @@ export function* raiseStreet(look: Look, place: SceneId): Generator<THREE.Object
       for (const { axis, lamps } of heads) for (const lamp of ORDER) lamps[lamp].visible = state[axis] === lamp;
       for (const count of counts) count.show(state.count, C[state.ns]);
     },
+    startle: () => folk.startle(),
     dispose() {
+      folk.dispose();
       dressing.dispose();
       for (const count of counts) count.dispose();
       far.dispose();
