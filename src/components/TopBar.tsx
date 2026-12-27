@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BRAND } from "@/lib/brand";
 import { t } from "@/lib/i18n/strings";
 import { useLang } from "@/lib/i18n/useLang";
 
@@ -17,18 +16,18 @@ export function FishMark({ size = 28 }: { size?: number }) {
 }
 
 /** The one bar every screen shares: home, where you are, language. */
-export function TopBar({ title, children }: { title?: string; children?: ReactNode }) {
+export function TopBar({ title, children, short = false }: { title?: string; children?: ReactNode; /** Pictures and two letters: the screen under it does the talking. */ short?: boolean }) {
   const [lang, setLang] = useLang();
   return (
     <header className="cv-top">
       <Link href="/" className="cv-top__home cv-hand">
         <FishMark />
-        {BRAND.name}
+        <span className={short ? "cv-sr" : undefined}>{t(lang, "drive.brand")}</span>
       </Link>
       <span className="cv-top__title">{title}</span>
       {children}
-      <button type="button" className="cv-btn cv-btn--small" onClick={() => setLang(lang === "vi" ? "en" : "vi")}>
-        {t(lang, "common.lang")}
+      <button type="button" className="cv-btn cv-btn--small" aria-label={t(lang, "common.lang")} onClick={() => setLang(lang === "vi" ? "en" : "vi")}>
+        {short ? (lang === "vi" ? "EN" : "VI") : t(lang, "common.lang")}
       </button>
     </header>
   );

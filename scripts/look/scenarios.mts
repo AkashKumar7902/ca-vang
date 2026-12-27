@@ -26,15 +26,6 @@ export const scenarios: Record<string, (stage: Stage) => Promise<void>> = {
     await shot("sheet");
   },
 
-  async home({ page, base, shot }) {
-    await page.goto(base);
-    await page.waitForTimeout(1200);
-    await shot("top");
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.waitForTimeout(400);
-    await shot("bottom");
-  },
-
   /** The water-cycle lesson: one idea taught wrong, two never taught. */
   async teach({ page, base, shot }) {
     await page.goto(`${base}/teach/NUOC-1001`);
@@ -74,4 +65,81 @@ scenarios.open = async ({ page, base, shot }) => {
   await page.waitForSelector("#cv-typed");
   await page.waitForTimeout(700);
   await shot("empty");
+};
+
+/* ------------------------------------------------------------------ the driving screen */
+
+async function openDrive({ page, base, phone }: Stage) {
+  if (!phone) await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto(base);
+  await page.addStyleTag({ content: "nextjs-portal { display: none }" }); // the dev server's badge sits on the button
+}
+const paper = async (page: Page) => {
+  await page.waitForSelector(".dr-slip", { timeout: 60_000 });
+  await page.waitForTimeout(900);
+};
+const toDock = async (stage: Stage) => {
+  await openDrive(stage);
+  await stage.page.waitForTimeout(500);
+  await stage.page.keyboard.press("Escape"); // ends the pre-roll
+  await stage.page.waitForSelector(".dr-dock");
+};
+
+/** The first eight seconds: somebody else's words, the ride, the ticket. */
+scenarios.intro = async (stage) => {
+  await openDrive(stage);
+  await stage.page.waitForTimeout(3200);
+  await stage.shot("ride");
+  await paper(stage.page);
+  await stage.shot("ticket");
+};
+
+/** Ready sentences only, nothing sent to the model: fined, asked, answered, passed. */
+scenarios.home = async (stage) => {
+  const { page, shot } = stage;
+  await toDock(stage);
+  await shot("ready");
+  await page.click(".dr-chip >> nth=0");
+  await page.waitForTimeout(2100);
+  await shot("ride");
+  await paper(page);
+  await shot("fined");
+  await page.click(".dr-slip .cv-btn--go");
+  await page.click(".dr-chip >> nth=0"); // half a rule
+  await page.waitForSelector(".dr-dock");
+  await page.waitForTimeout(500);
+  await shot("asks");
+  await page.click(".dr-chip >> nth=0");
+  await paper(page);
+  await shot("passed");
+};
+
+/** The test and its sheet, for somebody who has had their first ticket. */
+scenarios.test = async (stage) => {
+  const { page, shot } = stage;
+  await page.addInitScript(() => sessionStorage.setItem("cavang.drive.unlocked", "1"));
+  await toDock(stage);
+  await page.click(".dr-test");
+  await page.waitForTimeout(7000);
+  await shot("riding");
+  await page.click(".dr-test");
+  await page.waitForSelector(".dr-sheet");
+  await page.waitForTimeout(900);
+  await shot("sheet");
+};
+
+/** A sentence typed and read for real. Costs one reading. */
+scenarios.told = async (stage) => {
+  const { page, shot } = stage;
+  await toDock(stage);
+  await page.fill(".dr-field", process.env.SAY ?? "Đèn đỏ thì cứ quẹo phải, chạy chậm là được");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(700);
+  await shot("reading");
+  await page.waitForSelector('[data-phase="driving"]', { timeout: 60_000 });
+  await page.waitForTimeout(2000);
+  await shot("ride");
+  await page.waitForSelector('[data-phase="verdict"]');
+  await page.waitForTimeout(900);
+  await shot("verdict");
 };

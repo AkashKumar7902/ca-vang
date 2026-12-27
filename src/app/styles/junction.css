@@ -1,1 +1,74 @@
-/* The junction drawing and its actors. */
+/* The box the 3D world is drawn in. Position and size come from whoever places it. */
+.jn {
+  position: relative;
+  overflow: hidden;
+  /* what shows for the moment before the world is there: its own sky */
+  background: linear-gradient(#2a6f8f, #8cc3bd 34%, #ffd59a 56%, #575b66 56%);
+}
+.jn-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.jn-canvas[data-ready] {
+  opacity: 1;
+}
+/* paper tooth over the picture, and darker corners */
+.jn-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(35, 18, 48, 0.34)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+}
+.jn-white {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- the timelines page (/dev/junction) ---------- */
+.jd {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--board-deep);
+  font-size: 13px;
+}
+.jd > .jn {
+  flex: 1;
+  min-height: 0;
+}
+.jd-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 8px;
+}
+.jd-bar button,
+.jd-bar select {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--board-line);
+  border-radius: 8px;
+  background: var(--board);
+  color: var(--chalk);
+}
+.jd-bar input {
+  flex: 1;
+  min-width: 120px;
+}
+.jd-bar output {
+  min-width: 190px;
+  font-variant-numeric: tabular-nums;
+}
