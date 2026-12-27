@@ -113,7 +113,10 @@ export function Paper({
               {sketch && row.quote && (sketch === "fine" || row.mark === "wrong") && <Sketch text={row.quote} fine={sketch === "fine"} />}
               <div className="cv-q__marking">
                 <p className="cv-q__why">
-                  <strong>{isCrossed(row) ? t(lang, "quiz.crossed.mark") : markWord(lang, row.mark)}</strong>
+                  {/* "I don't know" above has already said "never taught" to anyone who can see it. */}
+                  <strong className={row.mark === "unknown" && !isCrossed(row) ? "cv-sr" : undefined}>
+                    {isCrossed(row) ? t(lang, "quiz.crossed.mark") : markWord(lang, row.mark)}
+                  </strong>
                   {row.quote && (
                     <>
                       {" · "}

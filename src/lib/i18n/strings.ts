@@ -20,7 +20,7 @@ const vi = {
   "home.code.go": "Vào",
   // The dare on the first screen. Its question and chips are in lib/dare/config.ts.
   "home.dare.title": `Dạy ${N_WHOLE} đi. Bạn nói gì, nó tin nấy.`,
-  "home.dare.title.soft": `Dạy ${N_WHOLE} đi. Bạn dạy gì, nó ghi nấy.`,
+  "home.dare.title.soft": `Dạy ${N_WHOLE} đi. Bạn dạy gì, nó vẽ nấy.`,
   "home.dare.go": "Dạy nó",
   "home.dare.or": "hoặc bấm thử:",
   "home.dare.wrote": "“{q}”. Mình ghi vô vở rồi nha!",
@@ -192,6 +192,7 @@ const vi = {
   "common.back": "Quay lại",
   "common.lang": "English",
   "common.notfound": "Không tìm thấy bài học này.",
+  "common.nopage": "Không có trang này.",
   "common.loading": "Đang mở…",
 } as const;
 
@@ -207,7 +208,7 @@ const en: Record<StringKey, string> = {
   "home.code": "Have a lesson code?",
   "home.code.go": "Go",
   "home.dare.title": "Tell the goldfish. It will believe you.",
-  "home.dare.title.soft": "Tell the goldfish. It writes down what you teach it.",
+  "home.dare.title.soft": "Teach the goldfish. It draws what you teach it.",
   "home.dare.go": "Teach it",
   "home.dare.or": "or tap one:",
   "home.dare.wrote": "“{q}”. That's in my notebook now!",
@@ -379,6 +380,7 @@ const en: Record<StringKey, string> = {
   "common.back": "Back",
   "common.lang": "Tiếng Việt",
   "common.notfound": "This lesson was not found.",
+  "common.nopage": "There is no page here.",
   "common.loading": "Opening…",
 };
 

@@ -8,6 +8,7 @@ import { TopBar } from "@/components/TopBar";
 import { getBoard, isRouteError } from "@/lib/client/api";
 import { lastAdded, withClassInTab } from "@/lib/client/room/class-to-board";
 import { boardToCsv, neverMentioned, pupilCount } from "@/lib/engine/board";
+import { classHomeMessage, pupilHomeMessage } from "@/lib/engine/at-home";
 import { classComments, pupilComment } from "@/lib/engine/comment";
 import { normalize } from "@/lib/engine/text";
 import { markWord, ownWordsLabel, t } from "@/lib/i18n/strings";
@@ -16,6 +17,7 @@ import { useLang } from "@/lib/i18n/useLang";
 import type { ClassBoard, Lang, Mark } from "@/lib/types";
 
 const SHOWN_QUOTES = 3;
+const SHOWN_IDEAS = 3;
 const MARKS: Mark[] = ["right", "wrong", "unknown"];
 
 // The marks of the quiz paper, except "never taught": a dash, because most cells may be that.
@@ -122,6 +124,7 @@ function ReteachRow({ board, pointId, place }: { board: ClassBoard; pointId: str
 }
 
 const ALL = "all";
+const HOME = "home:";
 
 function selectAll(box: HTMLTextAreaElement | null) {
   box?.focus(); // also scrolls the box into view from a row far down
@@ -134,8 +137,10 @@ function useCommentCopy(board: ClassBoard, lang: Lang) {
   const [last, setLast] = useState<{ what: string; lang: Lang; ok: boolean } | null>(null);
   const textFor = (what: string) => {
     if (what === ALL) return classComments(lang, board);
-    const pupil = board.students.find((s) => s.reportId === what);
-    return pupil ? pupilComment(lang, board.lesson, pupil) : "";
+    const home = what.startsWith(HOME);
+    const pupil = board.students.find((s) => s.reportId === (home ? what.slice(HOME.length) : what));
+    if (!pupil) return "";
+    return home ? pupilHomeMessage(lang, board.lesson, pupil) : pupilComment(lang, board.lesson, pupil);
   };
   async function copy(what: string) {
     try {
@@ -151,6 +156,35 @@ function useCommentCopy(board: ClassBoard, lang: Lang) {
     ok: last?.ok === true,
     byHand: last && !last.ok ? textFor(last.what) : null,
   };
+}
+
+/** The message for the parents' group: three questions on what the class most needs again, and no names. */
+function ForParents({ board }: { board: ClassBoard }) {
+  const [lang] = useLang();
+  const [done, setDone] = useState<{ lang: Lang; text: string | null } | null>(null);
+  async function copy() {
+    const text = classHomeMessage(lang, board, `${window.location.origin}/teach/${encodeURIComponent(board.lesson.id)}`);
+    try {
+      await navigator.clipboard.writeText(text);
+      setDone({ lang, text: null });
+    } catch {
+      setDone({ lang, text }); // plain-http pages have no clipboard
+    }
+  }
+  const copied = done?.lang === lang && done.text === null;
+  return (
+    <>
+      <button type="button" className="cv-btn" onClick={() => void copy()}>
+        <Icon name={copied ? "done" : "home"} /> {tt(lang, copied ? "bd.cm.copied" : "bd.home")}
+      </button>
+      {done?.text && (
+        <div className="cv-bd__byhand">
+          <p role="alert">{tt(lang, "bd.cm.failed")}</p>
+          <textarea ref={selectAll} readOnly rows={5} value={done.text} />
+        </div>
+      )}
+    </>
+  );
 }
 
 function Grid({ board }: { board: ClassBoard }) {
@@ -232,6 +266,15 @@ function Grid({ board }: { board: ClassBoard }) {
                     >
                       <Icon name={comments.copied(s.reportId) ? "done" : "copy"} />
                     </button>
+                    <button
+                      type="button"
+                      className="cv-bd__copy"
+                      title={tt(lang, "bd.home.copy")}
+                      aria-label={tt(lang, comments.copied(HOME + s.reportId) ? "bd.cm.copied" : "bd.home.copy.for", { name: s.name })}
+                      onClick={() => void comments.copy(HOME + s.reportId)}
+                    >
+                      <Icon name={comments.copied(HOME + s.reportId) ? "done" : "home"} />
+                    </button>
                   </div>
                 </th>
                 {/* The goldfish's mark, not the child's. A pupil in class taught it only some of the paper, so there is none. */}
@@ -292,6 +335,11 @@ export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: st
   const just = students.some((s) => s.justTaught) && board.justTaught;
   const justWrong = board.reteachOrder.find((id) => board.perPoint.some((p) => p.pointId === id && p.wrongQuotes.some((q) => q.justTaught)));
 
+  // The link in the header must not point into the fold.
+  const open = Math.max(SHOWN_IDEAS, justWrong ? board.reteachOrder.indexOf(justWrong) + 1 : 0);
+  const rows = (from: number, to?: number) =>
+    board.reteachOrder.slice(from, to).map((id, i) => <ReteachRow key={id} board={board} pointId={id} place={from + i + 1} />);
+
   return (
     <main className="cv-bd">
       <header className="cv-bd__head">
@@ -305,6 +353,7 @@ export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: st
           {lesson.sample && <p className="cv-bd__sample">{sampleLine}</p>}
         </div>
         <div className="cv-mk__buttons">
+          {!empty && <ForParents board={board} />}
           <Link
             href={`/room/${encodeURIComponent(lesson.id)}?key=${encodeURIComponent(boardKey)}`}
             className={`cv-btn ${empty ? "" : "cv-btn--go"}`}
@@ -329,11 +378,13 @@ export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: st
         <>
           <section className="cv-paper cv-bd__first" aria-labelledby="cv-first">
             <h2 id="cv-first">{allRight ? allRightLine : t(lang, "board.first")}</h2>
-            <ol>
-              {board.reteachOrder.map((id, i) => (
-                <ReteachRow key={id} board={board} pointId={id} place={i + 1} />
-              ))}
-            </ol>
+            <ol>{rows(0, open)}</ol>
+            {board.reteachOrder.length > open && (
+              <details className="cv-bd__rest">
+                <summary>{tt(lang, "bd.more.ideas", { n: board.reteachOrder.length - open })}</summary>
+                <ol>{rows(open)}</ol>
+              </details>
+            )}
           </section>
           <Grid board={board} />
         </>

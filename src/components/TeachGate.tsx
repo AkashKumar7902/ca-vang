@@ -57,13 +57,16 @@ export function NameStep({ lesson, onDone, goLabel }: { lesson: Lesson; onDone(n
           <Bowl mood="curious" known={0} total={lesson.keyPoints.length} label={t(lang, "teach.knows.0")} />
         </div>
         <form onSubmit={submit} className="cv-name__form">
-          <label htmlFor="cv-name">{t(lang, "teach.name")}</label>
+          <label htmlFor="cv-name" className="cv-sr">
+            {t(lang, "teach.name")}
+          </label>
           <input
             id="cv-name"
             className="cv-input"
             value={value}
             onChange={(e) => setDraft(e.target.value)}
             maxLength={60}
+            placeholder={t(lang, "teach.name")}
             autoComplete="given-name"
             required={!lesson.sample}
           />

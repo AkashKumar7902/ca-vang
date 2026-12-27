@@ -53,6 +53,10 @@
 .cv-bd__first {
   padding: 18px 26px 8px;
 }
+.cv-bd__rest > summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
 .cv-bd__first ol {
   margin: 0;
   padding: 0;
@@ -244,7 +248,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
 }
 .cv-bd__who > div {
   flex: 1;
@@ -252,9 +256,11 @@
 }
 .cv-bd__copy {
   flex: none;
-  min-width: 112px; /* "Copied" must not make the column jump */
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
   min-height: 40px;
-  padding: 0 8px;
+  padding: 0;
   border: 1px solid var(--muted);
   border-radius: 8px;
   background: transparent;
@@ -338,7 +344,7 @@
     gap: 4px;
   }
   .cv-bd__copy {
-    min-width: 0;
+    width: 100%;
   }
 }
 

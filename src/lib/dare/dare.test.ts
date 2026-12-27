@@ -21,7 +21,7 @@ const paper = (o: Outcome) => {
 describe("the switch", () => {
   it("has three modes, and off means the old first screen", () => {
     expect(t("en", dareTitle("full")!)).toBe("Tell the goldfish. It will believe you.");
-    expect(t("en", dareTitle("soft")!)).toBe("Tell the goldfish. It writes down what you teach it.");
+    expect(t("en", dareTitle("soft")!)).toBe("Teach the goldfish. It draws what you teach it.");
     expect(dareTitle("off")).toBeNull();
   });
 

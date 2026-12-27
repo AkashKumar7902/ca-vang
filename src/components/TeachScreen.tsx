@@ -289,7 +289,6 @@ export function TeachScreen({
         )}
       </Bubble>
       <Bowl mood={problem === "teach.deaf" && !held ? "deaf" : mood} known={known} total={total} pebbles={pebbles} label={label} />
-      <p className="cv-knows">{label}</p>
     </div>
   );
 
@@ -446,7 +445,7 @@ export function TeachScreen({
             disabled={known === 0 || teach.quizRunning || stillPlaying}
             onClick={startQuiz}
           >
-            {t(lang, stillPlaying ? "recorded.wait" : known === 0 ? "teach.quiz.wait" : "teach.quiz")}
+            {t(lang, stillPlaying ? "recorded.wait" : "teach.quiz")}
           </button>
         </aside>
       </main>
