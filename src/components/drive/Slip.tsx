@@ -11,6 +11,12 @@ import type { Lang } from "@/lib/types";
 export const amount = (lang: Lang, fine: Pick<Fine, "minVnd" | "maxVnd">) =>
   t(lang, "drive.slip.amount", { a: fine.minVnd / 1e6, b: fine.maxVnd / 1e6 });
 
+/** The same range for a reader who does not count in dong: rough, at 26,000 dong to the dollar. */
+const dollars = (lang: Lang, fine: Fine) => {
+  const rough = (vnd: number) => Math.round(vnd / 26_000 / 10) * 10;
+  return t(lang, "drive.slip.dollars", { a: rough(fine.minVnd), b: rough(fine.maxVnd) });
+};
+
 /** Which line of Article 6 the fine stands in. */
 const decree = (lang: Lang, { id }: Fine) =>
   `${lang === "vi" ? `Điều 6, khoản ${FINES[id].clause}` : `Art. 6(${FINES[id].clause})`} · ${t(lang, "drive.slip.decree")}`;
@@ -69,6 +75,7 @@ export function Slip({ lang, ride, example, label, onPress, onReplay, photo }: P
           {!example && <p className="dr-who">{t(lang, "drive.youSaid")}</p>}
           <p className="dr-quote cv-hand">{quoted(lang, quote)}</p>
           {fine && !example && <strong className="dr-cost">{amount(lang, fine)}</strong>}
+          {fine && !example && lang === "en" && <span className="dr-cost-usd">{dollars(lang, fine)}</span>}
         </div>
       )}
       <div className="dr-slip__row">

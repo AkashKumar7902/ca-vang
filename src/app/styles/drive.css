@@ -517,6 +517,12 @@ button.dr-here {
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
+.dr-cost-usd {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  opacity: 0.72;
+}
 .dr-law {
   font-size: 15px;
   line-height: 1.38;
