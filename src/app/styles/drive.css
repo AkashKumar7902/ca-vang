@@ -676,7 +676,7 @@ button.dr-here {
   position: absolute;
   /* Runs back from the button, away from the note that stands to its right. */
   right: -18px;
-  top: 72%;
+  top: 90%;
   width: max-content;
   padding: 5px 24px 6px;
   background: linear-gradient(rgba(255, 255, 255, 0.28), transparent 30%), #e8cf8f;
