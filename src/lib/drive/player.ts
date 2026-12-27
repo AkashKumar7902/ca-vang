@@ -486,22 +486,75 @@ export function carryOn(script: Script): Carried | null {
 
 /* ------------------------------------------------------------------ how fast the clock of a ride runs */
 
-/** How slowly the moment of the mistake goes by, and how slowly the beat before the verdict. */
-const SLOW = 0.36;
-const BEAT = 0.12;
+/** The mistake goes by at this share of full speed, from what causes it to what comes of it. */
+const PASSAGE = 0.6;
+/** And once, just after the squeal, the street all but stops. */
+const HALT = 0.12;
+/** Seconds of the ride: where the passage begins before the squeal and before the first thing to see, and how long after the squeal it ends. */
+const LEAD = { squeal: 1.25, first: 0.7, light: 0.1, after: 0.3 };
+/** The visitor's own seconds: how the passage comes in and goes out, and the halt with its wait after the squeal. */
+const EASE = { in: 0.25, out: 0.4 };
+const STOP = { wait: 0.1, in: 0.1, for: 0.3, out: 0.35 };
+const TICK = 0.004;
+
+/** The one slow passage of a wrong ride, in seconds of the ride; null where nothing goes wrong. */
+export function passage(script: Script): { from: number; hit: number; to: number; halts: boolean } | null {
+  if (ENDINGS[script.ending].kind !== "unlawful") return null;
+  const at = (...names: CueName[]) => script.cues.find((cue) => names.includes(cue.name) && cue.actor !== "fish")?.t;
+  const squeal = at("screech") ?? at("flash");
+  const hit = squeal ?? at("startle", "horn");
+  if (hit === undefined) return null;
+  const first = Math.min(hit, at("flash") ?? hit);
+  const light = script.lights?.findLast(([t, ns]) => ns === "amber" && t < first)?.[0] ?? -Infinity;
+  return { from: Math.max(hit - LEAD.squeal, first - LEAD.first, light + LEAD.light), hit, to: hit + LEAD.after, halts: squeal !== undefined };
+}
+
+/** For every TICK of the visitor's time, the second a ride has come to. Worked out once an ending. */
+const clocks = new Map<EndingId, readonly number[] | null>();
+function clock(script: Script): readonly number[] | null {
+  const known = clocks.get(script.ending);
+  if (known !== undefined) return known;
+  const slow = passage(script);
+  let made: number[] | null = null;
+  if (slow) {
+    made = [0];
+    let [began, struck, ended] = [Infinity, Infinity, Infinity];
+    const since = (at: number, length: number) => ease(clamp(at / length, 0, 1));
+    for (let real = 0, t = 0; real < ended + EASE.out; real += TICK) {
+      if (t >= slow.from) began = Math.min(began, real);
+      if (t >= slow.hit) struck = Math.min(struck, real);
+      if (t >= slow.to) ended = Math.min(ended, real);
+      const passes = 1 - (1 - PASSAGE) * (since(real - began, EASE.in) - since(real - ended, EASE.out));
+      const held = real - struck - STOP.wait;
+      // slow to let go: the street gathers way again
+      const halt = slow.halts ? since(held, STOP.in) - since(held - STOP.in - STOP.for, STOP.out) ** 1.4 : 0;
+      t += TICK * (passes + (HALT - passes) * halt);
+      made.push(t);
+    }
+  }
+  clocks.set(script.ending, made);
+  return made;
+}
 
 /**
- * The ride keeps its speed, but the moment that decides it gets time: about a second of slow motion
- * round the flash or the skid, and then a breath before the paper or the stamp. 1 is full speed.
+ * The second of the ride `seconds` of the visitor's time after it stood at `t`. The drive keeps its speed;
+ * only a mistake gets time: one slow passage, and in it one near-halt when the brakes have squealed.
  */
-export function pace(script: Script, t: number): number {
-  const { kind } = ENDINGS[script.ending];
-  if (kind === "stall") return 1;
-  const dip = (at: number, before: number, after: number, low: number) => {
-    const u = t < at ? (at - t) / before : (t - at) / after;
-    return u >= 1 ? 1 : low + (1 - low) * ease(clamp(u * 1.6 - 0.6, 0, 1));
-  };
-  const skid = script.cues.find((cue) => cue.name === "screech") ?? script.cues.find((cue) => cue.name === "flash");
-  const mistake = kind === "unlawful" && skid ? dip(skid.t + 0.12, 0.2, 0.42, SLOW) : 1;
-  return Math.min(mistake, dip(script.verdictAt, 0.09, 0.09, BEAT));
+export function onward(script: Script, t: number, seconds: number): number {
+  const table = clock(script);
+  const last = table ? table.length - 1 : 0;
+  if (!table || t >= table[last]) return t + seconds;
+  let [low, high] = [0, last];
+  while (high - low > 1) {
+    const middle = (low + high) >> 1;
+    if (table[middle] <= t) low = middle;
+    else high = middle;
+  }
+  const to = low + (t - table[low]) / (table[high] - table[low]) + seconds / TICK;
+  if (to >= last) return table[last] + (to - last) * TICK;
+  const i = Math.floor(to);
+  return table[i] + (table[i + 1] - table[i]) * (to - i);
 }
+
+/** How fast the clock of a ride runs at a second of it; 1 is full speed. */
+export const pace = (script: Script, t: number): number => (onward(script, t, TICK) - t) / TICK;

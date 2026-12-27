@@ -27,6 +27,21 @@ const all = (job: Generator<unknown>) => {
 };
 const bump = (u: number) => (u <= 0 || u >= 1 ? 0 : sin(PI * u) ** 0.7);
 
+/** The eye turns on a spring: seconds it takes to come round, and radians a second it never exceeds. */
+const TURNS = { smooth: 0.28, most: 1.6 };
+/** It looks at whoever hooted once a ride: how much of the way, radians at the most, and for how long. */
+const LOOKS = { share: 0.6, most: 0.6, for: 1.2 };
+/** A squeal jolts the head: how hard (it is felt as the square of this), and seconds until it is gone. */
+const JOLT = { hard: 0.6, for: 0.45, roll: 0.7 * RAD, pitch: 0.5 * RAD };
+/** Seconds the goldfish takes to turn its head back (player.ts). */
+const TURNS_BACK = 0.3;
+/** Seconds of the ride before the verdict at which you look ahead again, where the note gets its stamp. */
+const BACK_BY = 0.8;
+/** No sound comes from one ear alone. */
+const EAR = 0.8;
+/** Metres to the side within which a bike is heard going by, and how fast it must, in metres a second. */
+const PASSES = { within: 3.6, least: 2, most: 30 };
+
 /** Which way the goldfish turns to look at you, in the seat beside and behind it. */
 const TO_YOU = 2.25;
 const ARRIVES = { from: 640, seconds: 3.4 };
@@ -67,11 +82,25 @@ export interface Now {
   idle?: number;
 }
 
+/**
+ * When you look aside with the goldfish: the first time it does, and only in a ride where nobody is going
+ * to hoot. One turn of the head a ride; the rest is the road's own bends.
+ */
+function glanceOf({ script }: Staged) {
+  if (script.cues.some(({ name, actor }) => actor && actor !== "fish" && (name === "horn" || name === "screech" || name === "startle"))) return null;
+  const looks = script.tracks.find((track) => track.kind === "fish")?.look ?? [];
+  const i = looks.findIndex(([, way]) => way === "left" || way === "right");
+  if (i < 0) return null;
+  return { from: looks[i][0], to: min((looks[i + 1]?.[0] ?? Infinity) + TURNS_BACK, script.verdictAt - BACK_BY), side: looks[i][1] === "left" ? (-1 as const) : (1 as const) };
+}
+
 export class World {
   /** 0 to 1: how white the screen is. The page draws it, over everything. */
   flash = 0;
   /** Set when a motorbike of the crowd had to brake hard for the goldfish. */
   onFright: (() => void) | null = null;
+  /** A motorbike of the crowd goes by, near enough to be heard: on which side, -1 to 1, and how near, 0 to 1. */
+  onPass: ((side: number, near: number) => void) | null = null;
 
   private readonly renderer: THREE.WebGLRenderer;
   private readonly look: Look;
@@ -96,6 +125,8 @@ export class World {
   private restore: (() => void) | null = null;
   /** Where everybody of the crowd was during the ride, for running the street backwards. */
   private past: { t: number; riders: Map<number, Rider> }[] = [];
+  /** How far up the road each rider was in the last frame, in metres from you. */
+  private leads = new Map<number, number>();
   private count: number | null = null;
   private fromRest = false;
   private tall = 0;
@@ -106,6 +137,7 @@ export class World {
   private pitch = 0;
   private roll = 0;
   private yaw = 0;
+  private swing = 0;
   private headX = 0;
   private headY = 0;
   private headZ = 0;
@@ -119,6 +151,10 @@ export class World {
   private lived = 0;
   private shake = 0;
   private stare: { id: string; at: number } | null = null;
+  /** The eye has turned to somebody already in this ride. */
+  private stared = false;
+  /** The one time in this ride that you look where the goldfish looks. */
+  private glance: { from: number; to: number; side: 1 | -1 } | null = null;
   private wet = false;
   private glad = false;
   private talk = 0;
@@ -329,7 +365,7 @@ export class World {
     this.crowd = this.crowds.get(scene)!;
     this.arriving = arrive ? 0 : ARRIVES.seconds;
     this.fromRest = fromRest;
-    if (fromRest) this.yaw = -0.15 + 0.02 * upright(this.eye.aspect);
+    if (fromRest) [this.yaw, this.swing] = [-0.15 + 0.02 * upright(this.eye.aspect), 0];
     this.begin(waiting);
     if (!fromRest) this.ahead();
   }
@@ -344,6 +380,8 @@ export class World {
     if (this.ride === ride && !again) return;
     this.marks.clear();
     this.stare = null;
+    this.stared = false;
+    this.glance = glanceOf(ride);
     this.wet = this.glad = false;
     this.flash = 0;
     this.talk = ride.script.ending.endsWith("stall") ? 2.6 : 0;
@@ -368,21 +406,52 @@ export class World {
       const from = this.street?.camera;
       if (from) this.marks.add("flash", 9, 0.45, () => from);
     }
+    if (name === "whistle") this.street?.dressing.whistle();
+    // The pavement hears it too.
+    if (name === "horn" || name === "screech") this.street?.startle();
     const kind = this.ride?.script.tracks.find((track) => track.id === actor)?.kind;
     const over = (up: number) => () => {
       const extra = actor ? this.extras.get(actor) : undefined;
       return extra?.node.visible ? this.inView(new THREE.Vector3(extra.node.position.x, up, extra.node.position.z)) : null;
     };
     if (actor && actor !== "fish" && kind && name !== "question") {
-      this.stare = { id: actor, at: 0 };
+      if (!this.stared && this.besides(actor)) {
+        this.stare = { id: actor, at: 0 };
+        this.stared = true;
+      }
       if (name === "horn") this.marks.add(kind === "bike" ? "TIN TIN!" : kind === "ambulance" ? "TÒ TE!" : "BÍP BÍP!", 1.15, 0.9, over(kind === "ambulance" ? 3.5 : 2.3));
       if (name === "screech") {
         this.marks.add("KÉÉÉT!", 1.05, 0.8, over(2.4));
-        this.shake = 1;
+        this.shake = JOLT.hard;
       }
       if (name === "startle") this.marks.add("!", 1.0, 0.9, over(kind === "bike" ? 2.7 : 2.4));
     }
     if (name === "question") this.talk = 2.4; // its words are on the screen; a mark up here would hide the road
+  }
+
+  /** Somebody the eye can turn to: who comes from behind is a matter for the mirror. */
+  private besides(id: string) {
+    const bearing = this.bearing(id);
+    return bearing !== null && abs(bearing) < 1.45;
+  }
+
+  /** Radians from the car's nose to somebody of the timeline, clockwise; null while they are not there. */
+  private bearing(id: string) {
+    const other = this.extras.get(id);
+    if (!other?.node.visible) return null;
+    const p = this.car.worldToLocal(other.node.position.clone());
+    return Math.atan2(p.x, -p.z);
+  }
+
+  /** Where a sound comes from, -1 (left) to 1: somebody of the timeline, the camera on its pole, the policeman. 0 for whoever is not there. */
+  side(who: string | undefined): number {
+    const far = (at: THREE.Vector3) => at.distanceToSquared(this.car.position);
+    const other = who ? this.extras.get(who)?.node : undefined;
+    const officer = () => [...(this.street?.dressing.officers ?? [])].sort((a, b) => far(a) - far(b))[0];
+    const spot = who === "camera" ? this.street?.camera : who === "officer" ? officer() : other?.visible ? other.position : null;
+    if (!spot) return 0;
+    const p = this.eye.worldToLocal(spot.clone());
+    return (EAR * p.x) / max(0.5, Math.hypot(p.x, p.z));
   }
 
   /** Slides a spot just off the picture to its edge; one beside or behind you comes to the edge too. */
@@ -401,6 +470,10 @@ export class World {
     const { kind, fine } = ENDINGS[this.ride!.script.ending];
     if (fine) this.cabin.notes.fine("fine", still);
     if (kind === "lawful") this.cabin.notes.pass();
+    // The people on the pavement have seen it.
+    if (still || kind === "stall") return;
+    if (kind === "lawful") this.street?.cheer();
+    else this.street?.stare();
   }
 
   notes(notes: readonly Note[]) {
@@ -496,35 +569,29 @@ export class World {
     this.headZ = toward(this.headZ, clamp(pull * 0.075, -0.11, 0.07), 6, dt);
     this.headX = toward(this.headX, -side * 0.06, 5, dt);
     this.headY = toward(this.headY, 0, 6, dt);
-    this.shake = toward(this.shake, 0, 5, dt);
-    const jolt = still ? 0 : this.shake * 0.012;
-    this.eye.position.set(
-      0.3 - 0.24 * tall + this.headX + jolt * sin(life * 83),
-      1.4 + 0.03 * tall + this.headY + jolt * sin(life * 97) - abs(this.headZ) * 0.18,
-      0.9 + 0.42 * tall + this.headZ,
-    );
+    this.shake = max(0, this.shake - (real * JOLT.hard) / JOLT.for);
+    const jolt = still ? 0 : this.shake ** 2;
+    this.eye.position.set(0.3 - 0.24 * tall + this.headX, 1.4 + 0.03 * tall + this.headY - abs(this.headZ) * 0.18, 0.9 + 0.42 * tall + this.headZ);
     let gaze = -0.15 + 0.02 * tall;
     // The people about to cross stand to the right, outside a tall screen's view.
     if (this.place === "crossing" && fishes.s < 640) gaze += 0.08 + 0.13 * tall;
-    if (!waiting) gaze += clamp((ride.spotAt("fish", s + 60)!.heading - fishes.heading) * RAD * 0.55, -0.4, 0.5);
+    // Into a bend a little ahead of the car. A roundabout bends three ways in three seconds: there the car's own turning is enough.
+    if (!waiting && this.place !== "roundabout") gaze += clamp((ride.spotAt("fish", s + 60)!.heading - fishes.heading) * RAD * 0.55, -0.4 * (1 - tall), 0.5);
     // where the goldfish looks before it goes, you look too
-    if (!waiting && t < ride.script.verdictAt && !this.stare) gaze += clamp(frame.fish.turn * RAD, -1.4, 0.95) * 0.34;
+    const { glance } = this;
+    if (!waiting && glance && t > glance.from && t < glance.to && !this.stare) gaze += clamp(glance.side * frame.fish.turn * RAD, 0, 1.4) * glance.side * (0.34 - 0.12 * tall);
     // On a tall screen, a small turn already takes the goldfish out of the picture.
     gaze = clamp(gaze, -0.8, 0.5 - 0.22 * tall);
     if (this.stare) {
-      this.stare.at += dt;
-      const other = this.extras.get(this.stare.id);
-      if (this.stare.at > 1.2 || !other?.node.visible) this.stare = null;
-      else {
-        const p = this.car.worldToLocal(other.node.position.clone());
-        const bearing = Math.atan2(p.x, -p.z);
-        // Someone behind is a matter for the mirror.
-        if (abs(bearing) < 1.45) gaze += (clamp(bearing, -0.75, 0.85 - 0.3 * tall) - gaze) * 0.8 * bump(this.stare.at / 1.2);
-        else this.stare = null;
-      }
+      this.stare.at += real;
+      const bearing = this.bearing(this.stare.id);
+      if (this.stare.at > LOOKS.for || bearing === null || abs(bearing) > 1.45) this.stare = null;
+      else gaze += clamp((clamp(bearing, -0.75, 0.85 - 0.3 * tall) - gaze) * LOOKS.share, -LOOKS.most, LOOKS.most) * bump(this.stare.at / LOOKS.for);
     }
-    this.yaw = still ? gaze : toward(this.yaw, gaze, 6.5, dt);
-    this.eye.rotation.set(-0.075 - 0.01 * tall + this.pitch * 0.4, -this.yaw, -this.roll * 0.5);
+    if (still) this.yaw = gaze;
+    else this.swivel(gaze, real);
+    // The jolt turns the head and does not move it: two waves out of step, over in half a second.
+    this.eye.rotation.set(-0.075 - 0.01 * tall + this.pitch * 0.4 + jolt * JOLT.pitch * sin(life * 31), -this.yaw, -this.roll * 0.5 + jolt * JOLT.roll * sin(life * 23));
     if (tall !== this.tall) this.cabin.notes.stand((this.tall = tall));
     const fov = wide > 1.15 ? 56 : 56 + 22 * tall;
     if (abs(this.eye.fov - fov) > 0.01) {
@@ -541,8 +608,9 @@ export class World {
     this.others(now, frame, dt);
     this.box(now, frame.lights);
     street.dressing.act(now);
-    this.cabin.tick(dt);
-    this.marks.tick(dt);
+    // Papers land and words pop at their own pace, however slowly the street goes by.
+    this.cabin.tick(real);
+    this.marks.tick(real);
     this.flash = max(0, this.flash - real * (this.flash > 0.6 ? 3 : 2.2));
 
     /* the mirror, on every other frame */
@@ -554,6 +622,17 @@ export class World {
     }
     this.renderer.render(this.scene, this.eye);
     if (!still && dt > 0) this.work();
+  }
+
+  /** Turns the eye towards `to` on a spring that neither overshoots nor leaves with a snap. */
+  private swivel(to: number, dt: number) {
+    const pull = 2 / TURNS.smooth;
+    const far = clamp(this.yaw - to, -TURNS.most * TURNS.smooth, TURNS.most * TURNS.smooth);
+    const from = this.yaw - far;
+    const drop = exp(-pull * dt);
+    const push = (this.swing + pull * far) * dt;
+    this.swing = (this.swing - pull * push) * drop;
+    this.yaw = from + (far + push) * drop;
   }
 
   /** The goldfish: where it looks, what its face does, and its water. */
@@ -663,7 +742,15 @@ export class World {
     const steps = Math.ceil(min(dt, 0.4) / 0.05);
     for (let i = 1; i <= steps && !still; i++) crowd.step(min(dt, 0.4) / steps, ride, max(0, t - (dt * (steps - i)) / steps), waiting);
     this.swarm.begin();
+    const { leads } = this;
+    this.leads = new Map();
+    const [ux, uz] = [sin(car.heading * RAD), -Math.cos(car.heading * RAD)];
     for (const rider of crowd.riders) {
+      const [dx, dz] = [(rider.x - car.x) * M, (rider.y + follows(rider) - car.y - this.behind) * M];
+      const [lead, side] = [dx * ux + dz * uz, dz * ux - dx * uz];
+      const was = leads.get(rider.id);
+      this.leads.set(rider.id, lead);
+      if (was !== undefined && was * lead < 0 && abs(side) < PASSES.within && abs(lead - was) > PASSES.least * dt && abs(lead - was) < 0.2 + PASSES.most * dt) this.onPass?.(side < 0 ? -EAR : EAR, 1 - abs(side) / PASSES.within);
       const idle = rider.speed < 4 ? 0.012 * sin(life * 2 + rider.id) : 0;
       this.swarm.put(rider.id, rider.x * M, (rider.y + follows(rider)) * M, rider.heading, idle + rider.lean, clamp(rider.push / 5200, -0.14, 0.05));
       if (rider.scare === 0 && !waiting) this.onFright?.();

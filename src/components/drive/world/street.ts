@@ -26,6 +26,10 @@ export interface Street {
   dressing: Dressing;
   /** A horn or a squeal of brakes: whoever stands near gives a start. */
   startle(): void;
+  /** Well driven: whoever stands near is glad. */
+  cheer(): void;
+  /** Not so: every head turns to the taxi and stays on it. */
+  stare(): void;
   dispose(): void;
 }
 
@@ -439,6 +443,24 @@ class Countdown {
   }
 }
 
+/**
+ * Who sees how a ride ends: a few people where it ends, in timeline units, each a number of the pavement's
+ * cast. They stand back from the kerb, so that nobody takes them for people about to cross.
+ */
+type Witness = readonly [who: number, x: number, y: number];
+const NEAR: readonly Witness[] = [[1, 113, 118], [6, 128, 131]];
+const ACROSS: readonly Witness[] = [[5, 128, -146], [2, 146, -138], [2, -112, -152], [7, -129, -160]];
+const NORTH: readonly Witness[] = [[1, 101, -384], [6, 118, -396]];
+const EAST: readonly Witness[] = [[1, 352, 101], [6, 366, 117]];
+const WITNESSES: Record<SceneId, readonly Witness[]> = {
+  amber: [...NEAR, ...ACROSS, ...NORTH],
+  red_right: [...NORTH, ...EAST],
+  crossroads: [...ACROSS, ...NORTH],
+  roundabout: NORTH,
+  crossing: EAST, // its corners belong to the people who cross
+  ambulance: [...ACROSS, ...NORTH],
+};
+
 /* ------------------------------------------------------------------ the whole street */
 
 /** Puts a street up piece by piece: every `yield` is a place to stop and draw a frame. What it yields is ready to be drawn. */
@@ -500,6 +522,7 @@ export function* raiseStreet(look: Look, place: SceneId): Generator<THREE.Object
       }
     }
   }
+  for (const [who, x, y] of WITNESSES[place]) folk.add(who, x * M, KERB, y * M, Math.atan2(x, y));
   if (!lite && plan.wires) yield* wires(kit, d, round ? 330 : 270);
 
   /* lights and the camera */
@@ -615,6 +638,8 @@ export function* raiseStreet(look: Look, place: SceneId): Generator<THREE.Object
       for (const count of counts) count.show(state.count, C[state.ns]);
     },
     startle: () => folk.startle(),
+    cheer: () => folk.cheer(),
+    stare: () => folk.stare(),
     dispose() {
       folk.dispose();
       dressing.dispose();

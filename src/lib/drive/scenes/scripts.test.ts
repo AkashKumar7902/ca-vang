@@ -175,7 +175,10 @@ describe.each(ids.filter((id) => ENDINGS[id].kind !== "stall" && id !== "crossin
   test("the slow moments cost little time", () => {
     let real = 0;
     for (let t = 0; t < SCRIPTS[id].end; t += 0.005) real += 0.005 / pace(SCRIPTS[id], t);
-    expect(real - SCRIPTS[id].end).toBeGreaterThan(0.2);
-    expect(real - SCRIPTS[id].end).toBeLessThan(1.6);
+    // only a mistake gets time; a right ride is not held up at all
+    const extra = real - SCRIPTS[id].end;
+    if (ENDINGS[id].kind === "unlawful") expect(extra).toBeGreaterThan(0.2);
+    else expect(Math.abs(extra)).toBeLessThan(0.02);
+    expect(extra).toBeLessThan(1.6);
   });
 });

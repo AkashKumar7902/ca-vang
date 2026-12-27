@@ -8,8 +8,9 @@ import { C, type Look } from "./look";
 
 const PAPER = { cream: "#fffdf6", edge: "#e8dfc8", ink: "#3f2f9a", other: "#4d4a57", gold: "#ffb52e", seal: "#d1202f", pass: "#1f8f5f" };
 const [W, H] = [768, 560];
-/** Metres across the note on the clip. */
+/** Metres across the note on the clip; on an upright screen a little less, so that all of it is in the picture. */
 const WIDE = 0.66;
+const TALL = 0.9;
 const SHELF = 8;
 
 const hand = () => `${getComputedStyle(document.documentElement).getPropertyValue("--font-hand") || "cursive"}, "Patrick Hand", cursive`;
@@ -166,7 +167,7 @@ export class Notes {
   readonly node = new THREE.Group();
   /** Where the clip holds the note, in the car's own axes. */
   readonly clip = new THREE.Vector3(0.44, 0.835, -0.5);
-  readonly wide = WIDE;
+  wide = WIDE;
   private readonly hangs = new THREE.Vector3(0.4, 1.28, -0.965);
   private readonly front = new Sheet(WIDE, 1);
   private readonly shelf: Sheet[];
@@ -209,9 +210,12 @@ export class Notes {
 
   /** `tall` 0 to 1: on an upright screen everything moves in beside the bowl. */
   stand(tall: number) {
-    this.clip.set(0.44 - 0.255 * tall, 0.835 - 0.045 * tall, this.clip.z);
+    const size = 1 - (1 - TALL) * tall;
+    this.wide = WIDE * size;
+    this.front.mesh.scale.setScalar(size);
+    this.clip.set(0.44 - 0.28 * tall, 0.835 - 0.045 * tall, this.clip.z);
     this.hangs.x = 0.4 - 0.28 * tall;
-    this.holder.position.copy(this.clip).add(new THREE.Vector3(0, 0.25, -0.03));
+    this.holder.position.copy(this.clip).add(new THREE.Vector3(0, 0.25 * size, -0.03));
   }
 
   get ticketAt() {

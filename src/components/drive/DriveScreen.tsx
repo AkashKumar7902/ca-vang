@@ -5,7 +5,7 @@
 //
 // `data-state` on the root names what the visitor is looking at. scripts/words.mts counts by it.
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Icon } from "@/components/Icon";
 import { TopBar } from "@/components/TopBar";
 import { AskedWorld } from "@/components/drive/AskedWorld";
@@ -46,7 +46,11 @@ function leaves(node: HTMLElement | null) {
     });
 }
 
+const never = () => () => {};
+
 export function DriveScreen() {
+  /** False in the page as served, which cannot know the reader's language: its words wait, the picture does not. */
+  const booted = useSyncExternalStore(never, () => true, () => false);
   /** The picture that is up: from the seat, or the plain one from above where 3D cannot run. */
   const [picture, setPicture] = useState<"seat" | "above" | null>(null);
   const [photo, setPhoto] = useState<{ runKey: number; url: string } | null>(null);
@@ -145,7 +149,7 @@ export function DriveScreen() {
       </div>
 
       {/* The bar does not end the pre-roll: turning the sound off or reading it in English is no answer. */}
-      <div className="dr-top" onClick={(e) => e.stopPropagation()}>
+      <div className="dr-top" data-boot={booted ? undefined : ""} onClick={(e) => e.stopPropagation()}>
         <TopBar short>
           {view.school && asking && (
             <Link href={SCHOOL} className="dr-school">
@@ -164,7 +168,7 @@ export function DriveScreen() {
         </TopBar>
       </div>
 
-      <h1 className={headline ? "dr-h1 cv-hand" : "cv-sr"}>{t(lang, "drive.h1")}</h1>
+      <h1 className={headline ? "dr-h1 cv-hand" : "cv-sr"} data-boot={booted ? undefined : ""}>{t(lang, "drive.h1")}</h1>
 
       {view.places && (asking || arriving) && !listening && (
         <RouteStrip

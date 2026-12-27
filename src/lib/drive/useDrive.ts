@@ -24,7 +24,7 @@ const SAVED = "cavang.drive.saved";
 /** The pre-roll: time to read the headline, then the car pulls away. */
 const INTRO_GO_MS = 2200;
 /** Nobody touched its ticket: the visitor's turn begins by itself. */
-const INTRO_END_MS = 6000;
+const INTRO_END_MS = 4200;
 /** Without a world by now (a slow line, a machine without 3D) the pre-roll begins all the same. */
 const WORLD_MS = 7000;
 const SLOW_MS = 6000;

@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
-import { curve, due, route, stage } from "./player";
+import { curve, due, onward, pace, passage, route, stage } from "./player";
 import { SCRIPTS } from "./scenes";
 import { PATHS, REST } from "./scenes/paths";
+import { ENDINGS } from "./types";
 
 describe("route", () => {
   test("a straight path is measured exactly and points the way it goes", () => {
@@ -98,4 +99,39 @@ test("cues, the verdict and the end each come up once however the clock is cut",
     t = step;
   }
   expect(seen).toEqual(["flash", "horn", "screech", "whistle", "verdict", "done"]);
+});
+
+describe("the clock of a ride", () => {
+  const scripts = Object.values(SCRIPTS);
+  /** The pace at every hundredth of the ride. */
+  const paces = (script: (typeof scripts)[number]) => Array.from({ length: Math.ceil(script.end * 100) }, (_, i) => pace(script, i / 100));
+
+  test.each(scripts.map((script) => [script.ending, script] as const))("%s: at most one slow passage, and only for a mistake", (ending, script) => {
+    const slow = paces(script).map((p) => p < 0.98);
+    const passages = slow.filter((now, i) => now && !slow[i - 1]).length;
+    expect(passages).toBe(ENDINGS[ending].kind === "unlawful" ? 1 : 0);
+    expect(passage(script) === null).toBe(passages === 0);
+  });
+
+  test("the street all but stops once, just after the squeal, and is up to speed again before the verdict", () => {
+    const script = SCRIPTS["amber.go_through"];
+    const squeal = script.cues.find((cue) => cue.name === "screech")!.t;
+    const all = paces(script);
+    const least = all.indexOf(Math.min(...all)) / 100;
+    expect(Math.min(...all)).toBeLessThan(0.2);
+    expect(least).toBeGreaterThanOrEqual(squeal);
+    expect(least).toBeLessThan(squeal + 0.3);
+    expect(pace(script, script.verdictAt)).toBeCloseTo(1, 2);
+  });
+
+  test("it comes to the same second whether a frame is long or short, and never runs back", () => {
+    const script = SCRIPTS["amber.go_through"];
+    let fine = 0;
+    for (let i = 0; i < 400; i++) {
+      const next = onward(script, fine, 0.01);
+      expect(next).toBeGreaterThan(fine);
+      fine = next;
+    }
+    expect(onward(script, 0, 4)).toBeCloseTo(fine, 2);
+  });
 });

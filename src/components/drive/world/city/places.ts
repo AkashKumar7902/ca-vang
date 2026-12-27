@@ -7,6 +7,7 @@ import { C, type Look } from "../look";
 import * as B from "./bricks";
 import type { Dice, Kits } from "./bricks";
 import { board, cameraSign, free, poster, words } from "./letters";
+import { CAST, faces, float, heed, person, reach } from "../people";
 import { FRONT, PLANS, type Landmark, type Plot } from "./plan";
 
 export { PLANS, shady, vacant, type Plan } from "./plan";
@@ -17,6 +18,23 @@ const KERB = 0.18;
 
 /** How far up the street the cloth hangs, in timeline units. */
 const CLOTH_AT = -345;
+
+/**
+ * The traffic policeman, in timeline units: on the pavement a little beyond where a fined taxi pulls over, and
+ * looking back at it. `from` is where it stands. None where nobody whistles.
+ */
+const NORTH = { x: 84, y: -430, from: [43, -225] } as const;
+const EAST = { x: 402, y: 84, from: [198, 35] } as const;
+const OFFICERS: Record<SceneId, readonly (typeof NORTH | typeof EAST)[]> = {
+  amber: [NORTH],
+  red_right: [NORTH, EAST],
+  crossroads: [NORTH],
+  roundabout: [NORTH],
+  crossing: [EAST],
+  ambulance: [],
+};
+/** Seconds his arm stays up when he has whistled. */
+const ARM_UP = 1.2;
 
 /** What moves here goes by this; the rig's own `Now` fits it. */
 export interface Beat {
@@ -30,6 +48,10 @@ export interface Dressing {
   node: THREE.Group;
   /** Every frame. */
   act(beat: Beat): void;
+  /** Whoever whistles here: his arm goes up. */
+  whistle(): void;
+  /** Where he stands, in metres; a street may have two of them. */
+  readonly officers: readonly THREE.Vector3[];
   /** Hangs a cloth over the street with these words on it; null takes it down. */
   banner(text: string | null): void;
   /** The camera's last picture, as a data URL, for the board on the camera's pole; null brings the sign back. */
@@ -178,6 +200,31 @@ export function dress(place: SceneId, kits: Kits, d: Dice, look: Look): Dressing
     }
   }
 
+  let armUp = 0;
+  const officers = OFFICERS[place].map(({ x, y, from }) => {
+    const p = person(look, CAST.officer);
+    p.node.position.set(x * M, KERB, y * M);
+    p.node.rotation.y = faces((from[0] - x) * M, (from[1] - y) * M);
+    node.add(p.node);
+    let last = 0;
+    acts.push(({ life, still }) => {
+      const dt = min(0.1, Math.max(0, life - last));
+      last = life;
+      if (still) return;
+      float(p, life);
+      heed(p, dt);
+      reach(p, armUp > 0 ? 2.6 : 0, 0, 0, dt);
+    });
+    return p.node.position;
+  });
+  if (officers.length) {
+    let last = 0;
+    acts.push(({ life }) => {
+      armUp = Math.max(0, armUp - min(0.1, Math.max(0, life - last)));
+      last = life;
+    });
+  }
+
   /* the board on the camera's pole: a sign, or the last picture it took */
   let sign: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial> | null = null;
   let snapshot: THREE.Texture | null = null;
@@ -203,6 +250,10 @@ export function dress(place: SceneId, kits: Kits, d: Dice, look: Look): Dressing
     act(beat) {
       for (const act of acts) act(beat);
     },
+    whistle() {
+      armUp = ARM_UP;
+    },
+    officers,
     banner(text) {
       takeDown();
       if (!text) return;

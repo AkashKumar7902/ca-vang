@@ -131,10 +131,10 @@ export class Folk {
       const joy = each.glad <= GLAD ? each.glad / GLAD : 0;
       if (each.wait >= 0 && (each.wait -= dt) < 0) each.jump = START;
       each.jump = max(0, each.jump - dt);
-      const up = still ? 0 : (each.jump > 0 ? 0.1 * sin((1 - each.jump / START) * PI) : 0) + 0.08 * joy * Math.abs(sin((1 - joy) * 2 * PI)) + 0.012 * sin(life * 1.7 + each.beat);
+      const up = still ? 0 : (each.jump > 0 ? 0.1 * sin((1 - each.jump / START) * PI) : 0) + 0.2 * joy * Math.abs(sin((1 - joy) * 2 * PI)) + 0.012 * sin(life * 1.7 + each.beat);
       const size = this.sizes[each.kind];
       // the body turns a third of the way, the head the rest
-      this.euler.set(0, each.ry + each.turn * 0.3, still ? 0 : 0.024 * sin(life * 1.13 + each.beat * 1.7) + 0.09 * joy * sin((1 - joy) * 4 * PI));
+      this.euler.set(0, each.ry + each.turn * 0.3, still ? 0 : 0.024 * sin(life * 1.13 + each.beat * 1.7) + 0.13 * joy * sin((1 - joy) * 4 * PI));
       this.m.compose(this.place.set(each.x, each.y + up, each.z), this.spin.setFromEuler(this.euler), this.scale.setScalar(1));
       this.bodies[each.kind].setMatrixAt(used[each.kind], this.m);
       this.euler.set(0, each.turn * 0.7, still ? 0 : 0.04 * sin(life * 0.83 + each.beat * 1.3));

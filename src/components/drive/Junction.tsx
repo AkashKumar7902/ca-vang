@@ -2,10 +2,10 @@
 // The junction, from the seat beside the goldfish. This component keeps the clock of a ride and reports
 // its moments; the 3D world behind it is loaded on its own, after the page.
 import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState } from "react";
-import { carryOn, due, HELD, pace, stage, waitingId, type Staged } from "@/lib/drive/player";
+import { carryOn, due, HELD, onward, stage, waitingId, type Staged } from "@/lib/drive/player";
 import { SCRIPTS } from "@/lib/drive/scenes";
 import { ENDINGS, type EndingId, type SceneId } from "@/lib/drive/types";
-import { duck, hush, motor, play, setMuted } from "@/lib/drive/sound";
+import { duck, goBy, hush, listen, motor, moveSiren, play, setMuted } from "@/lib/drive/sound";
 import type { Anchors, Note, WorldProps } from "@/lib/drive/types";
 import tallStill from "./world/still-tall.jpg";
 import wideStill from "./world/still-wide.jpg";
@@ -25,6 +25,14 @@ const BACK = 0.9;
 const MELTS = 450;
 /** How quickly the clock takes up a new speed, a second. */
 const EAGER = 5;
+/** An answer is given: the note lands on its clip and the motor picks up before the car moves. */
+const GATHERS = 0.35;
+/** Seconds the motor is ahead of the car: it is heard to pick up before anything moves. */
+const HEARD_FIRST = 0.2;
+/** Seconds before a cue in which no horn from far off may be taken for it. */
+const HEEDS = 1.5;
+/** The clock all but stands while it does. */
+const STANDS = 0.05;
 const NONE: readonly Note[] = [];
 
 export interface JunctionExtras {
@@ -39,6 +47,7 @@ export interface JunctionExtras {
 export function Junction(props: WorldProps & JunctionExtras) {
   const [above, setAbove] = useState(flat);
   const { onWorld, onWords } = props;
+  useEffect(listen, []);
   // Whoever asked for no motion gets the whole junction in one drawing instead of a frozen seat.
   if (!above && props.mode !== "still") return <Seat {...props} onFlat={() => setAbove((flat = true))} />;
   return (
@@ -136,6 +145,7 @@ function Seat({
           again.current?.();
         });
         watch.observe(node);
+        made.onPass = goBy;
         setWorld(made);
         tell(made);
       })
@@ -171,7 +181,7 @@ function Seat({
       onDone?.(run);
     } else {
       const { name, actor } = moment.cue;
-      play(name, SCRIPTS[ending!].tracks.find((track) => track.id === actor)?.kind);
+      play(name, SCRIPTS[ending!].tracks.find((track) => track.id === actor)?.kind, world?.side(name === "flash" ? "camera" : name === "whistle" ? "officer" : actor));
       world?.cue(moment.cue);
       onCue?.(name, actor);
     }
@@ -267,6 +277,7 @@ function Seat({
     // What happened before the question is over: only its sounds would come again.
     if (!asks && t > 0) from = t - 0.001;
     let speeds = here && !rode ? here.speed : before ? 1 : 0;
+    let gathers = !asks && t > 0 ? GATHERS : 0;
     let gone = 0;
     let marked = !asks && t > 0;
     const point = !asks ? (carryOn(ride.script)?.from ?? 0) : 0;
@@ -300,13 +311,16 @@ function Seat({
         frame = requestAnimationFrame(tick);
         return;
       }
-      speeds += (speed - speeds) * (1 - Math.exp(-EAGER * real));
+      if (gathers > 0) speeds = Math.min(speeds, STANDS);
+      else speeds += (speed - speeds) * (1 - Math.exp(-EAGER * real));
+      gathers -= real;
       let rate = speeds;
       if (exact && at !== undefined) t = at;
       else if (still) t = waiting ? 0 : ride.script.end;
       else if (!asks) {
-        rate *= pace(ride.script, t);
-        t += real * rate;
+        const to = onward(ride.script, t, real * speeds);
+        if (real > 0) rate = (to - t) / real;
+        t = to;
       } else if (at !== undefined || waiting) {
         // As far as the question, and no further; the road never jumps there.
         if (world.arrived && t < HELD[scene]) t = Math.min(HELD[scene], t + real * Math.max(rate, Math.min(1, t * 3 + 0.25)));
@@ -320,7 +334,13 @@ function Seat({
       }
       stands.current = { scene, ending, ride, t, run: runKey, speed: speeds };
       show({ ride, t, waiting, thinking, idle, life, still, rate, real }, still ? 1 : real * rate);
-      if (!still) motor(asks ? (thinking ? 0.3 : 0.05) : Math.min(1, (ride.frame(t).actors[0].speed * rate) / 300));
+      if (!still) {
+        const slow = asks || real === 0 || speeds === 0 ? 1 : rate / speeds;
+        const soon = asks ? 0 : ride.frame(t + HEARD_FIRST).actors[0].speed * slow * (gathers > HEARD_FIRST ? 0 : speed);
+        const busy = !asks && ride.script.cues.some((cue) => cue.t > t && cue.t < t + HEEDS);
+        motor(asks ? (thinking ? 0.3 : 0.05) : Math.min(1, soon / 300), slow, busy);
+        if (scene === "ambulance") moveSiren(world.side("amb"));
+      }
       // Standing still, one picture is enough; a second look follows once the lettering has loaded.
       if (!still) frame = requestAnimationFrame(tick);
     };
