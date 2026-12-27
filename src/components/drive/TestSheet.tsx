@@ -14,11 +14,9 @@ import type { Lang } from "@/lib/types";
 interface Props {
   lang: Lang;
   rides: Ride[];
-  /** Someone else's words. */
-  sample: boolean;
   school: string;
   onRow(scene: SceneId): void;
-  /** To the first junction not passed; for the sample, to the visitor's own turn. */
+  /** To the first junction not passed. */
   onTeach(): void;
   onAgain(): void;
   onClose(): void;
@@ -48,7 +46,7 @@ function Result({ ride, lang }: { ride: Ride; lang: Lang }) {
 }
 
 /** Six junctions on one sheet of paper. */
-export function TestSheet({ lang, rides, sample, school, onRow, onTeach, onAgain, onClose }: Props) {
+export function TestSheet({ lang, rides, school, onRow, onTeach, onAgain, onClose }: Props) {
   const main = useRef<HTMLButtonElement>(null);
   useEffect(() => main.current?.focus({ preventScroll: true }), []);
   const sum = totals(rides);
@@ -57,7 +55,7 @@ export function TestSheet({ lang, rides, sample, school, onRow, onTeach, onAgain
   return (
     <section className="dr-sheet" role="dialog" aria-modal="true" aria-labelledby="dr-sheet-title">
       <header className="dr-sheet__head">
-        <h2 id="dr-sheet-title">{t(lang, sample ? "drive.sheet.titleSample" : "drive.sheet.title")}</h2>
+        <h2 id="dr-sheet-title">{t(lang, "drive.sheet.title")}</h2>
         <Stamp kind={all ? "pass" : "fail"} lang={lang} />
         <button type="button" className="dr-x" aria-label={t(lang, "drive.sheet.close")} onClick={onClose}>
           <Icon name="close" size={22} />
@@ -85,16 +83,10 @@ export function TestSheet({ lang, rides, sample, school, onRow, onTeach, onAgain
           </span>
         </div>
         <div className="dr-slip__row">
-          {sample ? (
+          {!all && (
             <button ref={main} type="button" className="cv-btn cv-btn--go" onClick={onTeach}>
-              {t(lang, "drive.yourTurn")}
+              {t(lang, "drive.sheet.reteach")}
             </button>
-          ) : (
-            !all && (
-              <button ref={main} type="button" className="cv-btn cv-btn--go" onClick={onTeach}>
-                {t(lang, "drive.sheet.reteach")}
-              </button>
-            )
           )}
           {all ? (
             <button ref={main} type="button" className="cv-btn cv-btn--go" onClick={onAgain}>

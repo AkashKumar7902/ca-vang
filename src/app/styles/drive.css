@@ -103,8 +103,10 @@
   line-height: 1.08;
   white-space: pre-line;
 }
-.dr[data-headline] .dr-words {
-  top: calc(74px + 2.16 * clamp(34px, 3.4vw, 46px) + 14px);
+.dr-who {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
 }
 .dr-said {
   font-size: clamp(27px, 2.4vw, 33px);
@@ -146,42 +148,61 @@
 .dr:is([data-phase="intro"], [data-phase="reading"], [data-phase="driving"], [data-phase="sheet"]) .dr-route {
   display: none;
 }
-.dr-strip {
-  display: flex;
+.dr-here {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-}
-.dr-sign {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  padding: 0;
-  border: 2px solid transparent;
-  border-radius: 50%;
+  min-height: 44px;
+  padding: 0 14px 0 10px;
+  border: 2px solid var(--chalk);
+  border-radius: 999px;
   background: var(--glass);
+  color: var(--chalk);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+button.dr-here {
   cursor: pointer;
 }
-/* The finger gets 44 px and more; the eye gets 42. */
-.dr-sign::before {
-  content: "";
-  position: absolute;
-  inset: -5px;
-}
-.dr-sign svg {
+:is(.dr-here, .dr-place) > svg:first-child {
+  flex: none;
   width: 26px;
   height: 26px;
 }
-.dr-sign[aria-current] {
-  border-color: var(--chalk);
+.dr-places {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  top: 52px;
+  display: grid;
+  min-width: 270px;
+  padding: 6px;
+  border-radius: 16px;
+  background: rgba(14, 28, 25, 0.95);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  animation: dr-rise 0.18s both;
 }
-.dr-sign:disabled {
-  cursor: default;
+.dr-place {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--chalk);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.dr-place:is(:hover, [aria-current]) {
+  background: rgba(255, 255, 255, 0.14);
 }
 .dr-mark {
-  position: absolute;
-  right: -5px;
-  bottom: -5px;
+  margin-left: auto;
   display: grid;
   place-items: center;
   width: 19px;
@@ -287,6 +308,10 @@
   border-color: #fff;
   box-shadow: 0 0 0 2px var(--gold);
 }
+.dr-field::placeholder {
+  color: #b9c9c2;
+  opacity: 1;
+}
 .dr-chips {
   display: flex;
   flex-wrap: wrap;
@@ -307,6 +332,17 @@
 }
 .dr-chip:hover {
   background: #ffe9c7;
+}
+
+/* Where the paper's own button will be: the same offer from the first second. */
+.dr .dr-takeover {
+  position: absolute;
+  z-index: 4;
+  right: 40px;
+  bottom: 36px;
+  min-height: 50px;
+  padding: 0 22px;
+  font-size: 17px;
 }
 
 /* ---------- the paper ---------- */
@@ -336,13 +372,20 @@
   background: radial-gradient(circle at 6px -1px, transparent 5px, var(--slip) 5.5px) repeat-x;
   background-size: 12px 8px;
 }
+.dr-did {
+  margin-right: 104px;
+  font-size: 21px;
+  line-height: 1.2;
+}
+.dr-slip .dr-who {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
 .dr-quote {
-  display: flex;
-  align-items: center;
-  min-height: 58px;
-  margin-right: 112px;
+  margin-right: 104px;
   color: var(--ink);
-  font-size: 25px;
+  font-size: 24px;
   line-height: 1.12;
   overflow-wrap: anywhere;
 }
@@ -352,7 +395,6 @@
 }
 .dr-slip[data-stamp="fail"] .dr-quote {
   margin-right: 0;
-  min-height: 0;
 }
 .dr-cost {
   display: block;
@@ -685,9 +727,6 @@
   .dr-h1 {
     font-size: 34px;
   }
-  .dr[data-headline] .dr-words {
-    top: 144px;
-  }
   .dr-said {
     font-size: 25px;
   }
@@ -706,27 +745,9 @@
     justify-content: space-between;
     gap: 8px;
   }
-  .dr-strip {
-    flex: 1;
-    gap: 6px;
-    max-width: 290px;
-  }
-  .dr-sign {
-    flex: 0 1 40px;
-    width: auto;
-    height: auto;
-    aspect-ratio: 1;
-  }
-  .dr-sign::before {
-    inset: -5px -3px;
-  }
-  .dr-sign svg {
-    width: 62%;
-    height: 62%;
-  }
-  .dr-mark svg {
-    width: 12px;
-    height: 12px;
+  .dr-places {
+    left: 0;
+    right: auto;
   }
   .dr-test.cv-btn {
     padding: 0 12px;
@@ -735,7 +756,7 @@
   .dr[data-slip] .dr-route {
     display: none;
   }
-  .dr:is([data-phase="ready"], [data-phase="verdict"], [data-phase="test"]):not([data-slip]) :is(.dr-h1, .dr-words) {
+  .dr[data-phase="test"] .dr-words {
     top: 116px;
   }
 
@@ -764,6 +785,11 @@
     font-size: 14px;
   }
 
+  .dr .dr-takeover.cv-btn {
+    left: 16px;
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+  }
   .dr-slipbox {
     left: 0;
     right: 0;

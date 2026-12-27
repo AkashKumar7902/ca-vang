@@ -132,11 +132,14 @@ function steps(): THREE.DataTexture {
 
 export type Look = ReturnType<typeof makeLook>;
 
-/** One set of materials for one renderer. Colours come from the vertices, so a whole street is one draw. */
-export function makeLook() {
+/** One set of materials for one renderer. Colours come from the vertices, so a whole street is one draw.
+ *  `lite`: for machines that draw without a graphics card. The light is already in the colours (kit.ts). */
+export function makeLook(lite = false) {
   const gradientMap = steps();
-  const solid = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap });
-  const both = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap, side: THREE.DoubleSide });
+  const solid = lite ? new THREE.MeshBasicMaterial({ vertexColors: true }) : new THREE.MeshToonMaterial({ vertexColors: true, gradientMap });
+  const both = lite
+    ? new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })
+    : new THREE.MeshToonMaterial({ vertexColors: true, gradientMap, side: THREE.DoubleSide });
   /** Lamps and lit windows: the same brightness whatever the sun does. */
   const glow = new THREE.MeshBasicMaterial({ vertexColors: true });
   const flat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
@@ -151,6 +154,7 @@ export function makeLook() {
   });
   const all = [solid, both, glow, flat, shade, halo];
   return {
+    lite,
     solid,
     both,
     glow,

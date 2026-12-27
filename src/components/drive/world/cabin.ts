@@ -20,10 +20,13 @@ export interface Cabin {
   /** Speed 0 to 1 on the dial; which indicator lamp is lit. */
   dials(speed: number, lit: "left" | "right" | null): void;
   mirror: THREE.WebGLRenderTarget;
+  /** Whether the mirror shows the street behind, or only a bit of sky. */
+  reflect(on: boolean): void;
   dispose(): void;
 }
 
-export function makeCabin(look: Look): Cabin {
+/** `lite`: a coarser picture in the mirror. */
+export function makeCabin(look: Look, lite: boolean): Cabin {
   const node = new THREE.Group();
   const kit = new Kit();
   const glow = new Kit();
@@ -72,7 +75,7 @@ export function makeCabin(look: Look): Cabin {
   needle.add(new THREE.Mesh(new Kit().box(0.007, 0.076, 0.004, C.needle, 0, 0.03, 0.012).rod(0.012, 0.012, 0.01, C.dark, 0, 0, 0.012, { rx: PI / 2 }, 12).build(), look.solid));
   dial.add(needle);
   const arrows = ([-1, 1] as const).map((side) => {
-    const arrow = new THREE.Mesh(new Kit().add(new THREE.ConeGeometry(0.02, 0.034, 3), C.green, side * 0.135, 0.075, -0.004, { rz: (-side * PI) / 2, sz: 0.3 }).build(), look.glow);
+    const arrow = new THREE.Mesh(new Kit().add(new THREE.ConeGeometry(0.02, 0.034, 3), C.green, side * 0.135, 0.075, -0.004, { rz: (-side * PI) / 2, sz: 0.3 }).build(true), look.glow);
     dial.add(arrow);
     return arrow;
   });
@@ -109,8 +112,8 @@ export function makeCabin(look: Look): Cabin {
     for (const lift of [-0.029, 0.029]) kit.box(Number(size) + 0.02, 0.009, 0.32, String(color), BOWL.x, y + lift, 0, { ry: Number(turn) });
   });
   kit.add(new THREE.TorusGeometry(0.13, 0.026, 8, 24), C.belt, BOWL.x, 0.812, 0, { rx: PI / 2 });
-  // the belt goes over the bowl from the door side, and clicks in by the lever
-  const strap = new THREE.CatmullRomCurve3([v(-0.8, 1.42, 0.34), v(-0.62, 1.24, 0.15), v(-0.5, 1.13, 0.225), v(-0.38, 1.0, 0.275), v(-0.24, 0.88, 0.2), v(-0.14, 0.72, 0.12)]);
+  // a lap belt: from the door, across the bowl, and clicked in by the lever
+  const strap = new THREE.CatmullRomCurve3([v(-0.82, 0.93, 0.1), v(-0.64, 1.0, 0.1), v(-0.5, 1.03, 0.2), v(-0.36, 1.0, 0.268), v(-0.22, 0.9, 0.2), v(-0.14, 0.74, 0.12)]);
   const band = new THREE.TubeGeometry(strap, 30, 0.013, 6);
   kit.add(band, C.belt);
   band.dispose();
@@ -123,7 +126,7 @@ export function makeCabin(look: Look): Cabin {
   const back = v(-0.02, 1.7, -0.42);
   kit.rod(0.012, 0.012, 0.13, C.chrome, back.x, back.y + 0.1, back.z - 0.02);
   kit.add(new THREE.CapsuleGeometry(0.076, 0.33, 4, 14), C.dash1, back.x, back.y, back.z - 0.014, { rz: PI / 2, sz: 0.36 });
-  const mirror = new THREE.WebGLRenderTarget(384, 128, { samples: 0 });
+  const mirror = new THREE.WebGLRenderTarget(lite ? 192 : 384, lite ? 64 : 128, { samples: 0 });
   const picture = new THREE.PlaneGeometry(0.42, 0.13);
   const uv = picture.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i));
@@ -152,7 +155,7 @@ export function makeCabin(look: Look): Cabin {
   const goldfish = makeGoldfish(look);
   goldfish.node.position.copy(BOWL);
   const body = new THREE.Mesh(kit.build(), look.both);
-  const lamps = new THREE.Mesh(glow.build(), look.glow);
+  const lamps = new THREE.Mesh(glow.build(true), look.glow);
   node.add(body, lamps, dial, reflection, column, goldfish.node);
 
   const tip = new THREE.Vector3();
@@ -180,6 +183,11 @@ export function makeCabin(look: Look): Cabin {
       needle.rotation.z = ((125 - 250 * Math.min(1, speed)) * PI) / 180;
       arrows[0].visible = lit === "left";
       arrows[1].visible = lit === "right";
+    },
+    reflect(on) {
+      reflection.material.map = on ? mirror.texture : null;
+      reflection.material.color.set(on ? C.white : C.skyMiddle);
+      reflection.material.needsUpdate = true;
     },
     dispose() {
       goldfish.dispose();

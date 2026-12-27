@@ -5,7 +5,7 @@ import { Crowd } from "@/lib/drive/crowd";
 import type { Staged } from "@/lib/drive/player";
 import { ENDINGS, SCENES, type ActorKind, type Cue, type MapId, type SceneId } from "@/lib/drive/types";
 import { BOWL, type Cabin, makeCabin } from "./cabin";
-import { M, clear } from "./kit";
+import { M, bakeLight, clear } from "./kit";
 import { C, LIGHT, type Look, makeLook } from "./look";
 import { Marks } from "./marks";
 import { type Street, buildStreet } from "./street";
@@ -24,6 +24,18 @@ const bump = (u: number) => (u <= 0 || u >= 1 ? 0 : sin(PI * u) ** 0.7);
 /** Which way the goldfish turns to look at you, in the seat beside and behind it. */
 const TO_YOU = 2.25;
 const ARRIVES = { from: 640, seconds: 3.4 };
+/** It waits a little short of the junction, and rolls these last units while it thinks your words over. */
+const SHORT = 64;
+
+/** Is there a graphics card behind the page, or is the processor painting every point itself? */
+export function software(): boolean {
+  const gl = document.createElement("canvas").getContext("webgl2");
+  if (!gl) return true;
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+}
 
 export interface Now {
   ride: Staged;
@@ -40,6 +52,8 @@ export interface Now {
 export class World {
   /** 0 to 1: how white the screen is. The page draws it, over everything. */
   flash = 0;
+  /** Called once when this machine cannot keep up even with a coarser picture. */
+  onSlow: (() => void) | null = null;
   /** Set when a motorbike of the crowd had to brake hard for the goldfish. */
   onFright: (() => void) | null = null;
 
@@ -47,7 +61,7 @@ export class World {
   private readonly look: Look;
   private readonly scene = new THREE.Scene();
   private readonly eye = new THREE.PerspectiveCamera(56, 1, 0.06, 900);
-  private readonly rear = new THREE.PerspectiveCamera(30, 3.2, 0.3, 500);
+  private readonly rear = new THREE.PerspectiveCamera(38, 3.2, 0.3, 500);
   private readonly car = new THREE.Group();
   private readonly hull = new THREE.Group();
   private readonly cabin: Cabin;
@@ -80,28 +94,46 @@ export class World {
   private talk = 0;
   private frames = 0;
   private ratio = 1;
+  private gone = false;
+  private paced = 0;
   private slow = 0;
   private fast = 0;
 
-  constructor(private readonly canvas: HTMLCanvasElement) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  /**
+   * `lite`: for machines without a graphics card. The same junction, lights and goldfish, with fewer
+   * houses and motorbikes, the light painted in, no picture in the mirror, and a coarser grid of points.
+   */
+  constructor(
+    private readonly canvas: HTMLCanvasElement,
+    readonly lite = false,
+  ) {
+    bakeLight(lite);
+    // An opaque canvas: the page behind it need not be mixed in, which costs a processor dearly.
+    const wants = { alpha: false, antialias: !lite, stencil: false, powerPreference: "high-performance" } as const;
+    const context = canvas.getContext("webgl2", wants) as WebGL2RenderingContext | null;
+    if (!context) throw new Error("no WebGL here");
+    this.renderer = new THREE.WebGLRenderer({ canvas, context });
     this.renderer.toneMapping = THREE.NoToneMapping;
-    this.look = makeLook();
-    this.scene.fog = new THREE.Fog(C.haze, LIGHT.hazeFrom, LIGHT.hazeTo);
+    this.look = makeLook(lite);
+    this.scene.fog = new THREE.Fog(C.haze, lite ? 20 : LIGHT.hazeFrom, lite ? 54 : LIGHT.hazeTo);
     this.scene.background = new THREE.Color(C.skyLow);
     const sun = new THREE.DirectionalLight(LIGHT.sun, LIGHT.sunPower);
     sun.position.set(...LIGHT.sunFrom);
     this.scene.add(new THREE.HemisphereLight(LIGHT.sky, LIGHT.ground, LIGHT.ambient), sun);
-    this.cabin = makeCabin(this.look);
+    this.cabin = makeCabin(this.look, lite);
     this.hull.add(this.cabin.node, this.eye);
     this.car.add(this.hull, this.rear);
-    this.rear.position.set(0, 1.45, 1.9);
+    this.rear.position.set(0, 1.75, 1.7);
     this.rear.rotation.y = PI;
     this.eye.layers.enable(1);
     this.eye.rotation.order = "YXZ";
-    this.swarm = new Swarm(this.look, 96);
+    this.swarm = new Swarm(this.look, lite ? 26 : 96);
     this.scene.add(this.car, this.swarm.node, this.marks.node);
-    this.ratio = min(window.devicePixelRatio || 1, 2);
+    this.ratio = this.sharpest;
+  }
+
+  private get sharpest() {
+    return this.lite ? 0.6 : min(window.devicePixelRatio || 1, 2);
   }
 
   /** Puts up a junction. `arrive`: the car comes up the street to it instead of simply being there. */
@@ -116,10 +148,11 @@ export class World {
       this.scene.add(street.node);
       this.street = street;
     }
-    this.crowd = new Crowd(map, coarse() ? 56 : 92);
+    this.cabin.reflect(!this.lite || scene === "ambulance");
+    this.crowd = new Crowd(map, this.lite ? 20 : coarse() ? 56 : 92);
     this.crowd.settle(waiting);
     this.arriving = arrive ? 0 : 9;
-    this.behind = arrive ? ARRIVES.from : 0;
+    this.behind = arrive ? ARRIVES.from : SHORT;
     this.begin(waiting);
   }
 
@@ -186,7 +219,7 @@ export class World {
   draw(now: Now, dt: number) {
     const { ride, t, waiting, thinking, life, still } = now;
     const { street, crowd } = this;
-    if (!street || !crowd) return;
+    if (!street || !crowd || this.gone) return;
     const frame = ride.frame(t);
     const fishes = frame.actors.find((actor) => actor.kind === "fish")!;
     const s = fishes.s;
@@ -195,9 +228,12 @@ export class World {
     if (waiting && this.arriving < ARRIVES.seconds) {
       this.arriving += dt;
       const left = max(0, 1 - this.arriving / ARRIVES.seconds);
-      this.behind = ARRIVES.from * left ** 2.2;
-    } else this.behind = waiting ? toward(this.behind, 0, 4, dt) : toward(this.behind, 0, 7, dt);
-    const rolling = waiting && !still ? (this.behind * 2.2) / max(0.4, ARRIVES.seconds - this.arriving) : 0;
+      this.behind = SHORT + (ARRIVES.from - SHORT) * left ** 2.2;
+    } else if (still) this.behind = 0;
+    else if (!waiting) this.behind = toward(this.behind, 0, 3.2, dt);
+    else if (thinking) this.behind = max(0, this.behind - (3 + 13 * min(1, this.behind / 30)) * dt);
+    else this.behind = max(this.behind, SHORT * 0.5);
+    const rolling = still || !waiting ? 0 : this.arriving < ARRIVES.seconds ? ((this.behind - SHORT) * 2.2) / max(0.4, ARRIVES.seconds - this.arriving) : thinking && this.behind > 0 ? 14 : 0;
     const speed = fishes.speed + rolling;
     const v = (at: number) => ((ride.travelled("fish", at + 0.06) ?? s) - (ride.travelled("fish", max(0, at - 0.06)) ?? s)) / (at < 0.06 ? 0.06 + at : 0.12);
     const pull = still ? 0 : clamp(((v(t + 0.05) - v(max(0, t - 0.09))) / 0.14 / 330) * (waiting ? 0 : 1) - (rolling > 20 && this.arriving > 1 ? 0.35 : 0), -1.6, 1.3);
@@ -228,7 +264,7 @@ export class World {
     let gaze = -0.15 + 0.02 * tall;
     if (!waiting) gaze += clamp((ride.spotAt("fish", s + 60)!.heading - fishes.heading) * RAD * 0.55, -0.4, 0.5);
     // where the goldfish looks before it goes, you look too
-    if (!waiting && t < ride.script.verdictAt && !this.stare) gaze += clamp(frame.fish.turn * RAD, -1.4, 1.4) * 0.36;
+    if (!waiting && t < ride.script.verdictAt && !this.stare) gaze += clamp(frame.fish.turn * RAD, -1.4, 0.95) * 0.34;
     if (this.stare) {
       this.stare.at += dt;
       const other = this.extras.get(this.stare.id);
@@ -261,7 +297,8 @@ export class World {
     this.flash = max(0, this.flash - dt * (this.flash > 0.6 ? 3 : 2.2));
 
     /* the mirror, on every other frame */
-    if (this.frames++ % 2 === 0) {
+    // The lighter world has one only where someone is coming up from behind.
+    if (this.lite ? this.place === "ambulance" && this.frames++ % 4 === 0 : this.frames++ % 2 === 0) {
       this.renderer.setRenderTarget(this.cabin.mirror);
       this.renderer.render(this.scene, this.rear);
       this.renderer.setRenderTarget(null);
@@ -368,7 +405,9 @@ export class World {
       }
     }
     const crowd = this.crowd!;
-    if (!still) crowd.step(min(dt, 0.05), ride, waiting ? 0 : t, waiting);
+    // Long frames are walked through in short steps, so nobody jumps through anybody.
+    const steps = Math.ceil(min(dt, 0.4) / 0.05);
+    for (let i = 1; i <= steps && !still; i++) crowd.step(min(dt, 0.4) / steps, ride, waiting ? 0 : max(0, t - (dt * (steps - i)) / steps), waiting);
     this.swarm.begin();
     for (const rider of crowd.riders) {
       const idle = rider.speed < 4 ? 0.012 * sin(life * 2 + rider.id) : 0;
@@ -380,23 +419,35 @@ export class World {
 
   /** Gives up sharpness before it gives up smoothness, and takes it back when there is time to spare. */
   pace(ms: number) {
-    this.slow = ms > 23 ? this.slow + 1 : max(0, this.slow - 0.5);
-    this.fast = ms < 11 ? this.fast + 1 : 0;
-    const full = min(window.devicePixelRatio || 1, 2);
+    // The first moments belong to loading; a longer gap means the page was away.
+    if (ms > 1500 || (this.paced += ms) < 2500) return;
+    const least = this.lite ? 0.42 : 0.6;
+    this.slow = ms > (this.lite ? 45 : 23) ? this.slow + min(4, ms / 23) : max(0, this.slow - 0.5);
+    this.fast = ms < (this.lite ? 24 : 11) ? this.fast + 1 : 0;
     const before = this.ratio;
-    if (this.slow > 24 && this.ratio > 0.6) this.ratio = max(0.6, this.ratio * 0.82);
-    else if (this.fast > 400 && this.ratio < full) this.ratio = min(full, this.ratio * 1.12);
-    if (this.ratio === before) return;
-    this.slow = this.fast = 0;
-    this.resize(this.canvas.clientWidth, this.canvas.clientHeight);
+    if (this.slow > 30) {
+      // Far too slow, or as coarse as it may get and still slow: a lighter world is the answer.
+      if (!this.lite && (ms > 90 || this.ratio <= least)) {
+        this.onSlow?.();
+        this.onSlow = null;
+        return;
+      }
+      this.ratio = max(least, this.ratio * 0.82);
+      this.slow = 0;
+    } else if (this.fast > 400) {
+      this.ratio = min(this.sharpest, this.ratio * 1.12);
+      this.fast = 0;
+    }
+    if (this.ratio !== before) this.resize(this.canvas.clientWidth, this.canvas.clientHeight);
   }
 
   get cost() {
     const { render } = this.renderer.info;
-    return { calls: render.calls, triangles: render.triangles, ratio: this.ratio, riders: this.crowd?.riders.length ?? 0 };
+    return { calls: render.calls, triangles: render.triangles, ratio: this.ratio, lite: this.lite, riders: this.crowd?.riders.length ?? 0 };
   }
 
   dispose() {
+    this.gone = true;
     for (const street of this.streets.values()) street.dispose();
     this.cabin.dispose();
     this.look.dispose();
@@ -404,5 +455,6 @@ export class World {
       if (child instanceof THREE.Mesh) child.geometry.dispose();
     });
     this.renderer.dispose();
+    this.renderer.forceContextLoss();
   }
 }

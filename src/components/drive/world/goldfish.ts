@@ -135,7 +135,7 @@ export function makeGoldfish(look: Look): Goldfish {
     dot.ball(0.0335, C.pupil, 0, 0, -0.031, { sz: 0.86 }, 14);
     pupil.add(new THREE.Mesh(dot.build(), look.solid));
     const glints = new Kit().ball(0.0105, C.white, -0.012, 0.014, -0.0585, { sz: 0.4 }, 8).ball(0.005, C.white, 0.011, -0.01, -0.0585, { sz: 0.4 }, 6);
-    pupil.add(new THREE.Mesh(glints.build(), look.glow));
+    pupil.add(new THREE.Mesh(glints.build(true), look.glow));
     ball.add(pupil);
     const lid = new THREE.Group();
     lid.add(new THREE.Mesh(new Kit().add(new THREE.SphereGeometry(0.0595, 18, 10, 0, 2 * PI, 0, PI / 2), C.fishDeep).build(), look.both));

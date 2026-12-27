@@ -8,6 +8,8 @@ import type { Lang } from "@/lib/types";
 interface Props {
   lang: Lang;
   hears: boolean;
+  /** How an answer here begins. */
+  hint: string;
   /** Words handed back after a failure. */
   draft: string | null;
   chips: Chip[];
@@ -18,7 +20,7 @@ interface Props {
 }
 
 /** Tell the goldfish a rule: say it, type it, or tap a ready sentence. Mounted anew for each question. */
-export function SayDock({ lang, hears, draft, chips, mic, onSay, onTap }: Props) {
+export function SayDock({ lang, hears, hint, draft, chips, mic, onSay, onTap }: Props) {
   const [text, setText] = useState(draft ?? "");
   const field = useRef<HTMLInputElement>(null);
   const listening = mic?.listening ?? false;
@@ -54,6 +56,7 @@ export function SayDock({ lang, hears, draft, chips, mic, onSay, onTap }: Props)
             ref={field}
             className="dr-field"
             aria-label={t(lang, "drive.field")}
+            placeholder={listening ? undefined : hint}
             value={listening ? (mic?.heard ?? "") : text}
             readOnly={listening}
             onChange={(e) => setText(e.target.value)}

@@ -28,7 +28,7 @@ export function JunctionBench() {
     handle = requestAnimationFrame(count);
     const timer = window.setInterval(() => {
       const cost = world.current?.cost;
-      if (note.current && cost) note.current.textContent = `${frames} fps · ${cost.calls} draws · ${Math.round(cost.triangles / 1000)}k · x${cost.ratio.toFixed(2)} · ${cost.riders}`;
+      if (note.current && cost) note.current.textContent = `${frames} fps · ${cost.calls} draws · ${Math.round(cost.triangles / 1000)}k · x${cost.ratio.toFixed(2)}${cost.lite ? " lite" : ""} · ${cost.riders}`;
       frames = 0;
     }, 1000);
     return () => {

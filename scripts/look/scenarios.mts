@@ -117,8 +117,11 @@ scenarios.home = async (stage) => {
 /** The test and its sheet, for somebody who has had their first ticket. */
 scenarios.test = async (stage) => {
   const { page, shot } = stage;
-  await page.addInitScript(() => sessionStorage.setItem("cavang.drive.unlocked", "1"));
+  await page.addInitScript(() => sessionStorage.setItem("cavang.drive.shown", "2"));
   await toDock(stage);
+  await page.click(".dr-chip >> nth=0");
+  await paper(page);
+  await page.click(".dr-slip .cv-btn--go");
   await page.click(".dr-test");
   await page.waitForTimeout(7000);
   await shot("riding");

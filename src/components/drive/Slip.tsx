@@ -5,7 +5,7 @@ import { quoted } from "@/components/drive/Said";
 import { Stamp } from "@/components/drive/Stamp";
 import { slipFor } from "@/lib/drive/law";
 import { FINES, type Fine, type Ride } from "@/lib/drive/types";
-import { t } from "@/lib/i18n/strings";
+import { t, type StringKey } from "@/lib/i18n/strings";
 import type { Lang } from "@/lib/types";
 
 export const amount = (lang: Lang, fine: Pick<Fine, "minVnd" | "maxVnd">) =>
@@ -18,6 +18,8 @@ const decree = (lang: Lang, { id }: Fine) =>
 interface Props {
   lang: Lang;
   ride: Ride;
+  /** Someone else's words, not the visitor's. */
+  someone: boolean;
   /** The one button. */
   label: string;
   onPress(): void;
@@ -26,8 +28,8 @@ interface Props {
   focus: boolean;
 }
 
-/** The paper: the learner's words, the stamp and what they cost. What the law says is one tap further. */
-export function Slip({ lang, ride, label, onPress, onReplay, focus }: Props) {
+/** The paper: what the goldfish did, on whose words, the stamp and what it cost. What the law says is one tap further. */
+export function Slip({ lang, ride, someone, label, onPress, onReplay, focus }: Props) {
   const slip = slipFor(ride);
   const { fine, law, stamp } = slip;
   const [open, setOpen] = useState(false);
@@ -38,9 +40,10 @@ export function Slip({ lang, ride, label, onPress, onReplay, focus }: Props) {
 
   return (
     <section className="dr-slip" data-stamp={stamp} aria-live="polite">
+      <h2 className="dr-did">{t(lang, `drive.did.${ride.ending}` as StringKey)}</h2>
+      <p className="dr-who">{t(lang, someone ? "drive.someoneSaid" : "drive.youSaid")}</p>
       <p className="dr-quote cv-hand">{quoted(lang, slip.quote)}</p>
       {fine && <strong className="dr-cost">{amount(lang, fine)}</strong>}
-      {stamp === "fail" && <strong className="dr-cost">{t(lang, "drive.slip.stuck")}</strong>}
       {open && (
         <div className="dr-law">
           <p>{lang === "vi" ? `“${law.text.vi}”` : law.text.en}</p>

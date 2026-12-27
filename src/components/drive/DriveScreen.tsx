@@ -7,13 +7,13 @@ import { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { TopBar } from "@/components/TopBar";
 import { FishSays } from "@/components/drive/FishSays";
-import { Junction } from "@/components/drive/Junction";
+import { AskedWorld } from "@/components/drive/AskedWorld";
 import { RouteStrip } from "@/components/drive/RouteStrip";
 import { Said } from "@/components/drive/Said";
 import { SayDock } from "@/components/drive/SayDock";
 import { Slip } from "@/components/drive/Slip";
 import { TestSheet } from "@/components/drive/TestSheet";
-import { allPassed, marks, offered, taught, type Machine } from "@/lib/drive/machine";
+import { allPassed, marks, offered, SHOWS, taught, type Machine } from "@/lib/drive/machine";
 import { DRIVE_LESSON_ID } from "@/lib/drive/types";
 import { dockOpen, useDrive } from "@/lib/drive/useDrive";
 import { t } from "@/lib/i18n/strings";
@@ -52,10 +52,14 @@ export function DriveScreen() {
 
   const slip = landed && (phase === "intro" || phase === "verdict") && now && now.outcome !== "ask" && now.outcome !== "untaught" ? now : null;
   const words = wordsOf(state);
-  const headline = phase === "intro" && !slip;
+  const headline = phase === "intro" && !now;
   // The goldfish speaks when it asks or when something went wrong; otherwise its face does.
   const asking = dockOpen(state) && phase !== "intro";
+  const held = phase === "ready" || phase === "reading" || (phase === "verdict" && !slip);
   const waited = phase === "reading" && state.line.key === "fish.wait";
+  /** The junction's name is on screen, so the question need not say it again. */
+  const named = asking && state.shown >= SHOWS.places;
+  const line = named && state.line.key === `q.${scene}` ? { ...state.line, key: "q.here" } : state.line;
   const wentWrong = now?.outcome === "fine" || now?.outcome === "wrong";
   const toTest = state.queue.length === 0 && allPassed(state);
   const main =
@@ -70,11 +74,12 @@ export function DriveScreen() {
       className="dr"
       data-phase={phase}
       data-slip={slip ? "" : undefined}
-      data-headline={headline ? "" : undefined}
       onClick={endIntro}
     >
       <div className="dr-scene">
-        <Junction
+        <AskedWorld
+          asking={held}
+          there={there}
           scene={scene}
           ending={now?.ending ?? null}
           runKey={state.runKey}
@@ -92,7 +97,7 @@ export function DriveScreen() {
       {/* The bar does not end the pre-roll: turning the sound off or reading it in English is no answer. */}
       <div className="dr-top" onClick={(e) => e.stopPropagation()}>
         <TopBar short>
-          {state.unlocked && (
+          {state.shown >= SHOWS.school && asking && (
             <Link href={SCHOOL} className="dr-school">
               {t(lang, "drive.school")}
             </Link>
@@ -111,31 +116,38 @@ export function DriveScreen() {
 
       <h1 className={headline ? "dr-h1 cv-hand" : "cv-sr"}>{t(lang, "drive.h1")}</h1>
 
-      {(phase === "test" || (state.unlocked && asking)) && (
+      {(phase === "test" || named) && (
         <RouteStrip
           lang={lang}
           current={scene}
           marks={marks(state)}
-          onGo={actions.goTo}
-          action={t(lang, phase === "test" ? "drive.test.skip" : taught(state) ? "drive.test.go" : "drive.test.sample")}
-          onAction={phase === "test" ? actions.skipTest : actions.startTest}
+          onGo={phase === "test" ? null : actions.goTo}
+          action={
+            phase === "test"
+              ? { label: t(lang, "drive.test.skip"), press: actions.skipTest }
+              : state.shown >= SHOWS.test && taught(state)
+                ? { label: t(lang, "drive.test.go"), press: actions.startTest }
+                : null
+          }
         />
       )}
 
       {words && (
         <div className="dr-words">
+          {phase === "intro" && <p className="dr-who">{t(lang, "drive.someoneSaid")}</p>}
           <Said key={words.text} lang={lang} {...words} />
         </div>
       )}
 
       {(asking || waited) && (
         <div className="dr-say">
-          <FishSays line={state.line} lang={lang} />
+          <FishSays line={line} lang={lang} />
           {asking && (
             <SayDock
               key={`${state.opener}${state.said.length}${state.draft ?? ""}`}
               lang={lang}
               hears={state.hears}
+              hint={`${state.opener.replace(/[\s,]+$/, "")}…`}
               draft={state.draft}
               chips={offered(state)}
               mic={mic}
@@ -146,12 +158,19 @@ export function DriveScreen() {
         </div>
       )}
 
+      {phase === "intro" && !slip && (
+        <button type="button" className="cv-btn cv-btn--go dr-takeover" onClick={endIntro}>
+          {t(lang, "drive.yourTurn")}
+        </button>
+      )}
+
         {slip && (
           <div className="dr-slipbox" onClick={(e) => e.stopPropagation()}>
             <Slip
               key={state.runKey}
               lang={lang}
               ride={slip}
+              someone={phase === "intro"}
               label={main.label}
               onPress={main.press}
               onReplay={actions.replay}
@@ -165,7 +184,6 @@ export function DriveScreen() {
           <TestSheet
             lang={lang}
             rides={test.rides}
-            sample={test.sample}
             school={SCHOOL}
             onRow={actions.goTo}
             onTeach={actions.closeSheet}

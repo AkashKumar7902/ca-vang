@@ -63,5 +63,4 @@ export const kit: Kit = {
     return ride(LAWFUL[scene], "cả câu", sentence);
   },
   intro: (lang) => ride("amber.go_through", lang === "vi" ? "chạy lẹ" : "speed up"),
-  sampleTest: (lang) => ROUTE.map((scene, i) => ride(i % 2 ? LAWFUL[scene] : UNLAWFUL[scene], lang === "vi" ? "mẫu" : "sample")),
 };

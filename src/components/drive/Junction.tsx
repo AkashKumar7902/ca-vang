@@ -8,8 +8,10 @@ import { hush, motor, play, setMuted } from "@/lib/drive/sound";
 import type { JunctionProps } from "@/lib/drive/types";
 import type { World } from "./world/world";
 
-/** Seconds the clock may move in one frame: after a stall the ride goes on from where it was. */
-const LONGEST = 0.1;
+/** Seconds the clock may move in one frame: a slow machine keeps time, a page that was away does not jump. */
+const LONGEST = 0.4;
+/** Once a machine has shown it needs the lighter world, it gets it from the start. */
+let light: boolean | null = null;
 
 export interface JunctionExtras {
   /** Holds the picture at this second instead of running the clock (the timeline page's slider). */
@@ -40,6 +42,7 @@ export function Junction({
   const white = useRef<HTMLDivElement>(null);
   const [world, setWorld] = useState<World | null>(null);
   const [failed, setFailed] = useState(false);
+  const [lite, setLite] = useState<boolean | null>(null);
   const still = mode === "still";
 
   /* the world, once */
@@ -49,10 +52,13 @@ export function Junction({
     let gone = false;
     let watch: ResizeObserver | null = null;
     void import("./world/world")
-      .then(({ World }) => {
+      .then(({ World, software }) => {
         const node = canvas.current;
         if (gone || !node) return;
-        made = new World(node);
+        light ??= new URLSearchParams(window.location.search).has("lite") || software();
+        if (light !== lite) return setLite(light); // a fresh canvas for it, then here again
+        made = new World(node, light);
+        made.onSlow = () => setLite((light = true));
         const fit = () => made?.resize(node.clientWidth, node.clientHeight);
         fit();
         watch = new ResizeObserver(fit);
@@ -71,7 +77,7 @@ export function Junction({
       setWorld(null);
       made?.dispose();
     };
-  }, []);
+  }, [lite]);
 
   useEffect(() => setMuted(muted), [muted]);
 
@@ -94,6 +100,8 @@ export function Junction({
   /* one run, or one wait */
   const waiting = ending === null;
   const played = useRef<number | null>(null);
+  /** Where the ride is, kept outside the loop: a change to the lighter world goes on from the same second. */
+  const clock = useRef<{ run: string; t: number; from: number }>({ run: "", t: 0, from: -1 });
   useEffect(() => {
     if (!world && !failed) return;
     const idle = stage(SCRIPTS[waitingId(scene)]);
@@ -103,8 +111,8 @@ export function Junction({
     world?.begin(ride, again);
     played.current = ending === null ? null : runKey;
 
-    let t = 0;
-    let from = -1;
+    const run = `${scene} ${ending} ${runKey}`;
+    let { t, from } = clock.current.run === run && !waiting ? clock.current : { t: 0, from: -1 };
     let before = 0;
     let frame = 0;
     const tick = (now: number) => {
@@ -119,8 +127,13 @@ export function Junction({
         for (const moment of due(ride.script, still ? ride.script.verdictAt - 0.001 : from, t)) cue(moment, runKey);
       }
       from = waiting ? -1 : t;
+      clock.current = { run, t, from };
       world?.draw({ ride, t, waiting, thinking, life: still ? 0 : now / 1000, still }, still ? 1 : real * speed);
-      if (white.current) white.current.style.opacity = String(world && !still ? world.flash : 0);
+      if (white.current) {
+        const flash = world && !still ? world.flash : 0;
+        white.current.style.opacity = String(flash);
+        white.current.style.display = flash > 0 ? "block" : "none";
+      }
       if (!still) motor(waiting ? (thinking ? 0.3 : 0.05) : Math.min(1, ride.frame(t).actors[0].speed / 300));
       // Standing still, one picture is enough; a second look follows once the lettering has loaded.
       if (!still) frame = requestAnimationFrame(tick);
@@ -136,8 +149,8 @@ export function Junction({
 
   return (
     <div className={`jn ${className ?? ""}`} role="img" aria-label={label}>
-      <canvas ref={canvas} className="jn-canvas" data-ready={world ? "" : undefined} />
-      <div className="jn-grain" />
+      <canvas key={String(lite)} ref={canvas} className="jn-canvas" data-ready={world ? "" : undefined} />
+      {lite === false && <div className="jn-grain" />}
       <div ref={white} className="jn-white" />
     </div>
   );

@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { kit, LAWFUL, reading, ride, UNLAWFUL } from "./fixtures";
-import { makeReducer, marks, offered, start, withLead, type DriveEvent, type Machine } from "./machine";
+import { makeReducer, marks, offered, SHOWS, start, withLead, type DriveEvent, type Machine } from "./machine";
 import { ROUTE, type SceneId } from "./types";
 
 const reduce = makeReducer(kit);
@@ -86,11 +86,10 @@ test("a failed reading takes the sentence back, hands the words back, and keeps 
 });
 
 test("the mock test drives all six on what is held, skips to the sheet, and leaves for a junction to teach", () => {
-  let s = run(ready(), { type: "startTest" });
-  expect(s.test?.sample).toBe(true);
-  s = land(run(ready(), chip("red_right", "3")));
+  expect(run(ready(), { type: "startTest" }).phase).toBe("ready"); // nothing to test yet
+  let s = land(run(ready(), chip("red_right", "3")));
   s = reduce(s, { type: "startTest" });
-  expect([s.phase, s.test?.sample, s.scene, s.now?.outcome]).toEqual(["test", false, "amber", "untaught"]);
+  expect([s.phase, s.scene, s.now?.outcome]).toEqual(["test", "amber", "untaught"]);
   for (let i = 0; i < ROUTE.length; i += 1) {
     expect([s.phase, s.scene]).toEqual(["test", ROUTE[i]]);
     s = land(s);
@@ -99,12 +98,12 @@ test("the mock test drives all six on what is held, skips to the sheet, and leav
   }
   expect([s.phase, s.test?.at]).toEqual(["sheet", 6]);
   expect(run(s, { type: "closeSheet" })).toMatchObject({ phase: "ready", scene: "amber", test: null });
-  expect(run(ready(), { type: "startTest" }, { type: "skipTest" })).toMatchObject({ phase: "sheet", test: { at: 6 } });
+  expect(run(ready(), chip("amber", "1"), { type: "startTest" }, { type: "skipTest" })).toMatchObject({ phase: "sheet", test: { at: 6 } });
 });
 
 test("all six passed: the next step is the test", () => {
   const s = ROUTE.reduce((at, scene) => land(run(at, { type: "goTo", scene }, chip(scene, "3"))), ready());
-  expect(run(s, { type: "next" })).toMatchObject({ phase: "test", test: { sample: false } });
+  expect(run(s, { type: "next" })).toMatchObject({ phase: "test" });
 });
 
 test("a late or repeated report from the drawing changes nothing", () => {
@@ -138,13 +137,17 @@ test("an answer that names no junction gets the opener in front", () => {
   expect(withLead("ưu tiên xe bên phải", "Ngã tư không đèn thì ").lead).toBe(21);
 });
 
-test("the strip, the test and the school wait for a ticket seen and tried again, or a rule that was right", () => {
+test("the places, the test and the school come one at a time", () => {
   const fined = land(run(ready(), chip("amber", "1")));
-  expect(fined.unlocked).toBe(false);
-  expect(land(run(fined, { type: "replay" })).unlocked).toBe(false); // watching it again is no second try
-  expect(land(run(fined, { type: "sayAgain" }, chip("amber", "1"))).unlocked).toBe(true);
-  expect(land(run(ready(), chip("amber", "2"))).unlocked).toBe(false);
-  expect(land(run(ready(), chip("amber", "3"))).unlocked).toBe(true);
+  expect(fined.shown).toBe(0);
+  expect(land(run(fined, { type: "replay" })).shown).toBe(0); // watching it again is no second try
+  expect(land(run(fined, { type: "sayAgain" }, chip("amber", "1"))).shown).toBe(SHOWS.places);
+  expect(land(run(ready(), chip("amber", "2"))).shown).toBe(0);
+  let s = land(run(ready(), chip("amber", "3")));
+  expect(s.shown).toBe(SHOWS.places);
+  s = land(run(s, { type: "next" }, chip("red_right", "1")));
+  expect(s.shown).toBe(SHOWS.test);
+  expect(run(s, { type: "startTest" }, { type: "skipTest" }).shown).toBe(SHOWS.school);
 });
 
 test("two ready sentences at a time: the tempting ones first, the whole rule from the second try", () => {

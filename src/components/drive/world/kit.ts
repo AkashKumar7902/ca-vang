@@ -1,7 +1,7 @@
 // A box of bricks: simple shapes with a colour each, fused into one geometry so a whole house,
 // street or motorbike costs one draw.
 import * as THREE from "three";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { mergeGeometries, mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { WORLD } from "@/lib/drive/types";
 
 /** Metres in one unit of the timelines: a car is 96 units, 4.3 metres. */
@@ -19,6 +19,13 @@ export interface Turn {
 const colour = new THREE.Color();
 const euler = new THREE.Euler();
 const quaternion = new THREE.Quaternion();
+
+/** The light of look.ts worked out once per corner, for the lite world: the three steps, and a cooler shade. */
+const SUN = new THREE.Vector3(-0.62, 0.62, -0.28).normalize();
+const normal = new THREE.Vector3();
+let baked = false;
+/** From now on, kits built with `look.solid` or `look.both` in mind carry their light in their colours. */
+export const bakeLight = (on: boolean) => void (baked = on);
 
 export class Kit {
   private readonly pieces: THREE.BufferGeometry[] = [];
@@ -63,7 +70,8 @@ export class Kit {
   }
 
   ball(r: number, color: string, x = 0, y = 0, z = 0, turn: Turn = {}, detail = 10) {
-    return this.add(new THREE.SphereGeometry(r, detail, Math.max(5, Math.round(detail * 0.7))), color, x, y, z, turn);
+    if (baked && detail < 14) detail = Math.max(5, Math.round(detail * 0.65));
+    return this.add(new THREE.SphereGeometry(r, detail, Math.max(baked ? 4 : 5, Math.round(detail * 0.7))), color, x, y, z, turn);
   }
 
   /** A thin straight line between two points. */
@@ -92,8 +100,23 @@ export class Kit {
     return this.add(piece, color, x);
   }
 
-  build(): THREE.BufferGeometry {
+  /** `lit`: it shines by itself, so it takes no light. */
+  build(lit = false): THREE.BufferGeometry {
     const whole = this.pieces.length ? mergeGeometries(this.pieces, false) : new THREE.BufferGeometry();
+    if (baked && !lit && whole.attributes.color) {
+      const { normal: n, color } = whole.attributes;
+      for (let i = 0; i < color.count; i++) {
+        const sun = normal.fromBufferAttribute(n, i).normalize().dot(SUN);
+        const k = 0.56 + 0.08 * normal.y + (sun > 0.55 ? 0.38 : sun > 0 ? 0.24 : 0.06);
+        color.setXYZ(i, color.getX(i) * k, color.getY(i) * k * 0.985, color.getZ(i) * k * 0.96);
+      }
+      whole.deleteAttribute("normal");
+      const shared = mergeVertices(whole);
+      shared.computeBoundingSphere();
+      for (const piece of this.pieces) piece.dispose();
+      this.pieces.length = 0;
+      return shared;
+    }
     for (const piece of this.pieces) piece.dispose();
     this.pieces.length = 0;
     whole.computeBoundingSphere();
@@ -120,6 +143,36 @@ export function dice(seed: number) {
     pick: <T>(list: readonly T[]): T => list[Math.floor(roll() * list.length)],
     chance: (p: number) => roll() < p,
   };
+}
+
+/** Cuts a whole street into squares, so that what is behind you is not drawn. */
+export function squares(whole: THREE.BufferGeometry, side: number): THREE.BufferGeometry[] {
+  const flat = whole.index ? whole.toNonIndexed() : whole;
+  const names = Object.keys(flat.attributes);
+  const p = flat.attributes.position;
+  const lists = new Map<string, number[]>();
+  for (let i = 0; i < p.count; i += 3) {
+    const x = p.getX(i) + p.getX(i + 1) + p.getX(i + 2);
+    const z = p.getZ(i) + p.getZ(i + 1) + p.getZ(i + 2);
+    const key = `${Math.floor(x / 3 / side)} ${Math.floor(z / 3 / side)}`;
+    const list = lists.get(key);
+    if (list) list.push(i);
+    else lists.set(key, [i]);
+  }
+  const cut = [...lists.values()].map((list) => {
+      const part = new THREE.BufferGeometry();
+      for (const name of names) {
+        const from = flat.attributes[name].array as Float32Array;
+        const to = new Float32Array(list.length * 9);
+        list.forEach((i, k) => to.set(from.subarray(i * 3, i * 3 + 9), k * 9));
+        part.setAttribute(name, new THREE.BufferAttribute(to, 3));
+      }
+      const made = baked ? mergeVertices(part) : part;
+      made.computeBoundingSphere();
+      return made;
+    });
+  whole.dispose();
+  return cut;
 }
 
 /** Frees everything below a node that is not a shared material. */

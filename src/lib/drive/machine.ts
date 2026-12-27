@@ -28,7 +28,6 @@ export interface Kit {
   opener(scene: SceneId, lang: Lang, open: AskId | null): string;
   recorded(chipId: string, sentence: number): Ride;
   intro(lang: Lang): Ride;
-  sampleTest(lang: Lang): Ride[];
 }
 
 export interface Machine extends DriveState {
@@ -37,8 +36,8 @@ export interface Machine extends DriveState {
   landed: boolean;
   /** How many sentences had been said when the learner's first ticket came. */
   ticketed: number | null;
-  /** The other junctions, the test and the school come into view: a ticket was seen and tried again, or a rule was right. */
-  unlocked: boolean;
+  /** What has come into view, one thing at a time; never goes back. See SHOWS. */
+  shown: number;
   /** Junctions whose new ride has not been watched yet: their mark on the strip waits for it. */
   unseen: SceneId[];
   /** What the newest reading noticed about the sentence itself. */
@@ -51,9 +50,16 @@ export interface Machine extends DriveState {
   draft: string | null;
 }
 
+/**
+ * places  a ticket was seen and tried again, or a rule was right: the other junctions
+ * test    two junctions have been spoken about
+ * school  a test sheet has been seen
+ */
+export const SHOWS = { places: 1, test: 2, school: 3 } as const;
+
 export type DriveEvent =
   | { type: "introGo" } // the pre-roll's car pulls away
-  | { type: "unlock" } // seen earlier in this visit
+  | { type: "shown"; shown: number } // seen earlier in this visit
   | { type: "introEnd" } // any tap or key
   | { type: "hears"; hears: boolean }
   | { type: "lang"; lang: Lang }
@@ -204,7 +210,7 @@ export function start(kit: Kit, lang: Lang): Machine {
     queue: [],
     unseen: [],
     ticketed: null,
-    unlocked: false,
+    shown: 0,
     note: null,
     open: null,
     waived: [],
@@ -251,10 +257,9 @@ export function makeReducer(kit: Kit) {
   const drive = (s: Machine, queue: SceneId[]): Machine => ride({ ...s, queue: queue.slice(1) }, s.held[queue[0]]!);
 
   const test = (s: Machine): Machine => {
-    const sample = !taught(s);
-    const rides = sample ? kit.sampleTest(s.lang) : heldRides(s);
-    if (rides.length === 0) return s;
-    return ride({ ...s, queue: [], unseen: [], open: null, test: { sample, rides, at: 0 } }, rides[0], "test");
+    if (!taught(s)) return s;
+    const rides = heldRides(s);
+    return ride({ ...s, queue: [], unseen: [], open: null, test: { sample: false, rides, at: 0 } }, rides[0], "test");
   };
 
   /** Adds a sentence, and closes the question it answers. */
@@ -275,8 +280,8 @@ export function makeReducer(kit: Kit) {
     switch (e.type) {
       case "introGo":
         return s.phase === "intro" && !s.now ? ride(s, kit.intro(s.lang), "intro") : s;
-      case "unlock":
-        return { ...s, unlocked: true };
+      case "shown":
+        return { ...s, shown: Math.max(s.shown, e.shown) };
       case "introEnd":
         return s.phase === "intro" ? wait(s, "amber", null) : s;
 
@@ -288,10 +293,6 @@ export function makeReducer(kit: Kit) {
         const next = dock({ ...s, lang: e.lang, draft: null });
         // Someone else's words are ours to translate; the learner's own stay as they were said.
         if (s.phase === "intro" && s.now) return { ...next, now: kit.intro(e.lang) };
-        if (s.test?.sample) {
-          const rides = kit.sampleTest(e.lang);
-          return { ...next, test: { ...s.test, rides }, now: rides[Math.min(s.test.at, rides.length - 1)] };
-        }
         return next;
       }
 
@@ -366,9 +367,9 @@ export function makeReducer(kit: Kit) {
       case "startTest":
         return s.phase === "reading" ? s : test(s);
       case "skipTest":
-        return s.phase === "test" && s.test ? { ...s, phase: "sheet", test: { ...s.test, at: s.test.rides.length } } : s;
+        return s.phase === "test" && s.test ? { ...s, phase: "sheet", shown: SHOWS.school, test: { ...s.test, at: s.test.rides.length } } : s;
       case "closeSheet": {
-        const scene = s.test?.sample ? ROUTE[0] : firstUnpassed(s);
+        const scene = firstUnpassed(s);
         return wait(s, scene, openAt(s, scene));
       }
 
@@ -378,13 +379,16 @@ export function makeReducer(kit: Kit) {
         if (s.phase === "test") return { ...s, landed: true };
         if (s.phase !== "driving") return s;
         const { scene, outcome, ask } = s.now;
+        const again = outcome === "pass" || (s.ticketed !== null && s.said.length > s.ticketed);
+        const two = ROUTE.filter((x) => s.held[x]).length > 1;
         const landed: Machine = {
           ...s,
           phase: "verdict",
           landed: true,
           unseen: s.unseen.filter((x) => x !== scene),
           ticketed: s.ticketed ?? (outcome === "fine" || outcome === "wrong" ? s.said.length : null),
-          unlocked: s.unlocked || outcome === "pass" || (s.ticketed !== null && s.said.length > s.ticketed),
+          // Never two new things at once: the test waits for the ride after the places came.
+          shown: s.shown === 0 ? (again ? SHOWS.places : 0) : s.shown === SHOWS.places && two ? SHOWS.test : s.shown,
         };
         return ENDINGS[s.now.ending].kind === "stall" ? dock({ ...landed, line: stallLine(s, s.now), open: outcome === "untaught" ? "untaught" : (ask ?? "unclear") }) : landed;
       }
@@ -393,7 +397,7 @@ export function makeReducer(kit: Kit) {
         if (e.runKey !== s.runKey || s.phase !== "test" || !s.test) return s;
         const at = s.test.at + 1;
         const moved = { ...s, test: { ...s.test, at } };
-        return at < s.test.rides.length ? ride(moved, s.test.rides[at], "test") : { ...moved, phase: "sheet" };
+        return at < s.test.rides.length ? ride(moved, s.test.rides[at], "test") : { ...moved, phase: "sheet", shown: SHOWS.school };
       }
     }
   };

@@ -6,7 +6,7 @@ import { useSound } from "@/lib/client/blips";
 import { useSpeech } from "@/lib/client/speech";
 import { readStored, writeStored } from "@/lib/client/storage";
 import { useLang } from "@/lib/i18n/useLang";
-import { chipsFor, introRide, openerFor, recorded, sampleTest } from "./chips";
+import { chipsFor, introRide, openerFor, recorded } from "./chips";
 import { getHears, postDrive } from "./client";
 import { makeReducer, start, withLead, type Kit, type Machine } from "./machine";
 import type { DriveActions } from "./types";
@@ -16,14 +16,13 @@ const kit: Kit = {
   opener: (scene, lang, open) => openerFor(scene, open, lang),
   recorded,
   intro: introRide,
-  sampleTest,
 };
 const reduce = makeReducer(kit);
 
 const SEEN = "cavang.drive.seen";
-const UNLOCKED = "cavang.drive.unlocked";
-/** The pre-roll: a breath, then the car pulls away. */
-const INTRO_GO_MS = 1100;
+const SHOWN = "cavang.drive.shown";
+/** The pre-roll: time to read the headline, then the car pulls away. */
+const INTRO_GO_MS = 2200;
 /** Without a world by now (a slow line, a machine without 3D) the pre-roll begins all the same. */
 const WORLD_MS = 7000;
 const SLOW_MS = 6000;
@@ -103,11 +102,11 @@ export function useDrive(there: boolean): Drive {
   }, [waiting]);
 
   // Back from the school's board: what had come into view stays.
-  const { unlocked } = state;
+  const { shown } = state;
   useEffect(() => {
-    if (unlocked) writeStored(UNLOCKED, "1", "session");
-    else if (readStored(UNLOCKED, "session") === "1") dispatch({ type: "unlock" });
-  }, [unlocked]);
+    if (shown > 0) writeStored(SHOWN, String(shown), "session");
+    else dispatch({ type: "shown", shown: Number(readStored(SHOWN, "session")) || 0 });
+  }, [shown]);
 
   /* ---------------- reading what was said */
 

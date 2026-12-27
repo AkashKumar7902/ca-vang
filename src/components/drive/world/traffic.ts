@@ -183,7 +183,7 @@ function lamp(look: Look, spots: readonly (readonly [number, number, number])[],
   const group = new THREE.Group();
   const kit = new Kit();
   for (const [x, y, z] of spots) kit.ball(size, color, x, y, z, { sz: 0.5 }, 8);
-  group.add(new THREE.Mesh(kit.build(), look.glow));
+  group.add(new THREE.Mesh(kit.build(true), look.glow));
   for (const [x, y, z] of spots) group.add(glowAt(look, x, y, z, color, halo));
   group.visible = false;
   return group;
