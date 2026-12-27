@@ -6,8 +6,8 @@ const CODES: readonly string[] = ["no_key", "rate_limited", "daily_cap", "model_
 const failed = (message: string): RouteError => ({ ok: false, code: "model_failed", message });
 const isFields = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
-/** A little longer than the route allows itself, so that its own answer is the one that arrives. */
-const READ_MS = 50_000;
+/** A little longer than the reading's own nine seconds (READ_LIMIT_MS in read.ts), so that its answer is the one that arrives. */
+const READ_MS = 10_000;
 
 export async function postDrive(request: DriveRequest): Promise<DriveReading | RouteError> {
   let body: unknown;

@@ -18,16 +18,31 @@ export interface ReadOptions {
   trace?: (seen: { claims: { pointId: string; verdict: "right" | "wrong"; quote: string }[]; heard: Heard[]; picks: PickId[]; ms: [number, number] }) => void;
 }
 
-/** Reading 1 gets this long for one try. A learner is standing at a junction. */
-const FIRST_READING_MS = 20_000;
+/** Both readings together. The car is rolling towards its junction; a later answer would find it standing there. */
+export const READ_LIMIT_MS = 9_000;
+const tooLate = () => routeError("model_failed", "The words were not read in time.");
 
-export async function readDrive(request: DriveRequest, { mayCall = async () => null, trace }: ReadOptions = {}): Promise<DriveReading | RouteError> {
+/** Never takes longer than READ_LIMIT_MS: what is not read by then has failed, and no second reading is begun after it. */
+export async function readDrive(request: DriveRequest, options: ReadOptions = {}): Promise<DriveReading | RouteError> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const limit = new Promise<RouteError>((done) => {
+    timer = setTimeout(() => done(tooLate()), READ_LIMIT_MS);
+  });
+  try {
+    return await Promise.race([read(request, options), limit]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function read(request: DriveRequest, { mayCall = async () => null, trace }: ReadOptions): Promise<DriveReading | RouteError> {
   const { said, waived } = request;
   if (said.length > DRIVE_LIMITS.sentences || said.some((s) => s.text.length > DRIVE_LIMITS.chars)) {
     return routeError("too_long", `A visit holds at most ${DRIVE_LIMITS.sentences} sentences of ${DRIVE_LIMITS.chars} characters.`);
   }
   if (said.length === 0 || said.some((s) => s.text.slice(s.lead).trim() === "")) return routeError("bad_request", "Nothing was said.");
   const started = performance.now();
+  const left = () => READ_LIMIT_MS - (performance.now() - started);
 
   let stopped = await mayCall();
   if (stopped) return stopped;
@@ -38,7 +53,7 @@ export async function readDrive(request: DriveRequest, { mayCall = async () => n
   const first = await listen(
     { lesson: DRIVE, utterances, newUtteranceIds: utterances.map((u) => u.id), believed: [], mode: "audit" },
     now,
-    { ...MODEL_CONFIG["listen-audit"], timeoutMs: FIRST_READING_MS },
+    { ...MODEL_CONFIG["listen-audit"], timeoutMs: READ_LIMIT_MS },
   );
   if (!first.ok) return first;
   const all = first.claims.flatMap((c) => placeClaim(c, said) ?? []);
@@ -47,9 +62,11 @@ export async function readDrive(request: DriveRequest, { mayCall = async () => n
   let picks: PickId[] = [];
   let pickMs = 0;
   if (heard.length > 0) {
+    if (left() <= 0) return tooLate();
     stopped = await mayCall();
     if (stopped) return stopped;
-    const second = await pickEndings(heard.map((h) => ({ scene: h.scene, sentence: said[h.sentence].text, words: h.quote })));
+    if (left() <= 0) return tooLate();
+    const second = await pickEndings(heard.map((h) => ({ scene: h.scene, sentence: said[h.sentence].text, words: h.quote })), left());
     if (!second.ok) return second;
     ({ picks, ms: pickMs } = second);
   }

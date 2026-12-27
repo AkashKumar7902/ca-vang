@@ -1,9 +1,9 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type * as Call from "../model/call";
 import { auditPrompt } from "../model/prompts";
 import { DRIVE } from "../samples/drive";
 import { ENDING_MEANINGS, PICK_PROMPT } from "./picker";
-import { readDrive } from "./read";
+import { READ_LIMIT_MS, readDrive } from "./read";
 import { PICKS, ROUTE, SCENES, type DriveRequest, type Said } from "./types";
 
 const callModel = vi.hoisted(() => vi.fn());
@@ -93,4 +93,39 @@ it("a failed or forbidden reading is a failure, never half a result", async () =
   const mayCall = async () => (++calls > 1 ? ({ ok: false, code: "daily_cap", message: "" } as const) : null);
   expect(await readDrive(visit("Đèn vàng thì chạy lẹ qua"), { mayCall })).toMatchObject({ ok: false, code: "daily_cap" });
   expect(callModel).toHaveBeenCalledTimes(1);
+});
+
+describe("nine seconds and no more", () => {
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
+  const slow = (ms: number, output: object) => () => new Promise((done) => setTimeout(() => done({ ok: true, ms, output }), ms));
+  const wrong = { claims: [claim("k1", "taught_wrong", "chạy lẹ qua")] };
+  /** The answer, and how long it took. */
+  const timed = async () => {
+    const from = performance.now();
+    let took = 0;
+    const answer = readDrive(visit("Đèn vàng thì chạy lẹ qua")).then((r) => ((took = performance.now() - from), r));
+    await vi.advanceTimersByTimeAsync(60_000);
+    return { answer: await answer, took };
+  };
+
+  it("a slow first reading fails on time and no second one is paid for", async () => {
+    expect(READ_LIMIT_MS).toBe(9_000);
+    callModel.mockImplementationOnce(slow(12_000, wrong));
+    const { answer, took } = await timed();
+    expect(answer).toMatchObject({ ok: false, code: "model_failed" });
+    expect(took).toBe(9_000);
+    expect(callModel).toHaveBeenCalledTimes(1);
+  });
+  it("the second reading gets only what the first left", async () => {
+    callModel.mockImplementationOnce(slow(5_000, wrong)).mockImplementationOnce(slow(5_000, { picks: [{ n: 0, ending: "go_through" }] }));
+    const { answer, took } = await timed();
+    expect(answer).toMatchObject({ ok: false, code: "model_failed" });
+    expect(took).toBe(9_000);
+    expect(callModel.mock.calls[1][5]).toBeCloseTo(4_000, 0);
+  });
+  it("8.4 seconds, the slowest one measured, still drives", async () => {
+    callModel.mockImplementationOnce(slow(5_000, wrong)).mockImplementationOnce(slow(3_400, { picks: [{ n: 0, ending: "go_through" }] }));
+    expect((await timed()).answer).toMatchObject({ ok: true, rides: { amber: { outcome: "fine" } } });
+  });
 });

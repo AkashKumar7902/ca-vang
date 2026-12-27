@@ -6,13 +6,12 @@ import { connection } from "next/server";
 import { z } from "zod";
 import { readDrive } from "../../../lib/drive/read";
 import { ASKS, type DriveHealth } from "../../../lib/drive/types";
-import { hasKey, noKey, routeError } from "../../../lib/model/call";
+import { hasKey, noKey } from "../../../lib/model/call";
 import { dailyCap, dayKey, guard } from "../../../lib/server/guard";
 import { readBody, reply, safely } from "../../../lib/server/http";
 import { getStore } from "../../../lib/server/store";
-import type { RouteError } from "../../../lib/types";
 
-export const maxDuration = 60;
+export const maxDuration = 30;
 
 /** Sentences over the limit still have to arrive to be answered with "too_long", but not without end. */
 const MAX_BYTES = 200_000;
@@ -29,11 +28,6 @@ const DriveSchema = z.object({
   waived: z.array(z.enum(ASKS)).max(50),
 });
 
-/** Two readings follow one another; whatever happens, the learner has an answer by then. */
-const DEADLINE_MS = 45_000;
-const tooLate = () =>
-  new Promise<RouteError>((done) => setTimeout(() => done(routeError("model_failed", "The words were not read in time.")), DEADLINE_MS).unref?.());
-
 export async function POST(request: Request) {
   return safely(async () => {
     const read = await readBody(request, DriveSchema, MAX_BYTES);
@@ -42,7 +36,7 @@ export async function POST(request: Request) {
     if (!hasKey()) return reply(noKey());
     // Both readings use the stronger model, so each counts as one re-read before the quiz.
     const mayCall = () => guard("audit", request.headers, getStore(), Date.now());
-    return reply(await Promise.race([readDrive(read.body, { mayCall }), tooLate()]));
+    return reply(await readDrive(read.body, { mayCall }));
   });
 }
 

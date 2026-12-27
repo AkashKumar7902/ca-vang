@@ -64,11 +64,11 @@ export interface PickItem {
   words: string;
 }
 
-/** Longest wait for this reading, second tries by the SDK included. */
-const WITHIN_MS = 25_000;
-
-/** One pick for each item, in the same order. An answer that is not on the list counts as none_of_these. */
-export async function pickEndings(items: readonly PickItem[]): Promise<{ ok: true; picks: PickId[]; ms: number } | RouteError> {
+/**
+ * One pick for each item, in the same order. An answer that is not on the list counts as
+ * none_of_these. `withinMs` is the longest wait, second tries by the SDK included.
+ */
+export async function pickEndings(items: readonly PickItem[], withinMs: number): Promise<{ ok: true; picks: PickId[]; ms: number } | RouteError> {
   if (items.length === 0) return { ok: true, picks: [], ms: 0 };
   const res = await callModel(
     "drive-pick",
@@ -82,7 +82,7 @@ export async function pickEndings(items: readonly PickItem[]): Promise<{ ok: tru
         return { n, situation: point.question, sentence, words, choose_from: Object.keys(ENDING_MEANINGS[point.id]) };
       }),
     }),
-    WITHIN_MS,
+    withinMs,
   );
   if (!res.ok) return res;
   const picks = items.map(({ scene }, n): PickId => {
