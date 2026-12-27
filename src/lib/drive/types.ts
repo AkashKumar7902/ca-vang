@@ -372,6 +372,8 @@ export interface DriveState {
   test: TestRun | null;
   /** The last call failed this way; the goldfish says so in its own words. */
   failed: RouteError["code"] | null;
+  /** The highest rung of the unlock ladder reached on this device. */
+  rung?: Rung;
 }
 
 export interface DriveActions {
@@ -430,6 +432,79 @@ export interface JunctionProps {
   onDone?(runKey: number): void;
   className?: string;
 }
+
+/* ------------------------------------------------------------------ the bigger world (world-design.md section 14) */
+
+/** Words for now, not for always. Matched in code from closed lists; never sent to a model; never a note. */
+export const ORDERS = ["stop", "go", "slow", "horn", "pull_over", "wait"] as const;
+export type OrderId = (typeof ORDERS)[number];
+
+/** One sentence the goldfish holds, as paper in the car. The screen builds these from `said` and `held`. */
+export interface Note {
+  /** Index into DriveState.said; -1 for the pre-roll's note. */
+  sentence: number;
+  scene: SceneId;
+  /** The sentence as said, opener included. */
+  text: string;
+  /** As Said.lead: the characters the app put in front; drawn pale. */
+  lead: number;
+  /** Where the quote sits in `text`, once a ride has used it; underlined. */
+  quote: readonly [from: number, to: number] | null;
+  hand: "you" | "someone";
+  /**
+   * wet: being written, or written and not yet read.   clipped: read; its ride is next or playing.
+   * kept: passed; lies on the shelf.                    struck: fined, wrong or taken back.
+   * pale: forgotten overnight; the words still show.
+   */
+  state: "wet" | "clipped" | "kept" | "struck" | "pale";
+  /** With "wet": how much of `text` has been written, 0 to 1. */
+  written?: number;
+}
+
+export type Light = "afternoon" | "dusk" | "night" | "dawn";
+export type Sky = "clear" | "rain";
+export type RiderId = "teacher" | "student" | "grandmother" | "nurse" | "tourist" | "friend";
+
+/** What the 3D Junction takes. Everything new is optional, so today's screen still compiles. */
+export interface WorldProps extends JunctionProps {
+  /** Oldest first. The newest wet or clipped note stands on the clip; up to eight others lie on the shelf. */
+  notes?: readonly Note[];
+  light?: Light; // "afternoon"
+  sky?: Sky; // "clear"
+  /** How the car comes to this junction: up the street from the last one, behind one sweep of the wipers, or simply there. */
+  approach?: "street" | "wipe" | "none";
+  /** The microphone is open: lift off to 12 km/h on the approach and duck the street's sound. */
+  listening?: boolean;
+  /** Seconds waited at the mark, for words or for a reading: the countdown box and the horn behind. */
+  idle?: number;
+  /** A new value runs the street back to the mark in 0.9 s. No cue fires on the way. */
+  rewindKey?: number;
+  /** Who sits in the back, seen in the mirror. */
+  rider?: RiderId | null;
+  /** An order heard during this ride, and the second of the ride it was heard at. */
+  order?: { id: OrderId; at: number } | null;
+  /** A ticket is under the wiper. */
+  ticket?: StampId | null;
+  /** "low": no mirror, half the swarm. The world also drops by itself when frames run slow. */
+  quality?: "full" | "low";
+  /** Where the screen may hang things, in CSS pixels from the picture's top left. Only when something moved. */
+  onAnchors?(anchors: Anchors): void;
+  /** The pole's photograph, taken at the "flash" cue: a data URL, 480 × 300. */
+  onPhoto?(url: string): void;
+  /** Every word the picture is showing that a visitor could read: the note on the clip, a noise word, the tape. */
+  onWords?(words: readonly string[]): void;
+}
+
+export interface Anchors {
+  bowl: { x: number; y: number };
+  clip: { x: number; y: number; w: number };
+  wiper: { x: number; y: number };
+  mirror: { x: number; y: number };
+}
+
+/** The ladder of section 1.4. DriveState gains `rung: Rung`, the highest reached; it is saved on the device. */
+export const RUNGS = ["arrive", "your_turn", "your_ticket", "onward", "exam", "fare", "order", "wallet", "night", "day_two"] as const;
+export type Rung = (typeof RUNGS)[number];
 
 /* ------------------------------------------------------------------ timelines (src/lib/drive/scenes/*.ts) */
 
