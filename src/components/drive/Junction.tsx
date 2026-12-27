@@ -279,7 +279,7 @@ function Seat({
       canvas.current?.toggleAttribute("data-ready", world.sees);
       if (!white.current) return;
       const flash = still ? 0 : world.flash;
-      white.current.style.opacity = String(flash);
+      white.current.style.opacity = String(flash * 0.45);
       white.current.style.display = flash > 0 ? "block" : "none";
     };
     const tick = (now: number) => {
