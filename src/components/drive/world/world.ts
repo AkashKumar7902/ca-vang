@@ -382,11 +382,7 @@ export class World {
       }
       if (name === "startle") this.marks.add("!", 1.0, 0.9, over(kind === "bike" ? 2.7 : 2.4));
     }
-    if (name === "question") {
-      const spot = new THREE.Vector3();
-      this.marks.add("?", 0.22, 9999, () => this.hull.localToWorld(spot.set(BOWL.x + 0.2, BOWL.y + 0.42, BOWL.z)));
-      this.talk = 2.4;
-    }
+    if (name === "question") this.talk = 2.4; // its words are on the screen; a mark up here would hide the road
   }
 
   /** Slides a spot just off the picture to its edge; one beside or behind you comes to the edge too. */

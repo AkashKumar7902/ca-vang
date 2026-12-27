@@ -27,7 +27,7 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.CHROME ?? "/opt/google/chrome/chrome",
   headless: true,
-  args: ["--autoplay-policy=no-user-gesture-required"],
+  args: ["--use-angle=gl-egl", "--enable-gpu", "--ignore-gpu-blocklist", "--autoplay-policy=no-user-gesture-required"],
 });
 const context = await browser.newContext({
   viewport: phone ? { width: 390, height: 844 } : { width: 1280, height: 800 },

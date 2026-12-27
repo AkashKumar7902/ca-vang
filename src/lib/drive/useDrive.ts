@@ -9,7 +9,7 @@ import { useLang } from "@/lib/i18n/useLang";
 import { chipsFor, introRide, openerFor, recorded } from "./chips";
 import { getHears, postDrive } from "./client";
 import { allPassed, makeReducer, start, withLead, type Kit, type Machine } from "./machine";
-import { RUNGS, type DriveActions, type Rung } from "./types";
+import { RUNGS, type DriveActions, type Rung, type SceneId } from "./types";
 
 const kit: Kit = {
   chipsFor,
@@ -30,8 +30,12 @@ const WORLD_MS = 7000;
 const SLOW_MS = 6000;
 /** A pass needs no button: the stamp is seen, and the taxi drives on. */
 const ONWARD_MS = 2000;
-/** Up the street to a new place: the picture's own 3.4 seconds, let run to their end. */
+/** Up the street to a new place, before it asks there. */
 const ARRIVES_MS = 3500;
+/** Its light is green for this long yet, and "yellow light" would be untrue. */
+const TURNS_MS = 1800;
+/** A visitor who has been here before opens at the question: up the street from a standstill, until the light turns. */
+const OPENS_MS = 4800;
 /** How long the street takes to run back to the mark. */
 export const REWIND_MS = 900;
 /** Shorter than this a press on the microphone is a tap, and it listens until it is quiet. */
@@ -160,12 +164,14 @@ export function useDrive(picture: "seat" | "above" | null): Drive {
   }, [onward, runKey]);
 
   // It drives up to a new place first, and asks once it stands there: one thing at a time.
-  const [stands, setStands] = useState(scene);
-  const arriving = picture === "seat" && !still && stands !== scene && phase === "ready";
+  const [stands, setStands] = useState<SceneId | null>(null);
+  const arriving = picture !== "above" && !still && stands !== scene && phase === "ready";
+  const takes = !arriving ? 0 : picture === null ? WORLD_MS : stands === null ? OPENS_MS : ARRIVES_MS + (scene === "amber" ? TURNS_MS : 0);
   useEffect(() => {
-    const timer = setTimeout(() => setStands(scene), arriving ? ARRIVES_MS : 0);
+    if (!known) return;
+    const timer = setTimeout(() => setStands(scene), takes);
     return () => clearTimeout(timer);
-  }, [scene, arriving]);
+  }, [known, scene, takes]);
 
   const atMark = !rewinding && !arriving && (phase === "ready" || phase === "reading");
   const [idle, setIdle] = useState(0);

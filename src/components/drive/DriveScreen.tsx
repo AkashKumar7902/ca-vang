@@ -109,7 +109,7 @@ export function DriveScreen() {
   const showing = phase === "intro" ? "first" : phase === "sheet" ? "sheet" : phase === "test" ? "exam" : slip ? "ticket" : passed ? "pass" : arriving ? "onward" : phase === "driving" || rewinding ? "ride" : listening || phase === "reading" ? "speaking" : "waiting";
 
   return (
-    <div className="dr" data-phase={phase} data-state={showing} data-slip={slip ? "" : undefined} data-rung={state.rung} onClick={endIntro}>
+    <div className="dr" data-phase={phase} data-state={showing} data-picture={picture ?? undefined} data-slip={slip ? "" : undefined} data-rung={state.rung} onClick={endIntro}>
       <div
         className="dr-scene"
         onPointerDown={(e) => {
@@ -124,7 +124,6 @@ export function DriveScreen() {
           asking={held}
           rewinding={rewinding}
           arriving={arriving}
-          there={picture !== null}
           scene={scene}
           ending={now?.ending ?? null}
           runKey={state.runKey}
@@ -193,8 +192,9 @@ export function DriveScreen() {
         </div>
       )}
       {passed && (
-        <div ref={leaves} className="dr-passed" aria-live="polite">
-          <Stamp kind="pass" lang={lang} />
+        // In the car the stamp lands on the note itself; here it is only said aloud.
+        <div ref={leaves} className={inSky ? "dr-passed" : "cv-sr"} aria-live="polite">
+          <Stamp kind="pass" lang={lang} unseen={!inSky} />
         </div>
       )}
 

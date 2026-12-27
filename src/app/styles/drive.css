@@ -407,6 +407,13 @@ button.dr-here {
 }
 
 /* Where the paper's own button will be: the same offer from the first second. */
+/* From above the taxi stands in the lower middle: the question goes beside it, not over it. */
+@media (min-width: 821px) {
+  .dr[data-picture="above"] .dr-say {
+    left: 60vw;
+    width: min(37vw, 560px);
+  }
+}
 .dr .dr-takeover {
   position: absolute;
   z-index: 4;

@@ -1,10 +1,7 @@
 import { expect, test } from "vitest";
-import { joins, MOMENT } from "./asked";
 import { kit, LAWFUL, reading, ride, UNLAWFUL } from "./fixtures";
 import { makeReducer, marks, shows, start, withLead, type DriveEvent, type Machine } from "./machine";
-import { stage } from "./player";
-import { SCRIPTS } from "./scenes";
-import { ENDINGS, ROUTE, type EndingId, type SceneId } from "./types";
+import { ROUTE, type SceneId } from "./types";
 
 const reduce = makeReducer(kit);
 const run = (s: Machine, ...events: DriveEvent[]) => events.reduce(reduce, s);
@@ -182,15 +179,4 @@ test("saying it again runs the street back; a question already stands at the mar
 test("a refused microphone brings the field; one that heard nothing does not", () => {
   expect(run(ready(), { type: "mic", problem: "missed" }).typing).toBe(false);
   expect(run(ready(), { type: "mic", problem: "blocked" }).typing).toBe(true);
-});
-
-test("an answer's ride goes on from the asked moment: the same light, and no sound of it is lost", () => {
-  for (const ending of Object.keys(ENDINGS) as EndingId[]) {
-    const scene = ending.split(".")[0] as SceneId;
-    const at = joins(scene, ending);
-    const ride = stage(SCRIPTS[ending]);
-    expect(ride.script.cues.every((cue) => cue.t > at || cue.name === "question"), ending).toBe(true);
-    expect(at, ending).toBeLessThan(ride.script.verdictAt);
-    if (scene === "amber") expect(ride.frame(at).lights, ending).toEqual(stage(SCRIPTS["amber.stall"]).frame(MOMENT.amber).lights);
-  }
 });

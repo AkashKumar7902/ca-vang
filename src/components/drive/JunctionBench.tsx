@@ -13,7 +13,7 @@ const LONG = "Đèn vàng thì dừng trước vạch, lỡ qua vạch rồi th�
 const DONE: readonly Note[] = SCENE_IDS.map((scene, i) => ({ ...BASE, sentence: i + 1, scene, text: LONG, state: (["kept", "kept", "struck", "pale", "kept", "kept"] as const)[i] }));
 /** Each state a note can be in. */
 const SHEETS: readonly (readonly Note[])[] = [
-  [{ ...BASE, sentence: -1, hand: "someone", text: "Đèn vàng thì chạy lẹ qua cho kịp", quote: [13, 32] }],
+  [{ ...BASE, sentence: -1, hand: "someone", text: "Đèn vàng thì chạy luôn", quote: [13, 22] }],
   [...DONE, { ...BASE, text: LONG, lead: 13, quote: [13, 28] }],
   [{ ...BASE, state: "wet", written: 0.55, text: LONG }],
   [{ ...BASE, text: "Rẽ phải lúc đèn đỏ thì phải dừng lại trước vạch chờ cho tới khi đèn xanh, trừ khi có mũi tên xanh hoặc biển báo cho phép thì mới được rẽ", quote: [0, 45] }],

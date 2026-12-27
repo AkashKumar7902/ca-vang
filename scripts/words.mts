@@ -19,8 +19,7 @@ if (out) mkdirSync(out, { recursive: true });
 
 const BUDGET: Record<string, { words: number; why: string }> = {
   first: { words: 17, why: "15, everything counted, and one noise word of the street" },
-  question: { words: 8, why: "one question" },
-  waiting: { words: 27, why: "the question and three ready answers" },
+  waiting: { words: 27, why: "the question and three ready answers, which come together" },
   "waiting, later rungs": { words: 31, why: "and at most 4 more: where it is, the exam" },
   speaking: { words: 3, why: "nothing but the note; 'one moment' after six seconds" },
   ride: { words: 2, why: "nothing but the note; one noise word" },
@@ -35,7 +34,7 @@ const BUDGET: Record<string, { words: number; why: string }> = {
 
 interface Seen { words: number; text: string }
 
-/** Runs in the page: ten times a second, the most words each state has shown. */
+/** Runs in the page: ten times a second, the most words each state has shown for half a second. */
 function watch() {
   const most: Record<string, Seen> = {};
   Object.assign(window, { __words: most });
@@ -45,10 +44,6 @@ function watch() {
     const root = document.querySelector<HTMLElement>(".dr");
     if (!root?.dataset.state) return;
     let state = root.dataset.state;
-    if (state !== was) [was, since] = [state, performance.now()];
-    if (performance.now() - since < 300) return; // the last state is still fading
-    const chips = document.querySelector(".dr-chips[data-out]") !== null;
-    if (state === "waiting" && !chips) state = "question";
     const first = state === "first";
     const parts: string[] = [];
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -61,11 +56,15 @@ function watch() {
     }
     for (const field of document.querySelectorAll<HTMLInputElement>(".dr input")) if (field.placeholder && !field.value) parts.push(field.placeholder);
     for (const node of document.querySelectorAll<HTMLElement>("[data-words]")) {
-      // Outside the first screen the note on the clip is the learner's own; a noise word is not.
+      // Outside the first screen the note on the clip is the learner's own; a noise word or a stamp is not.
       const words = node.dataset.words ?? "";
       if (first) parts.push(words);
-      else parts.push(...(words.match(/\p{Lu}[\p{Lu}\s]*!/gu) ?? []));
+      else parts.push(...(words.match(state === "pass" ? /(ĐẠT|PASS)$/gu : /\p{Lu}[\p{Lu}\s]*!/gu) ?? []));
     }
+    // One paper leaves while the next comes: what counts is what stands long enough to be read.
+    const all = `${state} ${parts.join(" | ")}`;
+    if (all !== was) [was, since] = [all, performance.now()];
+    if (performance.now() - since < 500) return;
     const count = parts.join(" ").split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
     if (state === "waiting" && document.querySelector(".dr-route")) state = "waiting, later rungs";
     if (!most[state] || count > most[state].words) most[state] = { words: count, text: parts.join(" | ") };
@@ -111,7 +110,7 @@ async function visit(page: Page, shot: (name: string) => Promise<unknown>) {
   await page.waitForTimeout(700);
   await shot("5-answers");
   await page.click(".dr-mic");
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(1500);
   await shot("5-speaking");
   await page.click(".dr-mic"); // off: nothing was finished, so it asks again
   await page.waitForSelector('.dr[data-state="waiting"]');
