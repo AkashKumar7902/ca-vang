@@ -19,8 +19,8 @@ interface Props {
   /** To the first junction not passed. */
   onTeach(): void;
   onAgain(): void;
-  /** Everything passed: to work. */
-  onShift(): void;
+  /** Everything passed: the lessons are over, and may be had again. */
+  onRestart(): void;
   onClose(): void;
 }
 
@@ -48,7 +48,7 @@ function Result({ ride, lang }: { ride: Ride; lang: Lang }) {
 }
 
 /** Six junctions on one sheet of paper. */
-export function TestSheet({ lang, rides, school, onRow, onTeach, onAgain, onShift, onClose }: Props) {
+export function TestSheet({ lang, rides, school, onRow, onTeach, onAgain, onRestart, onClose }: Props) {
   const main = useRef<HTMLButtonElement>(null);
   useEffect(() => main.current?.focus({ preventScroll: true }), []);
   const sum = totals(rides);
@@ -91,8 +91,8 @@ export function TestSheet({ lang, rides, school, onRow, onTeach, onAgain, onShif
             </button>
           )}
           {all && (
-            <button ref={main} type="button" className="cv-btn cv-btn--go" onClick={onShift}>
-              {t(lang, "drive.shift.go")}
+            <button ref={main} type="button" className="cv-btn cv-btn--go" onClick={onRestart}>
+              {t(lang, "drive.sheet.restart")}
             </button>
           )}
           <button type="button" className="cv-btn cv-btn--paper dr-round" aria-label={t(lang, "drive.sheet.rerun")} title={t(lang, "drive.sheet.rerun")} onClick={onAgain}>

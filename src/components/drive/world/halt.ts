@@ -3,8 +3,8 @@
 // mirror sees.
 import * as THREE from "three";
 import type { HaltId, RiderId } from "@/lib/drive/types";
-import { M, type Kit } from "./kit";
-import type { Look } from "./look";
+import { Kit, M } from "./kit";
+import { C, type Look } from "./look";
 import { CAST, faces, float, P, person, reach, stride, type Person } from "./people";
 
 const { abs, exp, max, min, sin } = Math;
@@ -33,6 +33,29 @@ const WAIT = { exam: [2.0, -4.4], fare: [2.35, -5.4] } as const;
 const DOOR = [1.75, 1.5] as const;
 /** The back seat, as far behind the mirror's eye as fills it. */
 const SEAT = new THREE.Vector3(0.44, 0.37, 2.98);
+/**
+ * The back of the taxi round whoever sits in it: the bench behind them, the sides and the rear window's
+ * frame. Only the mirror sees it, and only while somebody is there: without it they seem to be out in the
+ * street, riding alongside.
+ */
+function backSeat(look: Look) {
+  const kit = new Kit();
+  const at = SEAT.z + 0.24;
+  kit.box(1.66, 0.62, 0.12, C.seat, 0, 1.17, at + 0.04).rod(0.07, 0.07, 1.66, C.seat, 0, 1.48, at + 0.02, { rz: Math.PI / 2 }, 12);
+  kit.box(1.66, 0.014, 0.014, C.piping, 0, 1.5, at - 0.052);
+  for (const x of [-0.52, -0.17, 0.17, 0.52]) kit.box(0.014, 0.3, 0.012, C.seatDark, x, 1.33, at - 0.026);
+  for (const side of [-1, 1]) {
+    // the sides of the car, running back from the eye to the corner posts
+    kit.box(0.08, 0.1, at - 1.7, C.dash1, side * 0.89, 1.34, (at + 1.7) / 2).box(0.03, 0.02, at - 1.7, C.piping, side * 0.85, 1.4, (at + 1.7) / 2);
+    kit.box(0.11, 0.82, 0.08, C.pillar, side * 0.82, 1.77, at + 0.06);
+  }
+  kit.box(1.75, 0.09, 0.08, C.pillar, 0, 2.08, at + 0.06);
+  const mesh = new THREE.Mesh(kit.build(), look.both);
+  mesh.layers.set(2);
+  mesh.visible = false;
+  return mesh;
+}
+
 /** Out again: from the door to the pavement ahead. */
 const OUT = { walks: 1.3, to: [1.95, -3.4] as const };
 
@@ -81,12 +104,16 @@ export class Riders {
   private mood: "gasp" | "write" | "glad" | null = null;
   private since = 0;
   private out: { who: RiderId; glad: boolean; t: number } | null = null;
+  private readonly back: THREE.Mesh;
 
   constructor(
     private readonly look: Look,
     private readonly street: THREE.Object3D,
     private readonly car: THREE.Object3D,
-  ) {}
+  ) {
+    this.back = backSeat(look);
+    car.add(this.back);
+  }
 
   private one(who: RiderId): Person {
     let made = this.made.get(who);
@@ -205,6 +232,7 @@ export class Riders {
   /** Every frame. `stands`: the car is not moving. Says "out" at the moment somebody opens the door. */
   tick(life: number, dt: number, stands: boolean): "out" | null {
     this.since += dt;
+    this.back.visible = this.who !== null;
     if (this.who) {
       const one = this.one(this.who);
       float(one, life);
@@ -258,6 +286,7 @@ export class Riders {
   }
 
   dispose() {
+    this.back.geometry.dispose();
     for (const { node } of this.made.values()) node.traverse((each) => each instanceof THREE.Mesh && each.geometry.dispose());
   }
 }

@@ -4,24 +4,21 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
 import { useSound } from "@/lib/client/blips";
 import { useSpeech } from "@/lib/client/speech";
-import { readJson, writeStored } from "@/lib/client/storage";
 import { useLang } from "@/lib/i18n/useLang";
-import { chipsFor, hurry, introRide, openerFor, recorded } from "./chips";
+import { chipsFor, introRide, openerFor, recorded } from "./chips";
 import { getHears, postDrive } from "./client";
-import { allPassed, makeReducer, start, withLead, working, type Kit, type Machine } from "./machine";
-import { RUNGS, type DriveActions, type Rung, type SceneId } from "./types";
+import { allPassed, makeReducer, start, withLead, type Kit, type Machine } from "./machine";
+import { RUNGS, type DriveActions, type SceneId } from "./types";
 
 const kit: Kit = {
   chipsFor,
   opener: (scene, lang, open) => openerFor(scene, open, lang),
   recorded,
   intro: introRide,
-  hurry,
 };
 const reduce = makeReducer(kit);
 
 /** Everything this device remembers, in one place. */
-const SAVED = "cavang.drive.saved";
 /** The pre-roll: time to read the headline, then the car pulls away. */
 const INTRO_GO_MS = 2200;
 /** Nobody touched its ticket: the visitor's turn begins by itself. */
@@ -32,7 +29,6 @@ const SLOW_MS = 6000;
 /** A pass needs no button: the stamp is seen, and the taxi drives on. */
 const ONWARD_MS = 2000;
 /** The passenger has arrived: the taxi comes to a stand, they get out and say so. */
-const FAREWELL_MS = 5200;
 /** Up the street to a new place, before it asks there. */
 const ARRIVES_MS = 3500;
 /** Its light is green for this long yet, and "yellow light" would be untrue. */
@@ -48,9 +44,6 @@ const QUIET_MS = 2000;
 const SILENT_MS = 8000;
 /** With reduced motion each junction of the test is one still picture, held this long. */
 const STILL_MS = 1600;
-
-const isSaved = (v: unknown): v is { rung: Rung } =>
-  typeof v === "object" && v !== null && "rung" in v && (RUNGS as readonly unknown[]).includes(v.rung);
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const onReduced = (change: () => void) => {
@@ -121,20 +114,15 @@ export function useDrive(picture: "seat" | "above" | null): Drive {
     };
   }, []);
 
-  /* ---------------- how far the visitor has come, kept on this device */
+  /* ---------------- every visit begins at the beginning */
 
-  const { phase, runKey, turn, scene, rung, landed, rewindKey, known } = state;
+  const { phase, runKey, turn, scene, landed, rewindKey, known } = state;
   useEffect(() => {
-    // ?fresh=1 starts again; ?rung=6 opens at a rung.
-    const asked = new URLSearchParams(location.search);
-    const number = asked.get("rung");
-    const saved = asked.has("fresh") ? null : readJson(SAVED, isSaved);
-    const from = (number !== null && RUNGS[Number(number)]) || (saved?.rung ?? "arrive");
-    dispatch({ type: "rung", rung: from });
+    // ?rung=4 opens part of the way up, for pictures and checks. Nothing is kept on the device: a ladder
+    // remembered without its lessons would skip them.
+    const number = new URLSearchParams(location.search).get("rung");
+    dispatch({ type: "rung", rung: (number !== null && RUNGS[Number(number)]) || "arrive" });
   }, []);
-  useEffect(() => {
-    if (known) writeStored(SAVED, JSON.stringify({ rung }));
-  }, [known, rung]);
 
   /* ---------------- the pre-roll, once a device */
 
@@ -161,13 +149,12 @@ export function useDrive(picture: "seat" | "above" | null): Drive {
   }, [rewindKey, still]);
 
   // The exam has its own button: it is not something to be driven into.
-  const onward = phase === "verdict" && state.now?.outcome === "pass" && (state.queue.length > 0 || !allPassed(state) || working(state));
-  const arrived = state.trip?.over ?? false;
+  const onward = phase === "verdict" && state.now?.outcome === "pass" && (state.queue.length > 0 || !allPassed(state));
   useEffect(() => {
     if (!onward) return;
-    const timer = setTimeout(() => dispatch({ type: "next" }), arrived ? FAREWELL_MS : ONWARD_MS);
+    const timer = setTimeout(() => dispatch({ type: "next" }), ONWARD_MS);
     return () => clearTimeout(timer);
-  }, [onward, arrived, runKey]);
+  }, [onward, runKey]);
 
   // Where the picture cannot show somebody getting in, it is over after a moment.
   const boarding = phase === "boarding";
@@ -360,6 +347,7 @@ export function useDrive(picture: "seat" | "above" | null): Drive {
       startTest: () => dispatch({ type: "startTest" }),
       skipTest: () => dispatch({ type: "skipTest" }),
       closeSheet: () => dispatch({ type: "closeSheet" }),
+      restart: () => dispatch({ type: "restart" }),
       rideVerdict: (key) => dispatch({ type: "verdict", runKey: key }),
       rideDone: (key) => dispatch({ type: "done", runKey: key }),
     }),

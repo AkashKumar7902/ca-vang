@@ -62,6 +62,7 @@ export const vi = {
   "drive.sheet.licencePoints": "{n}/{of} điểm",
   "drive.sheet.reteach": "Dạy lại",
   "drive.sheet.rerun": "Thi lại",
+  "drive.sheet.restart": "Học lại từ đầu",
   "drive.sheet.close": "Đóng",
 
   "drive.name.amber": "Đèn vàng",
@@ -107,13 +108,6 @@ export const vi = {
   "drive.fish.passenger": "Mình chỉ nghe ghế trước.",
   "drive.exam.tape": "Thi: không nhắc bài",
 
-  // A passenger in a hurry.
-  "drive.shift.go": "Đón khách",
-  "drive.hurry": "Chạy lẹ đi em!",
-  "drive.gasp": "Trời ơi!",
-  "drive.thanks": "Cảm ơn em!",
-  "drive.phew": "Hú hồn!",
-  "drive.tip": "Tiền thưởng: {n} đồng",
 } as const;
 
 export const en: Record<keyof typeof vi, string> = {
@@ -178,6 +172,7 @@ export const en: Record<keyof typeof vi, string> = {
   "drive.sheet.licencePoints": "{n}/{of} points",
   "drive.sheet.reteach": "Teach again",
   "drive.sheet.rerun": "Run again",
+  "drive.sheet.restart": "Start again",
   "drive.sheet.close": "Close",
 
   "drive.name.amber": "Yellow light",
@@ -221,10 +216,4 @@ export const en: Record<keyof typeof vi, string> = {
   "drive.fish.passenger": "I only listen to the front seat.",
   "drive.exam.tape": "Exam: no prompting",
 
-  "drive.shift.go": "Pick someone up",
-  "drive.hurry": "Hurry up, please!",
-  "drive.gasp": "Oh no!",
-  "drive.thanks": "Thank you!",
-  "drive.phew": "That was close!",
-  "drive.tip": "Tip: {n} dong",
 };

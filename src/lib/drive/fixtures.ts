@@ -62,6 +62,5 @@ export const kit: Kit = {
     if (n === "2") return ride(`${scene}.stall`, "một nửa", sentence, scene === "red_right" ? "red_turn" : "amber_where");
     return ride(LAWFUL[scene], "cả câu", sentence);
   },
-  hurry: (lang) => (lang === "vi" ? "Chạy lẹ đi em!" : "Hurry up, please!"),
   intro: (lang) => ride("amber.go_through", lang === "vi" ? "chạy lẹ" : "speed up"),
 };

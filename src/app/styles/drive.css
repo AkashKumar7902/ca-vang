@@ -699,37 +699,7 @@ button.dr-here {
 /* ---------- somebody in the back ---------- */
 
 /* Out of the mirror, where they are seen. */
-.dr-back {
-  position: absolute;
-  z-index: 5;
-  left: 35%;
-  top: 27%;
-  width: max-content;
-  max-width: 340px;
-  padding: 9px 16px 10px;
-  border-radius: 18px 18px 18px 5px;
-  background: #ffe9b8;
-  color: #3a2208;
-  font-size: 24px;
-  line-height: 1.2;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
-  pointer-events: none;
-  animation: dr-rise 0.24s 0.3s both;
-}
 /* They have to get out first. */
-.dr-back[data-late] {
-  animation-delay: 1.7s;
-}
-@media (min-width: 821px) {
-  .dr-back[data-late] {
-    left: 20%;
-  }
-}
-.dr-tip {
-  margin-top: 2px;
-  font-size: 17px;
-  font-weight: 700;
-}
 
 /* ---------- the test sheet ---------- */
 
@@ -1010,15 +980,6 @@ button.dr-here {
     left: auto;
     right: -26px;
     animation: dr-in 0.2s 0.25s both;
-  }
-  .dr-back {
-    left: 24px;
-    top: 41%;
-    max-width: calc(100vw - 48px);
-    font-size: 22px;
-  }
-  .dr-back[data-late] {
-    top: 27%;
   }
   .dr[data-phase="test"] .dr-words {
     top: 112px;

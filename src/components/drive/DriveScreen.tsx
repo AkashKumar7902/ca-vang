@@ -16,10 +16,9 @@ import { SayDock } from "@/components/drive/SayDock";
 import { Slip } from "@/components/drive/Slip";
 import { Stamp } from "@/components/drive/Stamp";
 import { TestSheet } from "@/components/drive/TestSheet";
-import { allPassed, marks, shows, smooth, tempted, working } from "@/lib/drive/machine";
+import { allPassed, marks, shows } from "@/lib/drive/machine";
 import { notesOf } from "@/lib/drive/notes";
 import { play } from "@/lib/drive/sound";
-import { tip } from "@/lib/drive/shift";
 import { DRIVE_LESSON_ID, type HaltId } from "@/lib/drive/types";
 import { dockOpen, useDrive } from "@/lib/drive/useDrive";
 import { air } from "@/lib/drive/world/lap";
@@ -58,7 +57,7 @@ export function DriveScreen() {
   const [picture, setPicture] = useState<"seat" | "above" | null>(null);
   const [photo, setPhoto] = useState<{ runKey: number; url: string } | null>(null);
   const { state, actions, endIntro: endPreroll, boarded, mic, still, muted, quiet, rewinding, arriving, idle, toggleSound } = useDrive(picture);
-  const { phase, lang, scene, now, landed, test, trip } = state;
+  const { phase, lang, scene, now, landed, test } = state;
   /** The door has shut behind whoever got in, and nothing else has happened since. */
   const [sat, setSat] = useState(false);
   const view = shows(state);
@@ -90,11 +89,11 @@ export function DriveScreen() {
   const asking = dockOpen(state) && phase !== "intro" && !rewinding && !arriving;
   const passed = phase === "verdict" && now?.outcome === "pass";
   const slip = landed && now && (phase === "intro" || (phase === "verdict" && (now.outcome === "fine" || now.outcome === "wrong"))) ? now : null;
-  const examNext = passed && state.queue.length === 0 && allPassed(state) && !working(state);
+  const examNext = passed && state.queue.length === 0 && allPassed(state);
 
   /* the exam: the teacher gets in, the microphone is taped over, and nobody says a word until the sheet */
   const exam = test !== null && (phase === "boarding" || phase === "test" || phase === "sheet");
-  const halt: HaltId | null = phase === "boarding" ? (test ? "exam" : "fare") : phase === "sheet" ? "parked" : null;
+  const halt: HaltId | null = phase === "boarding" ? "exam" : phase === "sheet" ? "parked" : null;
   const onHalt = (step: "sat" | "off") => {
     setSat(step === "sat");
     if (step === "off") return boarded();
@@ -102,11 +101,7 @@ export function DriveScreen() {
   };
   const taped = phase === "test" || (phase === "boarding" && test !== null && sat);
   /* the hour and the weather come with the way behind you */
-  const { light, sky } = air({ day: 1, lap: state.lap, drive: exam ? "exam" : working(state) ? "shift" : "lesson", place: halt === "exam" || halt === "parked" ? "yard" : scene });
-  /* what the passenger says */
-  const calls =
-    trip?.over && passed ? (smooth(trip) ? "drive.thanks" : "drive.phew") : slip && trip ? "drive.gasp" : tempted(state) && phase === "ready" && trip!.rides.length === 0 && !listening ? "drive.hurry" : null;
-  const tipped = trip?.over && passed && smooth(trip) ? tip(trip.rides).vnd : 0;
+  const { light, sky } = air({ day: 1, lap: state.lap, drive: exam ? "exam" : "lesson", place: halt === "exam" || halt === "parked" ? "yard" : scene });
 
   /** The headline stands until the visitor takes over. The first note waits a moment behind it. */
   const headline = phase === "intro" || (!touched && phase === "ready" && state.rung === "your_turn" && state.said.length === 0);
@@ -173,7 +168,6 @@ export function DriveScreen() {
           sky={sky}
           rider={state.rider}
           halt={halt}
-          alights={trip?.over && passed ? (smooth(trip) ? "glad" : "shaken") : null}
           yardSoon={allPassed(state)}
           onHalt={onHalt}
           ticket={slip ? (slip.outcome === "fine" ? "fine" : "fail") : null}
@@ -228,12 +222,6 @@ export function DriveScreen() {
           <p className="dr-tape cv-hand">{t(lang, "drive.exam.tape")}</p>
         </div>
       )}
-      {calls && (
-        <div ref={leaves} key={calls} className="dr-back" data-late={trip?.over || undefined} aria-live="polite">
-          <p className="cv-hand">{t(lang, calls)}</p>
-          {tipped > 0 && <p className="dr-tip">{t(lang, "drive.tip", { n: tipped.toLocaleString(lang === "vi" ? "vi-VN" : "en-US") })}</p>}
-        </div>
-      )}
 
       {inSky && (said || examQuote) && (
         <div ref={leaves} className="dr-words" data-note="">
@@ -245,7 +233,7 @@ export function DriveScreen() {
           )}
         </div>
       )}
-      {passed && !(trip?.over && inSky) && (
+      {passed && (
         // In the car the stamp lands on the note itself; here it is only said aloud.
         <div ref={leaves} className={inSky ? "dr-passed" : "cv-sr"} aria-live="polite">
           <Stamp kind="pass" lang={lang} unseen={!inSky} />
@@ -302,7 +290,7 @@ export function DriveScreen() {
 
       {phase === "sheet" && test && (
         <div className="dr-over">
-          <TestSheet lang={lang} rides={test.rides} school={SCHOOL} onRow={actions.goTo} onTeach={actions.closeSheet} onAgain={actions.startTest} onShift={actions.closeSheet} onClose={actions.closeSheet} />
+          <TestSheet lang={lang} rides={test.rides} school={SCHOOL} onRow={actions.goTo} onTeach={actions.closeSheet} onAgain={actions.startTest} onRestart={actions.restart} onClose={actions.closeSheet} />
         </div>
       )}
     </div>

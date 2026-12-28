@@ -392,6 +392,7 @@ export interface DriveActions {
   startTest(): void;
   skipTest(): void;
   closeSheet(): void;
+  restart(): void;
   /** The Junction reports back. */
   rideVerdict(runKey: number): void;
   rideDone(runKey: number): void;
@@ -515,16 +516,6 @@ export interface Anchors {
  * fare: at the kerb before the yellow light, where a passenger gets in.
  */
 export type HaltId = "exam" | "parked" | "fare";
-
-/** One passenger's way: where they get in, the places they pass, and what was driven with them in the back. */
-export interface Trip {
-  /** Index into TRIP (machine.ts). */
-  at: number;
-  /** Rides that drove, right or wrong, in order. */
-  rides: Ride[];
-  /** They have arrived. */
-  over: boolean;
-}
 
 /** The ladder of section 1.4. DriveState gains `rung: Rung`, the highest reached; it is saved on the device. */
 export const RUNGS = ["arrive", "your_turn", "your_ticket", "onward", "exam", "fare", "order", "wallet", "night", "day_two"] as const;
