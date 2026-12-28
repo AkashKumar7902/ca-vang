@@ -24,7 +24,7 @@ Question 3 on the spoken paper is marked right on the misheard words "lên nặn
 
 ## English, lesson PLANT-1002 (`espeak-ng -v en-us -s 140`)
 
-Nothing was recognised. Chrome reported speech for all four sentences, but no text and no error came back, so no sentence was sent and there was no quiz. That run was made before commit `a1fdcd9`. Since that commit the screen does tell the speaker: "The goldfish didn't catch that. Say it again, or type it below."
+Nothing was recognised. Chrome reported speech for all four sentences, but no text and no error came back, so no sentence was sent and there was no quiz. That run was made before commit `d9db315`. Since that commit the screen does tell the speaker: "The goldfish didn't catch that. Say it again, or type it below."
 
 | Said by the machine | Recognised |
 | --- | --- |

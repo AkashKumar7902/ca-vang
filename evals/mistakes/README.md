@@ -6,7 +6,7 @@ An agent that had not seen the listening prompt or `tuning.json` wrote the file.
 
 ## What was run
 
-Code and prompt at commit `4431ce3`, on 26 December 2026, one run each:
+Code and prompt at commit `a318c2b`, on 26 December 2026, one run each:
 
     scripts/with-key.sh npm run eval:mistakes -- evals/mistakes/heldout.json           live listening, claude-haiku-5-5
     scripts/with-key.sh npm run eval:mistakes -- evals/mistakes/heldout.json --audit   the reading before the quiz, claude-opus-5-6
@@ -71,7 +71,7 @@ The score ignores these.
 
 `heldout-water-en.json` holds 60 sentences on `WATER-1004`: 36 wrong ideas (6 for each key idea), 12 right ones and 12 that should earn nothing. The agent that wrote it, also a model, had not seen the listening prompt or `tuning-water-en.json`. It had read this file, with the misses and the rule described above, so the set is not fully blind. Nothing was changed because of the result.
 
-Run on 26 December 2026, code and prompt at commit `4500972`. First run of each reading, as printed:
+Run on 26 December 2026, code and prompt at commit `70c1d10`. First run of each reading, as printed:
 
 | Kind | Live | Reading before the quiz |
 |---|---|---|

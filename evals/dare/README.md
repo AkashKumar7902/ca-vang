@@ -10,7 +10,7 @@ The disagreements were read by the agent that ran the gate, which is also a mode
 
 ## How it was run
 
-On the builder's machine, against the development server, code at commit `ede344f`. **Not on the public address.** Each sentence went once, by the way the first screen sends it: the same code, the same lesson for each language, the same second reading, cut at the 200 characters the field holds. Three entries hold nothing but the opening words; the button does nothing with those, and nothing was sent.
+On the builder's machine, against the development server, code at commit `5300311`. **Not on the public address.** Each sentence went once, by the way the first screen sends it: the same code, the same lesson for each language, the same second reading, cut at the 200 characters the field holds. Three entries hold nothing but the opening words; the button does nothing with those, and nothing was sent.
 
     nice -n 15 npx tsx scripts/dare-gate.mts               sends them all (paid: about two model calls each)
     nice -n 15 npx tsx scripts/dare-gate.mts --chips 30    the six chips, 30 times each

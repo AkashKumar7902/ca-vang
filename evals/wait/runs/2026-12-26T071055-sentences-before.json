@@ -1,7 +1,7 @@
 {
  "at": "2026-12-26T07:10:55Z",
  "file": "sentences.json",
- "note": "Commit ca477a4, before the wait was changed. Taken with the throwaway script that scripts/wait.mts was made from.",
+ "note": "Commit 622bd59, before the wait was changed. Taken with the throwaway script that scripts/wait.mts was made from.",
  "summary": {
   "sentences": 40,
   "middle": 1394,
