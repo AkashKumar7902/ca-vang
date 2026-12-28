@@ -112,7 +112,7 @@ The product's first claim is "out loud", and nothing in the plan above shows it.
 
 ### What is left out, and why
 
-The forgetting bowl, the comment on the board, the pupils-by-ideas grid and the phone layout are on the page and in the deck; in a two-minute film they would bury the one sentence. How the board counts is not explained: the caption has time for what it is for. The price gets one small line on the end card, the parent's, as in `docs/SUBMISSION.md`, marked as proposed: no parent has seen it. The film ends on the ask. The film does not show the room for online classes, written for voice over Agora RTC and words over Agora Signaling, because it has not been run against Agora's servers: we had no Agora credentials during the sprint.
+The forgetting bowl, the comment on the board, the pupils-by-ideas grid and the phone layout are on the page and in the deck; in a two-minute film they would bury the one sentence. How the board counts is not explained: the caption has time for what it is for. The price gets one small line on the end card, the parent's, marked as proposed: no parent has seen it. The film ends on the ask. The film does not show the room for online classes, written for voice over Agora RTC and words over Agora Signaling, because it has not been run against Agora's servers: we had no Agora credentials during the sprint.
 
 ### Narration
 
@@ -147,7 +147,7 @@ If no voice arrives, the film goes out with captions and the goldfish's tones, w
 - The words "Cut" and "typed" are readable at the size of a Devpost embed.
 - No local address is on screen anywhere.
 - The end card carries the public address, and it opens signed out.
-- Upload: the builder, to YouTube, set to public (Devpost asks for a video hosted publicly on YouTube or Vimeo), titled "Cá Vàng: the AI is the pupil (demo, 2 minutes)". The address goes into Devpost's video field and into the row "Video demo link" of the table in `docs/SUBMISSION.md`.
+- Upload: the builder, to YouTube, set to public (Devpost asks for a video hosted publicly on YouTube or Vimeo), titled "Cá Vàng: the AI is the pupil (demo, 2 minutes)". The address goes into Devpost's video field.
 
 ## The earlier long cut
 

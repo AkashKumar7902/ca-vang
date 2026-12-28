@@ -124,7 +124,7 @@ curl -s https://ca-vang.vercel.app/api/health
 - [ ] From the board, teach it with the whole class on one screen: type two sentences, finish the quiz, tap "Add to the class board". The pupils are on the board, marked "taught in class".
 - [ ] Wait ten minutes and open the class link and the board again. Both are still there.
 
-When these have passed, take the limit headed "The public address" out of the contest text, the README and the deck ([SUBMISSION.md](SUBMISSION.md), "Before sending").
+When these have passed, take the limit headed "The public address" out of the contest text, the README and the deck.
 
 **The store script cannot pass as things are.** `scripts/check-blob.mts` tries the real store: two lessons with the same id, two reports at once, a changed report read again, a counter written and listed. But `vercel env run -e preview` (and `-e production`) hands the script a token marked `development`, and Development is not connected to the store, on purpose: the script's first read gets a 403. The boxes above are the proof instead. To run the script all the same, take `BLOB_READ_WRITE_TOKEN` from the store's page in the dashboard, if it has one, and give it to this one run without putting it in a file or the shell history **(unverified)**:
 

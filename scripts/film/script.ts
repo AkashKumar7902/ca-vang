@@ -370,7 +370,7 @@ export const END_CARD = {
   line: "In this classroom, the AI is the pupil.",
   vi: "Ở lớp này, AI mới là học trò.",
   ask: "Looking for its first classroom in Ho Chi Minh City.",
-  /** As in docs/SUBMISSION.md: the parent pays. */
+  /** The parent pays. */
   price: "Free in class. At home: 49,000 ₫ a month (our proposal, not on sale).",
   /** The date of the take is put after it. */
   recorded: "Recorded from the running product on",
