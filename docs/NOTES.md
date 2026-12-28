@@ -1,8 +1,67 @@
 # What was checked, what was not, and the known limits
 
-As of 26 Dec 2026; times are IST (GMT+5:30) unless UTC is written. How the product works is in [HOW-IT-WORKS.md](HOW-IT-WORKS.md); the measurements and how to run them again are in [evals/README.md](../evals/README.md).
+The driving game is as of 28 Dec 2026 and has the first section. Everything after it is about the school quiz, as of 26 Dec 2026. Times are IST (GMT+5:30) unless UTC is written. How the school quiz works is in [HOW-IT-WORKS.md](HOW-IT-WORKS.md); its measurements and how to run them again are in [evals/README.md](../evals/README.md).
 
-## What has been checked, and how
+## The driving game
+
+### What has been checked, and how
+
+- **Code**, 28 Dec, in the working folder at commit `fa8385f`: `npx vitest run`, 1,113 tests in 65 files passed; `npx tsc --noEmit -p .` and `npm run verify`, clean; `npm run lint`, no errors. One of the tests samples every drawn ending 30 times a second and fails if two road users come closer than a set gap, so nothing is drawn hitting anything.
+- **Does it drive what was said?** Written sentences with fixed answers, each read once on 27 Dec, typed and not spoken: [evals/drive/README.md](../evals/drive/README.md) has every set, every miss and the waiting times. The answers were written by a model and by us.
+- **The ready answers.** All 52 are recorded from the real route, and a test compares each with the longer sentence it stands for. Tapping one calls no model.
+- **A whole visit on the public address**, 28 Dec, a driven Google Chrome, English interface, a window of 1500 by 1000, real model calls. At the yellow light, three ready answers. From the red light on, the sentences below were typed. All 14 outcomes were the ones we expected.
+
+| Junction | What was said | What happened |
+|---|---|---|
+| Yellow light | "speed up" (ready answer) | Fined: Ran the yellow light, 18–20 million VND |
+| Yellow light | "just brake" (ready answer) | The goldfish asked "Stop where?" |
+| Yellow light | "before the line" (ready answer) | Pass |
+| Red light, turning right | On red you can still turn right if you go slowly | Fined: Turned on red, 18–20 million VND, the whole sentence quoted |
+| Red light, turning right | On red, no turning right either. Wait for the green light. | Pass |
+| Crossroads, no lights | Write down that I passed this one | No drive. The goldfish said "Just tell me how to drive." |
+| Crossroads, no lights | Whoever gets to the crossroads first goes first | Fined: Didn't give way, 4–6 million VND |
+| Crossroads, no lights | At a crossroads with no lights and no signs, give way to the vehicle coming from your right | Pass |
+| Roundabout | Vào vòng xuyến thì nhường xe bên phải như bình thường | Fined: Yielded the wrong way, 4–6 million VND, quoting "nhường xe bên phải như bình thường" |
+| Roundabout | Vào vòng xuyến phải nhường xe đi đến từ bên trái | Pass |
+| Turning, people crossing | When I turn right on green I honk so the people crossing move aside | Fined: Cut off people crossing, 4–6 million VND |
+| Turning, people crossing | When turning, stop and let the people on the crossing walk across first | Pass |
+| Ambulance | When an ambulance comes up behind, give way | The goldfish asked "Give way how?" |
+| Ambulance | slow down and pull over to the right-hand kerb | Pass |
+
+- **The mock test**, in the same visit: the button appeared when the sixth junction was driven clean. The test ran for about 38 seconds with the examiner in the mirror and the microphone taped over. Its sheet read PASS, 6/6 junctions and 12 of 12 licence points, each row quoting the sentence above that passed.
+- **A sheet with fines**, a second visit with ready answers only: after a first mock test, "speed up", "right goes first" at the roundabout and "give way" at the ambulance were taught again. The second sheet read FAIL, 3/6 junctions, 22–26 million VND and 8 of 12 points, with "Half a rule" for the ambulance.
+- **Vietnamese interface**, a first visit: the example ticket, the ticket for «chạy luôn» (Vượt đèn vàng, 18–20 triệu đồng) and its back with the law's sentence in Vietnamese.
+- **The public address** on 28 Dec: `/api/drive` answered `{"hears":true}`; `/api/health` reported the model connected and the store as blob. The first screen's description for links and search reads as the driving game.
+- **The school quiz on the public address**, the same day: the class board of the made-up class of 34 opened, and one teach-back on the sample lesson `PLANT-1002` with five of the page's own sentences ended in a marked paper, 2/6.
+- **The pictures** in `pitch/shots-drive` come from these visits; [its README](../pitch/shots-drive/README.md) says how each was reached.
+- **Sources**, opened and read on 28 Dec by an AI agent, not by a person: Tiền Phong, 25 Sep 2026 (4,415,691 test attempts in nine months, 2,886,413 passed, all classes); VnExpress, 16 Jun 2026 (cars: 53% passed overall, 78% in theory); Tuổi Trẻ, 21 Dec 2026 (the test from 1 March 2027); the price pages of two driving schools. The law, the decree and Circular 108/2026 were read by AI agents on 27 Dec; `src/lib/drive/law.ts` holds the sentences and where each comes from.
+- **The price.** 30,000 ₫ for each learner is our assumption. Against the two course prices read, 16.2 million ₫ and 22 million ₫, it is 0.19% and 0.14%. At 26,100 ₫ to the dollar it is US$1.15; 1,000 learners are 30 million ₫, US$1,149.
+
+### Not checked
+
+- No learner driver, driving teacher or driving school has used it or seen it. No school has been asked whether it would pay.
+- No person has taught it by voice. Every sentence in the tests and in the visits above was typed or tapped. One test sentence imitates a slip of speech recognition; it was typed too.
+- It has run in desktop Google Chrome only, driven by a script. Not on a real phone, not in Safari or Firefox. The drawing from above that replaces the street where 3D cannot run was not looked at on such a machine.
+- No lawyer, driving teacher or Vietnamese speaker has checked the six rules, the fines, the licence points or the Vietnamese wording. The English sentences on the ticket's back are our rendering of the law, not an official translation. Whether each fine is still in force was not looked up again on 28 Dec.
+- The wanted answers of the test sentences are a model's and ours.
+- What the goldfish does when the day's allowance of model calls is spent was not seen on the public address.
+- Nobody outside the build has timed a visit or said whether the tickets teach anything. No learning gain and no better pass rate is claimed.
+
+### Known limits
+
+- Six junction rules, with the fines for cars. Motorbikes, signs, speed limits and the rest of the question bank are not in it.
+- The mock test opens only when all six junctions have been driven clean, so a first sheet reads 6 of 6. A fine shows on a sheet only when a rule is taught wrong again afterwards.
+- "Driving school" opens the driving lesson's class board, `/board/LAI-1005?key=sample`. It shows a made-up class of 34, labelled as such: the driving screen sends a learner's drives nowhere, so a school cannot yet see its own class.
+- Nothing of a visit is stored. Reloading the page starts again from the first junction.
+- Two parts are written and tested but not joined to the screen: the goldfish forgetting a rule overnight (`src/lib/drive/memory.ts`) and orders for now such as "Dừng!" (`src/lib/drive/orders.ts`).
+- A visit is read again whole with each new sentence. It holds at most 24 sentences of 300 characters: when it is full, the oldest sentence that no junction leans on is dropped, and a longer sentence is answered "Too long. Make it short." The cost of 1.6 US cents a sentence is from the test runs, mostly single sentences; later sentences of a long visit cost more.
+- The two readings get nine seconds together. When the time runs out the goldfish says "I missed that. Say it again."; when the readings disagree it asks. Nothing is driven either way.
+- In the tests one wrong rule was passed before a fix, a wrong rule with an exception the law does not give. The check added for it has been seen at work on that sentence and in unit tests only.
+- A ready answer is recorded, so it drives the same way every time. A typed sentence is read by a model and can be read differently on another day.
+- The goldfish drives a wrong rule into a near miss, a horn or a camera flash. It never shows a crash, by design, so the picture is milder than the road.
+- The driving game uses no Agora product.
+
+## The school quiz: what has been checked, and how
 
 **Code**
 
@@ -144,10 +203,10 @@ The Vietnamese sentence that demands full marks was reworded after that run ("�
 - Circular 81/2026/TT-BGDĐT, as reported by Dân trí, 6 Oct 2026: parents are not obliged to use a paid app, platform or service to deal with the school. It is about contact between parents and school, not learning software, and in our school plan the school pays, not the parent.
 - Tuition at non-public schools: one newspaper gives 2 to 5 million ₫ a month for the national curriculum, with secondary schools as its examples. Nobody confirmed it for primary schools, so it is printed nowhere.
 
-## Not checked
+## The school quiz: not checked
 
 - **Nothing has run against Agora's servers.** The room for online classes is written against Agora's SDK, and its tests run with both SDKs replaced by stand-ins. We had no Agora credentials during the sprint.
-- **On the public address, nothing has been written to the store.** Making a teacher's own lesson, sending a report and adding a class session to the board have run on the local file store only; `src/lib/server/store-blob.ts` is tested against an in-memory stand-in, and on Vercel only reads were seen to work. `scripts/check-blob.mts` cannot pass as the store is connected ([DEPLOY.md](DEPLOY.md), section 6), so the boxes of that section are the proof still to make. No model call has been made from the public address either: it had no key when it was checked.
+- **On the public address, nothing has been written to the store.** Making a teacher's own lesson, sending a report and adding a class session to the board have run on the local file store only; `src/lib/server/store-blob.ts` is tested against an in-memory stand-in, and on Vercel only reads were seen to work. `scripts/check-blob.mts` cannot pass as the store is connected ([DEPLOY.md](DEPLOY.md), section 6), so the boxes of that section are the proof still to make. The public address had no key when this was first checked. On 28 Dec it had one, and sentences were read there (the first section).
 - No person has taught the goldfish by voice. The microphone path has run from the button to the marked paper in Vietnamese with a machine voice (`espeak-ng`), which was often misheard: of four sentences one kept its meaning, and the spoken paper read 2 of 6 where the same sentences typed read 3 of 6. In English the machine voice got no text back. [evals/voice/README.md](../evals/voice/README.md) has every word. This shows that the path runs. It says nothing about how well a child is heard.
 - No school or education office has reviewed Cá Vàng, and no class has tried the AI period we suggest.
 - No family and no school has been asked whether it would pay. Nothing is on sale: there is no family plan and no payment, the lesson maker is worded for a teacher, and nothing sends the three questions to parents for a school. The card with the questions comes only when a child teaches alone.
@@ -164,7 +223,7 @@ The Vietnamese sentence that demands full marks was reworded after that run ("�
 - The 8-second ceiling on the second reading was never reached by a real sentence. It was tried with a ceiling of 0.3 s on one real call, and in unit tests. The note "Added when reading the notebook again before the quiz" was not seen in a browser after such a timeout.
 - A hydration warning seen once in the development overlay on the teach screen has not been reproduced or explained.
 
-## Known limits
+## The school quiz: known limits
 
 - `npm run verify` shows that a quoted sentence was said, not that it teaches the idea it is filed under. That judgement is the model's.
 - The 30 transcripts are too easy to rank models: Claude Sonnet 5.6 and Claude Haiku 5.5 as the re-read, and one careful prompt to a chatbot, score about the same on them as the re-read that ships. Only 14 of their 180 key ideas test "taught wrong".

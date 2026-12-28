@@ -1,21 +1,19 @@
-/* Pitch deck. Same vocabulary as the product: the board, the notebook, the paper. */
+/* Pitch deck for the driving game. The product's own vocabulary: cream paper, the ticket's red seal,
+   purple handwriting, the orange of the one button. Ten slides of 1280 by 720. */
 @page {
   size: 1280px 720px;
   margin: 0;
 }
 :root {
-  --board: #1d3b34;
-  --board-deep: #142a25;
-  --board-line: #2c5249;
-  --chalk: #f3f0e6;
-  --chalk-dim: #a9c0b8;
-  --paper: #ffffff;
-  --grid: #bfe3de;
-  --ink: #3f2f9a;
-  --pen: #d1202f;
+  --paper: #fff6e8;
+  --card: #fffdf6;
+  --edge: #ead9b8;
   --text: #1c2422;
   --muted: #5a6a66;
+  --ink: #3f2f9a;
+  --pen: #d1202f;
   --gold: #ff8a1f;
+  --gold-ink: #7a3a00;
   --hand: "Patrick Hand", "Comic Sans MS", cursive;
   --ui: "Be Vietnam Pro", system-ui, sans-serif;
 }
@@ -25,20 +23,29 @@
 html,
 body {
   margin: 0;
-  background: #0d1c18;
+  background: #2a1500;
   font-family: var(--ui);
-  color: var(--chalk);
+  color: var(--text);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+figure,
+table {
+  margin: 0;
 }
 .slide {
   position: relative;
   width: 1280px;
   height: 720px;
   margin: 0 auto 24px;
-  padding: 56px 64px 54px;
+  padding: 44px 56px 56px;
   overflow: hidden;
-  background: radial-gradient(1200px 700px at 30% 20%, #23463d, var(--board));
+  background: var(--paper);
   page-break-after: always;
   break-after: page;
 }
@@ -48,57 +55,160 @@ body {
   }
 }
 h1,
-h2,
-p,
-ul,
-ol,
-figure {
-  margin: 0;
-}
-.hand {
-  font-family: var(--hand);
-  font-weight: 400;
-}
 h2 {
   font-family: var(--hand);
   font-weight: 400;
-  font-size: 54px;
+  color: var(--text);
+}
+h2 {
+  font-size: 52px;
   line-height: 1.05;
-  max-width: 1150px;
-  text-shadow: 0 0 1px rgba(243, 240, 230, 0.55);
+  max-width: 1160px;
 }
-.kicker {
-  margin-bottom: 10px;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--chalk-dim);
+.gold {
+  color: var(--gold-ink);
 }
-.lead {
-  margin-top: 14px;
-  max-width: 900px;
-  font-size: 23px;
-  line-height: 1.4;
+.pen {
+  color: var(--pen);
 }
 .foot {
   position: absolute;
-  left: 64px;
-  right: 64px;
-  bottom: 20px;
+  left: 56px;
+  right: 56px;
+  bottom: 18px;
   display: flex;
   justify-content: space-between;
-  gap: 24px;
-  font-size: 12.5px;
-  color: var(--chalk-dim);
+  align-items: flex-end;
+  gap: 28px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
 }
 .foot b {
-  color: var(--chalk);
+  color: var(--text);
   font-weight: 600;
 }
-.gold {
-  color: var(--gold);
+.foot > span:last-child {
+  flex: none;
 }
+.shot {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  background: #d9c9a4;
+  box-shadow: 0 14px 30px rgba(42, 21, 0, 0.22);
+}
+.shot img {
+  display: block;
+  width: 100%;
+}
+figcaption {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.38;
+}
+figcaption b {
+  font-weight: 600;
+}
+.small {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* 1 and 10: words beside one picture */
+.cover {
+  display: grid;
+  grid-template-columns: 470px 1fr;
+  gap: 44px;
+  align-items: center;
+  padding-top: 40px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--hand);
+  font-size: 32px;
+  color: var(--gold-ink);
+}
+.cover h1 {
+  margin-top: 16px;
+  font-size: 74px;
+  line-height: 0.98;
+}
+.cover .vi {
+  margin-top: 12px;
+  font-family: var(--hand);
+  font-size: 27px;
+  color: var(--ink);
+}
+.lead {
+  margin-top: 18px;
+  font-size: 21px;
+  line-height: 1.42;
+}
+.try {
+  margin-top: 22px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.try span {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* 2: three figures */
+.nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 30px;
+}
+.num {
+  padding: 22px 24px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+}
+.num .big {
+  font-family: var(--hand);
+  font-size: 80px;
+  line-height: 0.95;
+  color: var(--pen);
+}
+.num p {
+  margin-top: 10px;
+  font-size: 19px;
+  line-height: 1.38;
+}
+.num .src {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.line {
+  margin-top: 26px;
+  font-size: 23px;
+  line-height: 1.4;
+  max-width: 1120px;
+}
+.line .said {
+  font-family: var(--hand);
+  font-size: 28px;
+  color: var(--ink);
+}
+
+/* 3: three pictures in a row */
+.pics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 26px;
+}
+
+/* 4, 5, 8: words and pictures side by side */
 .two {
   display: grid;
   grid-template-columns: 400px 1fr;
@@ -106,1186 +216,208 @@ h2 {
   margin-top: 26px;
   align-items: start;
 }
-.two.wide-text {
-  grid-template-columns: 470px 1fr;
+.two.even {
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
 }
 .points {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 16px;
+  gap: 18px;
   font-size: 20px;
   line-height: 1.38;
 }
 .points li {
-  padding-left: 18px;
-  border-left: 3px solid var(--gold);
+  padding-left: 16px;
+  border-left: 4px solid var(--gold);
 }
 .points small {
   display: block;
-  margin-top: 4px;
+  margin-top: 3px;
   font-size: 14.5px;
-  color: var(--chalk-dim);
-}
-.shot {
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
-  border: 2px solid #3a6257;
-  background: var(--board-deep);
-}
-.shot img {
-  display: block;
-  width: 100%;
-}
-.shot.phone {
-  width: 196px;
-  border-radius: 22px;
-  border: 6px solid #0c1714;
-}
-.caption {
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--chalk-dim);
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-top: 30px;
-}
-.card {
-  padding: 22px 24px 20px;
-  border-radius: 4px;
-  background: var(--paper);
-  color: var(--text);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-}
-.card .big {
-  font-family: var(--hand);
-  font-size: 66px;
-  line-height: 1;
-  color: var(--ink);
-}
-.card p {
-  margin-top: 8px;
-  font-size: 18px;
-  line-height: 1.38;
-}
-.card .src {
-  margin-top: 12px;
-  font-size: 12.5px;
   color: var(--muted);
 }
-.card .call {
-  margin-top: 0;
-  font-family: var(--hand);
-  font-size: 27px;
-  line-height: 1.2;
-  color: var(--ink);
-}
-.card.tilt-l {
-  transform: rotate(-1.2deg);
-}
-.card.tilt-r {
-  transform: rotate(1deg);
-}
-.bottom-line {
-  margin-top: 44px;
-  max-width: 1100px;
-  font-size: 28px;
-  line-height: 1.4;
-}
+
+/* 6: how it works */
 .flow {
   display: grid;
-  gap: 10px;
-  font-size: 17px;
+  gap: 12px;
 }
 .flow div {
-  padding: 12px 16px;
-  border: 2px solid var(--board-line);
+  padding: 13px 16px;
   border-radius: 10px;
-  background: rgba(20, 42, 37, 0.7);
-  line-height: 1.35;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  font-size: 17.5px;
+  line-height: 1.36;
 }
 .flow div b {
-  color: var(--gold);
+  font-weight: 600;
 }
 .flow .code {
-  border-color: var(--chalk);
-}
-.flow .arrow {
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: center;
-  color: var(--chalk-dim);
-  line-height: 1;
+  border-color: var(--text);
 }
 table.m {
   width: 100%;
   border-collapse: collapse;
-  background: var(--paper);
-  color: var(--text);
-  font-size: 17px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-}
-table.m th,
-table.m td {
-  padding: 12px 16px;
-  border-bottom: 1px solid #d5dedb;
-  text-align: left;
-  vertical-align: top;
-  line-height: 1.35;
+  font-size: 17.5px;
+  line-height: 1.34;
 }
 table.m th {
-  font-size: 12.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  padding: 0 0 8px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--muted);
 }
+table.m td {
+  padding: 11px 0;
+  border-top: 1px solid var(--edge);
+  vertical-align: top;
+}
 table.m td.n {
+  width: 150px;
+  padding-left: 16px;
+  text-align: right;
   font-family: var(--hand);
-  font-size: 28px;
-  color: var(--ink);
+  font-size: 30px;
+  line-height: 1;
   white-space: nowrap;
 }
-.limits {
-  margin-top: 14px;
-  font-size: 14.5px;
-  line-height: 1.45;
-  color: var(--chalk-dim);
+table.m small {
+  display: block;
+  font-size: 13.5px;
+  color: var(--muted);
 }
+
+/* 7: who pays */
 .plans {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 26px;
+  gap: 24px;
+  margin-top: 30px;
 }
 .plan {
-  padding: 18px 20px;
-  border: 3px double var(--ink);
-  border-radius: 14px;
-  outline: 6px solid var(--paper);
-  background: var(--paper);
-  color: var(--text);
+  padding: 22px 24px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+}
+.plan.main {
+  border: 2px solid var(--text);
 }
 .plan h3 {
-  margin: 0;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--muted);
 }
 .plan .price {
-  margin: 4px 0 6px;
+  margin-top: 6px;
   font-family: var(--hand);
-  font-size: 38px;
-  line-height: 1.05;
-  color: var(--ink);
+  font-size: 50px;
+  line-height: 1;
 }
 .plan p {
-  font-size: 15.5px;
-  line-height: 1.4;
-}
-.strip {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 24px;
-  margin-top: 26px;
-  font-size: 16.5px;
-  line-height: 1.45;
-}
-.strip h3 {
-  margin: 0 0 6px;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--chalk-dim);
-}
-.strip b {
-  color: var(--gold);
-}
-.cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 26px;
-  margin-top: 28px;
-  font-size: 17px;
-  line-height: 1.42;
-}
-.cols h3 {
-  margin: 0 0 8px;
-  padding-bottom: 6px;
-  border-bottom: 2px dashed var(--board-line);
-  font-family: var(--hand);
-  font-weight: 400;
-  font-size: 28px;
-  color: var(--gold);
-}
-.cols ul {
-  padding-left: 18px;
-}
-.cols li + li {
-  margin-top: 6px;
-}
-.nums {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin-top: 28px;
-}
-.num {
-  padding-top: 10px;
-  border-top: 2px dashed var(--board-line);
-}
-.num .big {
-  font-family: var(--hand);
-  font-size: 54px;
-  line-height: 1;
-  color: var(--gold);
-}
-.num p {
-  margin-top: 6px;
-  font-size: 16px;
-  line-height: 1.35;
-}
-.num .src {
-  margin-top: 6px;
-  font-size: 12px;
-  color: var(--chalk-dim);
-}
-.cover {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: center;
-  gap: 30px;
-}
-.cover h1 {
-  font-family: var(--hand);
-  font-weight: 400;
-  font-size: 150px;
-  line-height: 0.95;
-  text-shadow: 0 0 1px rgba(243, 240, 230, 0.6);
-}
-.cover .sub {
-  margin-top: 8px;
-  font-family: var(--hand);
-  font-size: 44px;
-  color: var(--gold);
-}
-.bubble {
-  position: relative;
-  display: inline-block;
-  max-width: 330px;
-  padding: 14px 20px;
-  border-radius: 22px;
-  background: #fff;
-  color: var(--ink);
-  font-family: var(--hand);
-  font-size: 27px;
-  line-height: 1.2;
-}
-.bubble::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -11px;
-  width: 22px;
-  height: 22px;
-  margin-left: -11px;
-  background: #fff;
-  transform: rotate(45deg);
-}
-.bubble small {
-  display: block;
-  margin-top: 4px;
-  font-family: var(--ui);
-  font-size: 13px;
-  color: var(--muted);
-}
-.fishbox {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-}
-.links {
-  margin-top: 26px;
-  display: grid;
-  gap: 8px;
-  font-size: 21px;
-}
-.links span {
-  color: var(--chalk-dim);
-  display: inline-block;
-  width: 110px;
-}
-.thanks {
-  margin-top: 26px;
-  max-width: 1040px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--chalk-dim);
-}
-
-/* A screenshot shown from its top-left corner, enlarged. */
-.shot.crop {
-  aspect-ratio: 16 / 9;
-}
-.shot.crop img {
-  width: 158%;
-}
-
-.cover h2 {
-  font-size: 62px;
-}
-.cover .thanks {
-  font-size: 13.5px;
-}
-
-/* ---------- second pass: the reversal first, one story ---------- */
-
-/* A marker a later pass fills or removes. Small, so taking it out does not move the slide. */
-.todo {
-  display: inline-block;
-  padding: 0 5px;
-  border-radius: 3px;
-  background: var(--gold);
-  color: #1c2422;
-  font-family: var(--ui);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 15px;
-  vertical-align: middle;
-  white-space: nowrap;
-}
-
-/* Every picture keeps its frame, so a picture that is still to come does not move the slide. */
-.shot {
-  aspect-ratio: 2732 / 1536;
-}
-.shot img {
-  color: var(--chalk-dim);
-  font-size: 13px;
-  line-height: 1.4;
-}
-.shot.phone {
-  aspect-ratio: 780 / 1688;
-}
-
-/* Cover: the sentence beside the red-crossed paper. */
-.cover {
-  grid-template-columns: 1fr 560px;
-  gap: 44px;
-}
-.cover h1 {
-  font-size: 76px;
-  line-height: 1;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-  font-family: var(--hand);
-  font-size: 46px;
-  line-height: 1;
-  color: var(--gold);
-}
-.cover .lead {
-  margin-top: 20px;
-  font-size: 22px;
-}
-.try {
-  margin-top: 22px;
-  font-size: 19px;
-  line-height: 1.5;
-}
-.try b {
-  color: var(--gold);
-  font-weight: 600;
-}
-.sheet {
-  transform: rotate(1.1deg);
-}
-/* The left column of the paper screenshot: questions 2 to 5. */
-.shot.window {
-  width: 560px;
-  height: 404px;
-  aspect-ratio: auto;
-  border-radius: 4px;
-  border: 0;
-  background: #fff;
-}
-.shot.window img {
-  width: 1006px;
-  max-width: none;
-  margin-left: -86px;
-}
-.sheet .caption {
   margin-top: 12px;
-  font-size: 13.5px;
-  line-height: 1.45;
-}
-
-/* Problem slide: the first card is words, not a number. */
-.card .call {
-  font-size: 30px;
-  line-height: 1.15;
-}
-.card p {
-  font-size: 17px;
-}
-.bottom-line {
-  margin-top: 34px;
-  font-size: 26px;
-}
-
-/* The product in three pictures. */
-.three {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-top: 22px;
-}
-.three figcaption {
-  margin-top: 10px;
-  font-size: 15.5px;
-  line-height: 1.42;
-}
-.three figcaption b {
-  color: var(--gold);
-  font-weight: 600;
-}
-.note {
-  margin-top: 18px;
-  padding-left: 16px;
-  border-left: 3px solid var(--board-line);
-  max-width: 1120px;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--chalk-dim);
-}
-
-/* Why now, who pays. */
-.split {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 40px;
-  margin-top: 26px;
-  font-size: 18.5px;
-  line-height: 1.45;
-}
-.split h3,
-.row3 h3 {
-  margin: 0 0 8px;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--chalk-dim);
-}
-.split b {
-  color: var(--gold);
-  font-weight: 600;
-}
-.nums.two-up {
-  grid-template-columns: 1fr 1fr;
-  margin-top: 22px;
-}
-.payers {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 12px;
-  counter-reset: payer;
-}
-.payers li {
-  position: relative;
-  padding: 12px 16px 12px 52px;
-  border: 2px solid var(--board-line);
-  border-radius: 10px;
-  background: rgba(20, 42, 37, 0.7);
-  font-size: 16.5px;
-  counter-increment: payer;
-}
-.payers li::before {
-  content: counter(payer);
-  position: absolute;
-  left: 16px;
-  top: 6px;
-  font-family: var(--hand);
-  font-size: 34px;
-  color: var(--gold);
-}
-
-/* The business row: price, model calls, what is left. */
-.row3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  margin-top: 24px;
-  background: var(--paper);
-  color: var(--text);
-  border-radius: 4px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-}
-.row3 > div {
-  position: relative;
-  padding: 14px 22px 14px 34px;
-}
-.row3 > div + div {
-  border-left: 1px solid #d5dedb;
-}
-.row3 h3 {
-  margin-bottom: 2px;
-  color: var(--muted);
-}
-.row3 .fig {
-  font-family: var(--hand);
-  font-size: 46px;
-  line-height: 1.05;
-  color: var(--ink);
-}
-.row3 .equals .fig {
-  color: var(--pen);
-}
-.row3 p {
-  margin-top: 4px;
-  font-size: 14.5px;
+  font-size: 17.5px;
   line-height: 1.4;
 }
-.row3 .minus::before,
-.row3 .equals::before {
-  position: absolute;
-  left: 9px;
-  top: 34px;
-  font-family: var(--hand);
-  font-size: 34px;
-  color: var(--muted);
-}
-.row3 .minus::before {
-  content: "−";
-}
-.row3 .equals::before {
-  content: "=";
-}
-.row3 + .plans {
-  margin-top: 28px;
-}
-.row3 + .plans .plan {
-  padding: 12px 18px;
-}
-.row3 + .plans .price {
-  font-size: 30px;
-}
-.row3 + .plans .plan p {
-  font-size: 14.5px;
-}
-.breaks {
-  margin-top: 30px;
-  max-width: 1120px;
-  font-size: 20px;
-  line-height: 1.45;
-}
-.breaks b {
-  color: var(--gold);
-  font-weight: 600;
-}
 
-/* Where it stands: three rows of the goldfish's own paper, then the one status table. */
-.answers {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  margin-top: 18px;
-  background: var(--paper);
-  color: var(--text);
-  border-radius: 4px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-}
-.answer {
-  position: relative;
-  padding: 14px 18px 14px 56px;
-}
-.answer + .answer {
-  border-left: 1px dashed #c3cfcb;
-}
-.answer .glyph {
-  position: absolute;
-  left: 16px;
-  top: 10px;
-  font-family: var(--hand);
-  font-size: 44px;
-  line-height: 1;
-  color: var(--pen);
-}
-.answer .q {
-  font-size: 15.5px;
-  font-weight: 600;
-}
-.answer .a {
-  margin-top: 2px;
-  font-family: var(--hand);
-  font-size: 27px;
-  line-height: 1.15;
-  color: var(--ink);
-}
-.answer .why {
-  margin-top: 6px;
-  font-size: 14px;
-}
-.answer .why b {
-  color: var(--pen);
-}
+/* 9: where it stands */
 .status {
   display: grid;
-  grid-template-columns: 1fr 1.15fr 0.85fr;
-  gap: 26px;
-  margin-top: 24px;
-  font-size: 15px;
-  line-height: 1.42;
+  grid-template-columns: 400px 1fr;
+  gap: 40px;
+  margin-top: 26px;
 }
 .status h3 {
-  margin: 0 0 6px;
-  padding-bottom: 4px;
-  border-bottom: 2px dashed var(--board-line);
+  margin-bottom: 12px;
   font-family: var(--hand);
   font-weight: 400;
-  font-size: 23px;
-  color: var(--gold);
+  font-size: 30px;
 }
 .status ul {
   margin: 0;
-  padding-left: 16px;
-}
-.status li + li {
-  margin-top: 5px;
-}
-
-/* Last slide: who built it, one ask, and the try-out. */
-.cover.last {
-  grid-template-columns: 1fr 430px;
-  align-items: start;
-  gap: 40px;
-}
-.cover.last h2 {
-  font-size: 56px;
-}
-.cover.last .lead {
-  margin-top: 14px;
-  font-size: 17.5px;
-  line-height: 1.5;
-}
-.cover.last .lead b {
-  font-weight: 600;
-}
-.cover.last .lead.ask {
-  font-size: 21px;
-  line-height: 1.4;
-}
-.cover.last .links {
-  margin-top: 18px;
-  gap: 5px;
-  font-size: 18px;
-}
-.cover.last .links span {
-  width: 80px;
-}
-.cover.last .thanks {
-  margin-top: 16px;
-  font-size: 12.5px;
-}
-.cover.last .fishbox {
-  justify-items: stretch;
-  gap: 16px;
-}
-.fishrow {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-.bubble.side {
-  max-width: 240px;
-  font-size: 22px;
-}
-.bubble.side::after {
-  left: -9px;
-  bottom: 50%;
-  margin: 0 0 -11px 0;
-}
-
-.points.tight {
-  gap: 14px;
-  font-size: 19px;
-}
-.points.tight small {
-  font-size: 14px;
-}
-.split + .breaks {
-  margin-top: 34px;
-}
-.status + .breaks {
-  margin-top: 26px;
-}
-
-/* ---------- third pass: the payer first, each limit once ---------- */
-
-/* Cover: the sentence once in Vietnamese, and the goldfish's own line under its paper. */
-.cover .vi {
-  margin-top: 10px;
-  font-family: var(--hand);
-  font-size: 34px;
-  line-height: 1.1;
-  color: var(--gold);
-}
-.sheet .says {
-  display: block;
-  margin-bottom: 4px;
-  font-family: var(--hand);
-  font-size: 30px;
-  line-height: 1.1;
-  color: var(--chalk);
-}
-
-/* Who pays comes first and gets the wider column. */
-.split.payers-first {
-  grid-template-columns: 1.15fr 0.85fr;
-}
-.split .nums.two-up {
-  margin-top: 0;
-}
-.after-nums {
-  margin-top: 18px;
-}
-
-/* Business slide: the size of one school, then the cost risk in smaller type. */
-.breaks small {
-  margin-left: 10px;
-  font-size: 15px;
-  color: var(--chalk-dim);
-}
-.risk {
-  margin-top: 10px;
-  max-width: 1120px;
-  font-size: 15.5px;
-  line-height: 1.45;
-  color: var(--chalk-dim);
-}
-.risk b {
-  color: var(--chalk);
-  font-weight: 600;
-}
-
-/* Where it stands: two columns, then what is still to build in one small paragraph. */
-.status.pair {
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  margin-top: 28px;
-  font-size: 17.5px;
-}
-.status.pair h3 {
-  font-size: 28px;
-}
-.status.pair li + li {
-  margin-top: 9px;
-}
-.status.pair b {
-  color: var(--chalk);
-  font-weight: 600;
-}
-.still {
-  margin-top: 26px;
-  padding-left: 16px;
-  border-left: 3px solid var(--board-line);
-  max-width: 1130px;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--chalk-dim);
-}
-.still b {
-  color: var(--chalk);
-  font-weight: 600;
-}
-.still + .breaks {
-  margin-top: 16px;
-}
-.hand-a {
-  font-family: var(--hand);
-  font-size: 27px;
-  line-height: 1;
-  color: var(--gold);
-}
-
-/* The page mark keeps to one line when the footer's notes run to two. */
-.foot > span:last-child {
-  flex: none;
-  white-space: nowrap;
-}
-.flow {
-  gap: 9px;
-  font-size: 16px;
-}
-.flow div {
-  padding: 10px 15px;
-}
-.points.tight {
-  gap: 13px;
-  font-size: 18px;
-}
-.points.tight small {
-  font-size: 13.5px;
-}
-.split + .breaks {
-  margin-top: 26px;
-}
-.three figcaption {
-  font-size: 16.5px;
-}
-.three + .bottom-line {
-  margin-top: 26px;
-}
-
-/* The class slide: the class screen, then the board it reaches, each shown from its top. */
-.shot.top img {
-  height: 100%;
-  object-fit: cover;
-  object-position: top left;
-}
-.shot.top.class {
-  aspect-ratio: 2732 / 1332;
-}
-/* The board: two parts of one picture, each as wide as the board's own column. */
-.shot.top.board img {
-  width: 115%;
-  max-width: none;
-  margin-left: -7.5%;
-}
-.shot.top.board.head {
-  aspect-ratio: 2376 / 262;
-}
-.shot.top.board.head img {
-  object-position: 0 7.85%;
-}
-.shot.top.board.idea {
-  aspect-ratio: 2376 / 222;
-  margin-top: 5px;
-}
-.shot.top.board.idea img {
-  object-position: 0 62.7%;
-}
-.then .caption {
-  margin-top: 8px;
-}
-.then {
-  display: flex;
-  flex-direction: column;
-  width: 590px;
-  justify-self: end;
-}
-.tap {
-  position: relative;
-  z-index: 1;
-  align-self: center;
-  margin: -8px 0;
-  padding: 2px 16px 3px;
-  border-radius: 999px;
-  background: var(--gold);
-  color: #1c2422;
-  font-family: var(--hand);
-  font-size: 20px;
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
-/* Business slide, second row: one school, one free class, and what the pilot measures first. */
-.row3 + .plans {
-  margin-top: 36px;
-}
-.row3 + .plans .plan {
-  padding: 18px 22px 20px;
-}
-.row3 + .plans .price {
-  font-size: 34px;
-}
-.row3 + .plans .plan p {
-  font-size: 15.5px;
-}
-
-/* ---------- fourth pass: the 3/6 on the cover, who can pay, the business in one pupil ---------- */
-
-/* Cover: the right-hand part of the gallery card, so the red 3/6 and "because you said" lead. */
-.shot.mark {
-  width: 440px;
-  aspect-ratio: 810 / 850;
-  border-radius: 4px;
-  border: 0;
-  background: #fff;
-}
-.shot.mark img {
-  width: 185.2%;
-  max-width: none;
-  margin-left: -85.2%;
-  margin-top: -6.2%;
-}
-.cover {
-  grid-template-columns: 1fr 470px;
-}
-.sheet {
-  justify-self: end;
-  width: 440px;
-}
-
-/* Who can pay: four figures, each with what is known about it. */
-.nums.market {
-  grid-template-columns: 1.05fr 0.95fr 0.85fr 1.15fr;
-  gap: 24px;
-  margin-top: 26px;
-}
-.nums.market .big {
-  font-size: 58px;
-}
-.nums.market p {
-  font-size: 16.5px;
-  line-height: 1.4;
-}
-.nums.market b,
-.nums + .breaks b {
-  color: var(--gold);
-  font-weight: 600;
-}
-.nums + .breaks {
-  margin-top: 26px;
-  font-size: 18.5px;
-}
-.breaks + .breaks {
-  margin-top: 12px;
-  font-size: 18.5px;
-}
-
-/* Business: the sum on the left, what the owner is sold on at the right. */
-.biz {
-  display: grid;
-  grid-template-columns: 1fr 318px;
-  gap: 28px;
-  margin-top: 22px;
-  align-items: start;
-}
-.biz .row3 {
-  margin-top: 0;
-}
-.biz .row3 .fig {
-  font-size: 38px;
-}
-.biz .row3 > div {
-  padding: 12px 16px 12px 32px;
-}
-.biz .row3 .minus::before,
-.biz .row3 .equals::before {
-  top: 28px;
-}
-.biz .row3 + .plans {
-  margin-top: 30px;
-  gap: 22px;
-}
-.biz .row3 + .plans .plan {
-  padding: 12px 14px 14px;
-}
-.biz .row3 + .plans .price {
-  font-size: 27px;
-}
-.biz .row3 + .plans .plan p {
-  font-size: 14px;
-}
-.shot.top.card16 {
-  aspect-ratio: 780 / 640;
-}
-.shot.top.card16 img {
-  object-position: 0 97.5%;
-}
-
-/* ---------- fifth pass: the buyer and what he buys, the limits on one page ---------- */
-
-/* Evidence table: where a figure comes from, small, under its row. */
-table.m td small {
-  display: block;
-  margin-top: 2px;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-table.m th,
-table.m td {
-  padding: 10px 16px;
-}
-.limits b {
-  color: var(--chalk);
-  font-weight: 600;
-}
-
-/* Who pays: the two sentences, three boxes, then three short lines. */
-.biz.pays {
-  grid-template-columns: 1fr 300px;
-  margin-top: 18px;
-}
-.pitch {
-  font-size: 17.5px;
-  line-height: 1.45;
-}
-.pitch b {
-  color: var(--gold);
-  font-weight: 600;
-}
-.biz.pays .plans {
-  margin-top: 22px;
-  gap: 20px;
-}
-.biz.pays .plan {
-  padding: 10px 14px 12px;
-}
-.biz.pays .price {
-  font-size: 25px;
-}
-.biz.pays .plan p {
-  font-size: 13.5px;
-}
-.after {
-  margin: 20px 0 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 5px;
-  font-size: 14.5px;
-  line-height: 1.4;
+  gap: 10px;
+  font-size: 17px;
+  line-height: 1.36;
 }
-.after b {
-  color: var(--chalk);
+.status li {
+  padding-left: 14px;
+  border-left: 4px solid var(--gold);
+}
+.status .not li {
+  border-left-color: var(--pen);
+}
+.status b {
   font-weight: 600;
 }
 
-/* Where it stands: what runs on the left, every limit on the right. */
-.status.limits-page {
-  grid-template-columns: 0.72fr 1.28fr;
-  gap: 40px;
-  margin-top: 20px;
-  font-size: 15.5px;
-  line-height: 1.4;
-}
-.status.limits-page h3 {
-  font-size: 26px;
-}
-.status.limits-page h3.next {
-  margin-top: 18px;
-}
-.status.limits-page li + li {
-  margin-top: 6px;
-}
-.status.limits-page b {
-  color: var(--chalk);
-  font-weight: 600;
-}
-.status + .breaks.learn {
-  margin-top: 18px;
-}
-
-/* ---------- sixth pass: free in class, paid at home; small first ---------- */
-
-/* Three real screens in the order a family meets them: the class, what goes home, the phone at home. */
-.route {
+/* 10 */
+.links {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 24px;
-  margin-top: 18px;
-  align-items: start;
-}
-.route .shot {
-  height: 250px;
-  aspect-ratio: auto;
-}
-.route .shot.card16 img {
-  object-position: 0 100%;
-}
-.route figcaption {
-  margin-top: 10px;
-  font-size: 14.5px;
-  line-height: 1.42;
-}
-.route figcaption b {
-  color: var(--gold);
-  font-weight: 600;
-}
-.route + .breaks.school {
-  margin-top: 18px;
-  font-size: 18px;
-  line-height: 1.4;
-}
-
-/* Three numbered steps: two small ones and the open question. Under them, unnumbered, what the sums are. */
-.ladder {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 26px;
+  gap: 8px;
   margin-top: 22px;
-  align-items: start;
+  font-size: 18px;
 }
-.step {
-  position: relative;
-  padding: 12px 18px 14px 60px;
-  border: 2px solid var(--board-line);
-  border-radius: 10px;
-  background: rgba(20, 42, 37, 0.7);
+.links span {
+  display: inline-block;
+  width: 64px;
+  color: var(--muted);
 }
-.step + .step {
-  margin-top: 14px;
-}
-.no {
-  font-family: var(--hand);
-  font-size: 42px;
-  line-height: 1;
-  color: var(--gold);
-}
-.step .no {
-  position: absolute;
-  left: 20px;
-  top: 10px;
-}
-.step h3 {
-  margin: 0;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--chalk-dim);
-}
-.step .fig {
-  margin: 2px 0 4px;
-  font-family: var(--hand);
-  font-size: 30px;
-  line-height: 1.1;
-}
-.step p {
-  font-size: 15px;
-  line-height: 1.42;
-}
-.step.ask3 .fig {
-  font-size: 27px;
-}
-.step.ask3 table.m {
-  margin-top: 10px;
-  font-size: 16.5px;
-}
-.step.ask3 table.m td {
-  padding: 8px 14px;
-  vertical-align: middle;
-}
-.step.ask3 table.m td.n {
-  width: 130px;
-  font-size: 27px;
-}
-.step.ask3 table.m td small {
-  font-size: 14px;
-}
-.bottom-line.four {
+.thanks {
   margin-top: 20px;
-  font-size: 23px;
-  line-height: 1.35;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.last h2 {
+  font-size: 50px;
+}
+
+/* A part of a picture, enlarged: --w is the picture's width, --x and --y where its corner goes. */
+.shot.crop {
+  aspect-ratio: 3 / 2;
+}
+.shot.crop img {
+  width: var(--w, 100%);
+  max-width: none;
+  margin-left: var(--x, 0);
+  margin-top: var(--y, 0);
+}
+.shot.crop.slip {
+  aspect-ratio: 390 / 275;
+}
+.shot.crop.slip img {
+  width: 384.6%;
+  margin-left: -280.8%;
+  margin-top: -183.3%;
+}
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.sides figcaption {
+  font-size: 15.5px;
+}
+
+/* The body of a slide sits in the middle of the room under its title, a little above centre. */
+.slide:not(.cover) {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 104px;
+}
+.slide:not(.cover) > h2 {
+  padding-bottom: 20px;
+}
+.slide:not(.cover) > h2 + * {
+  margin-top: auto;
+}
+.slide:not(.cover) > :nth-last-child(2) {
+  margin-bottom: auto;
 }

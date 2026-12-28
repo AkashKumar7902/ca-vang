@@ -2,14 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Cá Vàng: Devpost thumbnail</title>
+    <title>Cá Vàng học lái: Devpost thumbnail</title>
     <!--
-      The Devpost thumbnail, 1500 by 1000 (3:2). Drawn here, not assembled from screenshots.
+      The Devpost thumbnail, 1500 by 1000 (3:2), for the driving game.
       Render:  nice -n 15 node pitch/render-thumbnail.mjs   (writes pitch/thumbnail.png and prints its size)
       It has to work at 300 by 200, the size of a card in the gallery.
-      Same vocabulary as the product and the deck (src/app/globals.css, pitch/deck.css):
-        board #1d3b34 with chalk #f3f0e6, paper #fff, the teacher's red pen #d1202f, purple ink #3f2f9a, gold #ff8a1f.
-      On the paper only words the product prints: the score, "Because you said:" and the child's words.
+      The picture is the product's own screen (shots-drive/01-ticket.png, taken on the public address on 28 Dec 2026).
+      Two things are added here: the band with the name and the sentence, and the same screen's ticket shown again at twice its size.
+      No word on the ticket is written here.
     -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,9 +19,10 @@
     />
     <style>
       :root {
-        --board: #1d3b34;
-        --chalk: #f3f0e6;
+        --paper: #fff6e8;
+        --text: #1c2422;
         --gold: #ff8a1f;
+        --gold-ink: #7a3a00;
         --hand: "Patrick Hand", "Comic Sans MS", cursive;
         --ui: "Be Vietnam Pro", system-ui, sans-serif;
       }
@@ -34,175 +35,87 @@
         width: 1500px;
         height: 1000px;
         overflow: hidden;
-        background: var(--board);
+        background: #2a1500;
       }
       .pic {
         position: relative;
         width: 1500px;
         height: 1000px;
         overflow: hidden;
-        background: radial-gradient(1400px 900px at 22% 18%, #23463d, var(--board));
-        color: var(--chalk);
-        font-family: var(--hand);
+        background: url("shots-drive/01-ticket.png") 0 0 / 1500px 1000px no-repeat;
+      }
+      .band {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 176px;
+        padding: 14px 44px 0;
+        background: var(--paper);
+        border-bottom: 8px solid var(--gold);
+        box-shadow: 0 10px 30px rgba(42, 21, 0, 0.35);
       }
       .name {
-        position: absolute;
-        left: 72px;
-        top: 40px;
-        font-size: 74px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--hand);
+        font-size: 40px;
         line-height: 1;
-        color: var(--gold);
-        filter: url(#chalk);
+        color: var(--gold-ink);
       }
-      .vi {
-        position: absolute;
-        left: 74px;
-        top: 129px;
-        font-size: 48px;
-        line-height: 1;
-        color: var(--gold);
-        white-space: nowrap;
-        filter: url(#chalk);
+      .where {
+        margin-left: auto;
+        font-family: var(--ui);
+        font-weight: 600;
+        font-size: 26px;
+        color: #5a6a66;
+      }
+      .name svg {
+        width: 58px;
+        height: 36px;
+        flex: none;
       }
       .say {
-        position: absolute;
-        left: 68px;
-        top: 187px;
-        font-size: 112px;
-        font-weight: 400;
-        line-height: 0.94;
-        color: var(--chalk);
-        -webkit-text-stroke: 1px var(--chalk);
-        white-space: nowrap;
-        filter: url(#chalk);
-      }
-      .arrow {
-        position: absolute;
-        left: 466px;
-        top: 545px;
-        overflow: visible;
-        filter: url(#chalk);
-      }
-      .paper {
-        position: absolute;
-        left: 640px;
-        top: -100px;
-        width: 900px;
-        height: 1200px;
-        transform: rotate(-3.5deg);
-        filter: drop-shadow(-10px 14px 30px rgba(0, 0, 0, 0.45));
-      }
-      .fish {
-        position: absolute;
-        left: 262px;
-        top: 652px;
-        width: 440px;
-        overflow: visible;
-        transform: rotate(-5deg);
-        filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22));
-      }
-      svg text {
+        margin-top: 2px;
         font-family: var(--hand);
+        font-size: 84px;
+        line-height: 1.08;
+        color: var(--text);
+        white-space: nowrap;
       }
-      svg .ui {
-        font-family: var(--ui);
+      /* The ticket from the same screen, at twice its size. */
+      .ticket {
+        position: absolute;
+        right: 22px;
+        bottom: 20px;
+        width: 796px;
+        height: 468px;
+        border: 8px solid var(--paper);
+        border-radius: 16px;
+        background: url("shots-drive/01-ticket.png") -2192px -1528px / 3000px 2000px no-repeat;
+        box-shadow: 0 24px 60px rgba(20, 8, 0, 0.6);
+        transform: rotate(-1.5deg);
       }
     </style>
   </head>
   <body>
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <defs>
-        <!-- Chalk: the strokes lose a few specks of dust. Seeded, so every render is the same. -->
-        <filter id="chalk" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="1" seed="11" result="dust" />
-          <feColorMatrix in="dust" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.5" result="holes" />
-          <feComposite in="SourceGraphic" in2="holes" operator="in" />
-        </filter>
-      </defs>
-    </svg>
-
     <div class="pic">
-      <p class="name" data-keep="name" lang="vi">Cá Vàng</p>
-      <p class="vi" data-keep="sentence in Vietnamese" lang="vi">Ở lớp này, AI mới là học trò.</p>
-      <h1 class="say" data-keep="sentence">In this<br />classroom,<br />the AI is<br />the pupil.</h1>
-
-      <!-- A chalk arrow from "the pupil." to the pupil. -->
-      <svg class="arrow" data-keep="arrow" width="150" height="130" viewBox="0 0 150 130" aria-hidden="true">
-        <g fill="none" stroke="#f3f0e6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 12 C74 10 120 44 116 112" />
-          <path d="M88 86 L117 116 L140 78" />
-        </g>
-      </svg>
-
-      <!-- The goldfish's marked paper, too big for the picture. Only words the product prints. -->
-      <svg class="paper" viewBox="0 0 900 1200" role="img" aria-label="The goldfish's marked paper: 3 out of 6">
-        <rect width="900" height="1200" rx="4" fill="#fff" />
-        <!-- the teacher's circle -->
-        <g transform="translate(428 474) rotate(-5) scale(1.98)">
-          <path
-            d="M92 -112 C14 -146 -150 -130 -182 -32 C-212 62 -106 138 14 132 C132 126 204 58 190 -24 C182 -72 140 -100 98 -110 C70 -117 48 -128 26 -146"
-            fill="none"
-            stroke="#d1202f"
-            stroke-width="12.5"
-            stroke-linecap="round"
-          />
-          <text x="2" y="68" text-anchor="middle" font-size="212" fill="#d1202f">3/6</text>
-        </g>
-        <path d="M70 800 H830" stroke="#c9d3d0" stroke-width="3" stroke-dasharray="11 9" />
-        <!-- wrong: the red cross, and the child's own words quoted back, in the purple ink the goldfish copied them down in -->
-        <g transform="translate(142 908) rotate(-6) scale(1.45)" fill="none" stroke="#d1202f" stroke-width="10" stroke-linecap="round">
-          <path d="M-24 -32 Q2 -4 26 34" />
-          <path d="M27 -30 Q0 2 -27 32" />
-        </g>
-        <text class="ui" x="232" y="866" font-size="41" font-weight="600" fill="#1c2422">Because you said:</text>
-        <text x="226" y="958" font-size="82" fill="#3f2f9a">“clouds are smoke”</text>
-        <path d="M230 984 H790" stroke="#9aa8a4" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" />
-      </svg>
-
-      <!--
-        The goldfish: the shapes of src/components/Bowl.tsx (its "confused" face), turned to face its paper.
-        Two things differ from the bowl: the pupil looks up at the score, and the mouth sits 1.4 units further
-        in, so that it stays on the face where the head crosses the white paper.
-      -->
-      <svg class="fish" data-keep="fish" viewBox="-70 -48 118 82" role="img" aria-label="The goldfish, looking up at its score">
-        <defs>
-          <linearGradient id="cv-body" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#FF8A1F" />
-            <stop offset="1" stop-color="#FFAE45" />
-          </linearGradient>
-        </defs>
-        <g transform="scale(-1 1)">
-          <path d="M30 0 C44 -8 58 -27 67 -31 C62 -14 62 -6 64 0 C62 6 62 14 67 31 C58 27 44 8 30 0 Z" fill="#FFA63D" />
-          <path
-            d="M36 0 C46 -5 55 -17 60 -22 M36 0 C46 5 55 17 60 22 M38 0 H60"
-            stroke="#F0771A"
-            stroke-width="1.4"
-            fill="none"
-            opacity=".55"
-            stroke-linecap="round"
-          />
-          <path d="M12 -25 C6 -45 -16 -44 -21 -23 Z" fill="#F0771A" />
-          <path
-            d="M-44 0 C-44 -16 -24 -28 -2 -28 C17 -28 30 -14 34 0 C30 14 17 28 -2 28 C-24 28 -44 16 -44 0 Z"
-            fill="url(#cv-body)"
-          />
-          <ellipse cx="-8" cy="12" rx="22" ry="9" fill="#FFE0A3" opacity=".75" />
-          <path
-            d="M8 -12 q-7 7 0 14 M17 -8 q-6 6 0 12 M-1 -15 q-7 8 0 17"
-            stroke="#E8690F"
-            stroke-width="1.5"
-            fill="none"
-            opacity=".4"
-            stroke-linecap="round"
-          />
-          <path d="M-4 7 C7 10 12 20 5 25 C-4 23 -8 15 -4 7 Z" fill="#FFC062" />
-          <circle cx="-31" cy="5" r="4.2" fill="#FF6B5E" opacity=".38" />
-          <circle cx="-24" cy="-8" r="10" fill="#fff" />
-          <circle cx="-26.4" cy="-11.4" r="5.6" fill="#1b1b2f" />
-          <circle cx="-28" cy="-13.4" r="1.6" fill="#fff" />
-          <path d="M-41.6 7 q2 -3 4 0 t4 0" stroke="#1b1b2f" stroke-width="2" fill="none" stroke-linecap="round" />
-        </g>
-      </svg>
+      <div class="band" data-keep="band">
+        <div class="name">
+          <svg viewBox="0 0 58 36" aria-hidden="true">
+            <path d="M40 18 L56 5 L56 31 Z" fill="#ff8a1f" />
+            <ellipse cx="24" cy="18" rx="20" ry="13" fill="#ff8a1f" />
+            <path d="M20 6 L30 0 L32 8 Z" fill="#ff8a1f" />
+            <circle cx="13" cy="15" r="4.4" fill="#fff" />
+            <circle cx="12.4" cy="15" r="2.3" fill="#1c2422" />
+          </svg>
+          <span>Cá Vàng học lái</span>
+          <span class="where">ca-vang.vercel.app</span>
+        </div>
+        <div class="say" data-keep="sentence">You say the rule. The goldfish drives it.</div>
+      </div>
+      <div class="ticket" data-keep="ticket"></div>
     </div>
   </body>
 </html>

@@ -25,6 +25,15 @@ interface PointRecipe {
 }
 
 const RECIPES: Record<string, Record<string, PointRecipe>> = {
+  "LAI-1005": {
+    k1: { right: 17, wrong: [{ quote: "đèn vàng thì đạp ga chạy lẹ qua", belief: "Mình biết đèn vàng thì tăng ga chạy qua.", count: 9 }, { quote: "đèn vàng thì đạp thắng gấp", belief: "Mình biết đèn vàng thì phanh gấp.", count: 3 }], rightQuote: "đèn vàng thì giảm ga dừng trước vạch, lỡ qua vạch rồi mới đi tiếp", rightBelief: "Mình biết đèn vàng thì dừng trước vạch, đã qua vạch thì đi tiếp." },
+    k2: { right: 19, wrong: [{ quote: "đèn đỏ mà rẽ phải thì cứ rẽ", belief: "Mình biết đèn đỏ vẫn được rẽ phải.", count: 11 }], rightQuote: "đèn đỏ rẽ phải cũng phải dừng, có mũi tên xanh mới được rẽ", rightBelief: "Mình biết đèn đỏ thì dừng, có mũi tên xanh mới được rẽ." },
+    k3: { right: 14, wrong: [{ quote: "ngã tư không đèn thì ai tới trước đi trước", belief: "Mình biết ngã tư không đèn thì ai tới trước đi trước.", count: 10 }], rightQuote: "hai đường bằng nhau thì nhường xe bên phải", rightBelief: "Mình biết phải nhường xe đến từ bên phải." },
+    k4: { right: 15, wrong: [{ quote: "vô vòng xuyến cũng nhường bên phải", belief: "Mình biết vào vòng xuyến thì nhường bên phải.", count: 8 }], rightQuote: "vô vòng xuyến thì nhường xe bên trái", rightBelief: "Mình biết vào vòng xuyến thì nhường xe bên trái." },
+    k5: { right: 27, wrong: [{ quote: "bấm còi cho người đi bộ tránh rồi rẽ", belief: "Mình biết bấm còi cho người đi bộ tránh rồi rẽ.", count: 2 }], rightQuote: "đang rẽ mà có người qua đường thì phải nhường họ", rightBelief: "Mình biết khi rẽ phải nhường người đi bộ." },
+    k6: { right: 6, wrong: [], rightQuote: "tới ngã tư thì không được vượt xe", rightBelief: "Mình biết ở ngã tư không được vượt." },
+    k7: { right: 23, wrong: [{ quote: "xe cứu thương hụ còi thì mình chạy nhanh lên phía trước", belief: "Mình biết nghe còi cứu thương thì chạy nhanh lên.", count: 4 }], rightQuote: "nghe còi cứu thương thì đi chậm, sát lề phải nhường đường", rightBelief: "Mình biết phải giảm tốc độ, sát lề phải nhường xe cứu thương." },
+  },
   "NUOC-1001": {
     k1: {
       right: 30,
@@ -191,5 +200,6 @@ function classFor(lessonId: string): SessionReport[] {
 
 export const SAMPLE_REPORTS: Record<string, SessionReport[]> = {
   "NUOC-1001": classFor("NUOC-1001"),
+  "LAI-1005": classFor("LAI-1005"),
   "PLANT-1002": classFor("PLANT-1002"),
 };

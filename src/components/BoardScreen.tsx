@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { ClassLink } from "@/components/MakeScreen";
 import { TopBar } from "@/components/TopBar";
 import { getBoard, isRouteError } from "@/lib/client/api";
+import { DRIVE_LESSON_ID } from "@/lib/drive/types";
 import { lastAdded, withClassInTab } from "@/lib/client/room/class-to-board";
 import { boardToCsv, neverMentioned, pupilCount } from "@/lib/engine/board";
 import { classHomeMessage, pupilHomeMessage } from "@/lib/engine/at-home";
@@ -324,6 +325,7 @@ export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: st
   const [lang] = useLang();
   const { lesson, students } = board;
   const empty = students.length === 0;
+  const driving = lesson.id === DRIVE_LESSON_ID;
   const pupils = pupilCount(students);
   const allRight = !empty && board.perPoint.every((p) => p.right > 0 && p.wrong + p.unknown === 0);
   // A pupil taught in class was heard on some ideas only, so "the whole class" would claim too much.
@@ -353,13 +355,16 @@ export function BoardView({ board, boardKey }: { board: ClassBoard; boardKey: st
           {lesson.sample && <p className="cv-bd__sample">{sampleLine}</p>}
         </div>
         <div className="cv-mk__buttons">
-          {!empty && <ForParents board={board} />}
+          {/* A driving class is grown people and has no room of its own: neither school button belongs. */}
+          {!empty && !driving && <ForParents board={board} />}
+          {!driving && (
           <Link
             href={`/room/${encodeURIComponent(lesson.id)}?key=${encodeURIComponent(boardKey)}`}
             className={`cv-btn ${empty ? "" : "cv-btn--go"}`}
           >
             {tt(lang, "bd.room")}
           </Link>
+          )}
           {!empty && (
             <button type="button" className="cv-btn" aria-label={t(lang, "board.csv")} onClick={() => downloadCsv(board, lang)}>
               <Icon name="download" /> CSV
