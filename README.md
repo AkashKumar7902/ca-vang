@@ -25,7 +25,7 @@ No account: https://ca-vang.vercel.app
 3. Press **Teach again** and tap **just brake**. The goldfish asks "Stop where?"
 4. After your first clean drive a keyboard button appears. Type a rule in your own words, in Vietnamese or English.
 
-Film: on this entry's Devpost page. Pitch deck: [pitch/ca-vang-deck.pdf](pitch/ca-vang-deck.pdf), served at https://ca-vang.vercel.app/deck.pdf.
+Film (1:43): https://youtu.be/Oh2MlAFaPkc. Pitch deck: [pitch/ca-vang-deck.pdf](pitch/ca-vang-deck.pdf), served at https://ca-vang.vercel.app/deck.pdf.
 
 ![The learner's typed sentence on a note clipped to the dashboard, the goldfish turning right at a red light, and a car braking beside it](pitch/shots-drive/03-your-words.png)
 
